@@ -601,7 +601,7 @@
     if (opties && opties.leden) {
       var id = function(p){ return p.id; };
       uit.trechterLeden = {
-        voorWie: voorWieLijst.map(id), binnenBudget: binnenBudget.map(id),
+        voorWie: voorWieLijst.map(id), kandidaten: pool.map(id), binnenBudget: binnenBudget.map(id),
         teKoop: top.map(function(x){ return x.p.id; }),
         goed: top.filter(function(x){ return x.item.percentage != null && x.item.percentage >= GOED_VANAF; }).map(function(x){ return x.p.id; })
       };

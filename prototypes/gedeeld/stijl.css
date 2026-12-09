@@ -61,7 +61,7 @@ a{color:inherit}
 .reken-bg{position:absolute;inset:0;background:var(--bg)}
 .reken-inhoud{position:relative;height:100%;display:flex;flex-direction:column;max-width:1080px;margin:0 auto;padding:20px var(--pad) 24px}
 .reken-balk{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:12px}
-.overslaan{background:none;border:0;padding:10px 0 10px 16px;font-size:14px;color:var(--text-muted);cursor:pointer}
+.overslaan{background:none;border:0;min-height:44px;padding:10px 0 10px 16px;font-size:14px;color:var(--text-muted);cursor:pointer}
 .overslaan:hover{color:var(--ink)}
 .reken-podium{flex:1;min-height:0;position:relative}
 
@@ -89,6 +89,7 @@ a{color:inherit}
 .kaart-foto{width:60px;height:76px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;overflow:hidden}
 .kaart-foto img{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .kaart-label{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--gold-light);color:var(--gold-dark);margin-bottom:8px;white-space:nowrap}
+.kaart-label--boven{grid-column:1/-1;justify-self:start;margin-bottom:12px}
 .kaart-label--gelijk,.kaart-label--stil{background:var(--bg-soft);color:var(--text-muted)}
 .kaart h3{font-size:21px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:var(--ink)}
 .kaart .merk{margin-top:3px;font-size:13.5px;color:var(--text-muted)}
@@ -122,9 +123,11 @@ a{color:inherit}
 .reden{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45;color:var(--text)}
 .reden::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .reden--voorbehoud{color:var(--text-muted)}
+.reden-pnt{display:block;margin-top:2px;font:400 11.5px/1.4 var(--mono);color:var(--text-muted);white-space:nowrap}
+
 .reden--voorbehoud::before{background:transparent;box-shadow:inset 0 0 0 1.5px #9AA1AB}
 .weging-uit{margin-top:12px}
-.weging-uit summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:36px;font-size:13.5px;font-weight:500;color:var(--accent)}
+.weging-uit summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13.5px;font-weight:500;color:var(--accent)}
 .weging-uit summary::-webkit-details-marker{display:none}
 .weging-uit .sum-pijl{width:7px;height:7px;border-color:var(--accent)}
 .weging-uit[open] .sum-pijl{transform:rotate(-135deg) translate(-2px,-2px)}
@@ -166,6 +169,7 @@ a{color:inherit}
 .zwak .waarom li{font-size:13px;color:var(--text-muted)}
 .zwak-koop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
 .zwak-koop .maten li{font-size:13px}
+.zwak-koop .tekstlink{display:inline-flex;align-items:center;min-height:44px}
 .tekstlink{font-size:14px;color:var(--accent);text-underline-offset:3px;font-weight:500}
 .weging-noot{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--text-muted);max-width:640px}
 .weging-noot [data-engine]{font-family:var(--mono)}

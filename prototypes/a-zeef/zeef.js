@@ -20,7 +20,7 @@
     const { el, eng, clamp, ease, easeIO, lerp } = pp;
     const d = pp.data, u = d.uitvoer, L = u.trechterLeden;
     const top3 = u.top.slice(0, 3).map(t => t.id);
-    const sets = [null, new Set(L.voorWie), new Set(L.binnenBudget), new Set(L.teKoop), new Set(top3)];
+    const sets = [null, new Set(L.kandidaten), new Set(L.binnenBudget), new Set(L.teKoop), new Set(top3)];
     const ids = Object.keys(d.families).sort((a, b) => hash(a) - hash(b));
     const punten = ids.map(id => {
       let lvl = 0;
@@ -28,7 +28,8 @@
       const h = hash(id + '#');
       return { id, kleur: KLEUR[d.families[id]] || '#9AA1AB', lvl, vertraging: (h % 1000) / 1000, rang: top3.indexOf(id), pos: [] };
     });
-    const aantal = [punten.length, L.voorWie.length, L.binnenBudget.length, L.teKoop.length, top3.length];
+    // Stap 1 zijn de kandidaten (om te wegen): voor wie het is, zonder wat apart staat.
+    const aantal = [punten.length, L.kandidaten.length, L.binnenBudget.length, L.teKoop.length, top3.length];
     const start = k => (k === 0 ? 0 : INTRO + (k - 1) * STAP);
     const OVERGANG_START = INTRO + 4 * STAP + RUST;
     const DUUR = OVERGANG_START + OVERGANG;
@@ -86,19 +87,20 @@
       const subBudget = el('span', 'stap-sub');
       if (a.budgetMax != null) { subBudget.append('tot '); subBudget.append(eng('scenario.antwoorden.budgetMax', 'euro0')); }
       else subBudget.append('geen budgetgrens');
+      const vw = pp.voorWie();
+      const subWegen = el('span', 'stap-sub', vw);
       const apart = [];
-      if (tr.apartGezet.alternatieven > 0) apart.push([eng('trechter.apartGezet.alternatieven'), ' voordelige alternatieven']);
+      if (u.referenties.length) apart.push(['de bekende geur']);
       if (tr.apartGezet.zelfdeGeur > 0) apart.push([eng('trechter.apartGezet.zelfdeGeur'), tr.apartGezet.zelfdeGeur === 1 ? ' andere concentratie' : ' andere concentraties']);
+      if (tr.apartGezet.alternatieven > 0) apart.push([eng('trechter.apartGezet.alternatieven'), ' alternatieven']);
       if (apart.length) {
-        subBudget.append('; ');
-        apart.forEach((x, i) => { if (i) subBudget.append(' en '); subBudget.append(...x); });
-        subBudget.append(' apart gezet');
+        subWegen.append(', zonder ');
+        apart.forEach((x, i) => { if (i) subWegen.append(i === apart.length - 1 ? ' en ' : ', '); subWegen.append(...x); });
       }
       const winkel = u.top[0] && u.top[0].koop ? eng('top.0.koop.winkel', 'tekst') : 'een winkel';
-      const vw = pp.voorWie();
       const defs = [
         ['Alle parfums', el('span', 'stap-sub', 'onze hele database'), 'trechter.totaal'],
-        [vw.charAt(0).toUpperCase() + vw.slice(1), null, 'trechter.voorWie'],
+        ['Om te wegen', subWegen, 'trechter.kandidaten'],
         ['Binnen budget', subBudget, 'trechter.binnenBudget'],
         ['Direct te koop', el('span', 'stap-sub', 'met een prijs bij ', winkel), 'trechter.teKoop'],
         ['De beste ' + pp.woord(top3.length), el('span', 'stap-sub', 'hoogste score van wat te koop is'), null]
@@ -111,7 +113,7 @@
         const li = el('li', 'stap', el('span', 'stap-punt'), el('span', 'stap-label', lbl), g, sub);
         rijen.push(li); getallen.push(g); ul.append(li);
       });
-      const live = el('p', 'sr-only', 'Van ', String(tr.totaal), ' naar ', String(tr.voorWie), ' ', vw, ', ', String(tr.binnenBudget), ' binnen budget en ', String(tr.teKoop), ' direct te koop.');
+      const live = el('p', 'sr-only', 'Van ', String(tr.totaal), ' naar ', String(tr.kandidaten), ' om te wegen ', vw, ', ', String(tr.binnenBudget), ' binnen budget en ', String(tr.teKoop), ' direct te koop.');
       kant = el('div', 'zeef-kant', legenda, ul, live);
       podium.append(canvas, el('div', 'zeef', veld, kant));
       laatsteT = 0;

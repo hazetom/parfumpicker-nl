@@ -106,6 +106,14 @@ Gelezen: Gemini A, B en C en ChatGPT A en B, in `C:\ParfumIdee\Onderzoeken\`. D 
 6. Overgang van rekenmoment naar kaart vloeiend, met View Transitions waar de browser het kan en een gewone overgang als terugval.
 7. Fase 6 test ook op een vier keer vertraagde processor en met een schermlezer.
 
+**Uitkomst ronde 3.** Gebouwd en nagekeken: B duurt 3,2 seconden (herhaling en zwakke uitkomst 0,9), A 3,3. Een derde Reviewer, alleen beelden, zei "dichtbij, nog niet" om vier punten, die daarna zijn opgelost:
+- *"Hoogste score" klopte niet* als een parfum zonder prijs hoger scoort. Het label is nu "Hoogste score, direct te koop".
+- *De trechter telde niet overal gelijk.* Rekenmoment en uitkomst tonen nu dezelfde vier aantallen: alle parfums, om te wegen, binnen budget, direct te koop. De engine geeft de lijst kandidaten mee (`trechterLeden.kandidaten`).
+- *Rekenmoment te druk.* Geen legenda en geen sorteren meer: twee weegstappen van 0,8 seconde, de hoogste rij licht op en loopt door in de kaart.
+- *Kaart 2 en 3 toonden geen verschil.* Ze heten nu "Anders dan [nummer 1]" en tonen per afwijkend criterium de punten naast die van nummer 1.
+
+Na deze laatste ronde is er niet opnieuw gereviewd; dat gebeurt in fase 6 op de echte wizard. Niet overgenomen van de Reviewer: "veilige, bekende keuze" bij weinig informatie (meet de engine niet) en het weglaten van de regels "boven je budget".
+
 **Voor de resultaatkaart (onderzoek B):**
 - *Melding over commissie op het resultaatscherm zelf,* in gewone woorden en vóór de koopknop. Alleen op Over ons is volgens beide rapporten te weinig (reclame moet herkenbaar zijn waar je haar tegenkomt). Dit wijkt af van Toms besluit 4, dus Tom beslist. In ronde 3 staat een voorstel in beeld.
 - *"Direct te koop" eerst valt samen met "waar wij aan verdienen".* Dat moet er eerlijk bij staan: bovenaan staat wat je nu kunt kopen, de hoogte van de commissie telt niet mee, en wat geen prijs heeft staat eronder met dezelfde score.

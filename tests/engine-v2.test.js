@@ -250,9 +250,13 @@ test('trechterLeden: met de optie leden kloppen de lijsten met de aantallen in d
     const u = E.explain(bronnen(), sc.a, { leden: true });
     const t = u.trechter, l = u.trechterLeden;
     assert.strictEqual(l.voorWie.length, t.voorWie, 'voorWie scenario ' + sc.id);
+    assert.strictEqual(l.kandidaten.length, t.kandidaten, 'kandidaten scenario ' + sc.id);
     assert.strictEqual(l.binnenBudget.length, t.binnenBudget, 'binnenBudget scenario ' + sc.id);
     assert.strictEqual(l.teKoop.length, t.teKoop, 'teKoop scenario ' + sc.id);
     assert.strictEqual(l.goed.length, t.goed, 'goed scenario ' + sc.id);
+    const inKand = new Set(l.kandidaten);
+    assert.ok(l.kandidaten.every((id) => l.voorWie.includes(id)), 'kandidaten valt binnen voorWie');
+    assert.ok(l.binnenBudget.every((id) => inKand.has(id)), 'binnenBudget valt binnen kandidaten');
     const inVoorWie = new Set(l.voorWie), inBudget = new Set(l.binnenBudget), teKoop = new Set(l.teKoop);
     assert.ok(l.binnenBudget.every((id) => inVoorWie.has(id)), 'binnenBudget valt binnen voorWie');
     assert.ok(l.teKoop.every((id) => inBudget.has(id)), 'teKoop valt binnen binnenBudget');
