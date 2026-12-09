@@ -49,7 +49,8 @@
    {
     "id": "ysl-y-edp",
     "punten": 7.166666667,
-    "percentage": 65,
+    "puntenTonen": 7.1,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -132,7 +133,8 @@
    {
     "id": "guerlain-vetiver",
     "punten": 6.841269841,
-    "percentage": 62,
+    "puntenTonen": 6.8,
+    "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -207,6 +209,7 @@
    {
     "id": "burberry-hero",
     "punten": 6.375,
+    "puntenTonen": 6.3,
     "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
@@ -295,6 +298,7 @@
    {
     "id": "ysl-lhomme",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
@@ -376,7 +380,8 @@
    {
     "id": "armani-acqua-di-gio",
     "punten": 5.884615385,
-    "percentage": 53,
+    "puntenTonen": 5.8,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -462,7 +467,8 @@
    {
     "id": "kenzo-homme",
     "punten": 5.642857143,
-    "percentage": 51,
+    "puntenTonen": 5.6,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -549,6 +555,7 @@
    {
     "id": "prada-luna-rossa-ocean",
     "punten": 5.5,
+    "puntenTonen": 5.5,
     "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
@@ -636,6 +643,7 @@
    {
     "id": "guerlain-habit-rouge",
     "punten": 5.5,
+    "puntenTonen": 5.5,
     "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
@@ -721,6 +729,7 @@
    {
     "id": "montblanc-legend",
     "punten": 5.24025974,
+    "puntenTonen": 5.2,
     "percentage": 47,
     "gelijkMetVorige": false,
     "criteria": [
@@ -807,6 +816,7 @@
    {
     "id": "dior-eau-sauvage",
     "punten": 5,
+    "puntenTonen": 5,
     "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
@@ -888,6 +898,7 @@
    {
     "id": "montblanc-starwalker",
     "punten": 8,
+    "puntenTonen": 8,
     "percentage": 72,
     "gelijkMetVorige": false,
     "criteria": [
@@ -950,7 +961,8 @@
    {
     "id": "issey-miyake-leau-dissey-pour-homme-intense",
     "punten": 7.952380952,
-    "percentage": 72,
+    "puntenTonen": 7.9,
+    "percentage": 71,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1011,7 +1023,8 @@
    {
     "id": "bvlgari-man-wood-essence",
     "punten": 7.880952381,
-    "percentage": 71,
+    "puntenTonen": 7.8,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1073,6 +1086,7 @@
    {
     "id": "chanel-platinum-egoiste",
     "punten": 7.714285714,
+    "puntenTonen": 7.7,
     "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1131,6 +1145,7 @@
    {
     "id": "dior-eau-sauvage-extreme",
     "punten": 7.535714286,
+    "puntenTonen": 7.5,
     "percentage": 68,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1192,7 +1207,8 @@
    {
     "id": "versace-pour-homme",
     "punten": 7.488095238,
-    "percentage": 68,
+    "puntenTonen": 7.4,
+    "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1251,7 +1267,8 @@
    {
     "id": "dior-eau-sauvage-parfum",
     "punten": 7.194805195,
-    "percentage": 65,
+    "puntenTonen": 7.1,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1311,6 +1328,7 @@
    {
     "id": "kenzo-homme-boisee",
     "punten": 7.142857143,
+    "puntenTonen": 7.1,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1372,7 +1390,8 @@
    {
     "id": "ch-men",
     "punten": 6.976190476,
-    "percentage": 63,
+    "puntenTonen": 6.9,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1431,7 +1450,8 @@
    {
     "id": "bvlgari-man-glacial-essence",
     "punten": 6.954545455,
-    "percentage": 63,
+    "puntenTonen": 6.9,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {

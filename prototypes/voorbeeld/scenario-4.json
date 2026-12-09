@@ -37,6 +37,7 @@
    {
     "id": "calvin-klein-ck-one",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -90,6 +91,7 @@
    {
     "id": "cacharel-anais-anais",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
@@ -143,6 +145,7 @@
    {
     "id": "davidoff-cool-water-woman",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": true,
     "criteria": [
@@ -196,6 +199,7 @@
    {
     "id": "cacharel-amor-amor",
     "punten": 1,
+    "puntenTonen": 1,
     "percentage": 33,
     "gelijkMetVorige": false,
     "criteria": [
@@ -254,6 +258,7 @@
    {
     "id": "versace-crystal-noir",
     "punten": 1,
+    "puntenTonen": 1,
     "percentage": 33,
     "gelijkMetVorige": true,
     "criteria": [
@@ -312,6 +317,7 @@
    {
     "id": "vr-flowerbomb",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": 0,
     "gelijkMetVorige": false,
     "criteria": [
@@ -377,6 +383,7 @@
    {
     "id": "calvin-klein-contradiction",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -408,6 +415,7 @@
    {
     "id": "calvin-klein-euphoria-blossom",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -439,6 +447,7 @@
    {
     "id": "lacoste-l1212-pour-elle-elegant",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -470,6 +479,7 @@
    {
     "id": "lacoste-l1212-pour-elle-natural",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -501,6 +511,7 @@
    {
     "id": "lancome-o-de-lancome",
     "punten": 3,
+    "puntenTonen": 3,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -532,6 +543,7 @@
    {
     "id": "ariana-grande-ari",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
@@ -563,6 +575,7 @@
    {
     "id": "hugo-boss-orange-women",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": true,
     "criteria": [
@@ -594,6 +607,7 @@
    {
     "id": "lacoste-l1212-pour-elle-sparkling",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": true,
     "criteria": [
@@ -625,6 +639,7 @@
    {
     "id": "lacoste-pour-femme",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": true,
     "criteria": [
@@ -656,6 +671,7 @@
    {
     "id": "lacoste-touch-of-pink",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 66,
     "gelijkMetVorige": true,
     "criteria": [

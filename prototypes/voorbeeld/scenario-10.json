@@ -50,6 +50,7 @@
    {
     "id": "prada-luna-rossa-carbon",
     "punten": 8.5,
+    "puntenTonen": 8.5,
     "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
@@ -138,7 +139,8 @@
    {
     "id": "azzaro-wanted",
     "punten": 6.93956044,
-    "percentage": 63,
+    "puntenTonen": 6.9,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -225,7 +227,8 @@
    {
     "id": "prada-luna-rossa",
     "punten": 6.769230769,
-    "percentage": 61,
+    "puntenTonen": 6.7,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -311,6 +314,7 @@
    {
     "id": "dior-homme-cologne",
     "punten": 6.202380952,
+    "puntenTonen": 6.2,
     "percentage": 56,
     "gelijkMetVorige": false,
     "criteria": [
@@ -401,6 +405,7 @@
    {
     "id": "dolce-gabbana-k-edt",
     "punten": 5.714285714,
+    "puntenTonen": 5.7,
     "percentage": 51,
     "gelijkMetVorige": false,
     "criteria": [
@@ -482,6 +487,7 @@
    {
     "id": "dior-homme-sport",
     "punten": 5.357142857,
+    "puntenTonen": 5.3,
     "percentage": 48,
     "gelijkMetVorige": false,
     "criteria": [
@@ -572,6 +578,7 @@
    {
     "id": "davidoff-cool-water-intense",
     "punten": 5.041601256,
+    "puntenTonen": 5,
     "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
@@ -653,6 +660,7 @@
    {
     "id": "paco-invictus",
     "punten": 5.027210884,
+    "puntenTonen": 5,
     "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
@@ -740,6 +748,7 @@
    {
     "id": "dolce-gabbana-k-edp",
     "punten": 4.928571429,
+    "puntenTonen": 4.9,
     "percentage": 44,
     "gelijkMetVorige": false,
     "criteria": [
@@ -825,7 +834,8 @@
    {
     "id": "ysl-y-edp-intense",
     "punten": 4.840659341,
-    "percentage": 44,
+    "puntenTonen": 4.8,
+    "percentage": 43,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -912,6 +922,7 @@
    {
     "id": "chanel-allure-sport",
     "punten": 7.5,
+    "puntenTonen": 7.5,
     "percentage": 68,
     "gelijkMetVorige": false,
     "criteria": [
@@ -976,7 +987,8 @@
    {
     "id": "diesel-only-the-brave-tattoo",
     "punten": 7.269230769,
-    "percentage": 66,
+    "puntenTonen": 7.2,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1039,6 +1051,7 @@
    {
     "id": "issey-miyake-fusion-dissey",
     "punten": 7.25,
+    "puntenTonen": 7.2,
     "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1104,6 +1117,7 @@
    {
     "id": "adidas-fresh-impact",
     "punten": 6.818181818,
+    "puntenTonen": 6.8,
     "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1170,7 +1184,8 @@
    {
     "id": "police-to-be-or-not-to-be",
     "punten": 6.75,
-    "percentage": 61,
+    "puntenTonen": 6.7,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1234,6 +1249,7 @@
    {
     "id": "chopard-1000-miglia",
     "punten": 6.368131868,
+    "puntenTonen": 6.3,
     "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1298,6 +1314,7 @@
    {
     "id": "calvin-klein-eternity-air-for-men",
     "punten": 6.25,
+    "puntenTonen": 6.2,
     "percentage": 56,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1363,6 +1380,7 @@
    {
     "id": "parfums-de-marly-percival",
     "punten": 6.134508349,
+    "puntenTonen": 6.1,
     "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1428,7 +1446,8 @@
    {
     "id": "paco-rabanne-invictus-platinum",
     "punten": 5.875,
-    "percentage": 53,
+    "puntenTonen": 5.8,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1490,7 +1509,8 @@
    {
     "id": "paco-rabanne-phantom-legion",
     "punten": 5.83093692,
-    "percentage": 53,
+    "puntenTonen": 5.8,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1555,6 +1575,7 @@
    {
     "id": "lattafa-fakhar",
     "punten": 7.352272727,
+    "puntenTonen": 7.3,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [

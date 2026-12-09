@@ -48,6 +48,7 @@
    {
     "id": "guerlain-idylle",
     "punten": 8.510989011,
+    "puntenTonen": 8.5,
     "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
@@ -123,7 +124,8 @@
    {
     "id": "lancome-tresor",
     "punten": 7.81547619,
-    "percentage": 71,
+    "puntenTonen": 7.8,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -198,6 +200,7 @@
    {
     "id": "dior-miss-dior-edp",
     "punten": 7.142857143,
+    "puntenTonen": 7.1,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
@@ -289,7 +292,8 @@
    {
     "id": "vr-flowerbomb",
     "punten": 7.049450549,
-    "percentage": 64,
+    "puntenTonen": 7,
+    "percentage": 63,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -384,7 +388,8 @@
    {
     "id": "chloe-chloe",
     "punten": 6.758928571,
-    "percentage": 61,
+    "puntenTonen": 6.7,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -474,6 +479,7 @@
    {
     "id": "calvin-klein-eternity",
     "punten": 6.529761905,
+    "puntenTonen": 6.5,
     "percentage": 59,
     "gelijkMetVorige": false,
     "criteria": [
@@ -555,6 +561,7 @@
    {
     "id": "elie-saab-le-parfum",
     "punten": 6.125,
+    "puntenTonen": 6.1,
     "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
@@ -640,6 +647,7 @@
    {
     "id": "ysl-cinema",
     "punten": 6.038461538,
+    "puntenTonen": 6,
     "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
@@ -717,6 +725,7 @@
    {
     "id": "gucci-bamboo",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
@@ -796,6 +805,7 @@
    {
     "id": "jpg-classique",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
@@ -878,6 +888,7 @@
    {
     "id": "chanel-no5-edp",
     "punten": 7.616071429,
+    "puntenTonen": 7.6,
     "percentage": 69,
     "gelijkMetVorige": false,
     "criteria": [
@@ -937,6 +948,7 @@
    {
     "id": "hermes-rouge-hermes",
     "punten": 7.538461538,
+    "puntenTonen": 7.5,
     "percentage": 68,
     "gelijkMetVorige": false,
     "criteria": [
@@ -997,6 +1009,7 @@
    {
     "id": "montblanc-lady-emblem",
     "punten": 7.469155844,
+    "puntenTonen": 7.4,
     "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1057,6 +1070,7 @@
    {
     "id": "chanel-allure-edp",
     "punten": 7.428571429,
+    "puntenTonen": 7.4,
     "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1116,6 +1130,7 @@
    {
     "id": "van-cleef-arpels-van-cleef",
     "punten": 7.142857143,
+    "puntenTonen": 7.1,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1175,6 +1190,7 @@
    {
     "id": "kenzo-flower-labsolue",
     "punten": 6.635989011,
+    "puntenTonen": 6.6,
     "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1233,6 +1249,7 @@
    {
     "id": "boucheron-place-vendome",
     "punten": 6.529761905,
+    "puntenTonen": 6.5,
     "percentage": 59,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1292,7 +1309,8 @@
    {
     "id": "diptyque-eau-rose",
     "punten": 6.38961039,
-    "percentage": 58,
+    "puntenTonen": 6.3,
+    "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1351,6 +1369,7 @@
    {
     "id": "chanel-coco-noir",
     "punten": 6.375457875,
+    "puntenTonen": 6.3,
     "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1412,7 +1431,8 @@
    {
     "id": "ysl-parisienne",
     "punten": 6.285714286,
-    "percentage": 57,
+    "puntenTonen": 6.2,
+    "percentage": 56,
     "gelijkMetVorige": false,
     "criteria": [
      {

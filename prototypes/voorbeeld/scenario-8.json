@@ -35,6 +35,7 @@
    {
     "id": "azzaro-chrome",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": false,
     "criteria": [],
@@ -67,6 +68,7 @@
    {
     "id": "azzaro-the-most-wanted",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -99,6 +101,7 @@
    {
     "id": "azzaro-the-most-wanted-parfum",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -131,6 +134,7 @@
    {
     "id": "azzaro-wanted",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -163,6 +167,7 @@
    {
     "id": "burberry-hero",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -200,6 +205,7 @@
    {
     "id": "burberry-hero-parfum",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -242,6 +248,7 @@
    {
     "id": "ck-eternity",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -269,6 +276,7 @@
    {
     "id": "ck-one",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -301,6 +309,7 @@
    {
     "id": "ch-212-men",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -333,6 +342,7 @@
    {
     "id": "davidoff-cool-water",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -372,6 +382,7 @@
    {
     "id": "acqua-di-parma-profumo",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": false,
     "criteria": [],
@@ -382,6 +393,7 @@
    {
     "id": "adidas-dynamic-pulse",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -392,6 +404,7 @@
    {
     "id": "adidas-fresh-impact",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -402,6 +415,7 @@
    {
     "id": "adidas-ice-dive",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -412,6 +426,7 @@
    {
     "id": "adidas-team-force",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -422,6 +437,7 @@
    {
     "id": "adidas-victory-league",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -432,6 +448,7 @@
    {
     "id": "amouage-epic-man",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -442,6 +459,7 @@
    {
     "id": "amouage-interlude-man",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -452,6 +470,7 @@
    {
     "id": "amouage-jubilation-xxv-man",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
@@ -462,6 +481,7 @@
    {
     "id": "amouage-portrayal-man",
     "punten": 0,
+    "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],

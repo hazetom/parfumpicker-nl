@@ -42,6 +42,7 @@
    {
     "id": "cacharel-amor-amor",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -123,6 +124,7 @@
    {
     "id": "calvin-klein-ck-one",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": false,
     "criteria": [
@@ -199,6 +201,7 @@
    {
     "id": "davidoff-cool-water-woman",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [
@@ -275,6 +278,7 @@
    {
     "id": "cacharel-anais-anais",
     "punten": 5.5,
+    "puntenTonen": 5.5,
     "percentage": 78,
     "gelijkMetVorige": false,
     "criteria": [
@@ -352,6 +356,7 @@
    {
     "id": "versace-crystal-noir",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 28,
     "gelijkMetVorige": false,
     "criteria": [
@@ -433,6 +438,7 @@
    {
     "id": "vr-flowerbomb",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 28,
     "gelijkMetVorige": true,
     "criteria": [
@@ -521,6 +527,7 @@
    {
     "id": "ariana-grande-cloud-pink",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -575,6 +582,7 @@
    {
     "id": "moschino-cheap-and-chic",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -629,6 +637,7 @@
    {
     "id": "victorias-secret-love-spell",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -683,6 +692,7 @@
    {
     "id": "victorias-secret-pure-seduction",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -737,6 +747,7 @@
    {
     "id": "ariana-grande-ari",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": false,
     "criteria": [
@@ -791,6 +802,7 @@
    {
     "id": "calvin-klein-euphoria-blossom",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [
@@ -845,6 +857,7 @@
    {
     "id": "hugo-boss-orange-women",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [
@@ -899,6 +912,7 @@
    {
     "id": "lacoste-l1212-pour-elle-sparkling",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [
@@ -953,6 +967,7 @@
    {
     "id": "lacoste-touch-of-pink",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [
@@ -1007,6 +1022,7 @@
    {
     "id": "moschino-funny",
     "punten": 6,
+    "puntenTonen": 6,
     "percentage": 85,
     "gelijkMetVorige": true,
     "criteria": [

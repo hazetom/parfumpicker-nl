@@ -49,6 +49,7 @@
    {
     "id": "dior-pure-poison",
     "punten": 8.464285714,
+    "puntenTonen": 8.4,
     "percentage": 76,
     "gelijkMetVorige": false,
     "criteria": [
@@ -135,6 +136,7 @@
    {
     "id": "dior-jadore-edp",
     "punten": 7,
+    "puntenTonen": 7,
     "percentage": 63,
     "gelijkMetVorige": false,
     "criteria": [
@@ -228,7 +230,8 @@
    {
     "id": "jpg-classique",
     "punten": 6.888888889,
-    "percentage": 62,
+    "puntenTonen": 6.8,
+    "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -310,6 +313,7 @@
    {
     "id": "kenzo-amour",
     "punten": 6.577380952,
+    "puntenTonen": 6.5,
     "percentage": 59,
     "gelijkMetVorige": false,
     "criteria": [
@@ -393,6 +397,7 @@
    {
     "id": "chloe-chloe",
     "punten": 6.466269841,
+    "puntenTonen": 6.4,
     "percentage": 58,
     "gelijkMetVorige": false,
     "criteria": [
@@ -484,6 +489,7 @@
    {
     "id": "cacharel-eden",
     "punten": 6.324175824,
+    "puntenTonen": 6.3,
     "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
@@ -561,6 +567,7 @@
    {
     "id": "elie-saab-le-parfum",
     "punten": 6.142857143,
+    "puntenTonen": 6.1,
     "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
@@ -646,7 +653,8 @@
    {
     "id": "giorgio-armani-my-way",
     "punten": 6.06456044,
-    "percentage": 55,
+    "puntenTonen": 6,
+    "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -733,7 +741,8 @@
    {
     "id": "dior-miss-dior-edp",
     "punten": 5.679945055,
-    "percentage": 51,
+    "puntenTonen": 5.6,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -825,6 +834,7 @@
    {
     "id": "gucci-bloom",
     "punten": 5.483516484,
+    "puntenTonen": 5.4,
     "percentage": 49,
     "gelijkMetVorige": false,
     "criteria": [
@@ -912,6 +922,7 @@
    {
     "id": "rochas-mystere",
     "punten": 9,
+    "puntenTonen": 9,
     "percentage": 81,
     "gelijkMetVorige": false,
     "criteria": [
@@ -974,6 +985,7 @@
    {
     "id": "rochas-madame-rochas",
     "punten": 9,
+    "puntenTonen": 9,
     "percentage": 81,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1036,6 +1048,7 @@
    {
     "id": "hermes-caleche",
     "punten": 8.681318681,
+    "puntenTonen": 8.6,
     "percentage": 78,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1097,7 +1110,8 @@
    {
     "id": "van-cleef-arpels-van-cleef",
     "punten": 8.583333333,
-    "percentage": 78,
+    "puntenTonen": 8.5,
+    "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1160,6 +1174,7 @@
    {
     "id": "azzaro-couture",
     "punten": 8,
+    "puntenTonen": 8,
     "percentage": 72,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1221,6 +1236,7 @@
    {
     "id": "van-cleef-arpels-first",
     "punten": 8,
+    "puntenTonen": 8,
     "percentage": 72,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1283,7 +1299,8 @@
    {
     "id": "ariana-grande-ari",
     "punten": 7.183441558,
-    "percentage": 65,
+    "puntenTonen": 7.1,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1345,7 +1362,8 @@
    {
     "id": "nina-ricci-premier-jour",
     "punten": 7.163461538,
-    "percentage": 65,
+    "puntenTonen": 7.1,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1407,7 +1425,8 @@
    {
     "id": "nina-ricci-lextase",
     "punten": 6.93956044,
-    "percentage": 63,
+    "puntenTonen": 6.9,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1468,6 +1487,7 @@
    {
     "id": "lacoste-l1212-pour-elle-elegant",
     "punten": 6.642857143,
+    "puntenTonen": 6.6,
     "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [

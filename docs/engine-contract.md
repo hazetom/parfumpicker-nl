@@ -76,7 +76,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 
 `lijkt_op` telt niet mee in de score. Dat veld bleek bij controle niet betrouwbaar genoeg (Sauvage zou op een Aventus-kloon lijken). Het wordt alleen gebruikt om kloon-tips te vinden, en daar moet de gemeten overlap het bevestigen.
 
-**3. Percentage.** `punten / maximum × 100`, naar beneden afgerond op een heel getal. Het maximum is de som van de gewichten van de beantwoorde criteria. Nummer 1 mag dus 71% zijn. Zonder beantwoorde criteria is het percentage `null`.
+**3. Percentage.** `puntenTonen / maximum × 100`, naar beneden afgerond op een heel getal. `puntenTonen` is `punten` op één decimaal, ook naar beneden afgerond; dat is het getal dat de interface toont, zodat het percentage na te rekenen is. De volgorde en gelijke stand blijven op de onafgeronde `punten`. Het maximum is de som van de gewichten van de beantwoorde criteria. Nummer 1 mag dus 71% zijn. Zonder beantwoorde criteria is het percentage `null`.
 
 **4. Volgorde.** Aflopend op punten. Bij gelijke punten: eerst hogere ruwe gelijkenis, dan meer criteria met score 1, dan alfabetisch op merk en naam. Is een parfum op de eerste drie regels gelijk aan zijn voorganger, dan krijgt het `gelijkMetVorige: true`. Elk parfum in zo'n groep, ook het eerste, krijgt `gelijkeStand: true`, zodat de interface het bij allemaal kan zeggen of bij geen.
 
@@ -111,7 +111,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
               apartGezet: { zelfdeGeur: 1, alternatieven: 31 } },
   maximum: 11, weinigInfo: false,
   top: [ {
-    id, punten: 7.05, percentage: 64, gelijkMetVorige: false,
+    id, punten: 7.05, puntenTonen: 7.0, percentage: 63, gelijkMetVorige: false,
     criteria: [
       { sleutel: "gelijkenis", gewicht: 5, score: 0.71, punten: 3.55, ruw: 0.448, niveau: "verwant",
         met: "chanel-coco-mademoiselle-edp", gedeeld: ["patchouli", "muskus", "roos"],

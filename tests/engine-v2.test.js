@@ -24,6 +24,11 @@ test('invariant 1: percentage tussen 0 en 100, punten is de som van de criteria'
       if (u.maximum > 0) {
         assert.ok(item.percentage >= 0 && item.percentage <= 100, sc.id + ' ' + item.id + ' ' + item.percentage);
         assert.ok(item.punten <= u.maximum + 1e-9);
+        // het percentage is na te rekenen uit het getoonde puntental (een decimaal, naar beneden afgerond)
+        assert.ok(item.puntenTonen <= item.punten + 1e-9 && item.punten - item.puntenTonen < 0.1 + 1e-9, sc.id + ' ' + item.id + ' puntenTonen ' + item.puntenTonen);
+        assert.strictEqual(Math.round(item.puntenTonen * 10), item.puntenTonen * 10 > 0 ? Math.round(item.puntenTonen * 10) : 0);
+        assert.strictEqual(item.percentage, Math.floor(item.puntenTonen / u.maximum * 100 + 1e-9), sc.id + ' ' + item.id);
+        if (item.percentage === 100) assert.ok(Math.abs(item.punten - u.maximum) < 1e-9, sc.id + ' ' + item.id + ': 100% zonder alle punten');
       } else {
         assert.strictEqual(item.percentage, null);
       }

@@ -50,6 +50,7 @@
    {
     "id": "ysl-cinema",
     "punten": 10.603896104,
+    "puntenTonen": 10.6,
     "percentage": 88,
     "gelijkMetVorige": false,
     "criteria": [
@@ -137,7 +138,8 @@
    {
     "id": "dior-addict-edp",
     "punten": 9.392857143,
-    "percentage": 78,
+    "puntenTonen": 9.3,
+    "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -228,7 +230,8 @@
    {
     "id": "elie-saab-girl-of-now-forever",
     "punten": 9.157467532,
-    "percentage": 76,
+    "puntenTonen": 9.1,
+    "percentage": 75,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -320,7 +323,8 @@
    {
     "id": "guerlain-samsara",
     "punten": 9.153846154,
-    "percentage": 76,
+    "puntenTonen": 9.1,
+    "percentage": 75,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -407,7 +411,8 @@
    {
     "id": "vr-flowerbomb",
     "punten": 8.553571429,
-    "percentage": 71,
+    "puntenTonen": 8.5,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -509,6 +514,7 @@
    {
     "id": "dior-jadore-lor",
     "punten": 8.476190476,
+    "puntenTonen": 8.4,
     "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
@@ -605,6 +611,7 @@
    {
     "id": "lancome-tresor",
     "punten": 8.126984127,
+    "puntenTonen": 8.1,
     "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
@@ -690,6 +697,7 @@
    {
     "id": "dior-pure-poison",
     "punten": 8.006493506,
+    "puntenTonen": 8,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
@@ -787,7 +795,8 @@
    {
     "id": "mugler-angel-nova",
     "punten": 7.992063492,
-    "percentage": 66,
+    "puntenTonen": 7.9,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -886,6 +895,7 @@
    {
     "id": "hermes-24-faubourg",
     "punten": 7.778846154,
+    "puntenTonen": 7.7,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
@@ -974,6 +984,7 @@
    {
     "id": "ysl-mon-paris-intense",
     "punten": 12,
+    "puntenTonen": 12,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1044,6 +1055,7 @@
    {
     "id": "chanel-allure-edp",
     "punten": 9.93956044,
+    "puntenTonen": 9.9,
     "percentage": 82,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1113,6 +1125,7 @@
    {
     "id": "elie-saab-le-parfum-intense",
     "punten": 9.589285714,
+    "puntenTonen": 9.5,
     "percentage": 79,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1182,6 +1195,7 @@
    {
     "id": "azzaro-couture",
     "punten": 9.5,
+    "puntenTonen": 9.5,
     "percentage": 79,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1253,7 +1267,8 @@
    {
     "id": "givenchy-linterdit-eau-de-parfum-intense",
     "punten": 9.371753247,
-    "percentage": 78,
+    "puntenTonen": 9.3,
+    "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1324,6 +1339,7 @@
    {
     "id": "juicy-couture-couture-couture",
     "punten": 8.714285714,
+    "puntenTonen": 8.7,
     "percentage": 72,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1393,6 +1409,7 @@
    {
     "id": "chopard-enchanted",
     "punten": 8.483516484,
+    "puntenTonen": 8.4,
     "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1461,7 +1478,8 @@
    {
     "id": "giorgio-armani-my-way-intense",
     "punten": 8.160714286,
-    "percentage": 68,
+    "puntenTonen": 8.1,
+    "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1530,7 +1548,8 @@
    {
     "id": "jpg-classique-edp",
     "punten": 7.949175824,
-    "percentage": 66,
+    "puntenTonen": 7.9,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1601,6 +1620,7 @@
    {
     "id": "chloe-love-story",
     "punten": 7.912087912,
+    "puntenTonen": 7.9,
     "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1672,6 +1692,7 @@
    {
     "id": "armaf-odyssey-mademoiselle",
     "punten": 11,
+    "puntenTonen": 11,
     "percentage": 91,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1746,6 +1767,7 @@
    {
     "id": "lattafa-hayaati-gold-edition",
     "punten": 11,
+    "puntenTonen": 11,
     "percentage": 91,
     "gelijkMetVorige": false,
     "criteria": [

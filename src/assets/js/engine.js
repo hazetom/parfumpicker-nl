@@ -549,8 +549,11 @@
       if (momenten.length) criteria.push(momentCriterium(p, momenten));
       if (seizoenen.length) criteria.push(seizoenCriterium(p, seizoenen));
       var punten = r9(criteria.reduce(function(s, c){ return s + c.punten; }, 0));
-      var percentage = maximum > 0 ? Math.floor(punten / maximum * 100 + 1e-9) : null;
-      var item = {id: p.id, punten: punten, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null};
+      // Wat in beeld staat: punten op een decimaal, naar beneden afgerond. Het percentage volgt uit
+      // dat getal, zodat iedereen het kan narekenen (10,6 van 12 is 88%).
+      var puntenTonen = Math.floor(punten * 10 + 1e-6) / 10;
+      var percentage = maximum > 0 ? Math.floor(puntenTonen / maximum * 100 + 1e-9) : null;
+      var item = {id: p.id, punten: punten, puntenTonen: puntenTonen, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null};
       return {p: p, item: item, pk: Math.round(punten * 1e6), rk: Math.round(ruw * 1e6),
         enen: criteria.filter(function(c){ return c.score === 1; }).length};
     }

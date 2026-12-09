@@ -50,7 +50,8 @@
    {
     "id": "azzaro-wanted",
     "punten": 6.93956044,
-    "percentage": 63,
+    "puntenTonen": 6.9,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -137,6 +138,7 @@
    {
     "id": "davidoff-cool-water-intense",
     "punten": 5.041601256,
+    "puntenTonen": 5,
     "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
@@ -218,6 +220,7 @@
    {
     "id": "paco-invictus",
     "punten": 5.027210884,
+    "puntenTonen": 5,
     "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
@@ -305,7 +308,8 @@
    {
     "id": "burberry-hero",
     "punten": 4.625541126,
-    "percentage": 42,
+    "puntenTonen": 4.6,
+    "percentage": 41,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -396,6 +400,7 @@
    {
     "id": "valentino-uomo-born-in-roma",
     "punten": 4.619047619,
+    "puntenTonen": 4.6,
     "percentage": 41,
     "gelijkMetVorige": false,
     "criteria": [
@@ -480,7 +485,8 @@
    {
     "id": "montblanc-legend-spirit",
     "punten": 4.566326531,
-    "percentage": 41,
+    "puntenTonen": 4.5,
+    "percentage": 40,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -566,7 +572,8 @@
    {
     "id": "versace-eros-edt",
     "punten": 4.512755102,
-    "percentage": 41,
+    "puntenTonen": 4.5,
+    "percentage": 40,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -661,6 +668,7 @@
    {
     "id": "dior-eau-sauvage",
     "punten": 4.142857143,
+    "puntenTonen": 4.1,
     "percentage": 37,
     "gelijkMetVorige": false,
     "criteria": [
@@ -745,6 +753,7 @@
    {
     "id": "ch-212-men",
     "punten": 4.023809524,
+    "puntenTonen": 4,
     "percentage": 36,
     "gelijkMetVorige": false,
     "criteria": [
@@ -829,7 +838,8 @@
    {
     "id": "versace-dylan-blue",
     "punten": 3.860544218,
-    "percentage": 35,
+    "puntenTonen": 3.8,
+    "percentage": 34,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -920,6 +930,7 @@
    {
     "id": "chanel-allure-sport",
     "punten": 7.5,
+    "puntenTonen": 7.5,
     "percentage": 68,
     "gelijkMetVorige": false,
     "criteria": [
@@ -984,7 +995,8 @@
    {
     "id": "diesel-only-the-brave-tattoo",
     "punten": 7.269230769,
-    "percentage": 66,
+    "puntenTonen": 7.2,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1047,6 +1059,7 @@
    {
     "id": "issey-miyake-fusion-dissey",
     "punten": 7.25,
+    "puntenTonen": 7.2,
     "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1112,6 +1125,7 @@
    {
     "id": "adidas-fresh-impact",
     "punten": 6.818181818,
+    "puntenTonen": 6.8,
     "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1178,7 +1192,8 @@
    {
     "id": "police-to-be-or-not-to-be",
     "punten": 6.75,
-    "percentage": 61,
+    "puntenTonen": 6.7,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1242,6 +1257,7 @@
    {
     "id": "chopard-1000-miglia",
     "punten": 6.368131868,
+    "puntenTonen": 6.3,
     "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1306,6 +1322,7 @@
    {
     "id": "calvin-klein-eternity-air-for-men",
     "punten": 6.25,
+    "puntenTonen": 6.2,
     "percentage": 56,
     "gelijkMetVorige": false,
     "criteria": [
@@ -1371,7 +1388,8 @@
    {
     "id": "paco-rabanne-invictus-platinum",
     "punten": 5.875,
-    "percentage": 53,
+    "puntenTonen": 5.8,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1433,7 +1451,8 @@
    {
     "id": "paco-rabanne-phantom-legion",
     "punten": 5.83093692,
-    "percentage": 53,
+    "puntenTonen": 5.8,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1496,7 +1515,8 @@
    {
     "id": "ysl-nuit-homme-bleu-electrique",
     "punten": 5.770562771,
-    "percentage": 52,
+    "puntenTonen": 5.7,
+    "percentage": 51,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -1562,6 +1582,7 @@
    {
     "id": "lattafa-fakhar",
     "punten": 7.352272727,
+    "puntenTonen": 7.3,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [

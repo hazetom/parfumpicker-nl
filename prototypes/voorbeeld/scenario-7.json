@@ -35,6 +35,7 @@
    {
     "id": "burberry-her",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -77,6 +78,7 @@
    {
     "id": "cacharel-amor-amor",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -124,6 +126,7 @@
    {
     "id": "cacharel-anais-anais",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -166,6 +169,7 @@
    {
     "id": "cacharel-eden",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -203,6 +207,7 @@
    {
     "id": "calvin-klein-eternity",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -245,6 +250,7 @@
    {
     "id": "chloe-chloe",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -297,6 +303,7 @@
    {
     "id": "dior-addict-edp",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -339,6 +346,7 @@
    {
     "id": "dior-jadore-edp",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -391,6 +399,7 @@
    {
     "id": "dior-miss-dior-edp",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -443,6 +452,7 @@
    {
     "id": "dior-pure-poison",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -492,6 +502,7 @@
    {
     "id": "ariana-grande-cloud",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -512,6 +523,7 @@
    {
     "id": "ariana-grande-cloud-pink",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -532,6 +544,7 @@
    {
     "id": "ariana-grande-mod-vanilla",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -552,6 +565,7 @@
    {
     "id": "ariana-grande-rem",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -572,6 +586,7 @@
    {
     "id": "ariana-grande-sweet-like-candy",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -592,6 +607,7 @@
    {
     "id": "ariana-grande-thank-u-next",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -612,6 +628,7 @@
    {
     "id": "azzaro-couture",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -632,6 +649,7 @@
    {
     "id": "azzaro-pour-elle",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -652,6 +670,7 @@
    {
     "id": "azzaro-wanted-girl",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -672,6 +691,7 @@
    {
     "id": "boucheron-place-vendome",
     "punten": 2,
+    "puntenTonen": 2,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
