@@ -1,0 +1,748 @@
+{
+ "_uitleg": "Opgeschoonde woordenlijst voor accords. 'kern' is de vaste schrijfwijze, 'groep' de geurgroep. Beheer: dirigent. Elk accord in parfums.jsonl moet hier staan (tests controleren dat).",
+ "groepen": {
+  "citrus": "Citrus",
+  "aromatisch": "Fris en aromatisch",
+  "waterig": "Waterig en zilt",
+  "groen": "Groen",
+  "bloemig": "Bloemig",
+  "fruitig": "Fruitig",
+  "zoet": "Zoet en romig",
+  "kruidig": "Kruidig",
+  "houtig": "Houtig",
+  "amber": "Amber en hars",
+  "muskus": "Muskus en poeder",
+  "leer": "Leer, tabak en rook",
+  "mos": "Mos en chypre"
+ },
+ "accords": {
+  "aardbei": {
+   "kern": "aardbei",
+   "groep": "fruitig"
+  },
+  "abrikoos": {
+   "kern": "abrikoos",
+   "groep": "fruitig"
+  },
+  "aldehyden": {
+   "kern": "aldehyden",
+   "groep": "muskus"
+  },
+  "aldehydes": {
+   "kern": "aldehyden",
+   "groep": "muskus"
+  },
+  "amandel": {
+   "kern": "amandel",
+   "groep": "zoet"
+  },
+  "amber": {
+   "kern": "amber",
+   "groep": "amber"
+  },
+  "ambergrijs": {
+   "kern": "ambergrijs",
+   "groep": "amber"
+  },
+  "ambergris": {
+   "kern": "ambergrijs",
+   "groep": "amber"
+  },
+  "amberhout": {
+   "kern": "amberhout",
+   "groep": "houtig"
+  },
+  "ambroxan": {
+   "kern": "ambergrijs",
+   "groep": "amber"
+  },
+  "ananas": {
+   "kern": "ananas",
+   "groep": "fruitig"
+  },
+  "angelica": {
+   "kern": "angelica",
+   "groep": "aromatisch"
+  },
+  "anijs": {
+   "kern": "anijs",
+   "groep": "aromatisch"
+  },
+  "anjer": {
+   "kern": "anjer",
+   "groep": "bloemig"
+  },
+  "appel": {
+   "kern": "appel",
+   "groep": "fruitig"
+  },
+  "appelbloesem": {
+   "kern": "appelbloesem",
+   "groep": "bloemig"
+  },
+  "aquatisch": {
+   "kern": "waterig",
+   "groep": "waterig"
+  },
+  "aromatisch": {
+   "kern": "aromatisch",
+   "groep": "aromatisch"
+  },
+  "benzoë": {
+   "kern": "benzoë",
+   "groep": "amber"
+  },
+  "bergamot": {
+   "kern": "bergamot",
+   "groep": "citrus"
+  },
+  "berk": {
+   "kern": "berk",
+   "groep": "leer"
+  },
+  "bessen": {
+   "kern": "bessen",
+   "groep": "fruitig"
+  },
+  "bijenwas": {
+   "kern": "honing",
+   "groep": "zoet"
+  },
+  "bloemen": {
+   "kern": "bloemig",
+   "groep": "bloemig"
+  },
+  "bloemig": {
+   "kern": "bloemig",
+   "groep": "bloemig"
+  },
+  "cacao": {
+   "kern": "chocolade",
+   "groep": "zoet"
+  },
+  "cactusvijg": {
+   "kern": "cactusvijg",
+   "groep": "fruitig"
+  },
+  "cafeïne": {
+   "kern": "koffie",
+   "groep": "zoet"
+  },
+  "ceder": {
+   "kern": "ceder",
+   "groep": "houtig"
+  },
+  "cederhout": {
+   "kern": "ceder",
+   "groep": "houtig"
+  },
+  "chocolade": {
+   "kern": "chocolade",
+   "groep": "zoet"
+  },
+  "chypre": {
+   "kern": "chypre",
+   "groep": "mos"
+  },
+  "citroen": {
+   "kern": "citroen",
+   "groep": "citrus"
+  },
+  "citrus": {
+   "kern": "citrus",
+   "groep": "citrus"
+  },
+  "cognac": {
+   "kern": "cognac",
+   "groep": "zoet"
+  },
+  "dadel": {
+   "kern": "dadel",
+   "groep": "zoet"
+  },
+  "dennennaald": {
+   "kern": "den",
+   "groep": "aromatisch"
+  },
+  "dierlijk": {
+   "kern": "dierlijk",
+   "groep": "leer"
+  },
+  "eikenmos": {
+   "kern": "eikenmos",
+   "groep": "mos"
+  },
+  "fougère": {
+   "kern": "fougère",
+   "groep": "aromatisch"
+  },
+  "framboos": {
+   "kern": "framboos",
+   "groep": "fruitig"
+  },
+  "freesia": {
+   "kern": "freesia",
+   "groep": "bloemig"
+  },
+  "fris": {
+   "kern": "fris",
+   "groep": "aromatisch"
+  },
+  "fris kruidig": {
+   "kern": "kruidig",
+   "groep": "kruidig"
+  },
+  "fruitig": {
+   "kern": "fruitig",
+   "groep": "fruitig"
+  },
+  "galbanum": {
+   "kern": "galbanum",
+   "groep": "groen"
+  },
+  "gardenia": {
+   "kern": "gardenia",
+   "groep": "bloemig"
+  },
+  "gember": {
+   "kern": "gember",
+   "groep": "kruidig"
+  },
+  "geranium": {
+   "kern": "geranium",
+   "groep": "aromatisch"
+  },
+  "gezouten karamel": {
+   "kern": "karamel",
+   "groep": "zoet"
+  },
+  "gourmand": {
+   "kern": "gourmand",
+   "groep": "zoet"
+  },
+  "granaatappel": {
+   "kern": "granaatappel",
+   "groep": "fruitig"
+  },
+  "grapefruit": {
+   "kern": "grapefruit",
+   "groep": "citrus"
+  },
+  "groen": {
+   "kern": "groen",
+   "groep": "groen"
+  },
+  "groene noten": {
+   "kern": "groen",
+   "groep": "groen"
+  },
+  "groene thee": {
+   "kern": "thee",
+   "groep": "groen"
+  },
+  "guave": {
+   "kern": "guave",
+   "groep": "fruitig"
+  },
+  "hars": {
+   "kern": "hars",
+   "groep": "amber"
+  },
+  "hazelnoot": {
+   "kern": "hazelnoot",
+   "groep": "zoet"
+  },
+  "honing": {
+   "kern": "honing",
+   "groep": "zoet"
+  },
+  "honingmeloen": {
+   "kern": "meloen",
+   "groep": "fruitig"
+  },
+  "honingzoet": {
+   "kern": "honing",
+   "groep": "zoet"
+  },
+  "hout": {
+   "kern": "houtig",
+   "groep": "houtig"
+  },
+  "houtachtig": {
+   "kern": "houtig",
+   "groep": "houtig"
+  },
+  "houtig": {
+   "kern": "houtig",
+   "groep": "houtig"
+  },
+  "hyacint": {
+   "kern": "hyacint",
+   "groep": "bloemig"
+  },
+  "iris": {
+   "kern": "iris",
+   "groep": "muskus"
+  },
+  "jasmijn": {
+   "kern": "jasmijn",
+   "groep": "bloemig"
+  },
+  "jeneverbes": {
+   "kern": "jeneverbes",
+   "groep": "aromatisch"
+  },
+  "kaneel": {
+   "kern": "kaneel",
+   "groep": "kruidig"
+  },
+  "karamel": {
+   "kern": "karamel",
+   "groep": "zoet"
+  },
+  "kardemom": {
+   "kern": "kardemom",
+   "groep": "kruidig"
+  },
+  "kastanje": {
+   "kern": "kastanje",
+   "groep": "zoet"
+  },
+  "kers": {
+   "kern": "kers",
+   "groep": "fruitig"
+  },
+  "kersenbloesem": {
+   "kern": "kersenbloesem",
+   "groep": "bloemig"
+  },
+  "koffie": {
+   "kern": "koffie",
+   "groep": "zoet"
+  },
+  "kokos": {
+   "kern": "kokos",
+   "groep": "zoet"
+  },
+  "kokosnoot": {
+   "kern": "kokos",
+   "groep": "zoet"
+  },
+  "koriander": {
+   "kern": "koriander",
+   "groep": "kruidig"
+  },
+  "kruiden": {
+   "kern": "kruiden",
+   "groep": "aromatisch"
+  },
+  "kruidig": {
+   "kern": "kruidig",
+   "groep": "kruidig"
+  },
+  "kruidnagel": {
+   "kern": "kruidnagel",
+   "groep": "kruidig"
+  },
+  "kweepeer": {
+   "kern": "kweepeer",
+   "groep": "fruitig"
+  },
+  "lavendel": {
+   "kern": "lavendel",
+   "groep": "aromatisch"
+  },
+  "leder": {
+   "kern": "leer",
+   "groep": "leer"
+  },
+  "leer": {
+   "kern": "leer",
+   "groep": "leer"
+  },
+  "lelie": {
+   "kern": "lelie",
+   "groep": "bloemig"
+  },
+  "lelietje-van-dalen": {
+   "kern": "lelietje-van-dalen",
+   "groep": "bloemig"
+  },
+  "lelietjes-van-dalen": {
+   "kern": "lelietje-van-dalen",
+   "groep": "bloemig"
+  },
+  "luchtig": {
+   "kern": "fris",
+   "groep": "aromatisch"
+  },
+  "lychee": {
+   "kern": "lychee",
+   "groep": "fruitig"
+  },
+  "mandarijn": {
+   "kern": "mandarijn",
+   "groep": "citrus"
+  },
+  "mango": {
+   "kern": "mango",
+   "groep": "fruitig"
+  },
+  "marien": {
+   "kern": "marien",
+   "groep": "waterig"
+  },
+  "melkachtig": {
+   "kern": "room",
+   "groep": "zoet"
+  },
+  "meloen": {
+   "kern": "meloen",
+   "groep": "fruitig"
+  },
+  "mimosa": {
+   "kern": "mimosa",
+   "groep": "bloemig"
+  },
+  "mineraal": {
+   "kern": "mineraal",
+   "groep": "waterig"
+  },
+  "mint": {
+   "kern": "munt",
+   "groep": "aromatisch"
+  },
+  "mirre": {
+   "kern": "mirre",
+   "groep": "amber"
+  },
+  "mos": {
+   "kern": "eikenmos",
+   "groep": "mos"
+  },
+  "moskus": {
+   "kern": "muskus",
+   "groep": "muskus"
+  },
+  "muguet": {
+   "kern": "lelietje-van-dalen",
+   "groep": "bloemig"
+  },
+  "munt": {
+   "kern": "munt",
+   "groep": "aromatisch"
+  },
+  "musk": {
+   "kern": "muskus",
+   "groep": "muskus"
+  },
+  "muskus": {
+   "kern": "muskus",
+   "groep": "muskus"
+  },
+  "neroli": {
+   "kern": "oranjebloesem",
+   "groep": "bloemig"
+  },
+  "oranjebloesem": {
+   "kern": "oranjebloesem",
+   "groep": "bloemig"
+  },
+  "orchidee": {
+   "kern": "orchidee",
+   "groep": "bloemig"
+  },
+  "oud": {
+   "kern": "oud",
+   "groep": "houtig"
+  },
+  "papaver": {
+   "kern": "papaver",
+   "groep": "bloemig"
+  },
+  "passievrucht": {
+   "kern": "passievrucht",
+   "groep": "fruitig"
+  },
+  "patchoeli": {
+   "kern": "patchouli",
+   "groep": "houtig"
+  },
+  "patchouli": {
+   "kern": "patchouli",
+   "groep": "houtig"
+  },
+  "peer": {
+   "kern": "peer",
+   "groep": "fruitig"
+  },
+  "peper": {
+   "kern": "peper",
+   "groep": "kruidig"
+  },
+  "perzik": {
+   "kern": "perzik",
+   "groep": "fruitig"
+  },
+  "pioen": {
+   "kern": "pioen",
+   "groep": "bloemig"
+  },
+  "pioenroos": {
+   "kern": "pioen",
+   "groep": "bloemig"
+  },
+  "pistache": {
+   "kern": "pistache",
+   "groep": "zoet"
+  },
+  "pitaya": {
+   "kern": "pitaya",
+   "groep": "fruitig"
+  },
+  "poederachtig": {
+   "kern": "poederig",
+   "groep": "muskus"
+  },
+  "poederig": {
+   "kern": "poederig",
+   "groep": "muskus"
+  },
+  "praline": {
+   "kern": "praline",
+   "groep": "zoet"
+  },
+  "pruim": {
+   "kern": "pruim",
+   "groep": "fruitig"
+  },
+  "rode bessen": {
+   "kern": "bessen",
+   "groep": "fruitig"
+  },
+  "rode bloemen": {
+   "kern": "bloemig",
+   "groep": "bloemig"
+  },
+  "rode framboos": {
+   "kern": "framboos",
+   "groep": "fruitig"
+  },
+  "rokerig": {
+   "kern": "rokerig",
+   "groep": "leer"
+  },
+  "rood fruit": {
+   "kern": "rood fruit",
+   "groep": "fruitig"
+  },
+  "rook": {
+   "kern": "rokerig",
+   "groep": "leer"
+  },
+  "room": {
+   "kern": "room",
+   "groep": "zoet"
+  },
+  "roos": {
+   "kern": "roos",
+   "groep": "bloemig"
+  },
+  "roze peper": {
+   "kern": "roze peper",
+   "groep": "kruidig"
+  },
+  "rum": {
+   "kern": "rum",
+   "groep": "zoet"
+  },
+  "saffraan": {
+   "kern": "saffraan",
+   "groep": "kruidig"
+  },
+  "salie": {
+   "kern": "salie",
+   "groep": "aromatisch"
+  },
+  "sandelhout": {
+   "kern": "sandelhout",
+   "groep": "houtig"
+  },
+  "sering": {
+   "kern": "sering",
+   "groep": "bloemig"
+  },
+  "sinaasappel": {
+   "kern": "sinaasappel",
+   "groep": "citrus"
+  },
+  "sinaasappelbloesem": {
+   "kern": "oranjebloesem",
+   "groep": "bloemig"
+  },
+  "specerijen": {
+   "kern": "kruidig",
+   "groep": "kruidig"
+  },
+  "suikerspin": {
+   "kern": "suikerspin",
+   "groep": "zoet"
+  },
+  "suède": {
+   "kern": "suède",
+   "groep": "leer"
+  },
+  "tabak": {
+   "kern": "tabak",
+   "groep": "leer"
+  },
+  "teakhout": {
+   "kern": "houtig",
+   "groep": "houtig"
+  },
+  "thee": {
+   "kern": "thee",
+   "groep": "groen"
+  },
+  "tonka": {
+   "kern": "tonka",
+   "groep": "zoet"
+  },
+  "tonkaboon": {
+   "kern": "tonka",
+   "groep": "zoet"
+  },
+  "tubereuze": {
+   "kern": "tuberoos",
+   "groep": "bloemig"
+  },
+  "tuberoos": {
+   "kern": "tuberoos",
+   "groep": "bloemig"
+  },
+  "vanille": {
+   "kern": "vanille",
+   "groep": "zoet"
+  },
+  "vanille-orchidee": {
+   "kern": "vanille",
+   "groep": "zoet"
+  },
+  "vetiver": {
+   "kern": "vetiver",
+   "groep": "houtig"
+  },
+  "vijg": {
+   "kern": "vijg",
+   "groep": "groen"
+  },
+  "vijgenmelk": {
+   "kern": "vijg",
+   "groep": "groen"
+  },
+  "viooltje": {
+   "kern": "viooltje",
+   "groep": "bloemig"
+  },
+  "viooltjesblad": {
+   "kern": "viooltjesblad",
+   "groep": "groen"
+  },
+  "warm": {
+   "kern": "amber",
+   "groep": "amber"
+  },
+  "waterig": {
+   "kern": "waterig",
+   "groep": "waterig"
+  },
+  "waterlelie": {
+   "kern": "waterlelie",
+   "groep": "bloemig"
+  },
+  "watery": {
+   "kern": "waterig",
+   "groep": "waterig"
+  },
+  "wierook": {
+   "kern": "wierook",
+   "groep": "amber"
+  },
+  "wilde bes": {
+   "kern": "bessen",
+   "groep": "fruitig"
+  },
+  "witte bloemen": {
+   "kern": "witte bloemen",
+   "groep": "bloemig"
+  },
+  "witte muskus": {
+   "kern": "muskus",
+   "groep": "muskus"
+  },
+  "ylang-ylang": {
+   "kern": "ylang-ylang",
+   "groep": "bloemig"
+  },
+  "yuzu": {
+   "kern": "yuzu",
+   "groep": "citrus"
+  },
+  "zeenoten": {
+   "kern": "marien",
+   "groep": "waterig"
+  },
+  "zeewater": {
+   "kern": "marien",
+   "groep": "waterig"
+  },
+  "zeezout": {
+   "kern": "zilt",
+   "groep": "waterig"
+  },
+  "zilt": {
+   "kern": "zilt",
+   "groep": "waterig"
+  },
+  "zilte noten": {
+   "kern": "zilt",
+   "groep": "waterig"
+  },
+  "zoet": {
+   "kern": "zoet",
+   "groep": "zoet"
+  },
+  "zoethout": {
+   "kern": "zoethout",
+   "groep": "aromatisch"
+  },
+  "zonnebrandcrème": {
+   "kern": "zonnig",
+   "groep": "bloemig"
+  },
+  "zonnig": {
+   "kern": "zonnig",
+   "groep": "bloemig"
+  },
+  "zoutig": {
+   "kern": "zilt",
+   "groep": "waterig"
+  },
+  "zwarte bes": {
+   "kern": "zwarte bes",
+   "groep": "fruitig"
+  },
+  "zwarte kers": {
+   "kern": "kers",
+   "groep": "fruitig"
+  },
+  "zwarte peper": {
+   "kern": "peper",
+   "groep": "kruidig"
+  },
+  "zwarte thee": {
+   "kern": "thee",
+   "groep": "groen"
+  }
+ }
+}
