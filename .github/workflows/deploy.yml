@@ -35,6 +35,14 @@ jobs:
           python scripts/check_html.py
           python scripts/check_links.py
 
+      - name: Node instellen
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Engine-tests draaien
+        run: node --test "tests/**/*.test.js"
+
       - name: dist/ uploaden als Pages-artifact
         uses: actions/upload-pages-artifact@v3
         with:

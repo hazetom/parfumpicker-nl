@@ -1,6 +1,27 @@
 // Gevoeligheidsanalyse: hoeveel verandert de top 3 als je één antwoord weglaat?
-const E = require('./engine-port.js');
-const DATA = E.DATA;
+const fs = require('fs');
+const path = require('path');
+const Engine = require('../../src/assets/js/engine.js');
+const DATA = fs.readFileSync(process.argv[2] || path.join(__dirname, '..', '..', 'data', 'parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+// Vertaalt het korte profielformaat van dit script (pers, ref) naar de antwoorden van de echte engine.
+const toA = s => ({ geslacht: s.geslacht, bekendeGeur: s.ref, persoonlijkheid: s.pers, sillage: s.sillage, moment: s.moment, seizoen: s.seizoen, budget: s.budget });
+const E = {
+  ranked(s) {
+    const a = toA(s);
+    const ref = Engine.findRef(DATA, a);
+    const refZonderAccords = ref ? { id: ref.id, naam: ref.naam, accords: [] } : null;
+    const pool = Engine.rankedList(DATA, a).map(p => ({
+      p,
+      o: {
+        total: Engine.scoreItem(a, p, ref),
+        seizoen: Engine.seizoenOverlapCount(a, p),
+        // lijkt_op-bonus = verschil dat overblijft als de accords van de referentie wegvallen
+        lijkt: refZonderAccords ? Engine.scoreItem(a, p, refZonderAccords) - Engine.scoreItem(a, p, null) : 0
+      }
+    }));
+    return { pool, ref };
+  }
+};
 function rng(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
 const R = rng(42);
 const pick = (arr) => arr[Math.floor(R() * arr.length)];
