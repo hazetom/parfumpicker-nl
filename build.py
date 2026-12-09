@@ -8,8 +8,9 @@ import json, os, re, html, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
+AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -29,6 +30,17 @@ def load_data():
             line = line.strip()
             if line:
                 items.append(json.loads(line))
+    # Aanbod (data/aanbod.json, gemaakt door scripts/update_feed.py): de link van de goedkoopste
+    # maat op voorraad en de foto komen zo bij elk parfum dat te koop is.
+    with open(AANBOD_FILE, encoding="utf-8") as f:
+        aanbod = json.load(f).get("parfums", {})
+    for p in items:
+        a = aanbod.get(p["id"])
+        if a and a.get("maten"):
+            goedkoopste = min(a["maten"], key=lambda m: (m["prijs"], m["ml"]))
+            p["affiliate_url"] = goedkoopste["url"]
+            if a.get("foto"):
+                p["afbeelding_url"] = a["foto"]
     return items
 
 PERFUMES = load_data()

@@ -27,6 +27,8 @@ const R = rng(42);
 const pick = (arr) => arr[Math.floor(R() * arr.length)];
 const sample = (arr, n) => { const a = arr.slice(); const o = []; while (o.length < n && a.length) o.push(a.splice(Math.floor(R() * a.length), 1)[0]); return o; };
 const PERS = ["gedurfd", "zelfverzekerd", "stoer", "warm", "fris", "klassiek", "modern", "elegant", "verfijnd", "mysterieus", "sportief", "speels"];
+const AANBOD = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'aanbod.json'), 'utf8')).parfums;
+DATA.forEach(p => { if (AANBOD[p.id]) p.affiliate_url = AANBOD[p.id].maten[0].url; }); // kooplink komt sinds fase 3b uit aanbod.json
 const known = DATA.filter(p => p.affiliate_url); // bekende, verkrijgbare geuren als referentie
 
 function profile(withRef) {
