@@ -1,0 +1,467 @@
+{
+  "scenario": {
+    "id": 8,
+    "naam": "Heren, verder niets, geen budget",
+    "antwoorden": {
+      "voorWie": "heren",
+      "bekendeGeurIds": [],
+      "richting": null,
+      "karakter": [],
+      "sterkte": null,
+      "moment": [],
+      "seizoen": [],
+      "budgetMax": null,
+      "cadeau": true
+    }
+  },
+  "uitvoer": {
+    "referenties": [],
+    "trechter": {
+      "totaal": 752,
+      "voorWie": 382,
+      "binnenBudget": 382,
+      "teKoop": 73,
+      "volledig": 0,
+      "goed": 0
+    },
+    "maximum": 0,
+    "weinigInfo": true,
+    "top": [
+      {
+        "id": "azzaro-chrome",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": false,
+        "criteria": [],
+        "koop": {
+          "vanaf": 68.8,
+          "maat": {
+            "ml": 50,
+            "prijs": 68.8,
+            "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "azzaro-wanted",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 78.4,
+          "maat": {
+            "ml": 50,
+            "prijs": 78.4,
+            "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "burberry-hero",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 69.6,
+          "maat": {
+            "ml": 50,
+            "prijs": 69.6,
+            "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "burberry-hero-parfum",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 93.6,
+          "maat": {
+            "ml": 50,
+            "prijs": 93.6,
+            "url": "https://www.awin1.com/pclick.php?p=46695102838&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "ck-eternity",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 74.4,
+          "maat": {
+            "ml": 100,
+            "prijs": 74.4,
+            "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "ch-212-men",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 69.04,
+          "maat": {
+            "ml": 50,
+            "prijs": 69.04,
+            "url": "https://www.awin1.com/pclick.php?p=31378174751&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-homme",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 79.2,
+          "maat": {
+            "ml": 50,
+            "prijs": 79.2,
+            "url": "https://www.awin1.com/pclick.php?p=25732153487&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-homme-sport",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 86.96,
+          "maat": {
+            "ml": 75,
+            "prijs": 86.96,
+            "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-eau-sauvage",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 79.2,
+          "maat": {
+            "ml": 50,
+            "prijs": 79.2,
+            "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-fahrenheit",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 79.2,
+          "maat": {
+            "ml": 50,
+            "prijs": 79.2,
+            "url": "https://www.awin1.com/pclick.php?p=36409929543&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
+      {
+        "id": "acqua-di-parma-profumo",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": false,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "adidas-dynamic-pulse",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "adidas-fresh-impact",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "adidas-ice-dive",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "adidas-team-force",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "adidas-victory-league",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "afnan-9pm",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "afnan-supremacy-not-only-intense",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "afnan-supremacy-silver",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "afnan-turathi-blue",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": null,
+        "prijsklasse": "€"
+      }
+    ],
+    "tips": []
+  },
+  "parfums": {
+    "azzaro-chrome": {
+      "naam": "Chrome",
+      "merk": "Azzaro",
+      "concentratie": "EDT",
+      "beschrijving": "Een lichte, betaalbare klassieke frisheid voor dagelijks gebruik.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-13491-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDMzMzA3fGltYWdlL2pwZWd8YURCaUwyZzVaaTg1TlRZek1USXpNREl6T1RBeUwzQnlaQzFtY205dWRDMHhNelE1TVY4NU5UUjRNVEU1TWk1cWNHY3wwYzZlMWMzN2VlNzkwMzMyNzViZWJlMzFlYmU0NzhjMjZmZGE3NWYyNWUwZTUyM2FlYjI2OWU2MWY2MWY1NTlh&feedId=31333&k=52e2bfc1220ea096e87ae092dae0819b4967bf32"
+    },
+    "azzaro-wanted": {
+      "naam": "Wanted",
+      "merk": "Azzaro",
+      "concentratie": "EDT",
+      "beschrijving": "Een frisse, licht zoete geur met een 'gezocht'-verhaal - goede prijs-kwaliteit.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-811528-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjQzMjA3fGltYWdlL2pwZWd8YURjeUwyZ3laaTg0T1RnME56QTJNVFUwTlRJMkwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJNFh6azFOSGd4TVRreXwzNzQzYjNmZDkyMTRjYzY5NDdkODgxMjhiYjJkNjU4NTJkODBhMWU4ZjE3NGZmNTYyMzMyOTNmZTA0N2YxMjlk&feedId=31333&k=c1bd8a73822c5cc6a70c65c4514e178446806cb5"
+    },
+    "burberry-hero": {
+      "naam": "Hero",
+      "merk": "Burberry",
+      "concentratie": "EDT",
+      "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1198231-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjQ0Nzk2fGltYWdlL2pwZWd8YURGaUwyZ3paaTh4TURFd01UVTVPRGMwT0Rjd01pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJek1WODVOVFI0TVRFNU1pNXFjR2N8YWM3NTQwMGZkYmJiMDA2NmUyMDAwZDM1OGE3ZmQwNTJiZTc1Yzg0MWY4Mjc4OTgwOTY2ODY1ODU4MThlNWEzMA&feedId=31333&k=77b957cb40025eb6703f03fec5d9f03b5ecc7559"
+    },
+    "burberry-hero-parfum": {
+      "naam": "Hero",
+      "merk": "Burberry",
+      "concentratie": "Parfum",
+      "beschrijving": "Geconcentreerde Parfum-versie van Hero, intenser en houtiger dan de Eau de Toilette, met meer diepte en houdbaarheid.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1299115-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA3NTEzfGltYWdlL2pwZWd8YURFd0wyZ3laaTh4TURnME5qYzBOamcyT1RjNU1DOXdjbVF0Wm5KdmJuUXRNVEk1T1RFeE5WODVOVFI0TVRFNU1pNXFjR2N8ODE3NmEzZWQ2NTkyNDk3Y2I2MmIwMWM5NjdmYThiMDlkYjMwMzViNmNlOTM1MjdiODk1ODZkNWQ0NjRlODY2Zg&feedId=31333&k=5d60a5b0c53c3704d8eaea292b75d0c0712b1873"
+    },
+    "ck-eternity": {
+      "naam": "Eternity for Men",
+      "merk": "Calvin Klein",
+      "concentratie": "EDT",
+      "beschrijving": "Een tijdloze, romantisch bedoelde klassieker - vaak gekozen als 'liefde en trouw'-cadeau.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-13551-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw&feedId=31333&k=4977a5f3238df48adb1cdcbfccbc07dc59ff521c"
+    },
+    "ch-212-men": {
+      "naam": "212 Men",
+      "merk": "Carolina Herrera",
+      "concentratie": "EDT",
+      "beschrijving": "De strakke, minimalistische geur achter het iconische witte flesje - fris en tijdloos stadsgevoel.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-39373-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQ5Nzc4fGltYWdlL2pwZWd8YUdZd0wyZ3pZUzh4TVRVMk1UY3dPREUxT1RBd05pOXdjbVF0Wm5KdmJuUXRNemt6TnpOZk9UVTBlREV4T1RJdWFuQm58OGEyMTE4OWNkZTQxY2FkOTY5NWM4OTk2YWQ4ZDEyOWFhNmUyNjY2ZWU4NTI5ODM3OTU4Njc2ZmRjMmQ3OTQ3ZA&feedId=31333&k=a79243003369f896b691fde9c7b06b65718588c4"
+    },
+    "dior-homme": {
+      "naam": "Dior Homme",
+      "merk": "Dior",
+      "concentratie": "EDT",
+      "beschrijving": "De geur die iris tot een herenaccord maakte - poederig, licht cacao-achtig en verrassend elegant.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1061750-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA1Mjk4fGltYWdlL2pwZWd8YURNMEwyaG1OaTh4TVRVd016YzFORE0wTmpVeU5pOXdjbVF0Wm5KdmJuUXRNVEEyTVRjMU1GODVOVFI0TVRFNU1pNXFjR2N8NDc2MTliN2E2ZGI1ZjM3OWRiZWU5MjcyZmU3YWFkYWM1YTFiZmJjNTA5MDU4Mzk0NzdjMzIwYTcwOTk0Mjk3Yg&feedId=31333&k=6557f575673f5502dd60790dfebd079bba4ff8a6"
+    },
+    "dior-homme-sport": {
+      "naam": "Dior Homme Sport",
+      "merk": "Dior",
+      "concentratie": "EDT",
+      "beschrijving": "Frisse, licht gekruide sportgeur met een vleugje zeewater - een prima, betaalbaar alternatief voor drukkere zomergeuren.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1193275-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8OTcxNTl8aW1hZ2UvanBlZ3xhRFZsTDJnMk1TOHhNVFV4TkRBeU1UYzBNRFUzTkM5d2NtUXRabkp2Ym5RdE1URTVNekkzTlY4NU5UUjRNVEU1TWk1cWNHY3wxY2ZkMDdhMTA0Y2IxYTc1OWI3ZGU4NzIxMmJiNDJjZjJkZjdlZmUwODM5NmU5YjcwZTljNDFhNmVhY2FiOTQ4&feedId=31333&k=6f188268d37f36d9fcce35ecd81f27d59b7bb694"
+    },
+    "dior-eau-sauvage": {
+      "naam": "Eau Sauvage",
+      "merk": "Dior",
+      "concentratie": "EDT",
+      "beschrijving": "Een van de meest invloedrijke herengeuren ooit gemaakt - een frisse citrus-chypre uit 1966 die nog altijd elegant aanvoelt.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-109169-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTkzMDkxfGltYWdlL2pwZWd8YURNeUwyaGlOUzh4TURnMk56WXlNREl4TmpnMk1pOXdjbVF0Wm5KdmJuUXRNVEE1TVRZNVh6azFOSGd4TVRreUxtcHdad3w2MWViMTg1OTBmNmU1NWViODVjZWI0MTQwMTIzZmNiZGZiYmRjZDRiMjlkYmViZDc5NmJiNmQzNThiMzUwM2Q1&feedId=31333&k=ea7585b5eb5dac7a865a47a22c655abc2d25eb15"
+    },
+    "dior-fahrenheit": {
+      "naam": "Fahrenheit",
+      "merk": "Dior",
+      "concentratie": "EDT",
+      "beschrijving": "Een controversiële klassieker uit de jaren '80 met een unieke benzine-achtige violettint - je ruikt hem, of je ruikt hem niet, tussenweg bestaat niet.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-11204-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NjczNTR8aW1hZ2UvanBlZ3xhRFU1TDJnMVlpOHhNRGcyTnpZeE9UUXpNRFF6TUM5d2NtUXRabkp2Ym5RdE1URXlNRFJmT1RVMGVERXhPVEl1YW5CbnxmYTQyNmJlOTA1Y2I2ZWU5NjNhNjdjM2QyZmZmNzk3MjM5NzRkNWEyNTFhMDQ2YmNiMWQxODgyYTFjYjRkMWYw&feedId=31333&k=06cf386082a2772a581b378c5ca42547d8ff2478"
+    },
+    "acqua-di-parma-profumo": {
+      "naam": "Profumo",
+      "merk": "Acqua di Parma",
+      "concentratie": "EDT",
+      "beschrijving": "Kruidig-houtachtige geur met iris, wierook en leer, verfijnd en ingetogen, een understatement-klassieker van Acqua di Parma.",
+      "familie_hoofd": "Houtachtig",
+      "foto": null
+    },
+    "adidas-dynamic-pulse": {
+      "naam": "Dynamic Pulse",
+      "merk": "Adidas",
+      "concentratie": "EDT",
+      "beschrijving": "Frisse, groene citrusgeur met kruidnagel en muskus, licht en toegankelijk geprijsd.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "adidas-fresh-impact": {
+      "naam": "Fresh Impact",
+      "merk": "Adidas",
+      "concentratie": "EDT",
+      "beschrijving": "Frisse aromatische geur met bergamot en lavendel, licht en fris voor overdag.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "adidas-ice-dive": {
+      "naam": "Ice Dive",
+      "merk": "Adidas",
+      "concentratie": "EDT",
+      "beschrijving": "Frisse aquatische geur met citrus en munt, licht en verfrissend voor warme dagen.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "adidas-team-force": {
+      "naam": "Team Force",
+      "merk": "Adidas",
+      "concentratie": "EDT",
+      "beschrijving": "Een zeer betaalbare, frisse instapgeur - leuk klein cadeau of aanvulling op een groter cadeau.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "adidas-victory-league": {
+      "naam": "Victory League",
+      "merk": "Adidas",
+      "concentratie": "EDT",
+      "beschrijving": "Sportieve, aromatische citrusgeur met lavendel en cederhout, geschikt voor dagelijks gebruik.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "afnan-9pm": {
+      "naam": "9pm",
+      "merk": "Afnan",
+      "concentratie": "EDP",
+      "beschrijving": "Zoet-oosterse geur met appel, kaneel en vanille, een van Afnans populairste en meest verkochte avondparfums.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "afnan-supremacy-not-only-intense": {
+      "naam": "Supremacy Not Only Intense",
+      "merk": "Afnan",
+      "concentratie": "Extrait de Parfum",
+      "beschrijving": "Kruidig-zoete extrait met kaneel en vanille, warmer en krachtiger dan de reguliere Supremacy-varianten.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "afnan-supremacy-silver": {
+      "naam": "Supremacy Silver",
+      "merk": "Afnan",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-frisse geur met appel en berk, bekend als betaalbaar alternatief voor een beroemde fruitige houtgeur.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "afnan-turathi-blue": {
+      "naam": "Turathi Blue",
+      "merk": "Afnan",
+      "concentratie": "EDP",
+      "beschrijving": "Frisse, aquatische geur met citrus en cederhout, een klassieke en kantoorvriendelijke dagelijkse keuze.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    }
+  }
+}

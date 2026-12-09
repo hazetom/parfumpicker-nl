@@ -1,0 +1,1923 @@
+{
+  "scenario": {
+    "id": 3,
+    "naam": "Dames, kent La Vie Est Belle, warm en elegant, avond, herfst en winter, tot 150",
+    "antwoorden": {
+      "voorWie": "dames",
+      "bekendeGeurIds": [
+        "lancome-la-vie-est-belle"
+      ],
+      "richting": null,
+      "karakter": [
+        "warm",
+        "elegant"
+      ],
+      "sterkte": "opvallend",
+      "moment": [
+        "avond"
+      ],
+      "seizoen": [
+        "herfst_winter"
+      ],
+      "budgetMax": 150,
+      "cadeau": true
+    }
+  },
+  "uitvoer": {
+    "referenties": [
+      {
+        "id": "lancome-la-vie-est-belle",
+        "naam": "La Vie Est Belle",
+        "merk": "Lancôme"
+      }
+    ],
+    "trechter": {
+      "totaal": 752,
+      "voorWie": 370,
+      "binnenBudget": 345,
+      "teKoop": 91,
+      "volledig": 0,
+      "goed": 13
+    },
+    "maximum": 11,
+    "weinigInfo": false,
+    "top": [
+      {
+        "id": "ysl-cinema",
+        "punten": 10,
+        "percentage": 90,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.5222727272727272,
+            "gedeeld": [
+              "jasmijn",
+              "patchouli",
+              "vanille",
+              "iris"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt jasmijn, patchouli en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 140.8,
+          "maat": {
+            "ml": 80,
+            "prijs": 140.8,
+            "url": "https://www.awin1.com/pclick.php?p=41053841021&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "vr-flowerbomb",
+        "punten": 9.5,
+        "percentage": 86,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.41374999999999995,
+            "gedeeld": [
+              "patchouli",
+              "jasmijn",
+              "vanille"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt patchouli, jasmijn en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "warm"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 75.2,
+          "maat": {
+            "ml": 100,
+            "prijs": 147.24,
+            "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "mugler-alien-goddess",
+        "punten": 9.5,
+        "percentage": 86,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.19166666666666665,
+            "gedeeld": [
+              "oranjebloesem"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt oranjebloesem"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "warm"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 84.8,
+          "maat": {
+            "ml": 60,
+            "prijs": 112.84,
+            "url": "https://www.awin1.com/pclick.php?p=30390313743&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-addict-edp",
+        "punten": 8.8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.4375,
+            "gedeeld": [
+              "vanille",
+              "jasmijn",
+              "oranjebloesem"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt vanille, jasmijn en oranjebloesem"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 105.88,
+          "maat": {
+            "ml": 100,
+            "prijs": 146.36,
+            "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "elie-saab-girl-of-now-forever",
+        "punten": 8.8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.42102272727272727,
+            "gedeeld": [
+              "vanille",
+              "zwarte bes",
+              "jasmijn",
+              "oranjebloesem"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt vanille, zwarte bes en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 53.6,
+          "maat": {
+            "ml": 50,
+            "prijs": 77.6,
+            "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "elie-saab-le-parfum",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.42727272727272725,
+            "gedeeld": [
+              "oranjebloesem",
+              "peer",
+              "jasmijn",
+              "patchouli"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt oranjebloesem, peer en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "warm"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 57.6,
+          "maat": {
+            "ml": 90,
+            "prijs": 113.6,
+            "url": "https://www.awin1.com/pclick.php?p=35028955377&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "vr-bonbon",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.32727272727272727,
+            "gedeeld": [
+              "praline",
+              "vanille",
+              "jasmijn",
+              "patchouli"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt praline, vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 96.8,
+          "maat": {
+            "ml": 50,
+            "prijs": 96.8,
+            "url": "https://www.awin1.com/pclick.php?p=36976269477&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "guerlain-mon-guerlain",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.2469230769230769,
+            "gedeeld": [
+              "jasmijn",
+              "vanille"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt jasmijn en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 71.16,
+          "maat": {
+            "ml": 100,
+            "prijs": 139.84,
+            "url": "https://www.awin1.com/pclick.php?p=23404461513&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "giorgio-armani-si",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.2263888888888889,
+            "gedeeld": [
+              "vanille",
+              "zwarte bes",
+              "patchouli"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille, zwarte bes en patchouli"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "warm"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 75.2,
+          "maat": {
+            "ml": 100,
+            "prijs": 112.99,
+            "url": "https://www.awin1.com/pclick.php?p=23404451977&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "guerlain-samsara",
+        "punten": 8.3,
+        "percentage": 75,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.45576923076923076,
+            "gedeeld": [
+              "jasmijn",
+              "iris",
+              "vanille"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, iris en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": {
+          "vanaf": 123.28,
+          "maat": {
+            "ml": 75,
+            "prijs": 123.28,
+            "url": "https://www.awin1.com/pclick.php?p=41748072279&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
+      {
+        "id": "ysl-mon-paris-intense",
+        "punten": 11,
+        "percentage": 100,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.5522727272727272,
+            "gedeeld": [
+              "vanille",
+              "patchouli",
+              "jasmijn",
+              "oranjebloesem"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille, patchouli en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "elie-saab-le-parfum-intense",
+        "punten": 9.8,
+        "percentage": 89,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.38125,
+            "gedeeld": [
+              "vanille",
+              "oranjebloesem",
+              "jasmijn"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt vanille, oranjebloesem en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "chanel-allure-edp",
+        "punten": 8.8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.4757692307692307,
+            "gedeeld": [
+              "vanille",
+              "patchouli",
+              "jasmijn"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt vanille, patchouli en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "juicy-couture-couture-couture",
+        "punten": 8.8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.39,
+            "gedeeld": [
+              "jasmijn",
+              "vanille",
+              "oranjebloesem"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "boucheron-jaipur-bracelet",
+        "punten": 8.6,
+        "percentage": 78,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.26076923076923075,
+            "gedeeld": [
+              "iris",
+              "vanille",
+              "jasmijn"
+            ],
+            "tekst": "Enige overlap met La Vie Est Belle: deelt iris, vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "azzaro-couture",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.5916666666666667,
+            "gedeeld": [
+              "iris",
+              "jasmijn",
+              "vanille",
+              "oranjebloesem"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt iris, jasmijn en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "warm"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "van-cleef-arpels-feerie",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.3666666666666667,
+            "gedeeld": [
+              "vanille",
+              "praline",
+              "oranjebloesem",
+              "jasmijn"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille, praline en oranjebloesem"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "givenchy-linterdit-eau-de-parfum-intense",
+        "punten": 8.3,
+        "percentage": 75,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.4710227272727273,
+            "gedeeld": [
+              "vanille",
+              "peer",
+              "jasmijn",
+              "patchouli"
+            ],
+            "tekst": "Verwant aan La Vie Est Belle: deelt vanille, peer en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "montblanc-signature",
+        "punten": 8,
+        "percentage": 72,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.3175961538461538,
+            "gedeeld": [
+              "vanille",
+              "jasmijn"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "avond"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (avond)"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "herfst_winter"
+            ],
+            "tekst": "Past niet bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "juicy-couture-viva-la-juicy",
+        "punten": 8,
+        "percentage": 72,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.21666666666666667,
+            "gedeeld": [
+              "vanille",
+              "jasmijn"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "warm",
+              "elegant"
+            ],
+            "tekst": "Past bij geen van de gekozen kenmerken (warm en elegant)"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "opvallend",
+            "klasse": "opvallend",
+            "tekst": "Heeft de sterkte die je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      }
+    ],
+    "tips": [
+      {
+        "id": "armaf-odyssey-mademoiselle",
+        "punten": 10,
+        "percentage": 90,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.5797222222222221,
+            "gedeeld": [
+              "praline",
+              "vanille",
+              "zwarte bes",
+              "peer",
+              "jasmijn",
+              "iris",
+              "patchouli"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt praline, vanille en zwarte bes"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "alternatiefVoor": "lancome-la-vie-est-belle",
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lattafa-hayaati-gold-edition",
+        "punten": 10,
+        "percentage": 90,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.5604166666666666,
+            "gedeeld": [
+              "praline",
+              "vanille",
+              "zwarte bes",
+              "peer",
+              "jasmijn",
+              "iris",
+              "patchouli"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt praline, vanille en zwarte bes"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "warm",
+              "elegant"
+            ],
+            "mis": [],
+            "tekst": "Past bij warm en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "alternatiefVoor": "lancome-la-vie-est-belle",
+        "prijsklasse": "€"
+      },
+      {
+        "id": "ajmal-evoke-for-her",
+        "punten": 8.5,
+        "percentage": 77,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "lancome-la-vie-est-belle",
+            "ruw": 0.25555555555555554,
+            "gedeeld": [
+              "vanille",
+              "jasmijn"
+            ],
+            "tekst": "Lijkt sterk op La Vie Est Belle: deelt vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "warm"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij warm"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "opvallend",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "avond"
+            ],
+            "mis": [],
+            "tekst": "Past bij avond"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "herfst_winter"
+            ],
+            "mis": [],
+            "tekst": "Past bij herfst en winter"
+          }
+        ],
+        "koop": null,
+        "alternatiefVoor": "lancome-la-vie-est-belle",
+        "prijsklasse": "€"
+      }
+    ]
+  },
+  "parfums": {
+    "lancome-la-vie-est-belle": {
+      "naam": "La Vie Est Belle",
+      "merk": "Lancôme",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, gourmand-bloemige geur met iris en praline die uitgroeide tot een van de bestverkochte damesparfums wereldwijd.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1190370-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8Mzc3NTcyfGltYWdlL2pwZWd8YUdZd0wyZzBZeTh4TWpFNE16RXpNREF4TXpjeU5pOXdjbVF0Wm5KdmJuUXRNVEU1TURNM01GODVOVFI0TVRFNU1pNXFjR2N8MDA0Y2IwM2Y5MjM2NDZkYjIyZWRhMmU5YjQ1MmZmNThlMmMxOGIzY2JmYmEwMzY4Y2MzMGFlOGRkMDVjNTI0OQ&feedId=31333&k=ec2898cc64d2b4d1954d68f60b20631d2231db34"
+    },
+    "ysl-cinema": {
+      "naam": "Cinéma",
+      "merk": "Yves Saint Laurent",
+      "concentratie": "EDP",
+      "beschrijving": "Glamoureuze, perzikachtige bloemengeur geïnspireerd op de filmwereld, zacht en verfijnd van karakter.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1357929-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MzA5MjE4fGltYWdlL2pwZWd8YUdVMEwyZzRZUzh4TVRZMk5qZzRNakV6TkRBME5pOXdjbVF0Wm5KdmJuUXRNVE0xTnpreU9WODVOVFI0TVRFNU1pNXFjR2N8ZDViZTI1MzU1ZTE5MDVkMGMyOTU3OTYyMmIzMmY3ZTJlODBiOWI3NGY2OGNiNGZjYTZjM2MyOWY4ZTUzNDljOQ&feedId=31333&k=6dec745363ad6dc23c361e27b8038aba542846c0"
+    },
+    "vr-flowerbomb": {
+      "naam": "Flowerbomb",
+      "merk": "Viktor & Rolf",
+      "concentratie": "EDP",
+      "beschrijving": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-192434-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8ODEzODJ8aW1hZ2UvanBlZ3xhR05pTDJoaE5TOHhNVE00TWpBME1qa3hPRGswTWk5d2NtUXRabkp2Ym5RdE1Ua3lORE0wWHprMU5IZ3hNVGt5TG1wd1p3fDE1MWQ0OTI1MTkxNDM4OTM4OTRlOTIzMjFiZTVlMWZmODc1MmIxN2JlNmUyODg3ZjY1MjVlYWQzMmFhYTc1ZWU&feedId=31333&k=e8d8a833d38f6286c3329e813e37a67359455fcc"
+    },
+    "mugler-alien-goddess": {
+      "naam": "Alien Goddess",
+      "merk": "Thierry Mugler",
+      "concentratie": "EDP",
+      "beschrijving": "Zonniger en toegankelijker dan het origineel, met jasmijn en sinaasappelbloesem op een amberhouten basis.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1136104-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTMxMTg4fGltYWdlL2pwZWd8YURRMEwyaGlNUzh4TVRBNE1EYzFNRFUyTXpNMU9DOXdjbVF0Wm5KdmJuUXRNVEV6TmpFd05GODVOVFI0TVRFNU1pNXFjR2N8ZTJkOTAwMmQwMWVlZDM1NmRhNTQ5Yjk0NzBlN2EwMWUyMGE5NTUxN2UzMDEzNDg1YzI1ZDQ0ZGQ5MzcyMmQwNw&feedId=31333&k=8f480104b127a276c96b9fd924556b7440b4720e"
+    },
+    "dior-addict-edp": {
+      "naam": "Dior Addict",
+      "merk": "Dior",
+      "concentratie": "EDP",
+      "beschrijving": "Glanzende, vanille-getinte bloemengeur die verslavend en glamoureus aanvoelt, klassieke Dior-sensualiteit.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-690589-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA5NTk0fGltYWdlL2pwZWd8YURoa0wyZzJaQzh4TWpJeU16VTFNVGsyTXpFMk5pOXdjbVF0Wm5KdmJuUXROamt3TlRnNVh6azFOSGd4TVRreUxtcHdad3w4Mjk0Mzk4NTRkOWU3ZDU2OWRhZmEzMDU5ZTU3ZWUxZDFkMDZkOWI3OGE2ODhjOTQwZTdjZmE1NjY4MjU5N2I0&feedId=31333&k=a05c66ee068aeac3e34764979ddf4c604ef4fcc7"
+    },
+    "elie-saab-girl-of-now-forever": {
+      "naam": "Girl of Now Forever",
+      "merk": "Elie Saab",
+      "concentratie": "EDP",
+      "beschrijving": "Zoetere, langduriger versie van Girl of Now met meer vanille voor de avond.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-1004616-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NzExNDh8aW1hZ2UvanBlZ3xhRGxpTDJnMU9TODRPVGd5T0RNek1UTTFOalEyTDNwdmIyMHRabkp2Ym5RdE1UQXdORFl4Tmw4NU5UUjRNVEU1TWd8MGQ4OGQxOWQzOGZiZDU2MDAyZGNkOTRiZmVjMWFiMGJkZjU5Zjk1YjhlZmZjN2Q3YWY3MzdhMGVlMzRiYzY1ZQ&feedId=31333&k=8e69724118aba37082b6b9ed43f09c0b4b5f46aa"
+    },
+    "elie-saab-le-parfum": {
+      "naam": "Le Parfum",
+      "merk": "Elie Saab",
+      "concentratie": "EDP",
+      "beschrijving": "Een elegante jasmijn-honinggeur met houtige diepte, geïnspireerd op de couture-jurken van de Libanese ontwerper.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-546417-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NzE0OTR8aW1hZ2UvanBlZ3xhREk1TDJobE5pODRPVGM0TlRrMU5EUTJPREUwTDNwdmIyMHRabkp2Ym5RdE5UUTJOREUzWHprMU5IZ3hNVGt5fDZlNmI0NjkxMDQ1OGQ4MjE4ZjA4ZWNlMmVjMDg3ZmU2NWQzMGE4NGMwMDdiNzAzNDEyMTBiMDQ1NTFhOTBiNWQ&feedId=31333&k=3eb1930eb154f318cd6283afe6d3440840dd455d"
+    },
+    "vr-bonbon": {
+      "naam": "Bonbon",
+      "merk": "Viktor & Rolf",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete gourmandgeur met karamel en praline in een strikvormige fles, speels en warm van karakter.",
+      "familie_hoofd": "Amber",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-677842-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8Mzc2MDAzfGltYWdlL2pwZWd8YUdNNEwyZzJPQzg1T1RBeE5ESXdPRGN4TnpFd0wzQnlaQzFtY205dWRDMDJOemM0TkRKZk9UVTBlREV4T1RJdWFuQm58OGU0NjFkMmFiOTZhM2Y3ZTBkNjc4NjQwZDI0MzI0YmZlMTk1Y2RiZWFhZjllMzRiYjRlYjBjMjJjYzZmNjQ4Mg&feedId=31333&k=9896007e84d64f312c6518b070dccf31aac60668"
+    },
+    "guerlain-mon-guerlain": {
+      "naam": "Mon Guerlain",
+      "merk": "Guerlain",
+      "concentratie": "EDP",
+      "beschrijving": "Moderne interpretatie van het vanille-oosterse genre, met lavendel en jasmijn voor een frisser, hedendaags karakter.",
+      "familie_hoofd": "Amber",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-870342-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTg3NTg3fGltYWdlL2pwZWd8YURnNUwyZzFNUzh4TWpBM01EQTNNakU0T0RrMU9DOXdjbVF0Wm5KdmJuUXRPRGN3TXpReVh6azFOSGd4TVRreUxtcHdad3w0NjNhYmRmMTYyNGExZDk2MDQ3NmE3ZjI4YWQ4YWE5ODg3ZDYxYWY1NWM0MzBlNzU1ZDU0NTBhMzhiNGI0MTVl&feedId=31333&k=1cec8c73432f3051f507827e237b3cfce8d8f45f"
+    },
+    "giorgio-armani-si": {
+      "naam": "Si",
+      "merk": "Giorgio Armani",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-chypre signatuurgeur met zwarte bes en roos op een zachte basis van patchoeli en vanille, hét gezicht van modern Armani.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-641267-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTE0NjA1fGltYWdlL2pwZWd8YURSaUwyZzNaUzh4TVRFeE5qazRORGM1TlRFMk5pOXdjbVF0Wm5KdmJuUXROalF4TWpZM1h6azFOSGd4TVRreUxtcHdad3wzMGM2NjUzMDFlNjAzMWUzMTJjNTMyMWY1ODlhNmMxYmZkNzNhMDI4NDg1NWM2ZDVmMDVmOGQ1ZGNkODk2NWZj&feedId=31333&k=94681d60bf257fde2bac03a1a51a6a569ffd538f"
+    },
+    "guerlain-samsara": {
+      "naam": "Samsara",
+      "merk": "Guerlain",
+      "concentratie": "EDP",
+      "beschrijving": "Zware, sandelhoutgedreven oosterse geur uit 1989 met een uitgesproken jasmijnhart, gebouwd voor de koudere maanden.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1129363-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDA1NjQ0fGltYWdlL2pwZWd8YUdVeUwyZzBOQzh4TVRnek1ESTVOemMxTlRZM09DOXdjbVF0Wm5KdmJuUXRNVEV5T1RNMk0xODVOVFI0TVRFNU1pNXFjR2N8Y2M0NmZiNTVlYjFhNzA3NWJhMWZhMWMyYTJhZDQyNGM1YzE5YWFiZTk5NDU2NmEyMjYwOTVmMTY2NzM0ZDllZQ&feedId=31333&k=3762843539ff4b3ecff56b0425fb073bc4e313f3"
+    },
+    "ysl-mon-paris-intense": {
+      "naam": "Mon Paris Intensément",
+      "merk": "Yves Saint Laurent",
+      "concentratie": "Parfum Intense",
+      "beschrijving": "Zoetere, intensere editie van Mon Paris met kersenbloesem en vanille, gemaakt voor koelere seizoenen.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "elie-saab-le-parfum-intense": {
+      "naam": "Le Parfum Intense",
+      "merk": "Elie Saab",
+      "concentratie": "EDP",
+      "beschrijving": "Intensere, zoetere variant op Le Parfum met extra vanille voor koudere seizoenen.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "chanel-allure-edp": {
+      "naam": "Allure Eau de Parfum",
+      "merk": "Chanel",
+      "concentratie": "EDP",
+      "beschrijving": "Warm bloemig-amberparfum uit de jaren 90 dat balanceert tussen fris en zwoel, een stille klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "juicy-couture-couture-couture": {
+      "naam": "Couture Couture",
+      "merk": "Juicy Couture",
+      "concentratie": "EDP",
+      "beschrijving": "Een elegantere, meer verfijnde bloemig-amberige geur dan de fruitige stijl van de andere Juicy-parfums.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "boucheron-jaipur-bracelet": {
+      "naam": "Jaïpur Bracelet",
+      "merk": "Boucheron",
+      "concentratie": "EDP",
+      "beschrijving": "Een warme amberbloemige geur met honing en iris, geïnspireerd op het gelijknamige Boucheron-sieraad.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "azzaro-couture": {
+      "naam": "Couture",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Een moderne poederige irisgeur op een zachte sandelhout-vanillebasis, geschikt voor kantoor en avond.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "van-cleef-arpels-feerie": {
+      "naam": "Féerie",
+      "merk": "Van Cleef & Arpels",
+      "concentratie": "EDP",
+      "beschrijving": "Een sprookjesachtige gourmand-bloemengeur met warme praline en vanille rond sinaasappelbloesem.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "givenchy-linterdit-eau-de-parfum-intense": {
+      "naam": "L'Interdit Eau de Parfum Intense",
+      "merk": "Givenchy",
+      "concentratie": "EDP",
+      "beschrijving": "Intensere versie van L'Interdit met extra vanille en houtaccenten voor meer diepgang en zoetheid.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "montblanc-signature": {
+      "naam": "Signature",
+      "merk": "Montblanc",
+      "concentratie": "EDP",
+      "beschrijving": "Een toegankelijke, zoete bloemengeur met perzik en vanille, ontworpen als eigentijds visitekaartje van het merk.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "juicy-couture-viva-la-juicy": {
+      "naam": "Viva La Juicy",
+      "merk": "Juicy Couture",
+      "concentratie": "EDP",
+      "beschrijving": "Een zoete, sterke amberfruitige geur met bessen en vanille, het bekendste parfum van Juicy Couture.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "armaf-odyssey-mademoiselle": {
+      "naam": "Odyssey Mademoiselle",
+      "merk": "Armaf",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, pralineachtige bloemengeur die vaak wordt genoemd als toegankelijk alternatief voor een bekende Franse klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lattafa-hayaati-gold-edition": {
+      "naam": "Hayaati Gold Edition",
+      "merk": "Lattafa",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, pralineachtige geur met bloemige diepte, gemaakt voor koelere avonden en speciale gelegenheden.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "ajmal-evoke-for-her": {
+      "naam": "Evoke for Her",
+      "merk": "Ajmal",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, fruitig-bloemige geur met een romige vanillebasis, de vrouwelijke tegenhanger van Evoke for Him.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    }
+  }
+}

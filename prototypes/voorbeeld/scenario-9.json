@@ -1,0 +1,1497 @@
+{
+  "scenario": {
+    "id": 9,
+    "naam": "Dames, kent No 5, klassiek en elegant, subtiel, tot 80",
+    "antwoorden": {
+      "voorWie": "dames",
+      "bekendeGeurIds": [
+        "chanel-no5-edp"
+      ],
+      "richting": null,
+      "karakter": [
+        "klassiek",
+        "elegant",
+        "verfijnd"
+      ],
+      "sterkte": "subtiel",
+      "moment": [
+        "dagelijks"
+      ],
+      "seizoen": [],
+      "budgetMax": 80,
+      "cadeau": true
+    }
+  },
+  "uitvoer": {
+    "referenties": [
+      {
+        "id": "chanel-no5-edp",
+        "naam": "No 5 Eau de Parfum",
+        "merk": "Chanel"
+      }
+    ],
+    "trechter": {
+      "totaal": 752,
+      "voorWie": 370,
+      "binnenBudget": 242,
+      "teKoop": 60,
+      "volledig": 0,
+      "goed": 1
+    },
+    "maximum": 10,
+    "weinigInfo": false,
+    "top": [
+      {
+        "id": "dior-pure-poison",
+        "punten": 8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.5125,
+            "gedeeld": [
+              "jasmijn",
+              "sandelhout",
+              "vanille"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": {
+          "vanaf": 73.16,
+          "maat": {
+            "ml": 30,
+            "prijs": 73.16,
+            "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "kenzo-amour",
+        "punten": 6.8,
+        "percentage": 68,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-no5-edp",
+            "ruw": 0.3804166666666666,
+            "gedeeld": [
+              "vanille",
+              "jasmijn",
+              "muskus",
+              "sandelhout"
+            ],
+            "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.3333333333333333,
+            "punten": 1,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 58.4,
+          "maat": {
+            "ml": 30,
+            "prijs": 58.4,
+            "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "jpg-classique",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.3322222222222222,
+            "gedeeld": [
+              "vanille",
+              "ylang-ylang",
+              "sandelhout",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, ylang-ylang en sandelhout"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 78.4,
+          "maat": {
+            "ml": 50,
+            "prijs": 78.4,
+            "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "chloe-chloe",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.3026388888888889,
+            "gedeeld": [
+              "roos",
+              "lelietje-van-dalen",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, lelietje-van-dalen en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 62.4,
+          "maat": {
+            "ml": 30,
+            "prijs": 62.4,
+            "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "cacharel-eden",
+        "punten": 6,
+        "percentage": 60,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.5026923076923077,
+            "gedeeld": [
+              "jasmijn",
+              "sandelhout",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "tekst": "Past bij geen van de gekozen kenmerken (klassiek, elegant en verfijnd)"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 76,
+          "maat": {
+            "ml": 50,
+            "prijs": 76,
+            "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "elie-saab-le-parfum",
+        "punten": 5.6,
+        "percentage": 56,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.35,
+            "gedeeld": [
+              "jasmijn",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt jasmijn en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": {
+          "vanaf": 57.6,
+          "maat": {
+            "ml": 30,
+            "prijs": 57.6,
+            "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "cacharel-anais-anais",
+        "punten": 5.6,
+        "percentage": 56,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.29333333333333333,
+            "gedeeld": [
+              "jasmijn",
+              "muskus",
+              "vanille",
+              "sandelhout"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt jasmijn, muskus en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.6666666666666666,
+            "punten": 2,
+            "raak": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij klassiek en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.2,
+          "maat": {
+            "ml": 50,
+            "prijs": 60,
+            "url": "https://www.awin1.com/pclick.php?p=23404448509&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-miss-dior-blooming-bouquet",
+        "punten": 5.6,
+        "percentage": 56,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.28208333333333335,
+            "gedeeld": [
+              "roos",
+              "citrus",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, citrus en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.3333333333333333,
+            "punten": 1,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 65.44,
+          "maat": {
+            "ml": 30,
+            "prijs": 65.44,
+            "url": "https://www.awin1.com/pclick.php?p=35028958057&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "gucci-bloom",
+        "punten": 5,
+        "percentage": 50,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0,
+            "punten": 0,
+            "niveau": "geen",
+            "met": "chanel-no5-edp",
+            "ruw": 0.23384615384615387,
+            "gedeeld": [
+              "muskus",
+              "sandelhout"
+            ],
+            "tekst": "Weinig gemeen met No 5 Eau de Parfum"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 64.8,
+          "maat": {
+            "ml": 30,
+            "prijs": 64.8,
+            "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "narciso-rodriguez-for-her-eau-de-toilette",
+        "punten": 5,
+        "percentage": 50,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0,
+            "punten": 0,
+            "niveau": "geen",
+            "met": "chanel-no5-edp",
+            "ruw": 0.23384615384615387,
+            "gedeeld": [
+              "muskus",
+              "vanille"
+            ],
+            "tekst": "Weinig gemeen met No 5 Eau de Parfum"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.6666666666666666,
+            "punten": 2,
+            "raak": [
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 56,
+          "maat": {
+            "ml": 30,
+            "prijs": 56,
+            "url": "https://www.awin1.com/pclick.php?p=36304137079&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
+      {
+        "id": "hermes-caleche",
+        "punten": 8.8,
+        "percentage": 88,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-no5-edp",
+            "ruw": 0.38769230769230767,
+            "gedeeld": [
+              "aldehyden",
+              "roos",
+              "jasmijn",
+              "sandelhout",
+              "muskus"
+            ],
+            "tekst": "Verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "rochas-mystere",
+        "punten": 8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.6758333333333333,
+            "gedeeld": [
+              "aldehyden",
+              "roos",
+              "jasmijn",
+              "sandelhout",
+              "ylang-ylang",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "rochas-madame-rochas",
+        "punten": 8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.6646153846153846,
+            "gedeeld": [
+              "aldehyden",
+              "jasmijn",
+              "roos",
+              "sandelhout",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt aldehyden, jasmijn en roos"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "van-cleef-arpels-van-cleef",
+        "punten": 8,
+        "percentage": 80,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.5208333333333333,
+            "gedeeld": [
+              "roos",
+              "jasmijn",
+              "vanille",
+              "lelietje-van-dalen",
+              "sandelhout",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt roos, jasmijn en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.6666666666666666,
+            "punten": 2,
+            "raak": [
+              "klassiek",
+              "elegant"
+            ],
+            "mis": [
+              "verfijnd"
+            ],
+            "tekst": "Past bij klassiek en elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "lattafa-ana-abiyedh-dames",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.3007692307692308,
+            "gedeeld": [
+              "jasmijn",
+              "muskus",
+              "sandelhout"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt jasmijn, muskus en sandelhout"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "azzaro-couture",
+        "punten": 7,
+        "percentage": 70,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.5826923076923077,
+            "gedeeld": [
+              "jasmijn",
+              "sandelhout",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.6666666666666666,
+            "punten": 2,
+            "raak": [
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "van-cleef-arpels-first",
+        "punten": 7,
+        "percentage": 70,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-no5-edp",
+            "ruw": 0.55,
+            "gedeeld": [
+              "aldehyden",
+              "roos",
+              "jasmijn",
+              "ylang-ylang",
+              "sandelhout",
+              "muskus"
+            ],
+            "tekst": "Lijkt sterk op No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0,
+            "punten": 0,
+            "sterkte": "subtiel",
+            "klasse": "opvallend",
+            "tekst": "Heeft een andere sterkte dan je koos: opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "nina-ricci-lair-du-temps",
+        "punten": 6.8,
+        "percentage": 68,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-no5-edp",
+            "ruw": 0.42500000000000004,
+            "gedeeld": [
+              "roos",
+              "sandelhout",
+              "jasmijn",
+              "muskus"
+            ],
+            "tekst": "Verwant aan No 5 Eau de Parfum: deelt roos, sandelhout en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "klassiek",
+              "elegant",
+              "verfijnd"
+            ],
+            "mis": [],
+            "tekst": "Past bij klassiek, elegant en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "ariana-grande-ari",
+        "punten": 6.8,
+        "percentage": 68,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-no5-edp",
+            "ruw": 0.4228409090909091,
+            "gedeeld": [
+              "vanille",
+              "jasmijn",
+              "lelietje-van-dalen",
+              "muskus",
+              "sandelhout"
+            ],
+            "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en lelietje-van-dalen"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.3333333333333333,
+            "punten": 1,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lattafa-velvet-musk",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "ruw": 0.37555555555555553,
+            "gedeeld": [
+              "vanille",
+              "jasmijn",
+              "muskus",
+              "sandelhout"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.6666666666666666,
+            "punten": 2,
+            "raak": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "mis": [
+              "elegant"
+            ],
+            "tekst": "Past bij klassiek en verfijnd"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      }
+    ],
+    "tips": []
+  },
+  "parfums": {
+    "chanel-no5-edp": {
+      "naam": "No 5 Eau de Parfum",
+      "merk": "Chanel",
+      "concentratie": "EDP",
+      "beschrijving": "De meest iconische damesparfum ooit, aldehydisch bloemig met poederachtige diepte en tijdloze, direct herkenbare uitstraling.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "dior-pure-poison": {
+      "naam": "Pure Poison",
+      "merk": "Dior",
+      "concentratie": "EDP",
+      "beschrijving": "Puur wit bloemenboeket rond jasmijn en tuberoos, minimalistischer dan de andere Poison-varianten.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-33836-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8OTI0NDd8aW1hZ2UvanBlZ3xhREJtTDJnM01pOHhNRGcyTnpZNE56QTJNelU0TWk5d2NtUXRabkp2Ym5RdE16TTRNelpmT1RVMGVERXhPVEl1YW5CbnxiODcwMmU3NjBhYWJhODkwMjI1NjFiMjBmYWU4ODM5YWJiYjFhMTExY2RlZjY4ZjA5OWJjMzgxNDZlYjRmYTE4&feedId=31333&k=a7a01f6d13bbdf80085b68f0465c29b2b06602fd"
+    },
+    "kenzo-amour": {
+      "naam": "Kenzo Amour",
+      "merk": "Kenzo",
+      "concentratie": "EDP",
+      "beschrijving": "Zachte, vanilleachtige bloemengeur met lychee en jasmijn, ontworpen als een liefdesverklaring in geurvorm.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-299373-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTg4Mzl8aW1hZ2UvanBlZ3xhRGcxTDJnMllTODVNRGd4TkRNME5ETTVOekV3TDNwdmIyMHRabkp2Ym5RdE1qazVNemN6WHprMU5IZ3hNVGt5fGIwOTFiYmE2MGQ5MjMyN2FhOWM3YTFmODFkYmRhYzdmNDcwNzJhNmRiMTNjYzU5ZmMwY2E5ODk5OTY0NWFjYTU&feedId=31333&k=9c664969cd1f13d5b30a4f7419949cb00c1f3f2c"
+    },
+    "jpg-classique": {
+      "naam": "Classique",
+      "merk": "Jean Paul Gaultier",
+      "concentratie": "EDT",
+      "beschrijving": "Iconische corset-fles met een poederachtig bloemig-oriental parfum van roos, iris en warme vanille, sinds 1993 een tijdloze klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-12202-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NzQ1MzV8aW1hZ2UvanBlZ3xhRFkzTDJneFpDOHhNVEV3TWpnMk1qazVPVFU0TWk5d2NtUXRabkp2Ym5RdE1USXlNREpmT1RVMGVERXhPVEl1YW5CbnxmOTY5M2IwNjM4YmY3NWRmMzZhNThhYTFmZjhjNzU3MmFmYTIxYzE3OTM4OGE5YjVjMDJhMmUyY2JlMmY2MjQz&feedId=31333&k=d9b5c91033f1921086704b2402bbed893a2fd65e"
+    },
+    "chloe-chloe": {
+      "naam": "Chloé",
+      "merk": "Chloé",
+      "concentratie": "EDP",
+      "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-380986-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQ2NjQ2fGltYWdlL2pwZWd8YUdKaUwyZ3lOeTh4TVRJME5EazVNak16TVRnd05pOXdjbVF0Wm5KdmJuUXRNemd3T1RnMlh6azFOSGd4TVRreUxtcHdad3xjYTI4Y2QzOTA5ODFkNjIyNzRkOTI3YWY1N2NiNDVmNGQ4YjM0NWE2ZjcyNjVmODc2NmM0OWJlODlmZWZiYmUz&feedId=31333&k=188529e88130cf6d29cc83c20f0c9c1c634240a7"
+    },
+    "cacharel-eden": {
+      "naam": "Eden",
+      "merk": "Cacharel",
+      "concentratie": "EDP",
+      "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-12656-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ&feedId=31333&k=ae9af181bf7db9bd4b46d2be60518e08bc0fe299"
+    },
+    "elie-saab-le-parfum": {
+      "naam": "Le Parfum",
+      "merk": "Elie Saab",
+      "concentratie": "EDP",
+      "beschrijving": "Een elegante jasmijn-honinggeur met houtige diepte, geïnspireerd op de couture-jurken van de Libanese ontwerper.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-546417-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NzE0OTR8aW1hZ2UvanBlZ3xhREk1TDJobE5pODRPVGM0TlRrMU5EUTJPREUwTDNwdmIyMHRabkp2Ym5RdE5UUTJOREUzWHprMU5IZ3hNVGt5fDZlNmI0NjkxMDQ1OGQ4MjE4ZjA4ZWNlMmVjMDg3ZmU2NWQzMGE4NGMwMDdiNzAzNDEyMTBiMDQ1NTFhOTBiNWQ&feedId=31333&k=3eb1930eb154f318cd6283afe6d3440840dd455d"
+    },
+    "cacharel-anais-anais": {
+      "naam": "Anaïs Anaïs",
+      "merk": "Cacharel",
+      "concentratie": "EDT",
+      "beschrijving": "Een tijdloze witte bloemengeur uit de jaren 70 met hyacint en lelie, onschuldig en poederig.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-10119-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhR1k0TDJobE55ODRPVGM0TlRRMU9UQXhOVGs0TDNwdmIyMHRabkp2Ym5RdE1UQXhNVGxmT1RVMGVERXhPVEl8MzZjMjQ0NTQ2MDZhN2M0N2YwNmY5MmIyMGNhM2Y5OGU5MTUxNjZiMWY5ODM4ZDRlOWFhYjRiNzU3ZmRjMGExMQ&feedId=31333&k=c53438a210613cbe9cf9413c90f488d36532d73a"
+    },
+    "dior-miss-dior-blooming-bouquet": {
+      "naam": "Miss Dior Blooming Bouquet",
+      "merk": "Dior",
+      "concentratie": "EDT",
+      "beschrijving": "Lichte, frisse rozengeur met pioenroos en citrus, perfect als luchtige parfum voor dagelijks gebruik.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1193240-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQzMjAxfGltYWdlL2pwZWd8YURWbEwyaGtOUzh4TVRReU16QTJOak15TlRBeU1pOXdjbVF0Wm5KdmJuUXRNVEU1TXpJME1GODVOVFI0TVRFNU1pNXFjR2N8NmEyYTM5MzJlMzMwYjVkMzMwMDdlZWU0MGIyODAwOTYxOTJjOGZmYmRkZTgzYzVmYzFhYTIwYTEyZDEwNDg4NA&feedId=31333&k=244b480f4275012b71d176aa337272e38149745f"
+    },
+    "gucci-bloom": {
+      "naam": "Bloom",
+      "merk": "Gucci",
+      "concentratie": "EDP",
+      "beschrijving": "Weelderige witte bloemengeur met tubereuze en jasmijn, ontworpen als een moderne ode aan vrouwelijkheid.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-908121-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTM1NzM4fGltYWdlL2pwZWd8YURsaEwyZzFZUzh4TVRBeU5URTVOVGM1TkRRMk1pOXdjbVF0Wm5KdmJuUXRPVEE0TVRJeFh6azFOSGd4TVRreUxtcHdad3wzMjJiMjc1OWFkMzI0Nzk1ZDI5ZTU3YjE5MzdhMGFiOGI0MjJkODQ1NTE4MDEwYzBiNjc3YjE4MDg4Yjk1YjM2&feedId=31333&k=5f1be7994a3acda14249b7126d5d30724021646c"
+    },
+    "narciso-rodriguez-for-her-eau-de-toilette": {
+      "naam": "For Her Eau de Toilette",
+      "merk": "Narciso Rodriguez",
+      "concentratie": "EDT",
+      "beschrijving": "Lichtere, frissere EDT-versie van For Her, geschikt voor overdag en warmere maanden.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-185644-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NTkzNDF8aW1hZ2UvanBlZ3xhREEzTDJoalpTOHhNalV5TmpBMk1qRTNOREl6T0M5d2NtUXRabkp2Ym5RdE1UZzFOalEwWHprMU5IZ3hNVGt5TG1wd1p3fGUxYTlmNmNhYjBmZjBkZGYzYzNiMmQ1ZjY5OTc4YjE3MTkxNThjOTg1M2EwOTYwMjNjYWU1MDljYzg1M2UxNWI&feedId=31333&k=3de1346bfae48de28ac32256345ee7ebca360c3d"
+    },
+    "hermes-caleche": {
+      "naam": "Calèche",
+      "merk": "Hermès",
+      "concentratie": "EDT",
+      "beschrijving": "Verfijnde aldehyde-bloemengeur uit 1961, gebouwd rond iris en eikenmos, kenmerkend voor de stijl van de jaren zestig.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "rochas-mystere": {
+      "naam": "Mystère",
+      "merk": "Rochas",
+      "concentratie": "EDT",
+      "beschrijving": "Aldehyde-bloemige geur uit 1978 in de traditie van de grote Franse klassiekers, met een zacht sandelhouthart.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "rochas-madame-rochas": {
+      "naam": "Madame Rochas",
+      "merk": "Rochas",
+      "concentratie": "EDT",
+      "beschrijving": "Verfijnde aldehyde-klassieker uit 1960, genoemd naar de vrouw van oprichter Marcel Rochas, met een zachte sandelhoutbasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "van-cleef-arpels-van-cleef": {
+      "naam": "Van Cleef",
+      "merk": "Van Cleef & Arpels",
+      "concentratie": "EDP",
+      "beschrijving": "Een verfijnde bloemenboeket van roos en jasmijn, zachter en toegankelijker dan First.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lattafa-ana-abiyedh-dames": {
+      "naam": "Ana Abiyedh",
+      "merk": "Lattafa",
+      "concentratie": "EDP",
+      "beschrijving": "Zachte, schone muskusgeur met poederige rozentonen, vaak genoemd als betaalbaar alternatief voor een minimalistische designerklassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "azzaro-couture": {
+      "naam": "Couture",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Een moderne poederige irisgeur op een zachte sandelhout-vanillebasis, geschikt voor kantoor en avond.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "van-cleef-arpels-first": {
+      "naam": "First",
+      "merk": "Van Cleef & Arpels",
+      "concentratie": "EDP",
+      "beschrijving": "Een klassieke aldehydische bloemengeur uit 1976, rijk en verfijnd met roos, jasmijn en zachte hout.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "nina-ricci-lair-du-temps": {
+      "naam": "L'Air du Temps",
+      "merk": "Nina Ricci",
+      "concentratie": "EDT",
+      "beschrijving": "Naoorlogse klassieker uit 1948 met een kruidig anjerhart, herkenbaar aan het duivenflesje van Lalique.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "ariana-grande-ari": {
+      "naam": "Ari",
+      "merk": "Ariana Grande",
+      "concentratie": "EDP",
+      "beschrijving": "Ariana Grande's debuutparfum met een fruitig-bloemige opening en een zachte muskus-vanillebasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lattafa-velvet-musk": {
+      "naam": "Velvet Musk",
+      "merk": "Lattafa",
+      "concentratie": "EDP",
+      "beschrijving": "Fluweelzachte muskusgeur met een subtiele bloemige poeder, geschikt als rustige signatuurgeur voor overdag.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    }
+  }
+}

@@ -1,0 +1,1478 @@
+{
+  "scenario": {
+    "id": 11,
+    "naam": "Als 1, zonder budget",
+    "antwoorden": {
+      "voorWie": "dames",
+      "bekendeGeurIds": [
+        "chanel-coco-mademoiselle-edp"
+      ],
+      "richting": null,
+      "karakter": [
+        "elegant",
+        "klassiek"
+      ],
+      "sterkte": "gemiddeld",
+      "moment": [
+        "dagelijks"
+      ],
+      "seizoen": [],
+      "budgetMax": null,
+      "cadeau": true
+    }
+  },
+  "uitvoer": {
+    "referenties": [
+      {
+        "id": "chanel-coco-mademoiselle-edp",
+        "naam": "Coco Mademoiselle Eau de Parfum",
+        "merk": "Chanel"
+      }
+    ],
+    "trechter": {
+      "totaal": 752,
+      "voorWie": 370,
+      "binnenBudget": 369,
+      "teKoop": 92,
+      "volledig": 0,
+      "goed": 3
+    },
+    "maximum": 10,
+    "weinigInfo": false,
+    "top": [
+      {
+        "id": "guerlain-idylle",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.37576923076923074,
+            "gedeeld": [
+              "roos",
+              "patchouli",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 123.28,
+          "maat": {
+            "ml": 75,
+            "prijs": 123.28,
+            "url": "https://www.awin1.com/pclick.php?p=41748072278&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "lancome-tresor",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.3270833333333333,
+            "gedeeld": [
+              "roos",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, vanille en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 143.2,
+          "maat": {
+            "ml": 100,
+            "prijs": 143.2,
+            "url": "https://www.awin1.com/pclick.php?p=34127360001&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "chloe-chloe",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.253125,
+            "gedeeld": [
+              "roos",
+              "muskus",
+              "freesia"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, muskus en freesia"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 62.4,
+          "maat": {
+            "ml": 30,
+            "prijs": 62.4,
+            "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "elie-saab-le-parfum",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.27875000000000005,
+            "gedeeld": [
+              "muskus",
+              "jasmijn",
+              "patchouli"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt muskus, jasmijn en patchouli"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": {
+          "vanaf": 57.6,
+          "maat": {
+            "ml": 30,
+            "prijs": 57.6,
+            "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "vr-flowerbomb",
+        "punten": 6.3,
+        "percentage": 63,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.44846153846153847,
+            "gedeeld": [
+              "patchouli",
+              "muskus",
+              "bergamot",
+              "jasmijn",
+              "freesia",
+              "roos",
+              "vanille"
+            ],
+            "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt patchouli, muskus en bergamot"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "opvallend",
+            "tekst": "Een klasse naast je keuze: dit parfum is opvallend"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 75.2,
+          "maat": {
+            "ml": 30,
+            "prijs": 75.2,
+            "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "ysl-cinema",
+        "punten": 6.1,
+        "percentage": 61,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.3076923076923077,
+            "gedeeld": [
+              "patchouli",
+              "vanille",
+              "bergamot",
+              "jasmijn"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt patchouli, vanille en bergamot"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 140.8,
+          "maat": {
+            "ml": 80,
+            "prijs": 140.8,
+            "url": "https://www.awin1.com/pclick.php?p=41053841021&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "guerlain-insolence",
+        "punten": 6.1,
+        "percentage": 61,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.295,
+            "gedeeld": [
+              "roos",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, vanille en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 123.28,
+          "maat": {
+            "ml": 75,
+            "prijs": 123.28,
+            "url": "https://www.awin1.com/pclick.php?p=29455601337&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "prada-paradoxe",
+        "punten": 6.1,
+        "percentage": 61,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.27589285714285716,
+            "gedeeld": [
+              "muskus",
+              "jasmijn",
+              "vanille"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt muskus, jasmijn en vanille"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 79.2,
+          "maat": {
+            "ml": 30,
+            "prijs": 79.2,
+            "url": "https://www.awin1.com/pclick.php?p=35525893066&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "giorgio-armani-si",
+        "punten": 6.1,
+        "percentage": 61,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.270436507936508,
+            "gedeeld": [
+              "vanille",
+              "roos",
+              "freesia",
+              "patchouli",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt vanille, roos en freesia"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 75.2,
+          "maat": {
+            "ml": 30,
+            "prijs": 75.2,
+            "url": "https://www.awin1.com/pclick.php?p=23404451973&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "calvin-klein-eternity",
+        "punten": 6,
+        "percentage": 60,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0,
+            "punten": 0,
+            "niveau": "geen",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.23708333333333334,
+            "gedeeld": [
+              "muskus",
+              "freesia",
+              "roos",
+              "jasmijn"
+            ],
+            "tekst": "Weinig gemeen met Coco Mademoiselle Eau de Parfum"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 66.4,
+          "maat": {
+            "ml": 50,
+            "prijs": 66.4,
+            "url": "https://www.awin1.com/pclick.php?p=34879248563&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
+      {
+        "id": "chanel-coco-mademoiselle-edt",
+        "punten": 8.5,
+        "percentage": 85,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 1,
+            "punten": 4,
+            "niveau": "sterk",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.715,
+            "gedeeld": [
+              "patchouli",
+              "roos",
+              "muskus",
+              "bergamot",
+              "sinaasappel",
+              "litchi",
+              "jasmijn",
+              "vetiver"
+            ],
+            "tekst": "Lijkt sterk op Coco Mademoiselle Eau de Parfum: deelt patchouli, roos en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "chanel-no5-edp",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.313125,
+            "gedeeld": [
+              "roos",
+              "vanille",
+              "jasmijn",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "montblanc-lady-emblem",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.3028409090909091,
+            "gedeeld": [
+              "muskus",
+              "bergamot",
+              "roos",
+              "jasmijn",
+              "patchouli"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt muskus, bergamot en roos"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "chanel-allure-edp",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.3,
+            "gedeeld": [
+              "vanille",
+              "patchouli",
+              "jasmijn",
+              "roos"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt vanille, patchouli en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "van-cleef-arpels-van-cleef",
+        "punten": 7.6,
+        "percentage": 76,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.28,
+            "gedeeld": [
+              "roos",
+              "vanille",
+              "jasmijn",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, vanille en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "dior-miss-dior-edp",
+        "punten": 7.3,
+        "percentage": 73,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.7,
+            "punten": 2.8,
+            "niveau": "verwant",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.385,
+            "gedeeld": [
+              "roos",
+              "patchouli",
+              "muskus"
+            ],
+            "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "diptyque-eau-rose",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.29727272727272724,
+            "gedeeld": [
+              "roos",
+              "bergamot",
+              "litchi",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, bergamot en litchi"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€€"
+      },
+      {
+        "id": "rochas-madame-rochas",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.28875,
+            "gedeeld": [
+              "roos",
+              "bergamot",
+              "jasmijn",
+              "vanille",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, bergamot en jasmijn"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "nina-ricci-premier-jour",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.28,
+            "gedeeld": [
+              "roos",
+              "muskus",
+              "bergamot",
+              "jasmijn"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, muskus en bergamot"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "lacoste-l1212-pour-elle-elegant",
+        "punten": 6.6,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 4,
+            "score": 0.4,
+            "punten": 1.6,
+            "niveau": "overlap",
+            "met": "chanel-coco-mademoiselle-edp",
+            "ruw": 0.27666666666666667,
+            "gedeeld": [
+              "bergamot",
+              "roos",
+              "patchouli",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt bergamot, roos en patchouli"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "elegant",
+              "klassiek"
+            ],
+            "mis": [],
+            "tekst": "Past bij elegant en klassiek"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      }
+    ],
+    "tips": []
+  },
+  "parfums": {
+    "chanel-coco-mademoiselle-edp": {
+      "naam": "Coco Mademoiselle Eau de Parfum",
+      "merk": "Chanel",
+      "concentratie": "EDP",
+      "beschrijving": "Fris-oosterse bestseller met een sinaasappel-opening en warme patchoulibasis, moderner en jeugdiger dan No 5.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "guerlain-idylle": {
+      "naam": "Idylle",
+      "merk": "Guerlain",
+      "concentratie": "EDP",
+      "beschrijving": "Frisse, rozerige bloemengeur met een schone muskusbasis, bedoeld als eigentijdse romantische klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1129356-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTM5NjU4fGltYWdlL2pwZWd8YUdOakwyZ3dOUzh4TVRZeE1qY3pOemN6TWpZek9DOXdjbVF0Wm5KdmJuUXRNVEV5T1RNMU5sODVOVFI0TVRFNU1pNXFjR2N8MDU3MDJjZGYxNTNhOWQxOGFkZmNmNmI0OTFlMGIzYmE0NDRhNzlmMzc2NDcwM2E1NmQ3OGM3YWE5ZjljNzM1Yg&feedId=31333&k=8925e6583b129d61e5d480a0b5c84d79e1c33e01"
+    },
+    "lancome-tresor": {
+      "naam": "Trésor",
+      "merk": "Lancôme",
+      "concentratie": "EDP",
+      "beschrijving": "Een warme, perzikachtige klassieker uit 1990 met een zachte poederige basis van vanille en sandelhout.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-26597-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjAxMDE1fGltYWdlL2pwZWd8YUdFMkwyaGtPQzh4TVRreU9EazNPVE0wTVRNME1pOXdjbVF0Wm5KdmJuUXRNalkxT1RkZk9UVTBlREV4T1RJdWFuQm58ODliZDgwODg4M2IzZjc3ZmJjMWIzMmI3NTkwYmE0NGU1ZWRjMjAyMTE3MTNjZmI5MTFhYjFjZTZiYjI5MzQ3ZA&feedId=31333&k=9dec1bb29a746846375b40107ce04ef54993449d"
+    },
+    "chloe-chloe": {
+      "naam": "Chloé",
+      "merk": "Chloé",
+      "concentratie": "EDP",
+      "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-380986-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQ2NjQ2fGltYWdlL2pwZWd8YUdKaUwyZ3lOeTh4TVRJME5EazVNak16TVRnd05pOXdjbVF0Wm5KdmJuUXRNemd3T1RnMlh6azFOSGd4TVRreUxtcHdad3xjYTI4Y2QzOTA5ODFkNjIyNzRkOTI3YWY1N2NiNDVmNGQ4YjM0NWE2ZjcyNjVmODc2NmM0OWJlODlmZWZiYmUz&feedId=31333&k=188529e88130cf6d29cc83c20f0c9c1c634240a7"
+    },
+    "elie-saab-le-parfum": {
+      "naam": "Le Parfum",
+      "merk": "Elie Saab",
+      "concentratie": "EDP",
+      "beschrijving": "Een elegante jasmijn-honinggeur met houtige diepte, geïnspireerd op de couture-jurken van de Libanese ontwerper.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-546417-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NzE0OTR8aW1hZ2UvanBlZ3xhREk1TDJobE5pODRPVGM0TlRrMU5EUTJPREUwTDNwdmIyMHRabkp2Ym5RdE5UUTJOREUzWHprMU5IZ3hNVGt5fDZlNmI0NjkxMDQ1OGQ4MjE4ZjA4ZWNlMmVjMDg3ZmU2NWQzMGE4NGMwMDdiNzAzNDEyMTBiMDQ1NTFhOTBiNWQ&feedId=31333&k=3eb1930eb154f318cd6283afe6d3440840dd455d"
+    },
+    "vr-flowerbomb": {
+      "naam": "Flowerbomb",
+      "merk": "Viktor & Rolf",
+      "concentratie": "EDP",
+      "beschrijving": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-192434-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8ODEzODJ8aW1hZ2UvanBlZ3xhR05pTDJoaE5TOHhNVE00TWpBME1qa3hPRGswTWk5d2NtUXRabkp2Ym5RdE1Ua3lORE0wWHprMU5IZ3hNVGt5TG1wd1p3fDE1MWQ0OTI1MTkxNDM4OTM4OTRlOTIzMjFiZTVlMWZmODc1MmIxN2JlNmUyODg3ZjY1MjVlYWQzMmFhYTc1ZWU&feedId=31333&k=e8d8a833d38f6286c3329e813e37a67359455fcc"
+    },
+    "ysl-cinema": {
+      "naam": "Cinéma",
+      "merk": "Yves Saint Laurent",
+      "concentratie": "EDP",
+      "beschrijving": "Glamoureuze, perzikachtige bloemengeur geïnspireerd op de filmwereld, zacht en verfijnd van karakter.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1357929-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MzA5MjE4fGltYWdlL2pwZWd8YUdVMEwyZzRZUzh4TVRZMk5qZzRNakV6TkRBME5pOXdjbVF0Wm5KdmJuUXRNVE0xTnpreU9WODVOVFI0TVRFNU1pNXFjR2N8ZDViZTI1MzU1ZTE5MDVkMGMyOTU3OTYyMmIzMmY3ZTJlODBiOWI3NGY2OGNiNGZjYTZjM2MyOWY4ZTUzNDljOQ&feedId=31333&k=6dec745363ad6dc23c361e27b8038aba542846c0"
+    },
+    "guerlain-insolence": {
+      "naam": "Insolence",
+      "merk": "Guerlain",
+      "concentratie": "EDP",
+      "beschrijving": "Poederige viooltjesgeur met een gedurfd rozenhart, kenmerkend voor het huis in de jaren 2000.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1128964-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTMyNjAzfGltYWdlL2pwZWd8YURrekwyZ3dZaTh4TVRZeE1qY3pOekl3T0RNMU1DOXdjbVF0Wm5KdmJuUXRNVEV5T0RrMk5GODVOVFI0TVRFNU1pNXFjR2N8YjkwYTZkYzNhZjA3OThkZWM5YzE5Njk1YzY0YTZlYjhhYzE4NTVmODI0MjQ5MmU3Y2JjNTg5MjVmYmZjZWRhNg&feedId=31333&k=8f54888d8494bf758fc762c66f2c23b5c36611e9"
+    },
+    "prada-paradoxe": {
+      "naam": "Paradoxe",
+      "merk": "Prada",
+      "concentratie": "EDP",
+      "beschrijving": "Moderne amber-bloemige geur met neroli en jasmijn, fris en optimistisch van karakter.",
+      "familie_hoofd": "Amber",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1176006-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTgyMTA1fGltYWdlL2pwZWd8YUdGaEwyZzJaUzh4TVRFM05UVXpNelUzTmpJeU1pOXdjbVF0Wm5KdmJuUXRNVEUzTmpBd05sODVOVFI0TVRFNU1pNXFjR2N8ZDg1MmM1ODNiNTA4NTI4NDc3NTZmZDU1OTQxODEyMTQwZjRmNzQ1ZDNhMWE4YTcwMmZhYThjOTk3MDU2ZjZjOA&feedId=31333&k=02d86bad35172ce01ca9032b6446cacbcf0d1434"
+    },
+    "giorgio-armani-si": {
+      "naam": "Si",
+      "merk": "Giorgio Armani",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-chypre signatuurgeur met zwarte bes en roos op een zachte basis van patchoeli en vanille, hét gezicht van modern Armani.",
+      "familie_hoofd": "Houtachtig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-641267-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTE0NjA1fGltYWdlL2pwZWd8YURSaUwyZzNaUzh4TVRFeE5qazRORGM1TlRFMk5pOXdjbVF0Wm5KdmJuUXROalF4TWpZM1h6azFOSGd4TVRreUxtcHdad3wzMGM2NjUzMDFlNjAzMWUzMTJjNTMyMWY1ODlhNmMxYmZkNzNhMDI4NDg1NWM2ZDVmMDVmOGQ1ZGNkODk2NWZj&feedId=31333&k=94681d60bf257fde2bac03a1a51a6a569ffd538f"
+    },
+    "calvin-klein-eternity": {
+      "naam": "Eternity",
+      "merk": "Calvin Klein",
+      "concentratie": "EDP",
+      "beschrijving": "Tijdloze witbloemige klassieker die trouw en toewijding symboliseert, schoon en verfijnd voor dagelijks gebruik.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-12898-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTY5NTU1fGltYWdlL2pwZWd8YURVNEwyZzRZUzh4TURreU1URTVNREV5T1RZNU5DOXdjbVF0Wm5KdmJuUXRNVEk0T1RoZk9UVTBlREV4T1RJdWFuQm58YzZmMzFhOGVjMmU5NDI4ZWQxODVmOWVlZDc3NDAwNDhhODg2MzAzY2VkM2JhMWM1NzU1Mzk5NDFmZjNlZTEyNA&feedId=31333&k=8a433b41aa27d7c49cd8d03b765f0fabc81aa7b4"
+    },
+    "chanel-coco-mademoiselle-edt": {
+      "naam": "Coco Mademoiselle Eau de Toilette",
+      "merk": "Chanel",
+      "concentratie": "EDT",
+      "beschrijving": "Lichtere, frissere editie van Coco Mademoiselle met minder zoetheid, ideaal voor kantoor en overdag.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "chanel-no5-edp": {
+      "naam": "No 5 Eau de Parfum",
+      "merk": "Chanel",
+      "concentratie": "EDP",
+      "beschrijving": "De meest iconische damesparfum ooit, aldehydisch bloemig met poederachtige diepte en tijdloze, direct herkenbare uitstraling.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "montblanc-lady-emblem": {
+      "naam": "Lady Emblem",
+      "merk": "Montblanc",
+      "concentratie": "EDP",
+      "beschrijving": "Een klassieke roos-jasmijngeur met fruitige top en houtige basis, Montblancs eerste grote damesgeur.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "chanel-allure-edp": {
+      "naam": "Allure Eau de Parfum",
+      "merk": "Chanel",
+      "concentratie": "EDP",
+      "beschrijving": "Warm bloemig-amberparfum uit de jaren 90 dat balanceert tussen fris en zwoel, een stille klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "van-cleef-arpels-van-cleef": {
+      "naam": "Van Cleef",
+      "merk": "Van Cleef & Arpels",
+      "concentratie": "EDP",
+      "beschrijving": "Een verfijnde bloemenboeket van roos en jasmijn, zachter en toegankelijker dan First.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "dior-miss-dior-edp": {
+      "naam": "Miss Dior",
+      "merk": "Dior",
+      "concentratie": "EDP",
+      "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "diptyque-eau-rose": {
+      "naam": "Eau Rose",
+      "merk": "Diptyque",
+      "concentratie": "EDT",
+      "beschrijving": "Een lichte, frisse rozengeur met een vleugje citrus, subtiel en makkelijk dagelijks te dragen.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "rochas-madame-rochas": {
+      "naam": "Madame Rochas",
+      "merk": "Rochas",
+      "concentratie": "EDT",
+      "beschrijving": "Verfijnde aldehyde-klassieker uit 1960, genoemd naar de vrouw van oprichter Marcel Rochas, met een zachte sandelhoutbasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "nina-ricci-premier-jour": {
+      "naam": "Premier Jour",
+      "merk": "Nina Ricci",
+      "concentratie": "EDP",
+      "beschrijving": "Zachte, muskusachtige bloemengeur die de eerste dag van de liefde moet oproepen, subtiel en elegant van karakter.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lacoste-l1212-pour-elle-elegant": {
+      "naam": "Eau de Lacoste L.12.12 Pour Elle Elegant",
+      "merk": "Lacoste",
+      "concentratie": "EDP",
+      "beschrijving": "Poederig-bloemige variant uit de polo-geïnspireerde L.12.12-lijn, subtiel en professioneel oogend.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    }
+  }
+}

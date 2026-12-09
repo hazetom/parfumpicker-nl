@@ -1,0 +1,935 @@
+{
+  "scenario": {
+    "id": 6,
+    "naam": "Dames, geen bekende geur, speels en fris, lente en zomer, tot 40",
+    "antwoorden": {
+      "voorWie": "dames",
+      "bekendeGeurIds": [],
+      "richting": null,
+      "karakter": [
+        "speels",
+        "fris"
+      ],
+      "sterkte": "gemiddeld",
+      "moment": [
+        "dagelijks"
+      ],
+      "seizoen": [
+        "lente_zomer"
+      ],
+      "budgetMax": 40,
+      "cadeau": true
+    }
+  },
+  "uitvoer": {
+    "referenties": [],
+    "trechter": {
+      "totaal": 752,
+      "voorWie": 370,
+      "binnenBudget": 76,
+      "teKoop": 4,
+      "volledig": 1,
+      "goed": 3
+    },
+    "maximum": 7,
+    "weinigInfo": false,
+    "top": [
+      {
+        "id": "cacharel-amor-amor",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.2,
+          "maat": {
+            "ml": 30,
+            "prijs": 39.2,
+            "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "davidoff-cool-water-woman",
+        "punten": 6,
+        "percentage": 85,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": {
+          "vanaf": 36.8,
+          "maat": {
+            "ml": 30,
+            "prijs": 36.8,
+            "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "cacharel-anais-anais",
+        "punten": 5.5,
+        "percentage": 78,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.5,
+            "punten": 1.5,
+            "raak": [
+              "fris"
+            ],
+            "mis": [
+              "speels"
+            ],
+            "tekst": "Past bij fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.2,
+          "maat": {
+            "ml": 30,
+            "prijs": 39.2,
+            "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "versace-crystal-noir",
+        "punten": 2,
+        "percentage": 28,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "speels",
+              "fris"
+            ],
+            "tekst": "Past bij geen van de gekozen kenmerken (speels en fris)"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "dagelijks"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "lente_zomer"
+            ],
+            "tekst": "Past niet bij lente en zomer"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.99,
+          "maat": {
+            "ml": 30,
+            "prijs": 39.99,
+            "url": "https://www.awin1.com/pclick.php?p=23488706493&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
+      {
+        "id": "afnan-highness-silver",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "afnan-supremacy-in-white",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "ariana-grande-cloud-pink",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lattafa-eclaire",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lattafa-fakhar-women",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "moschino-cheap-and-chic",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "rasasi-hawas-for-her",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "victorias-secret-love-spell",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "victorias-secret-pure-seduction",
+        "punten": 7,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "ajmal-sunshine",
+        "punten": 6,
+        "percentage": 85,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      }
+    ],
+    "tips": []
+  },
+  "parfums": {
+    "cacharel-amor-amor": {
+      "naam": "Amor Amor",
+      "merk": "Cacharel",
+      "concentratie": "EDT",
+      "beschrijving": "Een speelse fruitig-bloemige geur met rood fruit en sinaasappelbloesem, populair bij een jonger publiek.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-31964-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NTQwNTJ8aW1hZ2UvanBlZ3xhR05rTDJoaU5DODRPVGd6TXpNMU1UUXhOREEyTDNwdmIyMHRabkp2Ym5RdE16RTVOalJmT1RVMGVERXhPVEl8NWRiZDhiZjViNWVjNWFmNmZmNTJjZTBmMjEwOTdmNDIxN2JjMzliMTIzNjJiM2U3NDlmMjNlMjgwYjM1YWEwNA&feedId=31333&k=9cd1be252867f368a3987aba201200e7538cff65"
+    },
+    "davidoff-cool-water-woman": {
+      "naam": "Cool Water Woman",
+      "merk": "Davidoff",
+      "concentratie": "EDT",
+      "beschrijving": "Frisse, waterige jaren-90-klassieker met meloen en jasmijn, sportief en makkelijk te dragen.",
+      "familie_hoofd": "Fris",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-14747-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTE2MDY4fGltYWdlL2pwZWd8YUdRM0wyZ3dNQzh4TVRJME5UQXdOalE0TnpVNE1pOXdjbVF0Wm5KdmJuUXRNVFEzTkRkZk9UVTBlREV4T1RJdWFuQm58YTRmNDM4NTA3YmI0M2MyNmFkNjJlYjQyNGQzNDdmNWYwYjMyMmZhYmZkMDBmY2VkY2Y4ZWZiNjQ5ZWEyMWRiOQ&feedId=31333&k=fe1b3c1047649a59d4d57aa826ed7ec882e84bb3"
+    },
+    "cacharel-anais-anais": {
+      "naam": "Anaïs Anaïs",
+      "merk": "Cacharel",
+      "concentratie": "EDT",
+      "beschrijving": "Een tijdloze witte bloemengeur uit de jaren 70 met hyacint en lelie, onschuldig en poederig.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-10119-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhR1k0TDJobE55ODRPVGM0TlRRMU9UQXhOVGs0TDNwdmIyMHRabkp2Ym5RdE1UQXhNVGxmT1RVMGVERXhPVEl8MzZjMjQ0NTQ2MDZhN2M0N2YwNmY5MmIyMGNhM2Y5OGU5MTUxNjZiMWY5ODM4ZDRlOWFhYjRiNzU3ZmRjMGExMQ&feedId=31333&k=c53438a210613cbe9cf9413c90f488d36532d73a"
+    },
+    "versace-crystal-noir": {
+      "naam": "Crystal Noir",
+      "merk": "Versace",
+      "concentratie": "EDT",
+      "beschrijving": "Mysterieuze, kruidige gardenia-geur met gember en amber, donker en sensueel van karakter.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-306401-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTY0OTEyfGltYWdlL2pwZWd8YURobUwyaGtOQzh4TURFNU9Ea3dNell4T1RZeE5DOXdjbVF0Wm5KdmJuUXRNekEyTkRBeFh6azFOSGd4TVRreUxtcHdad3w3ZjAwYzJkMDUzZTFlN2Y1OGQ1ZGQ5M2IwMjQyY2JkZjE3NDE4MWZiMmVmNTQ2ODk4ZTMzMGFjMmM3ZDNkNmQ4&feedId=31333&k=52a8d5f25267d8d0260d107ba19188a99fbf7b28"
+    },
+    "afnan-highness-silver": {
+      "naam": "Highness Silver",
+      "merk": "Afnan",
+      "concentratie": "EDP",
+      "beschrijving": "Frisse, fruitig-bloemige variant binnen de Highness-lijn, geschikt voor dagelijks en zakelijk gebruik.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "afnan-supremacy-in-white": {
+      "naam": "Supremacy in White",
+      "merk": "Afnan",
+      "concentratie": "EDP",
+      "beschrijving": "Frisse, witte bloemengeur met fruitige accenten, een luchtige keuze voor overdag.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "ariana-grande-cloud-pink": {
+      "naam": "Cloud Pink",
+      "merk": "Ariana Grande",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-bloemige variant op Cloud met kersenbloesem en kokos, lichter en frisser dan het origineel.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lattafa-eclaire": {
+      "naam": "Eclaire",
+      "merk": "Lattafa",
+      "concentratie": "EDP",
+      "beschrijving": "Fris-fruitige bloemengeur in een roze fles, een populaire, luchtige dagelijkse optie.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lattafa-fakhar-women": {
+      "naam": "Fakhar Women",
+      "merk": "Lattafa",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-bloemige, frisse geur die zich goed leent voor dagelijks en professioneel gebruik.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "moschino-cheap-and-chic": {
+      "naam": "Cheap and Chic",
+      "merk": "Moschino",
+      "concentratie": "EDT",
+      "beschrijving": "Een frisse bloemengeur met een verrassend muntig-kruidig accent boven een zachte vanillebasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "rasasi-hawas-for-her": {
+      "naam": "Hawas for Her",
+      "merk": "Rasasi",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-bloemige geur met rijpe framboos en een zoete vanillebasis, een toegankelijke dagelijkse keuze.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "victorias-secret-love-spell": {
+      "naam": "Love Spell",
+      "merk": "Victoria's Secret",
+      "concentratie": "EDP",
+      "beschrijving": "Fruitig-bloemige klassieker van Victoria's Secret met perzik en framboos, al jaren een cultfavoriet uit de Pink-lijn.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "victorias-secret-pure-seduction": {
+      "naam": "Pure Seduction",
+      "merk": "Victoria's Secret",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, fruitige geur met rode framboos en freesia, een populaire dagelijkse klassieker van Victoria's Secret.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "ajmal-sunshine": {
+      "naam": "Sunshine",
+      "merk": "Ajmal",
+      "concentratie": "EDP",
+      "beschrijving": "Lichte, zonnige fruit-bloemencombinatie die ideaal is voor warme dagen en dagelijks gebruik.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    }
+  }
+}
