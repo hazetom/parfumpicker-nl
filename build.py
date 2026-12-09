@@ -3,13 +3,16 @@
 """ParfumPicker.nl - statische site generator (geen build-framework nodig op de hosting).
 Alle interne links zijn RELATIEF (met index.html-suffix) zodat de site zowel op een
 echte server als lokaal via dubbelklikken (file://) werkt."""
-import json, os, re, html
+import json, os, re, html, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-07-18-3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+
+# Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
+shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
 
 # Echte stockfoto's: uitsluitend voor marketing/sfeercontent (hero, cadeau-inspiratie,
 # over-ons) waar geen claim wordt gemaakt dat dit een specifiek product is.
@@ -343,6 +346,7 @@ def wizard_data_scripts(base):
     data_json = json.dumps(PERFUMES, ensure_ascii=False)
     cfg_json = json.dumps({"parfumBase": base + "parfums/", "assetBase": base + "assets/img/"})
     return f'''<script>window.PARFUM_DATA = {data_json};window.WIZARD_CONFIG = {cfg_json};</script>
+<script src="{rel("/assets/js/engine.js", base)}?v={ASSET_VERSION}" defer></script>
 <script src="{rel("/assets/js/wizard.js", base)}?v={ASSET_VERSION}" defer></script>'''
 
 def hero_card_html(total):
