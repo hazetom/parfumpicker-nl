@@ -17,7 +17,7 @@ De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de u
 | 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg. **Gedaan** |
 | 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Gedaan**, op de vaste scenario-verwachtingen na (die volgen na 3c) |
 | 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
-| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest. **Twee rondes gedaan:** A (zeef) en B (weging) staan er, de Reviewer kiest B. Wacht op Toms keuze (zie hieronder). |
+| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest. **Twee rondes gedaan:** A (zeef) en B (weging) staan er. Tom kiest B, met A achter de hand. Ronde 3 verwerkt het onderzoek (zie verderop) |
 | 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
 | 6 | **Review en poetsen.** Reviewer, punchlist, fix. Maximaal twee rondes. Toegankelijkheid en snelheid. | Reviewer, Vormgever | Tom akkoord, daarna pas merge en deploy |
 
@@ -91,6 +91,37 @@ Mee naar fase 5 en 6:
 - *Kaart 2 en 3* herhalen regels die bij alle drie gelijk zijn.
 - *Data:* de zin onder "Hoe het ruikt" is soms zwak of wervend, en CK One staat twee keer in de data (`ck-one` voor heren, `calvin-klein-ck-one` voor dames). Hoort bij de datacontrole.
 
+## Onderzoek A, B en C: wat we overnemen (9 december 2026)
+
+Gelezen: Gemini A, B en C en ChatGPT A en B, in `C:\ParfumIdee\Onderzoeken\`. D ontbreekt nog. De rapporten van Gemini zijn grondig en zeggen zelf waar het bewijs dun is; die van ChatGPT zijn dun. Geen bron is nagelezen, en de juridische punten zijn geen advies. Het onderzoek weegt mee, maar beslist niet.
+
+**Wat het zegt over het rekenmoment.** Wachttijd op zich wekt geen vertrouwen: van een algoritme verwachten mensen snelheid, en traag lezen ze als minder goed (Efendić 2020). Wat wel werkt, is laten zien welke afweging er is gemaakt. Zichtbaar werk gevolgd door een matige uitkomst werkt averechts (Buell en Norton 2011). Geen enkele studie test een kort, geregisseerd uitlegmoment van een paar seconden, dus "schrap het rekenmoment" volgt er niet uit. Wel dat de waarde uit de inhoud moet komen en niet uit de duur. Dat pleit voor B: B toont de afweging, A toont vooral inspanning.
+
+**Besluit voor ronde 3 van de prototypes:**
+1. B is de hoofdrichting. A blijft achter de hand als wisselbare variant met dezelfde aansluiting, en krijgt alleen de gedeelde wijzigingen.
+2. Korter en beter te volgen: eerste keer rond 3 seconden (was 4,1), met minder stappen die elk minstens een halve seconde staan. De trechter verschijnt in één keer, de tijd gaat naar de weging. Herhaling blijft onder de seconde, "Sla over" staat er vanaf het eerste beeld.
+3. Bij een zwakke uitkomst (weinig informatie, of geen match vanaf de helft van de punten) altijd de korte versie, zonder winnaar die omhoog schuift. Geen opbouw naar iets wat we niet waarmaken.
+4. Het percentage blijft, maar staat nooit los: altijd met "x van y punten" en de balk, en nergens het woord kans of zekerheid. Het onderzoek raadt percentages af omdat ze als schoolcijfer of als schijnprecisie lezen; dat bewijs is indirect, en onze eigen Reviewers noemden het verdiende percentage juist sterk. Percentage tegenover alleen punten is iets om later te meten.
+5. Hoofdkaart: hooguit drie redenen en één eerlijk voorbehoud in beeld, de volledige weging daaronder uitklapbaar.
+6. Overgang van rekenmoment naar kaart vloeiend, met View Transitions waar de browser het kan en een gewone overgang als terugval.
+7. Fase 6 test ook op een vier keer vertraagde processor en met een schermlezer.
+
+**Voor de resultaatkaart (onderzoek B):**
+- *Melding over commissie op het resultaatscherm zelf,* in gewone woorden en vóór de koopknop. Alleen op Over ons is volgens beide rapporten te weinig (reclame moet herkenbaar zijn waar je haar tegenkomt). Dit wijkt af van Toms besluit 4, dus Tom beslist. In ronde 3 staat een voorstel in beeld.
+- *"Direct te koop" eerst valt samen met "waar wij aan verdienen".* Dat moet er eerlijk bij staan: bovenaan staat wat je nu kunt kopen, de hoogte van de commissie telt niet mee, en wat geen prijs heeft staat eronder met dezelfde score.
+- *"Onafhankelijk"* staat op vijf plekken op de site (`build.py`). Vervangen door een feitelijke zin; een toezichthouder leest dat woord streng.
+- *Geen doorgestreepte prijzen* of kortingen uit de feed. Het idee om de oude prijs uit de feed te tonen vervalt.
+- *Prijs met datum* staat er al. Bij een maandelijkse feed is een prijs tot een maand oud; voorstel aan Tom: de feed dagelijks automatisch ophalen.
+- *Foto's van de winkel* laden zonder verwijzer (`referrerpolicy="no-referrer"`).
+- *Cadeautip over de verzegeling* (ruilen kan meestal alleen ongeopend): pas na controle van de voorwaarden van de winkel.
+
+**Niet overgenomen:**
+- Het rekenmoment helemaal schrappen (Gemini A, regel 6). We nemen de voorwaarden over, niet de conclusie.
+- Getallen over andere gebruikers ("25 van 30 mensen"), "95% kans" en beoordelingen. Die gegevens hebben we niet.
+- De top 3 afdwingen op onderling verschil. Dat verandert de ranking; hoort bij 3c en is Toms keuze.
+- Meer winkels, proefmonsters en kleine flessen als vangnet. Toms besluit 3 staat; dit is de grootste kans voor later.
+- Een live teller in de wizard en beelden van geurbronnen. Gokken, voor 3c of later.
+
 ## Hoe we testen
 
 1. **Engine-tests** (`node tests/engine.test.js`): de negen scenario's met verwachtingen ("moet in de top 10", "mag niet in de top 3"), plus invarianten: geen percentage boven 100, geen ondergrenzen, zelfde invoer geeft zelfde uitkomst, gelijke stand is expliciet, en de ranking verandert niet als je alle affiliate-velden weghaalt.
@@ -131,12 +162,13 @@ Mee naar fase 5 en 6:
 
 ### Openstaand punt: affiliate-melding
 
-Onderzoek B (vraag 7 en 8) moet uitwijzen of een uitleg op Over ons genoeg is. De Reclamecode en de ACM vragen in de regel dat reclame herkenbaar is op de plek waar je haar tegenkomt, en de site noemt zich "onafhankelijk". Blijkt een melding bij de knop nodig, dan leggen we Tom een algemene regel voor die niet aan één winkel vastzit en dus ook klopt als er meer partners bijkomen.
+Onderzoek B is binnen: een uitleg op Over ons alleen is te weinig, en "onafhankelijk" is een risicowoord. Zie "Onderzoek A, B en C" hierboven. Tom beslist over de regel op het resultaatscherm.
 
 ### Nog nodig van Tom
 
 - Nakijken in AWIN: stond er bij Create-a-Feed een productselectie aan? De feed van december is veel kleiner dan die van juli en Chanel ontbreekt (zie hieronder).
-- De vier onderzoeken uit `docs/research/prompts.md`. A en C zijn het eerst nodig.
+- Onderzoek D (gereedschap). A, B en C zijn binnen.
+- Akkoord op de regel over commissie op het resultaatscherm, en op dagelijks ophalen van de feed.
 - Later, in fase 3a: een account bij de gekozen statistiekdienst. Voorstel volgt na onderzoek B.
 
 ### Feed van december 2026

@@ -13,7 +13,7 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 ## Stand van zaken
 
-Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Fase 2 (fundament) en 3a (snelle reparaties) zijn klaar. Werkbranch: `ronde-2-wow`. Fase 3b (engine v2 en feedscript) is klaar; het ontwerp staat in `docs/engine-contract.md`, voorbeelduitvoer per scenario in `prototypes/voorbeeld/`. Fase 4 (prototypes van het rekenmoment) heeft twee rondes gehad: `prototypes/a-zeef/` en `prototypes/b-weging/`, met één gedeeld resultaatscherm. De Reviewer kiest B; Tom kiest de richting. Daarna: 5 (integratie in de wizard) en 3c (vragenlijst, na onderzoek A). De wizard draait tot fase 5 op de oude engine-functies.
+Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Fase 2 (fundament) en 3a (snelle reparaties) zijn klaar. Werkbranch: `ronde-2-wow`. Fase 3b (engine v2 en feedscript) is klaar; het ontwerp staat in `docs/engine-contract.md`, voorbeelduitvoer per scenario in `prototypes/voorbeeld/`. Fase 4 (prototypes van het rekenmoment) heeft twee rondes gehad: `prototypes/a-zeef/` en `prototypes/b-weging/`, met één gedeeld resultaatscherm. Tom kiest B en houdt A achter de hand. De onderzoeken A, B en C zijn gelezen (`C:\ParfumIdee\Onderzoeken\`); wat we overnemen staat in het plan en gaat in ronde 3 van de prototypes. Daarna: 5 (integratie in de wizard) en 3c (vragenlijst, na onderzoek A). De wizard draait tot fase 5 op de oude engine-functies.
 
 Agents staan in `.claude/agents/` (bouwer, vormgever, reviewer). Ze laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
 
