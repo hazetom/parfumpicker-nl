@@ -310,7 +310,8 @@ body.rekent{overflow:hidden}
 .maat-ml{font-size:14px;color:var(--stil)}
 .maat-prijs{font-weight:600;font-size:22px;letter-spacing:-.03em;color:var(--inkt);font-variant-numeric:tabular-nums}
 .koop-knop{width:100%;min-height:56px;font-size:17px}
-.kaart--rest .koop-knop,.kaart--zelfde .koop-knop{min-height:48px;font-size:15.5px}
+.koop-knop.koop-knop--klein{min-height:48px;font-size:15.5px;padding:0 20px}
+.zwak-koop .koop-knop,.rij-maten .koop-knop{width:auto}
 .koop-onder{display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:var(--stil)}
 .koop-onder p{margin:0}
 .maten-boven .maat-prijs{font-size:12.5px;font-weight:600;letter-spacing:0}

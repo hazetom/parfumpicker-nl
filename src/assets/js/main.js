@@ -128,3 +128,23 @@
     }, 2500);
   });
 })();
+/* "Start ParfumPicker": op de homepage naar de hero en de focus op vraag 1, zonder herladen.
+   Elders gewoon de link naar /. Staat de wizard al open, dan blijft hij open. */
+(function(){
+  "use strict";
+  var hero = document.getElementById("hero");
+  if (!hero) return;
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-start]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (document.documentElement.classList.contains("wz-aan")) return;
+    e.preventDefault();
+    var nav = document.getElementById("mobileNav");
+    if (nav) nav.classList.remove("open");
+    var stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var podium = document.getElementById("wizard") || hero;
+    podium.scrollIntoView({ behavior: stil ? "auto" : "smooth", block: "start" });
+    var eerste = hero.querySelector('input[name="voor"]');
+    if (eerste) eerste.focus({ preventScroll: true });
+  });
+})();

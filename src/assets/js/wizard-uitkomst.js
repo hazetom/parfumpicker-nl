@@ -170,7 +170,7 @@
     const box = el('div', 'koop');
     const lijst = prijsLijst(k, pad);
     if (lijst) box.append(lijst);
-    box.append(koopLink(k, eerste ? 'btn btn-primary koop-knop' : 'btn btn-glas koop-knop'));
+    box.append(koopLink(k, eerste ? 'btn btn-primary koop-knop' : 'btn btn-primary koop-knop koop-knop--klein'));
     const onder = el('div', 'koop-onder', ...prijsNoten(k, pad), koopMeta(pad));
     if (eerste) onder.append(verdienNoot());
     box.append(onder);
@@ -296,7 +296,7 @@
         el('div', '', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), el('span', 'rij-sub', merkConc(p)), gelijkMet(u().top, i)),
         kortScore(pad)),
       verschillen(t, pad));
-    if (t.koop) li.append(el('div', 'zwak-koop', prijsLijst(t.koop, pad) || '', koopLink(t.koop, 'tekstlink')));
+    if (t.koop) li.append(el('div', 'zwak-koop', prijsLijst(t.koop, pad) || '', koopLink(t.koop, 'btn btn-primary koop-knop koop-knop--klein')));
     return li;
   }
   function compacteRij(t, pad, lijst, i) {
@@ -522,7 +522,7 @@
         const pad = 'zelfdeGeur.' + i;
         const li = el('li', 'rij rij--zelfde', eng(pad + '.naam', 'tekst', 'rij-naam'),
           el('span', 'rij-sub', z.merk + ', ' + z.concentratie + (z.koop ? '' : ', geen prijs gevonden')));
-        if (z.koop) li.append(el('div', 'rij-maten', prijsLijst(z.koop, pad) || el('div', '', ...prijsNoten(z.koop, pad)), koopLink(z.koop, 'tekstlink')));
+        if (z.koop) li.append(el('div', 'rij-maten', prijsLijst(z.koop, pad) || el('div', '', ...prijsNoten(z.koop, pad)), koopLink(z.koop, 'btn btn-primary koop-knop koop-knop--klein')));
         ul.append(li);
       });
       extra.append(el('section', '', el('h2', 'sub-kop', 'Dezelfde geur, andere concentratie'),

@@ -10,7 +10,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-glas1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-glas3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -95,7 +95,7 @@ def marketing_photo_html(seed_or_index, alt=""):
     see bottle_visual_html() for that."""
     idx = seed_or_index if isinstance(seed_or_index, int) else sum(ord(c) for c in (seed_or_index or ""))
     src = MARKETING_PHOTOS[idx % len(MARKETING_PHOTOS)]
-    return f'<img class="bottle-photo" src="{src}" alt="{esc(alt)}" loading="lazy">'
+    return f'<img class="bottle-photo" src="{src}" alt="{esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="700" height="467">'
 
 # ---------- productillustraties (geen echte foto's - zie afbeelding_url voor de
 # affiliate-fallback zodra we die hebben) ----------
@@ -158,7 +158,7 @@ def bottle_svg(familie_hoofd="Fris", id_seed="", w=140, h=180):
 # SVG illustration below.
 FALLBACK_PHOTO = {"heren": "/assets/img/fallback-heren.jpg", "dames": "/assets/img/fallback-dames.jpg"}
 
-def bottle_visual_html(p, w=140, h=180, base=""):
+def bottle_visual_html(p, w=140, h=180, base="", lui=True):
     """Product visual for one specific perfume. Uses a real affiliate product
     photo once p['afbeelding_url'] is set (see data/parfums.jsonl); until then,
     a generic gendered fallback photo (explicitly labeled - see FALLBACK_PHOTO)
@@ -167,10 +167,12 @@ def bottle_visual_html(p, w=140, h=180, base=""):
     if url:
         fb = FALLBACK_PHOTO.get(p.get("geslacht"))
         fb_attr = f' data-fallback="{rel(fb, base)}"' if fb else ""
-        return f'<img class="bottle-photo" src="{esc(url)}" alt="{esc(p["naam"])}" loading="lazy" width="{w}" height="{h}"{fb_attr}>'
+        laden = ' loading="lazy"' if lui else ' fetchpriority="high"'
+        return f'<img class="bottle-photo" src="{esc(url)}" alt="{esc(p["naam"])}"{laden} decoding="async" referrerpolicy="no-referrer" width="{w}" height="{h}"{fb_attr}>'
     fallback = FALLBACK_PHOTO.get(p.get("geslacht"))
+    laden = ' loading="lazy"' if lui else ""
     if fallback:
-        return (f'<img class="bottle-photo bottle-photo-fallback" src="{rel(fallback, base)}" alt="{esc(p["naam"])}" loading="lazy" width="{w}" height="{h}">'
+        return (f'<img class="bottle-photo bottle-photo-fallback" src="{rel(fallback, base)}" alt="{esc(p["naam"])}"{laden} decoding="async" width="{w}" height="{h}">'
                 f'<span class="photo-label">Geen productfoto gevonden</span>')
     return bottle_svg(p.get("familie_hoofd", "Fris"), p.get("id", ""), w=w, h=h)
 
@@ -195,7 +197,7 @@ def header_html(base, active=""):
     <a href="{rel("/", base)}" class="logo"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="38" height="38">ParfumPicker</a>
     <nav class="nav-links">{links}</nav>
     <div class="header-actions">
-      <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker</a>
+      <a href="{rel("/", base)}" class="btn btn-primary" data-start>Start ParfumPicker</a>
       <button class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Menu openen">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -206,7 +208,7 @@ def header_html(base, active=""):
   <div class="panel">
     <button class="close" onclick="document.getElementById('mobileNav').classList.remove('open')" aria-label="Sluiten">&times;</button>
     {mobile_links}
-    <a href="{rel("/", base)}" class="btn btn-primary btn-block">Start ParfumPicker</a>
+    <a href="{rel("/", base)}" class="btn btn-primary btn-block" data-start>Start ParfumPicker</a>
   </div>
 </div>'''
 
@@ -540,7 +542,7 @@ window.PP_CONFIG = {cfg};
   <div class="container slot-binnen">
     <h2 class="sectie-titel">Klaar om te kiezen?</h2>
     <p class="zacht">Zes vragen, daarna zie je welk parfum past en waarom.</p>
-    <a href="#wizard" class="btn btn-primary btn-groot">Naar de eerste vraag {icon('arrow')}</a>
+    <a href="#wizard" class="btn btn-primary btn-groot" data-start>Naar de eerste vraag {icon('arrow')}</a>
   </div>
 </section>
 '''
@@ -582,65 +584,117 @@ def _find_similar_link(name):
                 best, best_len = p, len(naam_l)
     return best
 
+def euro(v):
+    return "€ " + f"{v:.2f}".replace(".", ",")
+
+FAMILIES = ("Bloemig", "Amber", "Fris", "Houtachtig")
+def fam_klasse(f):
+    return "fam-" + (f.lower() if f in FAMILIES else "overig")
+
+_AANBOD = None
+def koop_info(pid):
+    """Wat er nu te koop is, met dezelfde regel als de engine: op voorraad en met een prijs.
+    Geeft de goedkoopste maat (prijs, dan ml), het aantal maten, en winkel, datum en levertijd."""
+    global _AANBOD
+    if _AANBOD is None:
+        _AANBOD = _lees_json("aanbod.json")
+    aanbod = _AANBOD
+    a = aanbod.get("parfums", {}).get(pid)
+    if not a:
+        return None
+    maten = [m for m in a.get("maten", []) if m.get("voorraad", 0) > 0 and m.get("prijs", 0) > 0]
+    if not maten:
+        return None
+    m = min(maten, key=lambda x: (x["prijs"], x["ml"]))
+    return {"maat": m, "aantal": len(maten), "winkel": aanbod.get("winkel", ""), "datum": aanbod.get("bijgewerkt", ""), "levertijd": a.get("levertijd")}
+
+COMMISSIE = "Via deze knop krijgen wij een kleine commissie van de winkel. Jij betaalt niets extra, en de commissie telt niet mee in de volgorde."
+
 def build_perfume_page(p):
     path = f'/parfums/{p["id"]}/'
     base = depth_base(path)
+    fk = fam_klasse(p.get("familie_hoofd"))
     notes_html = "".join(
-        f'<div><h4>{label}</h4><p>{esc(", ".join(p.get(key, [])) or "n.v.t.")}</p></div>'
+        f'<div class="noot-kaart"><h4>{label}</h4><p>{esc(", ".join(p.get(key, [])) or "n.v.t.")}</p></div>'
         for key, label in [("noten_top","Topnoten"),("noten_hart","Hartnoten"),("noten_basis","Basisnoten")]
     )
     similar_html = ""
     for sidx, naam in enumerate(p.get("lijkt_op", [])):
         match = _find_similar_link(naam)
         if match and match["id"] != p["id"]:
-            similar_html += f'<a class="perfume-card" style="display:block;text-decoration:none" href="{rel("/parfums/"+match["id"]+"/", base)}">' \
+            similar_html += f'<a class="perfume-card" href="{rel("/parfums/"+match["id"]+"/", base)}">' \
                              f'<div class="bottle">{bottle_visual_html(match, base=base)}</div>' \
-                             f'<h3 style="font-size:15px">{esc(match["naam"])}</h3><div class="meta">{esc(match["merk"])}</div></a>'
+                             f'<h3>{esc(match["naam"])}</h3><div class="meta">{esc(match["merk"])}</div></a>'
         else:
             similar_html += f'<div class="perfume-card"><div class="bottle">{bottle_svg(p.get("familie_hoofd","Fris"), p.get("id","")+naam)}</div>' \
-                             f'<h3 style="font-size:15px">{esc(naam)}</h3><div class="meta">Vergelijkbare geur</div></div>'
+                             f'<h3>{esc(naam)}</h3><div class="meta">Vergelijkbare geur</div></div>'
 
     spec_items = [
-        ("Merk", p["merk"]), ("Jaar", p["jaar"]), ("Concentratie", p["concentratie"]),
-        ("Geurfamilie", f'{p["familie_hoofd"]} &middot; {p["familie_sub"]}'),
-        ("Longevity", p["longevity"].capitalize()), ("Sillage", p["sillage"].capitalize()),
-        ("Prijsklasse", p["prijsklasse"]), ("Geslacht", p["geslacht"].capitalize()),
-        ("Seizoen", ", ".join(p.get("seizoen", [])).capitalize()),
+        ("Merk", esc(p["merk"])), ("Jaar", esc(p["jaar"])), ("Concentratie", esc(p["concentratie"])),
+        ("Geurfamilie", f'{esc(p["familie_hoofd"])} &middot; {esc(p["familie_sub"])}'),
+        ("Longevity", esc(p["longevity"].capitalize())), ("Sillage", esc(p["sillage"].capitalize())),
+        ("Prijsklasse", esc(p["prijsklasse"])), ("Geslacht", esc(p["geslacht"].capitalize())),
+        ("Seizoen", esc(", ".join(p.get("seizoen", [])).capitalize())),
     ]
     specs_html = "".join(
-        f'<div class="spec-item"><div class="k">{esc(k)}</div><div class="v">{v}</div></div>' for k, v in spec_items
+        f'<div class="spec-item"><div class="k">{k}</div><div class="v">{v}</div></div>' for k, v in spec_items
     )
 
+    k = koop_info(p["id"])
+    if k:
+        m = k["maat"]
+        vanaf = "Vanaf " if k["aantal"] > 1 else ""
+        lever = f', levertijd <span data-bron="aanbod.json">{esc(k["levertijd"])}</span>' if k.get("levertijd") else ""
+        koop_html = f'''<div class="pd-koop">
+      <p class="pd-prijs">{vanaf}<b data-bron="aanbod.json">{euro(m["prijs"])}</b> <span class="pd-maat">voor <span data-bron="aanbod.json">{m["ml"]} ml</span></span></p>
+      <p class="pd-datum">Prijs bij {esc(k["winkel"])} van <span data-bron="aanbod.json">{datum_nl(k["datum"])}</span>{lever}.</p>
+      <a class="btn btn-primary btn-groot pd-koopknop" href="{esc(m["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon('arrow')}</a>
+      <p class="pd-commissie">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/", base)}">Hoe wij rekenen en verdienen</a></p>
+    </div>'''
+    else:
+        koop_html = '<p class="pd-geen-prijs">Geen prijs gevonden. We vonden nu geen winkel met een prijs voor dit parfum.</p>'
+
+    # De wizard op de homepage, met dit parfum al ingevuld als bekende geur (vraag 2).
+    match_href = rel("/", base) + "?geur=" + p["id"] + "&stap=1"
+
     content = f'''
-<section class="container pd-hero">
-  <div class="pd-bottle reveal">{bottle_visual_html(p, w=220, h=280, base=base)}</div>
-  <div>
-    <div class="eyebrow">{esc(p["merk"])}</div>
-    <h1 style="font-size:clamp(28px,4vw,40px)">{esc(p["naam"])}</h1>
-    <p class="lead" style="font-size:16.5px">{esc(p["beschrijving"])}</p>
-    <div style="margin:16px 0">{_tag_list(p.get("persoonlijkheid", []))}</div>
-    <div class="hero-cta">
-      <a href="{rel("/", base)}" class="btn btn-primary">Check de match {icon('arrow')}</a>
+<section class="pd-boven">
+  <div class="container pd-hero">
+    <div class="pd-podium {fk}">
+      <span class="foto-gloed" aria-hidden="true"></span><span class="foto-vloer" aria-hidden="true"></span>
+      {bottle_visual_html(p, w=400, h=500, base=base, lui=False)}
+      <p class="fam-label"><i class="fam-druppel {fk}" aria-hidden="true"></i>{esc(p["familie_hoofd"])}</p>
+    </div>
+    <div class="pd-info">
+      <h1 class="pd-naam">{esc(p["naam"])}</h1>
+      <p class="pd-sub">{esc(p["merk"])} &middot; {esc(p["concentratie"])}</p>
+      <p class="lead">{esc(p["beschrijving"])}</p>
+      <div class="pd-tags">{_tag_list(p.get("persoonlijkheid", []))}</div>
+      {koop_html}
+      <div class="hero-cta">
+        <a href="{match_href}" class="btn btn-glas">Check de match {icon('arrow')}</a>
+        <span class="pd-cta-noot">Start de keuzehulp met {esc(p["naam"])} als geur die je kent.</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="container">
+<section class="container pd-feiten" aria-label="Kenmerken">
   <div class="spec-grid">{specs_html}</div>
   <div class="note-cols">{notes_html}</div>
-  <div style="margin:22px 0">
-    <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:8px">Goed cadeau bij</h4>
+  <div class="noot-kaart pd-cadeau">
+    <h4>Goed cadeau bij</h4>
     {_tag_list(p.get("cadeau_gelegenheid", []))}
   </div>
 </section>
 
-{f'<section class="section bg-soft"><div class="container"><div class="section-head reveal"><h2>Lijkt op {esc(p["naam"])}</h2><p class="sub">Vergelijkbare geuren om ook te overwegen.</p></div><div class="perfume-grid">{similar_html}</div></div></section>' if similar_html else ""}
+{f'<section class="section bg-soft"><div class="container"><div class="section-head"><h2>Lijkt op {esc(p["naam"])}</h2><p class="sub">Vergelijkbare geuren om ook te overwegen.</p></div><div class="perfume-grid">{similar_html}</div></div></section>' if similar_html else ""}
 
 <section class="section">
-  <div class="container" style="text-align:center">
-    <h2 style="font-size:22px">Twijfel je nog?</h2>
+  <div class="container slot-binnen">
+    <h2 class="sectie-titel sectie-titel--klein">Twijfel je nog?</h2>
     <p class="sub">Doe de gratis wizard en krijg een advies op maat, inclusief eerlijke alternatieven.</p>
-    <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
+    <a href="{rel("/", base)}" class="btn btn-primary" data-start>Start ParfumPicker {icon('arrow')}</a>
   </div>
 </section>
 '''
@@ -681,14 +735,30 @@ build_wizard_page()
 print("doorverwijzing /wizard/ geschreven (gegevens in assets/data/bronnen.js)")
 
 # ---------- subpagina's ----------
+def pagina_kop(titel, lead="", boven=""):
+    """De kop van een inhoudspagina: hetzelfde podium van licht als de homepage, kleiner."""
+    lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    return f'''<section class="pagina-kop">
+  <div class="pagina-podium">
+    <div class="podium-licht" aria-hidden="true"><i class="licht-prisma"></i></div>
+    <div class="pagina-kop-binnen">{boven}<h1>{titel}</h1>{lead_html}</div>
+  </div>
+</section>'''
+
+def slot_html(base, titel, tekst=""):
+    tekst_html = f'<p class="zacht">{tekst}</p>' if tekst else ""
+    return f'''<section class="home-sectie slot">
+  <div class="container slot-binnen">
+    <h2 class="sectie-titel sectie-titel--klein">{titel}</h2>{tekst_html}
+    <a href="{rel("/", base)}" class="btn btn-primary btn-groot" data-start>Start ParfumPicker {icon('arrow')}</a>
+  </div>
+</section>'''
+
 def build_hoe_het_werkt():
     path = "/hoe-het-werkt/"
     base = depth_base(path)
     content = f'''
-<section class="page-hero container">
-  <h1>Hoe ParfumPicker werkt</h1>
-  <p class="lead">Geen account, geen abonnement, geen verborgen addertjes. Gewoon een eerlijk advies, in een paar minuten.</p>
-</section>
+{pagina_kop("Hoe ParfumPicker werkt", "Geen account, geen abonnement, geen verborgen addertjes. Gewoon een eerlijk advies, in een paar minuten.")}
 {steps_html()}
 <section class="section container prose">
   <h2>Waarom vragen we dit niet gewoon: &ldquo;welke geur vind jij lekker?&rdquo;</h2>
@@ -698,10 +768,7 @@ def build_hoe_het_werkt():
   <h2>Waarom laten jullie ook "minder populaire" opties zien?</h2>
   <p>Omdat een eerlijk advies niet alleen bestsellers pusht. Een geur kan populair zijn omdat hij goed en veilig is, maar dat maakt hem niet per se de beste match voor jouw situatie. We laten je daarom altijd meerdere opties zien, en je kunt met één klik meer alternatieven bekijken.</p>
 </section>
-<section class="section bg-soft"><div class="container" style="text-align:center">
-  <h2 style="font-size:22px">Klaar om het te proberen?</h2>
-  <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
-</div></section>
+{slot_html(base, "Klaar om het te proberen?")}
 '''
     html_out = base_page("Hoe het werkt | ParfumPicker.nl", "Zo werkt de gratis ParfumPicker-wizard: geen account, geen abonnement, gewoon een eerlijk, uitgelegd parfumadvies.", content, path, active_nav="/hoe-het-werkt/")
     write_page(path, html_out)
@@ -709,11 +776,8 @@ def build_hoe_het_werkt():
 def build_over_ons():
     path = "/over-ons/"
     content = f'''
-<section class="page-hero container">
-  <h1>Over ParfumPicker</h1>
-  <p class="lead">Gemaakt voor iedereen die weleens voor een parfumschap heeft gestaan en geen idee had waar te beginnen.</p>
-</section>
-<section class="container reveal" style="max-width:900px;margin:0 auto 8px"><div class="bottle" style="height:260px;border-radius:var(--radius-lg)">{marketing_photo_html("over-ons", "ParfumPicker")}</div></section>
+{pagina_kop("Over ParfumPicker", "Gemaakt voor iedereen die weleens voor een parfumschap heeft gestaan en geen idee had waar te beginnen.")}
+<section class="container pagina-foto"><div class="bottle">{marketing_photo_html("over-ons", "ParfumPicker")}</div></section>
 <section class="section container prose">
   <p>ParfumPicker.nl is gestart vanuit een simpele frustratie: parfum kopen als cadeau is verrassend lastig als je zelf geen parfumkenner bent. Bestaande parfumsites zijn gebouwd vóór en dóór liefhebbers, met vaktermen als "chypre" en "oosters-houtachtig" die weinig zeggen als je gewoon een leuk cadeau zoekt voor je moeder, partner of collega.</p>
   <p>Daarom bouwden we een tool die andersom werkt: jij beschrijft de persoon, wij vertalen dat naar een parfum dat past, mét uitleg waarom.</p>
@@ -736,8 +800,8 @@ def build_faq():
     path = "/faq/"
     items = "".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQS)
     content = f'''
-<section class="page-hero container"><h1>Veelgestelde vragen</h1><p class="lead">Antwoorden op de vragen die we het vaakst krijgen over ParfumPicker.</p></section>
-<section class="container prose" style="max-width:760px">{items}</section>
+{pagina_kop("Veelgestelde vragen", "Antwoorden op de vragen die we het vaakst krijgen over ParfumPicker.")}
+<section class="container prose faq-lijst">{items}</section>
 '''
     html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op veelgestelde vragen over ParfumPicker: gratis, geen account, onafhankelijk parfumadvies.", content, path, active_nav="/faq/")
     write_page(path, html_out)
@@ -895,15 +959,16 @@ def build_cadeau_inspiratie():
     path = "/cadeau-inspiratie/"
     base = depth_base(path)
     cards = "".join(
-        f'''<a href="{rel("/cadeau-inspiratie/"+a["slug"]+"/", base)}" class="article-card reveal" style="display:block">
-<div class="bottle" style="height:140px;border-radius:0">{marketing_photo_html(aidx, a["title"])}</div>
+        f'''<a href="{rel("/cadeau-inspiratie/"+a["slug"]+"/", base)}" class="article-card">
+<div class="bottle">{marketing_photo_html(aidx, a["title"])}</div>
 <div class="art-body"><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p>
 <span class="details-link">Lees verder {icon("arrow")}</span></div></a>'''
         for aidx, a in enumerate(ARTICLES)
     )
     content = f'''
-<section class="page-hero container"><h1>Cadeau-inspiratie</h1><p class="lead">Praktische gidsen om zonder gedoe het juiste parfumcadeau te kiezen.</p></section>
-<section class="container"><div class="perfume-grid">{cards}</div></section>
+{pagina_kop("Cadeau-inspiratie", "Praktische gidsen om zonder gedoe het juiste parfumcadeau te kiezen.")}
+<section class="container artikelen"><div class="artikel-grid">{cards}</div></section>
+{slot_html(base, "Liever een advies op maat?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''
     html_out = base_page("Cadeau-inspiratie | ParfumPicker.nl", "Praktische artikelen en gidsen over het kiezen van het perfecte parfumcadeau.", content, path, active_nav="/cadeau-inspiratie/")
     write_page(path, html_out)
@@ -912,12 +977,10 @@ def build_cadeau_inspiratie():
         apath = f'/cadeau-inspiratie/{a["slug"]}/'
         abase = depth_base(apath)
         acontent = f'''
-<section class="page-hero container"><a href="{rel("/cadeau-inspiratie/", abase)}" style="font-size:13.5px;color:var(--text-muted)">&larr; Cadeau-inspiratie</a><h1 style="margin-top:10px">{esc(a["title"])}</h1></section>
-<section class="container reveal" style="max-width:900px;margin:0 auto 8px"><div class="bottle" style="height:220px;border-radius:var(--radius-lg)">{marketing_photo_html(a["slug"], a["title"])}</div></section>
-<section class="container prose">{a["body"]}</section>
-<section class="section bg-soft"><div class="container" style="text-align:center">
-  <a href="{rel("/", abase)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
-</div></section>
+{pagina_kop(esc(a["title"]), "", f'<a class="terug-link" href="{rel("/cadeau-inspiratie/", abase)}">&larr; Cadeau-inspiratie</a>')}
+<section class="container pagina-foto"><div class="bottle">{marketing_photo_html(a["slug"], a["title"])}</div></section>
+<section class="container prose artikel">{a["body"]}</section>
+{slot_html(abase, "Zelf proberen?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''
         ahtml = base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="/cadeau-inspiratie/")
         write_page(apath, ahtml)
