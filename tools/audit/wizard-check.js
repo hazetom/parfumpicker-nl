@@ -10,7 +10,7 @@
 // - uitvoer: window.__pp.uitvoer vergeleken met explain() in Node op de volledige data;
 // - engine: elk data-engine-element vergeleken met window.__pp (eigen opmaak, los van de wizard);
 // - los: cijfers in zichtbare tekst die niet uit de engine komen;
-// - mono: Geist Mono buiten de trechter, "x van y punten" en "Zo is dit gewogen";
+// - mono: Geist Mono buiten de trechtergetallen en "Zo is dit gewogen";
 // - vouw (mobiel): naam, score, reden, prijs en koopknop van de hoofdkaart op het eerste scherm;
 // - console, overloop (ook op 360 breed), cls, terugknop, stilstand bij reduced motion en de duren.
 'use strict';
@@ -80,9 +80,9 @@ async function verzamel(page) {
     }
     const links = [...document.querySelectorAll('.uitkomst a[href^="http"]')].map(a => ({ t: a.target, rel: a.rel, txt: a.textContent }));
     const fotos = [...document.querySelectorAll('.uitkomst .kaart-foto img')].map(i => ({ rp: i.referrerPolicy, w: i.getAttribute('width'), h: i.getAttribute('height') }));
-    // Geist Mono alleen voor de trechter, "x van y punten" en binnen "Zo is dit gewogen".
+    // Geist Mono alleen voor de vier trechtergetallen en binnen "Zo is dit gewogen".
     const mono = [...document.querySelectorAll('.uitkomst *')].filter(e => zichtbaar(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())
-      && /mono/i.test(getComputedStyle(e).fontFamily) && !e.closest('.tr-getal,.pnt,.weging-uit')).map(e => e.textContent.trim().slice(0, 40));
+      && /mono/i.test(getComputedStyle(e).fontFamily) && !e.closest('.tr-getal,.weging-uit')).map(e => e.textContent.trim().slice(0, 40));
     // Boven de vouw: naam, score, de belangrijkste reden, prijs en koopknop van de hoofdkaart.
     const onder = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + window.scrollY) : null; };
     const vouw = { naam: onder('.kaart--eerste .kaart-naam'), score: onder('.kaart--eerste .score, .kaart--eerste .score-zin'), reden: onder('.redenen--hoofd .reden'),
@@ -192,7 +192,7 @@ const clsScript = () => {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
-  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
   const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
   try {
     for (const [vpNaam, vp] of Object.entries(VPS)) {
@@ -233,7 +233,7 @@ const clsScript = () => {
         if (v.los.length) fout('los', `${sl}/uitkomst`, v.los.join(' | '));
         if (v.mono.length) fout('mono', sl, v.mono.join(' | '));
         rapport.vouw[sl] = v.vouw;
-        if (mob) for (const [k, y] of Object.entries(v.vouw)) if (k !== 'hoogte' && y != null && y > v.vouw.hoogte) fout('vouw', sl, `${k} eindigt op ${y}px, onder de vouw (${v.vouw.hoogte}px)`);
+        if (mob) for (const [k, y] of Object.entries(v.vouw)) if (k !== 'hoogte' && y != null && y > v.vouw.hoogte) fout('vouwFout', sl, `${k} eindigt op ${y}px, onder de vouw (${v.vouw.hoogte}px)`);
         await page.screenshot({ path: f('uitkomst-boven') });
         await page.screenshot({ path: f('uitkomst-vol'), fullPage: true });
         const o = await overloop(page);

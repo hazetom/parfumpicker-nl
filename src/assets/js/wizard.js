@@ -528,7 +528,8 @@
       uitweg.firstChild.zet(false);
       bewaar();
     })));
-    sc.append(fs, el('div', 'wz-seizoen', el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')), fs2), uitweg);
+    // "Weet ik niet" hoort bij de hoofdvraag: direct onder de momenten, vóór het blokje Seizoen.
+    sc.append(fs, uitweg, el('div', 'wz-seizoen', el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')), fs2));
     return sc;
   };
 

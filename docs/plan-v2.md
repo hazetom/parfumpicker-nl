@@ -152,7 +152,9 @@ Nog niet erin: een vraag bij gelijke stand, "net boven je budget" als eigen groe
 
 **Stand (9 december 2026):** gebouwd en twee keer gepoetst. `/wizard/` is een eigen flow van zes vragen op engine v2; de homepage heeft een rustige hero met echte aantallen. De gegevens staan in `dist/assets/data/bronnen.js` (624 KB, 106 KB gzip) en komen binnen terwijl de bezoeker vraag 1 leest; de homepage ging van 719 naar 20 KB. Op de uitkomst staat het parfum bovenaan: naam, percentage met punten, hoofdreden, prijs en knop passen op het eerste mobiele scherm, de commissieregel staat onder de knop en de trechter is dezelfde rij van vier getallen als in het rekenmoment. Controle met `tools/audit/wizard-check.js`: nul fouten op scenario 2, 3 en 4, mobiel en desktop.
 
-Niet overgenomen van de Reviewer: aftellende trechtergetallen (tussenstanden zijn geen echte aantallen) en automatisch doorgaan na één keuze (elk scherm werkt hetzelfde, ook met toetsenbord).
+Na de tweede Reviewer (oordeel: goed): vijf rijen in het rekenmoment, twee kleuren (inkt en teal, geen goud in de wizard), punten in de gewone letter, uitleg bij weinig informatie of een score onder 70% boven de kaart, en erbij gezegd dat het percentage naar beneden is afgerond. Gemeten met vier keer tragere processor: vloeiend, één frame van ongeveer 0,2 s bij de start van de berekening.
+
+Niet overgenomen van de Reviewer: aftellende trechtergetallen (tussenstanden zijn geen echte aantallen) en automatisch doorgaan na één keuze (elk scherm werkt hetzelfde, ook met toetsenbord), het trechterlabel "voor haar" (het getal is iets anders) en "veilige keuze" bij weinig informatie (meet de engine niet).
 
 Nog te doen: v1-functies en oude tests opruimen (Bouwer), test met vertraagde CPU en schermlezer, "onafhankelijk" op vijf plekken in `build.py` (wacht op Tom).
 

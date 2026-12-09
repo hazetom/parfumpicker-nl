@@ -223,6 +223,7 @@
         spoor, eng(cp + '.tekst', 'tekst', 'wl-tekst')));
     });
     d.append(el('summary', '', el('span', '', 'Zo is dit gewogen'), el('span', 'sum-pijl')), ul);
+    if (!u().weinigInfo) d.append(el('p', 'wl-noot', 'Het percentage is het deel van de ', eng('maximum', 'int'), ' punten, naar beneden afgerond.'));
     return d;
   }
 
@@ -265,7 +266,7 @@
     art.append(el('div', 'kaart-kop', foto(t.id, false), kern));
     if (p.beschrijving) art.append(eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p'));
     if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) art.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
-    art.append(el('div', 'waarom-blok', el('p', 'waarom-kop', 'Anders dan ', eng('parfums.' + u().top[0].id + '.naam', 'tekst')), verschillen(t, pad), weging(t, pad)));
+    art.append(el('div', 'waarom-blok', el('p', 'waarom-kop', 'Vergeleken met ', eng('parfums.' + u().top[0].id + '.naam', 'tekst')), verschillen(t, pad), weging(t, pad)));
     if (t.koop) art.append(koopBlok(t.koop, pad, false));
     return art;
   }
@@ -369,6 +370,11 @@
       b.addEventListener('click', () => W.wijzig(n));
       lijst.append(el('li', 'uk-rij', el('span', 'uk-rij-lbl', lbl), el('span', 'uk-rij-waarde', ...d), b));
     });
+    W.openWijzig = () => {
+      if (lijst.hidden) knop.click();
+      const eerste = lijst.querySelector('.uk-rij-knop');
+      if (eerste) eerste.focus();
+    };
     knop.addEventListener('click', () => {
       const open = lijst.hidden;
       lijst.hidden = !open;
@@ -417,6 +423,16 @@
     // een gelijke stand niet over twee vormen verdelen
     while (sterk < top3.length && top3[sterk].gelijkeStand && top3[sterk - 1].gelijkeStand && top3[sterk].percentage === top3[sterk - 1].percentage) sterk++;
 
+    // Zwakke gevallen: de uitleg staat vóór de kaart, direct onder de antwoordregel.
+    if (uu.weinigInfo) {
+      const vulAan = el('button', 'tekstlink tekstlink--knop', 'vul meer in');
+      vulAan.type = 'button';
+      vulAan.addEventListener('click', () => W.openWijzig());
+      wrap.append(el('p', 'melding melding--boven', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
+        ' punten in totaal), dus de keuze is nog breed. Een geur die ' + hijZij() + ' al kent of een karakter maakt de uitkomst scherper: ', vulAan, '.'));
+    } else if (top3[0] && top3[0].percentage < 70) {
+      wrap.append(el('p', 'melding melding--boven', 'Geen van de parfums past op alles. Deze komt het dichtst bij.'));
+    }
     const secTop = el('section', 'top');
     secTop.setAttribute('aria-labelledby', 'kop-top');
     if (!top3.length) {
@@ -427,10 +443,6 @@
     } else {
       secTop.append(hoofdKaart(top3[0]));
       uu.zelfdeGeur.forEach((z, j) => { if (zelfdeAlsKaart(z)) secTop.append(zelfdeKaart(z, j)); });
-    }
-    if (uu.weinigInfo) {
-      secTop.append(el('p', 'melding', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
-        ' punten in totaal), dus de keuze is nog breed. Een geur die ' + hijZij() + ' al kent of een karakter maakt de uitkomst scherper.'));
     }
     secTop.append(trechterBlok());
 
@@ -454,7 +466,7 @@
         w.append(n.charAt(0).toLowerCase() + n.slice(1) + ' ', eng('top.0.criteria.' + j + '.gewicht'));
       });
       if (uu.weinigInfo) w.append('. Samen ', eng('maximum'), ' punten.');
-      else w.append('. Het percentage is het deel van de ', eng('maximum'), ' punten.');
+      else w.append('. Het percentage is het deel van de ', eng('maximum'), ' punten, naar beneden afgerond.');
       secTop.append(w);
     }
     wrap.append(secTop);
@@ -466,7 +478,7 @@
       if (hoger.length) {
         sec.append(el('p', 'hoger-zin', eng('parfums.' + hoger[0].t.id + '.naam', 'tekst', 'nadruk'),
           hoger.length > 1 ? ' en enkele andere scoren' : ' scoort',
-          ' hoger dan de bovenste kaart, maar we vonden er geen winkel met een prijs voor. Daarom ' + (hoger.length > 1 ? 'staan ze' : 'staat hij') + ' niet bovenaan.'));
+          ' hoger, maar we vonden er geen winkel met een prijs voor. Daarom ' + (hoger.length > 1 ? 'staan ze' : 'staat hij') + ' niet bovenaan.'));
       }
       const ul = el('ul', 'rijen');
       uu.zonderPrijs.forEach((t, i) => ul.append(compacteRij(t, 'zonderPrijs.' + i, uu.zonderPrijs, i)));

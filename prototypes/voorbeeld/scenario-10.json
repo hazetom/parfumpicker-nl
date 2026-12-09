@@ -106,7 +106,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -193,7 +193,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -279,7 +279,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -364,7 +364,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -455,7 +455,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -535,7 +535,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": {
@@ -626,7 +626,7 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij uitgaan, minder bij dagelijks"
+      "tekst": "Past bij uitgaan, minder bij dagelijks gebruik"
      }
     ],
     "koop": {
@@ -703,7 +703,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": {
@@ -793,7 +793,7 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij uitgaan, minder bij dagelijks"
+      "tekst": "Past bij uitgaan, minder bij dagelijks gebruik"
      }
     ],
     "koop": {
@@ -878,7 +878,7 @@
        "dagelijks",
        "uitgaan"
       ],
-      "tekst": "Past niet bij dagelijks en uitgaan"
+      "tekst": "Past niet bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": {
@@ -966,7 +966,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1029,7 +1029,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": null,
@@ -1094,7 +1094,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1160,7 +1160,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1224,7 +1224,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": null,
@@ -1288,7 +1288,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1353,7 +1353,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1418,7 +1418,7 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
@@ -1480,7 +1480,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": null,
@@ -1543,7 +1543,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": null,
@@ -1610,7 +1610,7 @@
        "uitgaan"
       ],
       "mis": [],
-      "tekst": "Past bij dagelijks en uitgaan"
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
      }
     ],
     "koop": null,

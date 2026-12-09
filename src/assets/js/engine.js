@@ -435,11 +435,14 @@
     return maakCriterium("sterkte", score, {sterkte: sterkte, klasse: eigenNaam, tekst: tekst});
   }
 
+  // Hoe een moment in een zin heet ("Past bij de avond").
+  var MOMENT_TEKST = {dagelijks: "dagelijks gebruik", kantoor: "kantoor", avond: "de avond", uitgaan: "uitgaan"};
   function momentCriterium(p, momenten){
     var raak = momenten.filter(function(m){ return (p.moment || []).indexOf(m) > -1; });
     var mis = momenten.filter(function(m){ return raak.indexOf(m) === -1; });
-    var tekst = !raak.length ? "Past niet bij " + opsomming(momenten) :
-      "Past bij " + opsomming(raak) + (mis.length ? ", minder bij " + opsomming(mis) : "");
+    function woord(m){ return MOMENT_TEKST[m] || m; }
+    var tekst = !raak.length ? "Past niet bij " + opsomming(momenten.map(woord)) :
+      "Past bij " + opsomming(raak.map(woord)) + (mis.length ? ", minder bij " + opsomming(mis.map(woord)) : "");
     return maakCriterium("moment", raak.length / momenten.length, {raak: raak, mis: mis, tekst: tekst});
   }
 
