@@ -12,15 +12,17 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 ## Stand van zaken
 
-Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Er is nog niets gebouwd. Werkbranch: `ronde-2-wow`. Fase 2 (fundament) loopt.
+Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Fase 2 (fundament) is klaar: zelfde gedrag, nieuwe structuur. Werkbranch: `ronde-2-wow`. Daarna: fase 3a (snelle reparaties), 3b (engine v2) en 4 (prototypes).
 
 Agents staan in `.claude/agents/` (bouwer, vormgever, reviewer). Ze laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
 
 ## Hoe het in elkaar zit
 
-- `build.py` genereert alle HTML naar `dist/` uit `data/parfums.jsonl` (752 parfums).
-- Let op: `dist/assets/js/wizard.js` en `dist/assets/css/style.css` zijn bronbestanden die met de hand worden bewerkt, ook al staan ze in `dist/`. Fase 2 van het plan verhuist ze naar `src/`.
-- De matching-engine zit in `wizard.js` (`scoreItem`, `rankedList`, `liveMatchCount`).
+- `build.py` genereert alle HTML naar `dist/` uit `data/parfums.jsonl` (752 parfums) en kopieert `src/assets/` naar `dist/assets/`. `dist/` staat niet in git; CI bouwt hem zelf.
+- `src/assets/js/engine.js`: de matching-engine. Pure functies, geen DOM, draait ook in Node.
+- `src/assets/js/wizard.js`: de wizard-interface, roept alleen de engine aan. `src/assets/css/style.css`: alle stijl.
+- `tests/engine.test.js`: gouden tests op de negen scenario's (`tests/fixtures/`). Wie het gedrag van de engine bewust verandert, werkt de gouden uitvoer bewust bij.
+- Eigenaarschap van mappen per agent: zie de tabel in `docs/plan-v2.md`.
 - Push naar `main` deployt automatisch naar GitHub Pages.
 
 ## Commando's
@@ -30,8 +32,9 @@ python build.py
 python scripts/validate_parfums.py
 python scripts/check_html.py
 python scripts/check_links.py
+npm test
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
-node tools/audit/engine-port.js data/parfums.jsonl
+node tools/audit/gevoeligheid.js data/parfums.jsonl
 ```
 
 Screenshots en animatieframes: zie `tools/audit/README.md`.
