@@ -10,7 +10,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -195,7 +195,7 @@ def header_html(base, active=""):
     <a href="{rel("/", base)}" class="logo"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="38" height="38">ParfumPicker</a>
     <nav class="nav-links">{links}</nav>
     <div class="header-actions">
-      <a href="{rel("/#wizard", base)}" class="btn btn-primary">Start ParfumPicker</a>
+      <a href="{rel("/wizard/", base)}" class="btn btn-primary">Start ParfumPicker</a>
       <button class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Menu openen">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -206,7 +206,7 @@ def header_html(base, active=""):
   <div class="panel">
     <button class="close" onclick="document.getElementById('mobileNav').classList.remove('open')" aria-label="Sluiten">&times;</button>
     {mobile_links}
-    <a href="{rel("/#wizard", base)}" class="btn btn-primary btn-block">Start ParfumPicker</a>
+    <a href="{rel("/wizard/", base)}" class="btn btn-primary btn-block">Start ParfumPicker</a>
   </div>
 </div>'''
 
@@ -236,7 +236,7 @@ def footer_html(base):
         <li><a href="{rel("/faq/", base)}">FAQ</a></li>
       </ul></div>
       <div><h4>Ontdekken</h4><ul>
-        <li><a href="{rel("/#wizard", base)}">Start ParfumPicker</a></li>
+        <li><a href="{rel("/wizard/", base)}">Start ParfumPicker</a></li>
         <li><a href="{rel("/cadeau-inspiratie/", base)}">Cadeau-inspiratie</a></li>
         <li><a href="{rel("/#top10", base)}">Top 10 populaire geuren</a></li>
       </ul></div>
@@ -350,185 +350,68 @@ def perfume_card_html(p, base, rank=None, badge=None):
   <a class="details-link" href="{rel('/parfums/'+p['id']+'/', base)}">Bekijk details {icon('arrow')}</a>
 </article>'''
 
-def wizard_shell_html(inner_html):
-    """Plain wizard shell with no surrounding hero chrome - used on the
-    standalone /wizard/ page where the tool is already the whole point,
-    so it renders already-expanded with no proof-card/expand step."""
-    return f'''<div class="container-wide">{inner_html}</div>'''
+# ---------- gegevens voor de wizard ----------
+# Eén los, cachebaar bestand: dist/assets/data/bronnen.js met window.PP_BRONNEN = { parfums, aanbod,
+# accordMap, kloonmerken }, dezelfde vorm als tools/maak-voorbeelden.js aan de engine geeft. Alleen /wizard/
+# laadt het. Velden die engine en uitkomst niet lezen laten we weg; de controle (tools/audit/wizard-check.js)
+# vergelijkt de uitvoer in de browser met explain() in Node op de volledige data.
+BRON_WEG_PARFUM = ("jaar", "familie_sub", "longevity", "cadeau_gelegenheid")
+BRON_WEG_MAAT = ("ean",)
 
-def wizard_data_scripts(base):
-    data_json = json.dumps(PERFUMES, ensure_ascii=False)
-    cfg_json = json.dumps({"parfumBase": base + "parfums/", "assetBase": base + "assets/img/"})
-    return f'''<script>window.PARFUM_DATA = {data_json};window.WIZARD_CONFIG = {cfg_json};</script>
-<script src="{rel("/assets/js/engine.js", base)}?v={ASSET_VERSION}" defer></script>
-<script src="{rel("/assets/js/wizard.js", base)}?v={ASSET_VERSION}" defer></script>'''
+def _lees_json(naam):
+    with open(os.path.join(ROOT, "data", naam), encoding="utf-8") as f:
+        return json.load(f)
 
-def hero_card_html(total):
-    """The homepage entry point: a compact proof card (a continuous, slow
-    emission of small 'scent molecules' that grow and fade as they drift -
-    literally how top notes diffuse) that, on click, hides and hands off to
-    the real wizard in a plain sibling host. The wizard/results DOM (which
-    can end up thousands of px tall) deliberately never lives inside the
-    small decorated proof card - nesting arbitrarily tall content inside a
-    box with its own transition+shadow+radius made Chrome mis-paint
-    (blank/duplicated) content far down the page on scroll. The reveal into
-    the wizard host is a single finite CSS @keyframes animation (never an
-    ongoing transition) for the same reason. The 3-step list auto-cycles
-    until expansion."""
-    return f'''<div class="hero-wizard-row">
-  <div class="wizard-slot" id="wizardSlot">
-  <div class="proof-row" id="proofRow">
-  <div class="card" id="engineCard" tabindex="0" role="button" aria-label="Start de ParfumPicker wizard">
-    <div class="card-text">
-      <div class="card-eyebrow"><span class="dot"></span>ParfumPicker Tool</div>
-      <h2>Geef een geur die &eacute;cht past, in <span class="accent">6 vragen</span>.</h2>
-      <p>Gratis en zonder account. Binnen een minuut een persoonlijk advies.</p>
-      <button type="button" class="card-cta" id="engineCtaBtn">Start nu {icon('arrow')}</button>
+def write_bronnen():
+    import hashlib
+    ruw = []
+    with open(DATA_FILE, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                ruw.append(json.loads(line))
+    parfums = [{k: v for k, v in p.items() if k not in BRON_WEG_PARFUM} for p in ruw]
+    aanbod = _lees_json("aanbod.json")
+    for a in aanbod.get("parfums", {}).values():
+        a["maten"] = [{k: v for k, v in m.items() if k not in BRON_WEG_MAAT} for m in a.get("maten", [])]
+    bronnen = {"parfums": parfums, "aanbod": aanbod, "accordMap": _lees_json("accord-map.json"), "kloonmerken": _lees_json("kloonmerken.json")}
+    tekst = "window.PP_BRONNEN=" + json.dumps(bronnen, ensure_ascii=False, separators=(",", ":")) + ";" + chr(10)
+    map_ = os.path.join(DIST, "assets", "data")
+    os.makedirs(map_, exist_ok=True)
+    with open(os.path.join(map_, "bronnen.js"), "w", encoding="utf-8", newline="") as f:
+        f.write(tekst)
+    return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
+
+BRONNEN_VERSIE = write_bronnen()
+
+def te_koop_aantal():
+    """Hoeveel parfums nu te koop zijn, met dezelfde regel als de engine: minstens één maat op voorraad met een prijs."""
+    aanbod = _lees_json("aanbod.json")
+    n = 0
+    for p in PERFUMES:
+        a = aanbod.get("parfums", {}).get(p["id"])
+        if a and any(m.get("voorraad", 0) > 0 and m.get("prijs", 0) > 0 for m in a.get("maten", [])):
+            n += 1
+    return n, aanbod.get("winkel", ""), aanbod.get("bijgewerkt", "")
+
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
+def datum_nl(iso):
+    j, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MAANDEN[m - 1]}"
+
+def hero_html(base):
+    """De rustige hero: kop, één zin, één knop naar /wizard/ en één eerlijke regel met echte aantallen."""
+    totaal = len(PERFUMES)
+    koop, winkel, datum = te_koop_aantal()
+    return f'''<section class="hero">
+  <div class="container">
+    <h1>Zes vragen.<br><span class="zacht">E&eacute;n parfum dat past.</span></h1>
+    <p class="lead">Vertel ons voor wie je zoekt. Wij wegen elk parfum in onze database en laten zien waarom er &eacute;&eacute;n bovenaan staat.</p>
+    <div class="hero-actie">
+      <a href="{rel("/wizard/", base)}" class="btn btn-primary">Begin met de eerste vraag {icon('arrow')}</a>
+      <p class="hero-feit"><b data-bron="parfums.jsonl">{totaal}</b> parfums, waarvan <b data-bron="aanbod.json">{koop}</b> nu te koop bij {esc(winkel)} (prijzen van {datum_nl(datum)})</p>
     </div>
-    <div class="card-viz"><svg id="molSvg" viewBox="0 0 260 300"></svg></div>
   </div>
-  <div class="steps-col" id="stepsCol">
-    <div class="step-line" data-step="1"><span class="num mono">01</span><span class="txt">Beantwoord 6 gerichte vragen</span></div>
-    <div class="step-line" data-step="2"><span class="num mono">02</span><span class="txt">Wij vergelijken stijl, sterkte en geurkarakter</span></div>
-    <div class="step-line" data-step="3"><span class="num mono">03</span><span class="txt">Ontvang je persoonlijke top 3</span></div>
-  </div>
-  </div>
-  <div class="wizard-host" id="wizardHost"><div id="wizardApp"></div></div>
-  </div>
-</div>
-<script>
-(function(){{
-  var proofRow = document.getElementById('proofRow');
-  var stepsCol = document.getElementById('stepsCol');
-  var wizardHost = document.getElementById('wizardHost');
-  var card = document.getElementById('engineCard');
-  var ctaBtn = document.getElementById('engineCtaBtn');
-  var heroBtn = document.getElementById('heroStartBtn');
-  var expanded = false;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---- 01/02/03 step list, auto-cycling until expansion ----
-  var lines = stepsCol ? stepsCol.querySelectorAll('.step-line') : [];
-  var idx = -1, timer = null;
-  function cycle(){{
-    for (var i=0;i<lines.length;i++) lines[i].classList.remove('on');
-    idx = (idx + 1) % (lines.length + 1);
-    if (idx < lines.length) lines[idx].classList.add('on');
-    timer = setTimeout(cycle, idx < lines.length ? 1400 : 900);
-  }}
-  if (lines.length && !reduceMotion) cycle();
-
-  // ---- Molecule diffusion illustration (vanilla JS + rAF, no new deps -
-  // mirrors the easeOutBack/rAF pattern already used for the match-ring
-  // counter in wizard.js). Small dots spawn near the text edge, grow and
-  // fade as they drift outward on a gently bowed path, then dissolve. ----
-  var svg = document.getElementById('molSvg');
-  if (svg) {{
-    var NS = "http://www.w3.org/2000/svg";
-    var ORIGIN = {{ x: 30, y: 240 }};
-    var PETROL = "2,95,97", PETROL_BRIGHT = "10,140,138";
-    function sineOut(t){{ return Math.sin(t * Math.PI/2); }}
-    function sineIn(t){{ return 1 - Math.cos(t * Math.PI/2); }}
-    function bigOrb(cx, cy, r, opacity, hue){{
-      var el = document.createElementNS(NS, "circle");
-      el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r);
-      el.setAttribute("fill", "rgba(" + hue + "," + opacity + ")");
-      svg.appendChild(el);
-    }}
-    bigOrb(185, 80, 72, 0.05, PETROL);
-    bigOrb(110, 200, 55, 0.045, PETROL_BRIGHT);
-
-    function spawnMolecule(){{
-      var angle = (-70 + Math.random()*50) * Math.PI/180;
-      var dist = 135 + Math.random()*100;
-      var bow = Math.random()*24 - 12;
-      var perp = angle + Math.PI/2;
-      var midX = ORIGIN.x + Math.cos(angle)*dist*0.5 + Math.cos(perp)*bow;
-      var midY = ORIGIN.y + Math.sin(angle)*dist*0.5 + Math.sin(perp)*bow;
-      var endX = ORIGIN.x + Math.cos(angle)*dist;
-      var endY = ORIGIN.y + Math.sin(angle)*dist;
-      var startR = 2 + Math.random()*1.5;
-      var midR = startR + (13-startR)*0.7;
-      var endR = 13 + Math.random()*18;
-      var life = (6500 + Math.random()*3500);
-      var startOpacity = 0.5 + Math.random()*0.15;
-      var color = Math.random() > 0.5 ? PETROL : PETROL_BRIGHT;
-
-      var el = document.createElementNS(NS, "circle");
-      el.setAttribute("cx", ORIGIN.x); el.setAttribute("cy", ORIGIN.y); el.setAttribute("r", startR);
-      el.setAttribute("fill", "rgba(" + color + "," + startOpacity + ")");
-      el.setAttribute("opacity", 0);
-      svg.appendChild(el);
-
-      var start = null;
-      function frame(ts){{
-        if (!start) start = ts;
-        var t = Math.min(1, (ts - start) / life);
-        var cx, cy, r;
-        if (t < 0.5) {{
-          var e = sineOut(t/0.5);
-          cx = ORIGIN.x + (midX-ORIGIN.x)*e; cy = ORIGIN.y + (midY-ORIGIN.y)*e; r = startR + (midR-startR)*e;
-        }} else {{
-          var e2 = sineIn((t-0.5)/0.5);
-          cx = midX + (endX-midX)*e2; cy = midY + (endY-midY)*e2; r = midR + (endR-midR)*e2;
-        }}
-        var opacity = startOpacity;
-        if (t < 0.12) opacity = startOpacity * sineOut(t/0.12);
-        else if (t > 0.65) opacity = startOpacity * (1 - sineIn(Math.min(1,(t-0.65)/0.35)));
-        el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("r", r);
-        el.setAttribute("opacity", opacity);
-        if (t < 1) requestAnimationFrame(frame); else el.remove();
-      }}
-      requestAnimationFrame(frame);
-    }}
-
-    if (reduceMotion) {{
-      [[64,222,4],[100,186,7],[136,150,11],[168,116,15],[196,90,19]].forEach(function(p){{
-        var el = document.createElementNS(NS, "circle");
-        el.setAttribute("cx", p[0]); el.setAttribute("cy", p[1]); el.setAttribute("r", p[2]);
-        el.setAttribute("fill", "rgba(" + PETROL + "," + (0.5 - p[2]*0.015) + ")");
-        svg.appendChild(el);
-      }});
-    }} else {{
-      (function loop(){{
-        spawnMolecule();
-        setTimeout(loop, 700 + Math.random()*600);
-      }})();
-    }}
-  }}
-
-  // ---- Expand: fade the proof row out, reveal the wizard host with a
-  // single one-shot clip-path animation, then strip the animation so it
-  // never lingers once results push this host to thousands of px tall. ----
-  function expandToWizard(){{
-    if (expanded) return;
-    expanded = true;
-    if (timer) clearTimeout(timer);
-    if (proofRow) {{
-      proofRow.classList.add('leaving');
-      setTimeout(function(){{ proofRow.style.display = 'none'; }}, reduceMotion ? 0 : 1050);
-    }}
-    if (wizardHost) {{
-      wizardHost.classList.add('show');
-      if (!reduceMotion) {{
-        wizardHost.classList.add('revealing');
-        wizardHost.addEventListener('animationend', function done(){{
-          wizardHost.classList.remove('revealing');
-          wizardHost.style.animation = 'none';
-          wizardHost.removeEventListener('animationend', done);
-        }});
-      }}
-    }}
-  }}
-  if (card) card.addEventListener('click', function(){{ if (!expanded) expandToWizard(); }});
-  if (card) card.addEventListener('keydown', function(e){{
-    if (e.target !== card) return;
-    if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); if (!expanded) expandToWizard(); }}
-  }});
-  if (ctaBtn) ctaBtn.addEventListener('click', function(e){{ e.stopPropagation(); expandToWizard(); }});
-  if (heroBtn) heroBtn.addEventListener('click', expandToWizard);
-}})();
-</script>'''
+</section>'''
 
 print("componenten geladen")
 
@@ -536,21 +419,10 @@ print("componenten geladen")
 def build_homepage():
     path = "/"
     base = depth_base(path)
-    total = len(PERFUMES)
     top10 = [BY_ID[i] for i in TOP10_IDS if i in BY_ID]
     cards = "\n".join(perfume_card_html(p, base, rank=idx+1) for idx, p in enumerate(top10))
     content = f'''
-<section class="hero" id="wizard">
-  <div class="container">
-    <h1>Zes vragen.<br>E&eacute;n <span class="fade">precieze</span> match.</h1>
-    <div class="hero-sub">
-      <p class="lead">Geen giswerk. We vergelijken stijl, sterkte en geurkarakter van {total} parfums. Jij krijgt een onderbouwd advies, geen toevalstreffer.</p>
-    </div>
-    {hero_card_html(total)}
-  </div>
-</section>
-
-{wizard_data_scripts(base)}
+{hero_html(base)}
 
 {trust_row_html()}
 
@@ -683,29 +555,63 @@ for p in PERFUMES:
 print(f"{len(PERFUMES)} parfumpagina's geschreven")
 
 # ---------- wizard-pagina ----------
+# Een eigen, gefocuste pagina: alleen logo, voortgang en sluiten, geen site-navigatie. De vragen, het
+# rekenmoment en de uitkomst bouwt wizard.js op. Scripts staan met defer in de kop, in deze volgorde:
+# de kleine scripts eerst, zodat de eerste vraag er staat voordat het gegevensbestand binnen is.
 def build_wizard_page():
     path = "/wizard/"
     base = depth_base(path)
-    content = f'''
-<section class="container container-wide" style="padding-top:20px">
-  <div class="section-head reveal">
-    <h1 style="font-size:clamp(26px,4vw,36px)">Vind het parfum dat écht past</h1>
-    <p class="sub">Een paar korte vragen, een eerlijk advies. Gratis, geen account, geen abonnement.</p>
-  </div>
-  {wizard_shell_html('<div id="wizardApp"></div>')}
-</section>
-{wizard_data_scripts(base)}
-'''
-    html_out = base_page(
-        title="Gratis parfumwizard: vind het perfecte cadeau | ParfumPicker.nl",
-        description="Beantwoord een paar simpele vragen en ontvang gratis, eerlijk parfumadvies op maat. Geen account, geen abonnement.",
-        content=content,
-        path=path,
-    )
+    v = ASSET_VERSION
+    js = lambda naam: f'<script src="{rel("/assets/js/" + naam, base)}?v={v}" defer></script>'
+    cfg = json.dumps({
+        "home": rel("/", base),
+        "hoeHetWerkt": rel("/hoe-het-werkt/", base),
+        "img": base + "assets/img/",
+        "zeef": rel("/assets/js/wizard-zeef.js", base) + "?v=" + v,
+    })
+    html_out = f'''<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vind een parfum dat past | ParfumPicker.nl</title>
+<meta name="description" content="Zes korte vragen, daarna wegen we elk parfum in onze database en laten we zien waarom er &eacute;&eacute;n bovenaan staat. Gratis, zonder account.">
+<link rel="canonical" href="{SITE_URL}{path}">
+<meta name="theme-color" content="#FDFCFB">
+<link rel="icon" href="{rel("/assets/img/logo.svg", base)}" type="image/svg+xml">
+<link rel="preload" href="{rel("/assets/fonts/Geist-Regular.woff2", base)}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel("/assets/fonts/Geist-SemiBold.woff2", base)}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel("/assets/fonts/GeistMono-Regular.woff2", base)}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={v}">
+<link rel="stylesheet" href="{rel("/assets/css/wizard.css", base)}?v={v}">
+<meta property="og:title" content="Vind een parfum dat past | ParfumPicker.nl">
+<meta property="og:description" content="Zes korte vragen en een eerlijk, uitgelegd advies uit onze database.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE_URL}{path}">
+<script>window.PP_CONFIG = {cfg};</script>
+{js("engine.js")}
+{js("wizard.js")}
+{js("wizard-uitkomst.js")}
+{js("wizard-weging.js")}
+<script src="{base}assets/data/bronnen.js?v={BRONNEN_VERSIE}" defer></script>
+</head>
+<body class="wz">
+<header class="wz-balk">
+  <a class="wz-logo" href="{rel("/", base)}" aria-label="ParfumPicker, naar de homepage"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="26" height="26"><span>ParfumPicker</span></a>
+  <p class="wz-stap" id="wz-stap" aria-live="off"></p>
+  <a class="wz-sluit" href="{rel("/", base)}" aria-label="Sluiten en terug naar de homepage"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+  <div class="wz-lijn" aria-hidden="true"><i id="wz-lijn"></i></div>
+</header>
+<main id="wz" class="wz-main" tabindex="-1">
+  <noscript><div class="wz-scherm"><h1 class="wz-kop">Zet JavaScript aan</h1><p class="wz-hint">De vragen en de berekening draaien in je browser. Zonder JavaScript kunnen we niets wegen.</p></div></noscript>
+</main>
+<div class="sr-only" id="wz-meld" aria-live="polite"></div>
+</body>
+</html>'''
     write_page(path, html_out)
 
 build_wizard_page()
-print("wizardpagina geschreven (dataset inline embedded, geen fetch nodig)")
+print("wizardpagina geschreven (gegevens in assets/data/bronnen.js)")
 
 # ---------- subpagina's ----------
 def build_hoe_het_werkt():

@@ -1,0 +1,347 @@
+// Controle van de wizard op /wizard/ (fase 5), naar het voorbeeld van prototypes/capture.js.
+// Bouwt niets zelf: verwacht een gebouwde dist/ op een poort, bijvoorbeeld
+//   python -m http.server 4176 --bind 127.0.0.1 --directory dist
+// Gebruik: node tools/audit/wizard-check.js <uitvoermap> [poort]
+//
+// Loopt de wizard door voor scenario 2, 3 en 4 uit tests/fixtures/scenarios-v2.js, op mobiel (390)
+// en desktop, en maakt per vraag een schermbeeld, een contactvel van het rekenmoment en de volledige
+// uitkomst. rapport.json bevat:
+// - antwoorden: wat de wizard aan de engine gaf, vergeleken met het scenario;
+// - uitvoer: window.__pp.uitvoer vergeleken met explain() in Node op de volledige data;
+// - engine: elk data-engine-element vergeleken met window.__pp (eigen opmaak, los van de wizard);
+// - los: cijfers in zichtbare tekst die niet uit de engine komen;
+// - console, overloop (ook op 360 breed), cls, terugknop, stilstand bij reduced motion en de duren.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const { chromium } = require(path.join(ROOT, 'node_modules', 'playwright-core'));
+const E = require(path.join(ROOT, 'src', 'assets', 'js', 'engine.js'));
+const SCENARIOS = require(path.join(ROOT, 'tests', 'fixtures', 'scenarios-v2.js'));
+const OUT = process.argv[2] || 'C:/Users/Tom/AppData/Local/Temp/claude/s/298095043808/scratchpad/wizard1';
+const PORT = Number(process.argv[3] || process.env.PORT) || 4176;
+const EXE = process.env.CHROME || 'C:/Users/Tom/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe';
+const BASE = 'http://127.0.0.1:' + PORT + '/wizard/index.html';
+const VPS = {
+  mobiel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
+};
+const SMAL = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const NUMMERS = [2, 3, 4];
+
+/* ---------- gegevens en engine in Node, op de volledige data ---------- */
+const json = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+const parfums = fs.readFileSync(path.join(ROOT, 'data', 'parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+const bronnen = { parfums, aanbod: json('aanbod.json'), accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json') };
+const perId = Object.fromEntries(parfums.map(p => [p.id, p]));
+
+/* ---------- onafhankelijke opmaak voor de controle ---------- */
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const verwacht = {
+  int: v => `${v}`,
+  pct: v => `${v}%`,
+  euro: v => '€ ' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ','),
+  euro0: v => `€ ${v}`,
+  punten: v => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? `${r}` : `${Math.trunc(r)},${Math.round(Math.abs(r % 1) * 10)}`; },
+  ml: v => `${v} ml`,
+  datum: v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); return `${+m[3]} ${MAANDEN[+m[2] - 1]}`; },
+  tekst: v => `${v}`
+};
+function resolve(pp, pad) {
+  const delen = pad.split('.');
+  let o = delen[0] === 'antwoorden' || delen[0] === 'parfums' ? pp : pp.uitvoer;
+  for (const d of delen) { if (o == null) return undefined; o = o[d]; }
+  return o;
+}
+function gelijk(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+function verschil(a, b, pad = '') {
+  if (gelijk(a, b)) return null;
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = verschil(a[k], b[k], pad + '.' + k); if (d) return d; }
+  }
+  return `${pad || '(top)'}: browser ${JSON.stringify(a)?.slice(0, 80)}, node ${JSON.stringify(b)?.slice(0, 80)}`;
+}
+
+async function verzamel(page) {
+  return page.evaluate(() => {
+    const zichtbaar = e => !e.closest('[hidden],[aria-hidden="true"]');
+    const engine = [...document.querySelectorAll('[data-engine]')].filter(zichtbaar).map(e => ({ pad: e.dataset.engine, fmt: e.dataset.fmt || 'int', tekst: e.textContent }));
+    const los = [];
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (!/\d/.test(n.nodeValue)) continue;
+      const p = n.parentElement;
+      if (!p || p.closest('[data-engine],[data-vast],.sr-only,script,style,noscript,[hidden]')) continue;
+      los.push(n.nodeValue.trim().slice(0, 60));
+    }
+    const links = [...document.querySelectorAll('.uitkomst a[href^="http"]')].map(a => ({ t: a.target, rel: a.rel, txt: a.textContent }));
+    const fotos = [...document.querySelectorAll('.uitkomst .kaart-foto img')].map(i => ({ rp: i.referrerPolicy, w: i.getAttribute('width'), h: i.getAttribute('height') }));
+    return { engine, los, links, fotos, pp: window.__pp ? { antwoorden: window.__pp.antwoorden, opties: window.__pp.opties, uitvoer: window.__pp.uitvoer, parfums: window.__pp.parfums } : null };
+  });
+}
+function controleer(v) {
+  const fouten = [];
+  if (!v.pp) return ['window.__pp ontbreekt'];
+  for (const e of v.engine) {
+    const w = resolve(v.pp, e.pad);
+    if (w === undefined || w === null) { fouten.push(`${e.pad}: pad bestaat niet`); continue; }
+    const f = verwacht[e.fmt];
+    if (!f) { fouten.push(`${e.pad}: onbekende opmaak ${e.fmt}`); continue; }
+    if (f(w) !== e.tekst) fouten.push(`${e.pad}: toont "${e.tekst}", uitvoer geeft "${f(w)}"`);
+  }
+  // De uitvoer in de browser moet gelijk zijn aan explain() in Node op de volledige data.
+  const node = E.explain(bronnen, v.pp.antwoorden, v.pp.opties || undefined);
+  const d = verschil(v.pp.uitvoer, node);
+  if (d) fouten.push('uitvoer wijkt af van explain() in Node: ' + d);
+  for (const [id, p] of Object.entries(v.pp.parfums)) {
+    const echt = perId[id];
+    if (!echt) { fouten.push(`parfums.${id}: bestaat niet in de data`); continue; }
+    for (const k of ['naam', 'merk', 'concentratie', 'beschrijving']) if (p[k] !== echt[k]) fouten.push(`parfums.${id}.${k} wijkt af van de data`);
+  }
+  for (const l of v.links) if (l.t !== '_blank' || l.rel !== 'sponsored nofollow noopener') fouten.push(`link "${l.txt}": target/rel klopt niet`);
+  for (const f of v.fotos) if (f.rp !== 'no-referrer' || !f.w || !f.h) fouten.push('productfoto zonder no-referrer of vaste maten');
+  return fouten;
+}
+
+async function overloop(page) { return page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); }
+async function stil(page) { await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await page.waitForTimeout(300); }
+
+/* De wizard doorlopen zoals een bezoeker, met de antwoorden van een scenario. */
+async function doorloop(page, a, opVraag) {
+  await page.waitForSelector('#wz-kop');
+  // 1. Voor wie
+  if (a.cadeau) await page.check(`input[name="voor"][value="${a.voorWie === 'heren' ? 'hem' : 'haar'}"]`);
+  else { await page.check('input[name="voor"][value="zelf"]'); await page.check(`input[name="wie"][value="${a.voorWie}"]`); }
+  await opVraag(1);
+  await page.click('.dok-verder');
+  // 2. Bekende geur
+  await page.waitForSelector('.wz-scherm[data-stap="2"]');
+  await page.waitForFunction(() => !document.querySelector('#wz-zoek') || !document.querySelector('#wz-zoek').disabled);
+  if (a.bekendeGeurIds.length) {
+    for (const id of a.bekendeGeurIds) {
+      const p = perId[id];
+      await page.fill('#wz-zoek', p.naam);
+      await page.waitForSelector('.zoek-optie');
+      const opties = await page.$$eval('.zoek-optie', els => els.map(e => e.textContent));
+      const i = opties.findIndex(t => t === p.naam + p.merk + ', ' + p.concentratie);
+      if (i < 0) throw new Error('niet gevonden in de zoeklijst: ' + id + ' (' + opties.join(' | ') + ')');
+      await page.click(`#wz-optie-${i}`);
+    }
+  } else {
+    await page.click('.stil--weetniet');
+    await page.check(`input[name="richting"][value="${a.richting || 'weetniet'}"]`);
+  }
+  await opVraag(2);
+  await page.click('.dok-verder');
+  // 3. Karakter
+  await page.waitForSelector('.wz-scherm[data-stap="3"]');
+  for (const k of a.karakter) await page.check(`input[name="karakter"][value="${k}"]`);
+  await opVraag(3);
+  if (a.karakter.length) await page.click('.dok-verder'); else await page.click('.wz-uitweg .stil');
+  // 4. Sterkte
+  await page.waitForSelector('.wz-scherm[data-stap="4"]');
+  await page.check(`input[name="sterkte"][value="${a.sterkte || 'weetniet'}"]`);
+  await opVraag(4);
+  await page.click('.dok-verder');
+  // 5. Moment en seizoen
+  await page.waitForSelector('.wz-scherm[data-stap="5"]');
+  for (const m of a.moment) await page.check(`input[name="moment"][value="${m}"]`);
+  for (const s of a.seizoen) await page.check(`input[name="seizoen"][value="${s}"]`);
+  await opVraag(5);
+  if (a.moment.length || a.seizoen.length) await page.click('.dok-verder'); else await page.click('.wz-uitweg .stil');
+  // 6. Budget
+  await page.waitForSelector('.wz-scherm[data-stap="6"]');
+  await page.check(`input[name="budget"][value="${a.budgetMax == null ? 'geen' : a.budgetMax}"]`);
+  await opVraag(6);
+}
+
+async function contactvel(ctx, frames, file, mobiel) {
+  const sheet = await ctx.newPage();
+  const cols = mobiel ? 6 : 3;
+  const w = mobiel ? 210 : 470;
+  await sheet.setViewportSize({ width: cols * (w + 12) + 12, height: 600 });
+  const html = '<body style="margin:12px;background:#1b1d1f;font:12px ui-monospace,monospace;color:#cfd3d6;display:flex;flex-wrap:wrap;gap:12px">' +
+    frames.map(f => `<div><div style="margin-bottom:4px">${f.t} ms</div><img style="display:block;width:${w}px;border-radius:4px" src="data:image/jpeg;base64,${f.b.toString('base64')}"></div>`).join('') + '</body>';
+  await sheet.setContent(html);
+  await sheet.waitForTimeout(250);
+  await sheet.screenshot({ path: file, fullPage: true });
+  await sheet.close();
+}
+
+const clsScript = () => {
+  window.__cls = 0;
+  try {
+    new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  } catch (e) { /* geen ondersteuning */ }
+};
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch({ executablePath: EXE, headless: true });
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
+  const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
+  try {
+    for (const [vpNaam, vp] of Object.entries(VPS)) {
+      const mob = vpNaam === 'mobiel';
+      for (const nr of NUMMERS) {
+        const sc = SCENARIOS.find(s => s.id === nr);
+        const sl = `${vpNaam}/s${nr}`;
+        const f = naam => path.join(OUT, `${vpNaam}-s${nr}-${naam}.png`);
+        const ctx = await browser.newContext({ ...vp, locale: 'nl-NL' });
+        await ctx.addInitScript(clsScript);
+        const page = await ctx.newPage();
+        page.on('console', m => { if (m.type() === 'error') { rapport.console.push(`${sl}: ${m.text()}`); rapport.fouten++; } });
+        page.on('pageerror', e => { rapport.console.push(`${sl} pageerror: ${e.message}`); rapport.fouten++; });
+
+        // 1. De vragen, met een schermbeeld per vraag (na het kiezen).
+        await page.goto(BASE, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const ov = [];
+        await doorloop(page, sc.a, async k => {
+          await stil(page);
+          await page.screenshot({ path: f(`vraag${k}`) });
+          const o = await overloop(page);
+          if (o > 0) ov.push(`vraag ${k}: ${o}px`);
+          const v = await verzamel(page);
+          if (v.los.length) fout('los', `${sl}/vraag${k}`, v.los.join(' | '));
+        });
+        rapport.cls[sl] = Math.round((await page.evaluate(() => window.__cls)) * 1000) / 1000;
+        if (rapport.cls[sl] > 0) rapport.fouten++;
+
+        // 2. Rekenen: echte afspeelduur.
+        await page.click('.dok-verder');
+        await page.waitForSelector('body[data-klaar]', { timeout: 10000 });
+        await page.waitForTimeout(700);
+        const v = await verzamel(page);
+        if (!gelijk(v.pp.antwoorden, sc.a)) fout('antwoorden', sl, `wizard gaf ${JSON.stringify(v.pp.antwoorden)}, scenario is ${JSON.stringify(sc.a)}`);
+        rapport.engine[sl] = { elementen: v.engine.length, fouten: controleer(v) };
+        rapport.fouten += rapport.engine[sl].fouten.length;
+        if (v.los.length) fout('los', `${sl}/uitkomst`, v.los.join(' | '));
+        await page.screenshot({ path: f('uitkomst-boven') });
+        await page.screenshot({ path: f('uitkomst-vol'), fullPage: true });
+        const o = await overloop(page);
+        if (o > 0) ov.push(`uitkomst: ${o}px`);
+        if (ov.length) { rapport.overloop[sl] = ov; rapport.fouten += ov.length; }
+
+        // 3. Wijzig en opnieuw rekenen (korte versie), dan de terugknop van de browser.
+        await page.click('.uk-wijzig');
+        await page.click('.uk-rij-knop >> nth=5');
+        await page.waitForSelector('.wz-scherm[data-stap="6"]');
+        await page.click('.dok-verder');
+        await page.waitForSelector('body[data-klaar]', { timeout: 10000 });
+        rapport.duur[sl] = await page.evaluate(() => window.__pp.metingen);
+        const terug = [];
+        await page.goBack();
+        await page.waitForSelector('.wz-scherm[data-stap="6"]');
+        terug.push(await page.evaluate(() => new URLSearchParams(location.search).get('stap')));
+        await page.goBack(); // terug naar de eerste uitkomst
+        await page.waitForSelector('.uitkomst');
+        await page.goBack();
+        await page.waitForSelector('.wz-scherm[data-stap="6"]');
+        await page.goBack();
+        await page.waitForSelector('.wz-scherm[data-stap="5"]');
+        terug.push(await page.evaluate(() => new URLSearchParams(location.search).get('stap')));
+        rapport.terugknop[sl] = terug.join(' > ');
+        if (terug.join(',') !== '6,5') { rapport.fouten++; rapport.terugknop[sl] += ' (FOUT)'; }
+        await ctx.close();
+
+        // 4. Contactvel van het rekenmoment (tijd stilgezet, frames op vaste momenten), via de deelbare link.
+        const fctx = await browser.newContext({ ...vp, locale: 'nl-NL' });
+        const fp = await fctx.newPage();
+        const deelbaar = await (async () => {
+          const q = new URLSearchParams();
+          const a = sc.a;
+          q.set('voor', a.cadeau ? (a.voorWie === 'heren' ? 'hem' : 'haar') : 'zelf');
+          if (!a.cadeau) q.set('wie', a.voorWie);
+          q.set('geur', a.bekendeGeurIds.length ? a.bekendeGeurIds.join(',') : 'weetniet');
+          if (!a.bekendeGeurIds.length) q.set('richting', a.richting || 'weetniet');
+          q.set('karakter', a.karakter.length ? a.karakter.join(',') : 'weetniet');
+          q.set('sterkte', a.sterkte || 'weetniet');
+          q.set('moment', a.moment.length ? a.moment.join(',') : 'weetniet');
+          if (a.seizoen.length) q.set('seizoen', a.seizoen.join(','));
+          q.set('budget', a.budgetMax == null ? 'geen' : String(a.budgetMax));
+          q.set('stap', 'uitkomst');
+          return BASE + '?' + q.toString();
+        })();
+        await fp.goto(deelbaar + '&frames=1', { waitUntil: 'load' });
+        await fp.waitForFunction(() => window.PPW && typeof window.PPW.seek === 'function', null, { timeout: 10000 });
+        await fp.evaluate(() => document.fonts.ready);
+        await fp.waitForTimeout(400);
+        const duur = await fp.evaluate(() => window.PPW.duur);
+        const N = 12, frames = [];
+        for (let i = 0; i < N; i++) {
+          const t = Math.round(i === N - 1 ? duur - 40 : (i * duur) / (N - 1));
+          await fp.evaluate(tt => { window.PPW.seek(tt); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
+          frames.push({ t, b: await fp.screenshot({ type: 'jpeg', quality: 80 }) });
+        }
+        await contactvel(fctx, frames, f('rekenmoment-contactvel'), mob);
+        await fctx.close();
+
+        // 5. Overslaan (eerste keer, na 700 ms) via dezelfde deelbare link.
+        const sctx = await browser.newContext({ ...vp, locale: 'nl-NL' });
+        const sp = await sctx.newPage();
+        await sp.goto(deelbaar, { waitUntil: 'load' });
+        await sp.waitForSelector('#reken:not([hidden])');
+        await sp.waitForTimeout(700);
+        await sp.click('.overslaan');
+        await sp.waitForSelector('body[data-klaar]', { timeout: 10000 });
+        rapport.duur[sl + '/deelbare-link-overgeslagen'] = await sp.evaluate(() => window.__pp.metingen);
+        const sv = await verzamel(sp);
+        if (!gelijk(sv.pp.antwoorden, sc.a)) fout('antwoorden', sl + '/deelbare-link', 'antwoorden uit de link wijken af');
+        await sctx.close();
+
+        // 6. Reduced motion: zelfde inhoud, geen beweging.
+        const rctx = await browser.newContext({ ...vp, locale: 'nl-NL', reducedMotion: 'reduce' });
+        const rp = await rctx.newPage();
+        rp.on('pageerror', e => { rapport.console.push(`${sl} rm pageerror: ${e.message}`); rapport.fouten++; });
+        await rp.goto(deelbaar, { waitUntil: 'load' });
+        await rp.waitForSelector('#reken:not([hidden])');
+        await rp.waitForTimeout(150);
+        const b1 = await rp.screenshot({ path: f('reduced-rekenmoment') });
+        await rp.waitForTimeout(400);
+        const b2 = await rp.screenshot();
+        rapport.beweging[sl] = b1.equals(b2) ? 'stil (twee frames 400 ms uit elkaar zijn identiek)' : 'BEWEEGT';
+        if (!b1.equals(b2)) rapport.fouten++;
+        await rp.waitForSelector('body[data-klaar]', { timeout: 10000 });
+        rapport.duur[sl + '/reduced'] = await rp.evaluate(() => window.__pp.metingen);
+        await rctx.close();
+      }
+    }
+
+    // 7. Smal scherm (360): overloop op elke vraag en de uitkomst, voor elk scenario.
+    for (const nr of NUMMERS) {
+      const sc = SCENARIOS.find(s => s.id === nr);
+      const ctx = await browser.newContext({ ...SMAL, locale: 'nl-NL' });
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      const ov = [];
+      await doorloop(page, sc.a, async k => { const o = await overloop(page); if (o > 0) ov.push(`vraag ${k}: ${o}px`); });
+      await page.click('.dok-verder');
+      await page.waitForSelector('body[data-klaar]', { timeout: 10000 });
+      await page.waitForTimeout(500);
+      const o = await overloop(page);
+      if (o > 0) ov.push(`uitkomst: ${o}px`);
+      if (nr === 3) await page.screenshot({ path: path.join(OUT, 'smal-s3-uitkomst-vol.png'), fullPage: true });
+      if (ov.length) { rapport.overloop['smal/s' + nr] = ov; rapport.fouten += ov.length; }
+      await ctx.close();
+    }
+
+    // 8. Paginagewicht van /wizard/ (alles wat de pagina laadt, zonder productfoto's).
+    const gctx = await browser.newContext({ ...VPS.desktop });
+    const gp = await gctx.newPage();
+    const bytes = {};
+    gp.on('response', async r => {
+      try { if (r.url().startsWith('http://127.0.0.1')) bytes[r.url().replace(/\?.*$/, '').replace(/^.*?\/\/[^/]+/, '')] = (await r.body()).length; } catch (e) { /* */ }
+    });
+    await gp.goto(BASE, { waitUntil: 'networkidle' });
+    rapport.gewicht = { bestanden: bytes, totaal: Object.values(bytes).reduce((s, b) => s + b, 0) };
+    await gctx.close();
+  } finally {
+    await browser.close();
+  }
+  fs.writeFileSync(path.join(OUT, 'rapport.json'), JSON.stringify(rapport, null, 2));
+  console.log(JSON.stringify(rapport, null, 2));
+  process.exit(rapport.fouten ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

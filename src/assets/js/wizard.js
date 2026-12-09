@@ -1,1219 +1,906 @@
-(function(){
-  "use strict";
+/* ParfumPicker wizard (engine v2).
+   Zes vragen, één per scherm, daarna het rekenmoment en de uitkomst. De wizard roept alleen
+   ParfumEngine.explain aan; alle getallen in beeld komen uit die uitvoer.
 
-  var Engine = window.ParfumEngine;
-  var PERSONALITY_OPTIONS = ["gedurfd","zelfverzekerd","stoer","warm","fris","klassiek","modern","elegant","verfijnd","mysterieus","sportief","speels"];
-  var AUTO_ADVANCE_DELAY = 220;
-  var MAX_SHOWN = 12;
-  var RESULTS_PER_PAGE = 6;
+   Bestanden: wizard.js (dit: toestand, adres, vragen, regie van het rekenmoment),
+   wizard-uitkomst.js (de uitkomst), wizard-weging.js (rekenmoment B, standaard) en
+   wizard-zeef.js (rekenmoment A, alleen met ?rekenmoment=zeef).
 
-  var SILLAGE_OPTIONS = Engine.SILLAGE_OPTIONS;
-  var MOMENT_OPTIONS = [
-    {v:"dagelijks", l:"Dagelijks"},
-    {v:"kantoor", l:"Op werk / kantoor"},
-    {v:"avond", l:"'s Avonds"},
-    {v:"uitgaan", l:"Uitgaan"}
-  ];
-  var SEIZOEN_OPTIONS = Engine.SEIZOEN_OPTIONS;
-  var BUDGET_OPTIONS = [
-    {v:"€", p:"€", l:"Tot €40"},{v:"€€", p:"€€", l:"€40 tot €80"},
-    {v:"€€€", p:"€€€", l:"€80 tot €150"},{v:"€€€€", p:"€€€€", l:"Geen limiet"}
-  ];
+   Herkomst van getallen: elk getal staat in een element met data-engine="<pad>" en
+   data-fmt="<opmaak>". Het pad is relatief aan de uitvoer van explain(), behalve paden die met
+   `antwoorden.` of `parfums.` beginnen. Zodra er gerekend is staat alles in window.__pp. */
+(function () {
+  'use strict';
+  const W = (window.PPW = {});
+  const CFG = window.PP_CONFIG || {};
+  W.cfg = CFG;
+  const params0 = new URLSearchParams(location.search);
+  W.rekenmoment = params0.get('rekenmoment') === 'zeef' ? 'zeef' : 'weging';
+  W.framesModus = params0.get('frames') === '1';
+  const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  W.reduced = () => rmQuery.matches;
 
-  var state = {
-    geslacht: null,
-    bekendeGeur: "",
-    bekendeGeurId: null,
-    persoonlijkheid: [],
-    sillage: null,
-    moment: [],
-    seizoen: [],
-    budget: null,
-    step: 0,
-    shown: []
+  /* ---------- Opmaak en herkomst ---------- */
+  const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  const F = {
+    int: v => String(v),
+    pct: v => v + '%',
+    euro: v => '€ ' + Number(v).toFixed(2).replace('.', ','),
+    euro0: v => '€ ' + String(v),
+    punten: v => String(Math.round(v * 10) / 10).replace('.', ','),
+    ml: v => v + ' ml',
+    datum: v => { const [, m, d] = String(v).split('-').map(Number); return d + ' ' + MAANDEN[m - 1]; },
+    tekst: v => String(v)
   };
-
-  var STEPS = ["geslacht","bekend","persoonlijkheid","sillage","budget","voorkeur"];
-  var STEP_LABELS = {geslacht:"GESLACHT", bekend:"BEKENDE GEUR", persoonlijkheid:"PERSOONLIJKHEID", sillage:"SILLAGE", budget:"BUDGET", voorkeur:"VOORKEUR"};
-  function pad2(n){ return n < 10 ? "0"+n : ""+n; }
-
-  var root = document.getElementById("wizardApp");
-  var DATA = [];
-  var CFG = window.WIZARD_CONFIG || { parfumBase: "../parfums/", assetBase: "../assets/img/" };
-  var FALLBACK_PHOTO = { heren: "fallback-heren.jpg", dames: "fallback-dames.jpg" };
-
-  function fetchData(){
-    // Dataset wordt inline meegeleverd door build.py (window.PARFUM_DATA) i.p.v. via fetch(),
-    // zodat de wizard ook werkt als de site lokaal via file:// wordt geopend (fetch naar
-    // lokale bestanden wordt daar door de browser geblokkeerd).
-    return new Promise(function(resolve, reject){
-      if (window.PARFUM_DATA && window.PARFUM_DATA.length) {
-        DATA = window.PARFUM_DATA;
-        resolve();
-      } else {
-        reject(new Error("Parfumdataset niet gevonden (window.PARFUM_DATA ontbreekt)."));
-      }
-    });
-  }
-
-  function el(html){
-    var t = document.createElement("template");
-    t.innerHTML = html.trim();
-    return t.content.firstElementChild;
-  }
-
-  var RING_R = 42;
-  var RING_C = 2 * Math.PI * RING_R;
-  var RING_TICKS = 20;
-  var lastShownCount = null;
-  var bootDone = false;
-  var hasGivenInput = false;
-
-  function matchSentence(n){
-    if (!state.geslacht) return "We doorzoeken " + n + " parfums voor je.";
-    if (state.moment.length || state.seizoen.length) {
-      return n + " parfums die passen bij hoe en wanneer je 'm wil dragen.";
-    }
-    if (state.budget) {
-      return n + " parfums binnen je budget.";
-    }
-    if (state.sillage && state.sillage !== "geen_voorkeur") {
-      return n + " parfums met precies de sterkte die je zoekt.";
-    }
-    if (state.persoonlijkheid.length) {
-      return n + " parfums die passen bij " + state.persoonlijkheid.join(", ") + ".";
-    }
-    var label = state.geslacht === "heren" ? "herenassortiment" : (state.geslacht === "dames" ? "damesassortiment" : "volledige assortiment");
-    return n + " parfums in het " + label + ".";
-  }
-
-  function matchRingPct(n){
-    var total = DATA.length || 1;
-    return Math.max(0, Math.min(1, 1 - (n / total)));
-  }
-
-  function ringDotsHtml(onCount){
-    var dots = "";
-    var cx = 48, cy = 48, r = 42;
-    for (var i = 0; i < RING_TICKS; i++){
-      var angle = (i / RING_TICKS) * Math.PI * 2 - Math.PI/2;
-      var x = (cx + r * Math.cos(angle)).toFixed(2);
-      var y = (cy + r * Math.sin(angle)).toFixed(2);
-      dots += '<circle class="match-ring-dot' + (i < onCount ? ' on' : '') + '" data-i="' + i + '" cx="' + x + '" cy="' + y + '" r="3.4"/>';
-    }
-    return dots;
-  }
-
-  function matchRingHtml(displayCount, displayPct){
-    var onCount = Math.round(displayPct * RING_TICKS);
-    return '<div class="match-ring-row">' +
-      '<div class="match-ring-wrap" id="matchRingWrap">' +
-      '<div class="match-ring-radar" id="matchRingRadar1"></div>' +
-      '<div class="match-ring-radar match-ring-radar-2" id="matchRingRadar2"></div>' +
-      '<div class="match-ring-grid" id="matchRingGrid"></div>' +
-      '<svg class="match-ring-svg" viewBox="0 0 96 96" id="matchRingSvg">' +
-      ringDotsHtml(onCount) +
-      '</svg>' +
-      '<div class="match-ring-center"><span class="match-ring-count" id="matchRingCount">' + (hasGivenInput ? displayCount : "") + '</span></div>' +
-      '</div>' +
-      '<div class="match-ring-copy"><p class="match-ring-sentence" id="matchRingSentence">' + matchSentence(displayCount) + '</p>' +
-      '<div class="match-ring-micro" id="matchRingMicro">Berekenen&hellip;</div></div>' +
-      '</div>';
-  }
-
-  // Ease-out zonder overshoot: de teller loopt nooit voorbij de eindwaarde.
-  function easeOutCubic(t){
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function fillRingDots(pct){
-    var svg = document.getElementById("matchRingSvg");
-    if (!svg) return;
-    var on = Math.round(Math.max(0, Math.min(1, pct)) * RING_TICKS);
-    var dots = svg.querySelectorAll(".match-ring-dot");
-    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i < on);
-  }
-
-  function animateMatchRing(target){
-    var countEl = document.getElementById("matchRingCount");
-    var wrapEl = document.getElementById("matchRingWrap");
-    var sentenceEl = document.getElementById("matchRingSentence");
-    var microEl = document.getElementById("matchRingMicro");
-    var radar1 = document.getElementById("matchRingRadar1");
-    var radar2 = document.getElementById("matchRingRadar2");
-    var gridEl = document.getElementById("matchRingGrid");
-    if (!countEl) return;
-    if (sentenceEl) sentenceEl.innerHTML = matchSentence(target);
-    if (lastShownCount === null) {
-      lastShownCount = target;
-      return;
-    }
-    hasGivenInput = true;
-    if (lastShownCount === target) {
-      return;
-    }
-    var start = lastShownCount;
-    // Commit the target immediately: if AUTO_ADVANCE_DELAY fires renderShell() again
-    // before this animation finishes (e.g. auto-advancing single-select steps), the
-    // interrupting call must see "nothing changed" instead of restarting from scratch.
-    lastShownCount = target;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      countEl.textContent = target;
-      fillRingDots(matchRingPct(target));
-      return;
-    }
-    if (wrapEl) wrapEl.classList.add("calculating");
-    if (microEl) microEl.classList.add("show");
-    if (radar1) radar1.classList.add("go");
-    if (radar2) radar2.classList.add("go");
-    if (gridEl) gridEl.classList.add("show");
-    var panelEl = document.querySelector(".wizard-panel");
-    if (panelEl) panelEl.classList.add("panel-calculating");
-    var rowWait = document.getElementById("statusRowWait");
-    var textWait = document.getElementById("statusTextWait");
-    if (rowWait) rowWait.classList.add("processing");
-    if (textWait) textWait.textContent = "Input verwerken…";
-    var dur = 680, beginTs = null;
-    function step(ts){
-      if (!beginTs) beginTs = ts;
-      var t = Math.min(1, (ts - beginTs) / dur);
-      var eased = easeOutCubic(t);
-      var v = Math.round(start + (target - start) * eased);
-      countEl.textContent = Math.max(1, v);
-      fillRingDots(matchRingPct(Math.max(1, v)));
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        countEl.textContent = target;
-        fillRingDots(matchRingPct(target));
-        if (wrapEl) wrapEl.classList.remove("calculating");
-        if (microEl) microEl.classList.remove("show");
-        if (radar1) radar1.classList.remove("go");
-        if (radar2) radar2.classList.remove("go");
-        if (gridEl) gridEl.classList.remove("show");
-        if (panelEl) panelEl.classList.remove("panel-calculating");
-        if (rowWait) rowWait.classList.remove("processing");
-        if (textWait) textWait.textContent = "Laatste update: zojuist";
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Boot-sequence status stack: shown once above the matchring. Row 1 (Tool
-  // laden -> Tool online) plays once and then stays permanently green; row 2
-  // reflects whether the visitor has given input yet, and flips to "Input
-  // verwerken..." during a live recalculation (see animateMatchRing above).
-  function statusStackHtml(){
-    var showClass = bootDone ? " show" : "";
-    var onlineClass = bootDone ? " online" : "";
-    var bootText = bootDone ? "Tool online" : "Tool laden&hellip;";
-    var waitText = hasGivenInput ? "Laatste update: zojuist" : "Wachten op input&hellip;";
-    return '<div class="wizard-status-stack">' +
-      '<div class="wizard-status-row' + showClass + '" id="statusRowBoot"><span class="wizard-status-dot' + onlineClass + '" id="statusDotBoot"></span><span id="statusTextBoot">' + bootText + '</span></div>' +
-      '<div class="wizard-status-row' + showClass + '" id="statusRowWait"><span class="wizard-status-dot pulse" id="statusDotWait"></span><span id="statusTextWait">' + waitText + '</span></div>' +
-      '</div>';
-  }
-
-  function runBootSequence(){
-    if (bootDone) return;
-    var rowBoot = document.getElementById("statusRowBoot");
-    var dotBoot = document.getElementById("statusDotBoot");
-    var textBoot = document.getElementById("statusTextBoot");
-    var rowWait = document.getElementById("statusRowWait");
-    if (!rowBoot || !rowWait) return;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      rowBoot.classList.add("show"); rowWait.classList.add("show");
-      dotBoot.classList.add("online"); textBoot.textContent = "Tool online";
-      bootDone = true;
-      return;
-    }
-    setTimeout(function(){ rowBoot.classList.add("show"); }, 30);
-    setTimeout(function(){ dotBoot.classList.add("online"); textBoot.textContent = "Tool online"; }, 680);
-    setTimeout(function(){ rowWait.classList.add("show"); bootDone = true; }, 1080);
-  }
-
-  var BRAND_MARK = '<span class="mark"></span>';
-
-  function renderShell(inner){
-    var canBack = state.step > 0;
-    var target = liveMatchCount();
-    var initialCount = lastShownCount === null ? target : lastShownCount;
-    var initialPct = matchRingPct(initialCount);
-    var stepKey = STEPS[state.step];
-    var progressPct = Math.round(Math.min(state.step+1, STEPS.length) / STEPS.length * 100);
-    root.innerHTML =
-      '<div class="wizard-panel">' +
-      '<div class="wizard-topbar">' +
-      '<div class="wizard-topbar-left">' +
-      (canBack ? '<button type="button" class="wizard-back" id="wizardBack"><span class="wizard-back-chevron">&#8249;</span>Vorige</button>' : '') +
-      '<span class="wizard-steplabel">STAP ' + pad2(state.step+1) + ' / ' + pad2(STEPS.length) + ' &middot; ' + STEP_LABELS[stepKey] + '</span>' +
-      '</div>' +
-      '<div class="wizard-progress"><div class="wizard-progress-fill" style="width:' + progressPct + '%"></div></div>' +
-      '</div>' +
-      '<div class="wizard-body">' +
-      '<div class="wizard-main"><div id="wizardInner"></div></div>' +
-      '<div class="wizard-side">' +
-      '<div class="wizard-brand">' + BRAND_MARK + 'ParfumPicker</div>' +
-      statusStackHtml() +
-      matchRingHtml(initialCount, initialPct) +
-      '</div>' +
-      '</div>' +
-      '</div>';
-    document.getElementById("wizardInner").innerHTML = inner;
-    if (canBack) {
-      document.getElementById("wizardBack").onclick = function(){ state.step = Math.max(0, state.step-1); render(); };
-    }
-    runBootSequence();
-    animateMatchRing(target);
-  }
-
-  function goNext(){ state.step++; render(); }
-
-  // ---- Scrollen en focus ----
-  function prefersReducedMotion(){
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }
-  // Ruimte bovenaan die de vaste header inneemt, plus een beetje lucht.
-  function headerOffset(){
-    var h = document.querySelector(".site-header");
-    return (h ? h.getBoundingClientRect().height : 0) + 12;
-  }
-  // Scrolt zo dat de bovenkant van el net onder de vaste header staat.
-  function scrollTopTo(el){
-    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
-    window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }
-  function focusEl(el){
-    if (!el) return;
-    el.setAttribute("tabindex", "-1");
-    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
-  }
-  // Na een stapwissel: staat de bovenkant van het paneel buiten beeld, scrol er dan naartoe.
-  // Focus gaat naar de vraagkop.
-  function afterStepChange(){
-    var panel = document.querySelector(".wizard-panel");
-    if (panel) {
-      var top = panel.getBoundingClientRect().top;
-      if (top < headerOffset() - 1 || top > window.innerHeight) scrollTopTo(panel);
-    }
-    focusEl(document.querySelector(".wizard-question"));
-  }
-  // Na de scan: titel van de uitslag onder de header, focus op die titel.
-  function showResultsAfterScan(){
-    showResults();
-    var title = root.querySelector(".results-title");
-    if (title) { scrollTopTo(title); focusEl(title); }
-  }
-
-  function navForward(canNext, nextLabel, onNext, skip){
-    var bar = document.createElement("div");
-    bar.className = "wizard-nav";
-    if (skip) {
-      var skipBtn = document.createElement("button");
-      skipBtn.className = "btn btn-outline";
-      skipBtn.textContent = "Sla over";
-      skipBtn.onclick = skip;
-      bar.appendChild(skipBtn);
-    }
-    var next = document.createElement("button");
-    next.className = "btn btn-primary";
-    next.textContent = nextLabel || "Volgende";
-    next.disabled = !canNext;
-    next.onclick = onNext;
-    bar.appendChild(next);
-    document.getElementById("wizardInner").appendChild(bar);
-  }
-
-  function optionCard(label, selected, onClick, multi){
-    var d = document.createElement("div");
-    d.className = "option-pill" + (selected ? " selected" : "") + (multi ? " multi" : "");
-    d.innerHTML = label;
-    d.onclick = onClick;
-    return d;
-  }
-
-  var UNISEX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
-
-  function optionRow(iconHtml, label, selected, onClick){
-    var d = document.createElement("button");
-    d.type = "button";
-    d.className = "option-row" + (selected ? " selected" : "");
-    d.innerHTML = '<span class="option-row-icon">' + iconHtml + '</span>' +
-      '<span class="option-row-label">' + label + '</span>' +
-      '<span class="option-row-chevron">&#8250;</span>';
-    d.onclick = onClick;
-    return d;
-  }
-
-  function staggerGrid(container){
-    if (!container) return;
-    Array.prototype.forEach.call(container.children, function(el, i){
-      el.style.animationDelay = (i * 35) + "ms";
-    });
-  }
-
-  // Measures the track once per drag (its size can't change mid-drag) and
-  // coalesces painting to one requestAnimationFrame per frame, always using
-  // the latest pointer position - raw pointermove can fire faster than the
-  // display repaints, and calling getBoundingClientRect() (a forced
-  // synchronous layout flush) on every single one of those events is what
-  // makes a drag feel like it's lagging behind the real cursor.
-  function makeDraggableSlider(trackEl, onMove, onEnd){
-    var dragging = false, rect = null, pendingPct = null, rafId = null;
-    function pctFromClientX(clientX){
-      var pct = (clientX - rect.left) / rect.width * 100;
-      return Math.max(0, Math.min(100, pct));
-    }
-    function flush(){
-      rafId = null;
-      if (pendingPct !== null) { onMove(pendingPct); pendingPct = null; }
-    }
-    function schedule(pct){
-      pendingPct = pct;
-      if (rafId === null) rafId = requestAnimationFrame(flush);
-    }
-    function down(e){
-      dragging = true;
-      rect = trackEl.getBoundingClientRect();
-      schedule(pctFromClientX(e.clientX));
-      e.preventDefault();
-    }
-    function move(e){
-      if (!dragging) return;
-      schedule(pctFromClientX(e.clientX));
-    }
-    function up(){
-      if (!dragging) return;
-      dragging = false;
-      if (rafId !== null) { cancelAnimationFrame(rafId); flush(); }
-      onEnd();
-    }
-    trackEl.addEventListener("pointerdown", down);
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-  }
-
-  // Kleine miniaturen: zelfde fallbackfoto als bij de kaarten (zie main.js), maar zonder label (te klein om te lezen).
-  function thumbFallbackAttrs(p){
-    var fb = FALLBACK_PHOTO[p.geslacht];
-    return fb ? ' data-fallback="' + CFG.assetBase + fb + '" data-fallback-nolabel="1"' : "";
-  }
-
-  function genderIconHtml(key){
-    if (key === "unisex") return UNISEX_ICON;
-    var wantId = key === "heren" ? "dior-sauvage-edt" : "chanel-coco-mademoiselle-edp";
-    var p = DATA.filter(function(x){ return x.id === wantId; })[0];
-    if (p && p.afbeelding_url) return '<img src="' + p.afbeelding_url + '" alt="" loading="lazy"' + thumbFallbackAttrs(p) + '>';
-    return UNISEX_ICON;
-  }
-
-  function renderStepGeslacht(){
-    renderShell('<span class="wizard-question">Voor wie zoek je een parfum?</span><p class="wizard-hint">Dit bepaalt meteen welke geuren we je laten zien.</p><div class="option-row-list" id="opts"></div>');
-    var opts = document.getElementById("opts");
-    [["dames","Voor een vrouw"],["heren","Voor een man"],["unisex","Maakt niet uit"]].forEach(function(o){
-      var card = optionRow(genderIconHtml(o[0]), o[1], state.geslacht===o[0], function(){
-        Array.prototype.forEach.call(opts.children, function(el){ el.classList.remove("selected"); });
-        state.geslacht = o[0];
-        card.classList.add("selected");
-        animateMatchRing(liveMatchCount());
-        var nextBtn = document.querySelector(".wizard-nav .btn-primary");
-        if (nextBtn) nextBtn.disabled = false;
-      });
-      opts.appendChild(card);
-    });
-    staggerGrid(opts);
-    navForward(!!state.geslacht, "Volgende", goNext);
-  }
-
-  // The 3 ordered SILLAGE_OPTIONS buckets, expressed as ranges along a 0-100
-  // slider so the drag can feel continuous while still landing on exactly
-  // the same 3 values the matching engine already understands.
-  var SILLAGE_BUCKETS = [
-    {v:"subtiel", l:"Subtiel", from:0, to:100/3},
-    {v:"gemiddeld", l:"Gemiddeld", from:100/3, to:200/3},
-    {v:"opvallend", l:"Opvallend", from:200/3, to:100}
-  ];
-  function sillageBucketForPct(pct){
-    for (var i=0;i<SILLAGE_BUCKETS.length;i++) if (pct <= SILLAGE_BUCKETS[i].to) return SILLAGE_BUCKETS[i];
-    return SILLAGE_BUCKETS[SILLAGE_BUCKETS.length-1];
-  }
-  function sillageSnapCenter(b){ return (b.from + b.to) / 2; }
-  function sillagePctForValue(v){
-    var b = SILLAGE_BUCKETS.filter(function(x){ return x.v === v; })[0];
-    return b ? sillageSnapCenter(b) : 50;
-  }
-
-  var SILLAGE_BOTTLE_ICON = '<svg class="sillage-wave-bottle" viewBox="0 0 24 32" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v4.5c0 .8-.4 1.3-1 1.8-1.6 1.3-3 2.7-3 5.2v13c0 1.4 1.1 2.5 2.5 2.5h7c1.4 0 2.5-1.1 2.5-2.5v-13c0-2.5-1.4-3.9-3-5.2-.6-.5-1-1-1-1.8V3"/></svg>';
-  var SILLAGE_TICK_ICONS = {
-    subtiel: '<svg viewBox="0 0 24 24"><path d="M12 5c-2 3-2 6 0 9"/></svg>',
-    gemiddeld: '<svg viewBox="0 0 24 24"><path d="M9 5c-2.5 3.3-2.5 6.7 0 10"/><path d="M14 5c-2.5 3.3-2.5 6.7 0 10"/></svg>',
-    opvallend: '<svg viewBox="0 0 24 24"><path d="M6 4c-3 4-3 8 0 12"/><path d="M11 4c-3 4-3 8 0 12"/><path d="M16 4c-3 4-3 8 0 12"/></svg>'
+  W.fmt = F;
+  W.waarde = function (pad) {
+    const delen = pad.split('.');
+    const pp = W.pp || {};
+    let o = delen[0] === 'antwoorden' || delen[0] === 'parfums' ? pp : pp.uitvoer;
+    for (const d of delen) o = o == null ? undefined : o[d];
+    return o;
   };
-
-  function renderStepSillage(){
-    // A slider always shows a resting position, so treat "never touched" as
-    // an implicit choice of the middle bucket rather than leaving state.sillage
-    // null while the handle visually sits on "Gemiddeld" - otherwise the UI
-    // would imply a filter that isn't actually being applied.
-    if (state.sillage === null) state.sillage = "gemiddeld";
-    var skipped = state.sillage === "geen_voorkeur";
-
-    renderShell(
-      '<span class="wizard-question">Hoe subtiel of opvallend mag de geur zijn?</span>' +
-      '<p class="wizard-hint">Dit bepaalt de sterkte (sillage) van het parfum.</p>' +
-      '<div class="sillage-wave-stage">' + SILLAGE_BOTTLE_ICON +
-        '<svg class="sillage-wave-svg" viewBox="0 0 220 92" preserveAspectRatio="xMinYMid meet">' +
-          '<path class="sillage-wave-arc" id="sillageWave1" d="M14,32 A14,14 0 0 1 14,60"/>' +
-          '<path class="sillage-wave-arc" id="sillageWave2" d="M14,18 A28,28 0 0 1 14,74"/>' +
-          '<path class="sillage-wave-arc" id="sillageWave3" d="M14,4 A42,42 0 0 1 14,88"/>' +
-          '<path class="sillage-wave-arc" id="sillageWave4" d="M14,-10 A56,56 0 0 1 14,102"/>' +
-        '</svg>' +
-      '</div>' +
-      '<div class="sillage-slider-wrap" id="sillageSliderWrap">' +
-        '<div class="sillage-slider-bubble" id="sillageBubble"></div>' +
-        '<div class="sillage-slider-track" id="sillageTrack">' +
-          '<div class="sillage-slider-fill" id="sillageFill"></div>' +
-          '<div class="sillage-slider-handle" id="sillageHandle" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Sillage"></div>' +
-        '</div>' +
-        '<div class="sillage-wave-ticks" id="sillageTicks">' +
-          '<span data-b="subtiel">' + SILLAGE_TICK_ICONS.subtiel + 'Subtiel</span>' +
-          '<span data-b="gemiddeld">' + SILLAGE_TICK_ICONS.gemiddeld + 'Gemiddeld</span>' +
-          '<span data-b="opvallend">' + SILLAGE_TICK_ICONS.opvallend + 'Opvallend</span>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:22px"><button type="button" class="skip-link' + (skipped ? " active" : "") + '" id="sillageSkip">Maakt me niet uit, sla deze vraag over</button></div>'
-    );
-
-    var track = document.getElementById("sillageTrack");
-    var fill = document.getElementById("sillageFill");
-    var handle = document.getElementById("sillageHandle");
-    var bubble = document.getElementById("sillageBubble");
-    var ticks = document.querySelectorAll("#sillageTicks span");
-    var waves = [document.getElementById("sillageWave1"), document.getElementById("sillageWave2"), document.getElementById("sillageWave3"), document.getElementById("sillageWave4")];
-    var wrap = document.getElementById("sillageSliderWrap");
-    var skipBtn = document.getElementById("sillageSkip");
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function paintWaves(pct){
-      var level = pct / 100 * waves.length;
-      waves.forEach(function(w, i){
-        var local = Math.max(0, Math.min(1, level - i));
-        w.style.opacity = local * 0.75;
-        w.style.strokeWidth = 1.4 + local * 1.4;
-      });
-    }
-    function paint(pct, snapping){
-      track.dataset.pct = pct;
-      fill.style.width = pct + "%";
-      handle.style.left = pct + "%";
-      bubble.style.left = pct + "%";
-      handle.classList.toggle("snap", !reduceMotion && !!snapping);
-      paintWaves(pct);
-      var b = sillageBucketForPct(pct);
-      bubble.textContent = b.l;
-      Array.prototype.forEach.call(ticks, function(t){ t.classList.toggle("on", t.getAttribute("data-b") === b.v); });
-    }
-    function setSkippedVisual(skip){
-      wrap.style.opacity = skip ? ".35" : "1";
-      wrap.style.pointerEvents = skip ? "none" : "";
-    }
-    function commit(v){
-      if (state.sillage === v) return;
-      state.sillage = v;
-      animateMatchRing(liveMatchCount());
-    }
-
-    paint(sillagePctForValue(skipped ? "gemiddeld" : state.sillage), false);
-    setSkippedVisual(skipped);
-
-    makeDraggableSlider(track, function(pct){
-      if (state.sillage === "geen_voorkeur") return;
-      paint(pct, false);
-    }, function(){
-      if (state.sillage === "geen_voorkeur") return;
-      var b = sillageBucketForPct(parseFloat(track.dataset.pct));
-      paint(sillageSnapCenter(b), true);
-      commit(b.v);
-    });
-
-    // Keyboard: step directly to the adjacent bucket rather than nudging by
-    // a few percent - a percent-nudge from a bucket's own center (the
-    // resting position) lands back inside the same bucket, so reusing the
-    // drag-release snap would silently cancel every keypress out.
-    handle.addEventListener("keydown", function(e){
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      if (state.sillage === "geen_voorkeur") return;
-      var idx = SILLAGE_BUCKETS.indexOf(sillageBucketForPct(parseFloat(track.dataset.pct)));
-      var next = Math.max(0, Math.min(SILLAGE_BUCKETS.length - 1, idx + (e.key === "ArrowLeft" ? -1 : 1)));
-      var b = SILLAGE_BUCKETS[next];
-      paint(sillageSnapCenter(b), true);
-      commit(b.v);
-    });
-
-    skipBtn.onclick = function(){
-      var willSkip = state.sillage !== "geen_voorkeur";
-      if (willSkip) {
-        commit("geen_voorkeur");
-      } else {
-        commit("gemiddeld");
-        paint(sillagePctForValue("gemiddeld"), true);
-      }
-      skipBtn.classList.toggle("active", willSkip);
-      setSkippedVisual(willSkip);
-    };
-
-    navForward(true, "Volgende", goNext);
+  function el(tag, cls, ...kids) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    for (const k of kids) if (k != null && k !== false) n.append(k);
+    return n;
   }
-
-  function renderStepBekend(){
-    renderShell(
-      '<span class="wizard-question">Ken je al een merk of parfum dat diegene mooi vindt?</span>' +
-      '<p class="wizard-hint">Optioneel: helpt ons een nog betere match te vinden.</p>' +
-      '<div class="autocomplete">' +
-        '<input id="bekendInput" type="text" autocomplete="off" placeholder="Begin te typen, bijv. Dior Sauvage" value="' + (state.bekendeGeur||"") + '" style="width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;font-size:15px;font-family:inherit">' +
-        '<div class="autocomplete-list" id="bekendSuggest"></div>' +
-      '</div>' +
-      '<div class="wizard-feedback" id="bekendFeedback"></div>'
-    );
-
-    var input = document.getElementById("bekendInput");
-    var list = document.getElementById("bekendSuggest");
-    var feedback = document.getElementById("bekendFeedback");
-
-    function showFeedback(){
-      var q = state.bekendeGeur.trim();
-      var ref = state.bekendeGeurId ? findRef() : null;
-      if (ref) {
-        feedback.innerHTML = '<span class="feedback-ok">&#10003; Herkend: ' + ref.naam + '. We wegen deze geur mee in je advies.</span>';
-      } else if (q.length > 1) {
-        feedback.innerHTML = '<span class="feedback-neutral">Kies een geur uit de lijst, dan wegen we hem mee. Lukt dat niet, dan gebruiken we je andere antwoorden.</span>';
-      } else {
-        feedback.innerHTML = "";
-      }
-    }
-
-    function closeList(){ list.innerHTML = ""; list.classList.remove("open"); }
-
-    function selectMatch(p){
-      state.bekendeGeur = p.naam;
-      state.bekendeGeurId = p.id;
-      input.value = p.naam;
-      closeList();
-      showFeedback();
-      setTimeout(goNext, 320);
-    }
-
-    function renderSuggestions(){
-      var q = input.value.trim();
-      var matches = findMatches(q, 6);
-      if (!q || !matches.length) { closeList(); showFeedback(); return; }
-      list.innerHTML = matches.map(function(p){
-        var label = p.naam.toLowerCase().indexOf(p.merk.toLowerCase()) === 0 ? p.naam : (p.merk + " " + p.naam);
-        // Real photo when we have one; otherwise the existing SVG bottle illustration -
-        // never the labelled fallback-photo used elsewhere, since "Geen productfoto
-        // gevonden" is illegible at this size and would misrepresent as a real caption.
-        var thumb = p.afbeelding_url
-          ? '<img src="' + p.afbeelding_url + '" alt="" loading="lazy"' + thumbFallbackAttrs(p) + '>'
-          : bottleSvg(p.familie_hoofd, p.id, 60, 76);
-        return '<button type="button" class="autocomplete-item" data-id="' + p.id + '">' +
-          '<span class="autocomplete-item-thumb">' + thumb + '</span>' +
-          '<span class="autocomplete-item-text"><span class="nm">' + label + '</span></span>' +
-          '<span>' + p.merk + '</span></button>';
-      }).join("");
-      list.classList.add("open");
-      Array.prototype.forEach.call(list.querySelectorAll(".autocomplete-item"), function(btn){
-        btn.onclick = function(){
-          var match = autocompletePool().find(function(p){ return p.id === btn.getAttribute("data-id"); });
-          if (match) selectMatch(match);
-        };
-      });
-      showFeedback();
-    }
-
-    input.oninput = function(e){
-      state.bekendeGeur = e.target.value;
-      // Een exacte (genormaliseerde) match op naam, of merk plus naam, telt als gekozen.
-      var exact = Engine.exactMatch(DATA, state, state.bekendeGeur);
-      state.bekendeGeurId = exact ? exact.id : null;
-      renderSuggestions();
-    };
-    input.onfocus = renderSuggestions;
-    input.onblur = function(){ setTimeout(closeList, 150); };
-    showFeedback();
-
-    navForward(true, "Volgende", goNext, function(){ state.bekendeGeur=""; state.bekendeGeurId=null; goNext(); });
+  W.el = el;
+  function eng(pad, fmt = 'int', cls, tag = 'span') {
+    const n = el(tag, cls);
+    n.dataset.engine = pad;
+    n.dataset.fmt = fmt;
+    n.textContent = F[fmt](W.waarde(pad));
+    return n;
   }
-
-  function renderStepPersoonlijkheid(){
-    renderShell('<span class="wizard-question">Hoe zou je de persoonlijkheid omschrijven?</span><p class="wizard-hint">Kies tot 3 kenmerken (optioneel).</p><div class="option-pill-grid" id="opts"></div>');
-    var opts = document.getElementById("opts");
-
-    function refreshCap(){
-      var atCap = state.persoonlijkheid.length >= 3;
-      Array.prototype.forEach.call(opts.children, function(el){
-        if (!el.classList.contains("selected")) el.classList.toggle("at-cap", atCap);
-      });
-    }
-
-    PERSONALITY_OPTIONS.forEach(function(v){
-      var selected = state.persoonlijkheid.indexOf(v) > -1;
-      var card = optionCard(v.charAt(0).toUpperCase()+v.slice(1), selected, function(){
-        var i = state.persoonlijkheid.indexOf(v);
-        if (i > -1) {
-          state.persoonlijkheid.splice(i, 1);
-          card.classList.remove("selected");
-        } else {
-          if (state.persoonlijkheid.length >= 3) return;
-          state.persoonlijkheid.push(v);
-          card.classList.add("selected");
-        }
-        refreshCap();
-        animateMatchRing(liveMatchCount());
-      }, true);
-      opts.appendChild(card);
-    });
-    staggerGrid(opts);
-    refreshCap();
-    navForward(true, "Volgende", goNext);
-  }
-
-  var BUDGET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8.5c-1-1.3-2.7-2-4.5-2-3 0-5.5 2.5-5.5 5.5s2.5 5.5 5.5 5.5c1.8 0 3.5-.7 4.5-2"/><path d="M4 10h8M4 14h8"/></svg>';
-
-  function renderStepBudget(){
-    renderShell('<span class="wizard-question">Wat is je budget?</span><p class="wizard-hint">We houden ons hieraan bij elk advies.</p><div class="option-row-list" id="opts"></div>');
-    var opts = document.getElementById("opts");
-    BUDGET_OPTIONS.forEach(function(o){
-      var label = '<span class="price">' + o.p + '</span> ' + o.l;
-      opts.appendChild(optionRow(BUDGET_ICON, label, state.budget===o.v, function(){
-        state.budget = o.v;
-        renderStepBudget();
-        setTimeout(goNext, AUTO_ADVANCE_DELAY);
-      }));
-    });
-    staggerGrid(opts);
-  }
-
-  function renderStepVoorkeur(){
-    renderShell(
-      '<span class="wizard-question">Wanneer wordt dit vooral gedragen?</span>' +
-      '<p class="wizard-hint">Optioneel, voor extra verfijning. Mag meerdere per groep.</p>' +
-      '<div class="option-pill-grid" id="optsMoment"></div>' +
-      '<p class="wizard-subhead">In welk seizoen?</p>' +
-      '<div class="option-pill-grid" id="optsSeizoen"></div>'
-    );
-    var optsMoment = document.getElementById("optsMoment");
-    MOMENT_OPTIONS.forEach(function(o){
-      var selected = state.moment.indexOf(o.v) > -1;
-      var card = optionCard(o.l, selected, function(){
-        var i = state.moment.indexOf(o.v);
-        if (i>-1) { state.moment.splice(i,1); card.classList.remove("selected"); }
-        else { state.moment.push(o.v); card.classList.add("selected"); }
-        animateMatchRing(liveMatchCount());
-      }, true);
-      optsMoment.appendChild(card);
-    });
-    staggerGrid(optsMoment);
-    var optsSeizoen = document.getElementById("optsSeizoen");
-    SEIZOEN_OPTIONS.forEach(function(o){
-      var selected = state.seizoen.indexOf(o.v) > -1;
-      var card = optionCard(o.l, selected, function(){
-        var i = state.seizoen.indexOf(o.v);
-        if (i>-1) { state.seizoen.splice(i,1); card.classList.remove("selected"); }
-        else { state.seizoen.push(o.v); card.classList.add("selected"); }
-        animateMatchRing(liveMatchCount());
-      }, true);
-      optsSeizoen.appendChild(card);
-    });
-    staggerGrid(optsSeizoen);
-    navForward(true, "Bekijk mijn advies", function(){ runMatchScan(showResultsAfterScan); }, function(){ state.moment=[]; state.seizoen=[]; runMatchScan(showResultsAfterScan); });
-  }
-
-  // De matching-logica zit in engine.js (window.ParfumEngine); hier alleen dunne aanroepen met de wizard-state.
-  function findMatches(query, limit, pool){
-    return Engine.findMatches(query, limit, pool || Engine.autocompletePool(DATA, state));
-  }
-  function findRef(){ return Engine.findRef(DATA, state); }
-  function autocompletePool(){ return Engine.autocompletePool(DATA, state); }
-  function liveMatchCount(){ return Engine.liveMatchCount(DATA, state); }
-  function rankedList(){ return Engine.rankedList(DATA, state); }
-  function scoreItem(item, ref){ return Engine.scoreItem(state, item, ref); }
-  function matchChecklist(p){ return Engine.matchChecklist(state, p); }
-
-  // Mirrors build.py's FAMILY_TINT / bottle_svg() / bottle_visual_html() exactly,
-  // so a perfume renders identically here and in the statically-built pages.
-  var FAMILY_TINT = {"Fris":["#BFE3DE","#5FA79E"],"Amber":["#F0D9B5","#C2833F"],"Houtachtig":["#DCD3C1","#8C7355"],"Bloemig":["#F2D9E6","#C97AA0"]};
-  var SHAPE_COUNT = 6;
-
-  function shapeIndex(id){
-    if (!id) return 0;
-    var s = 0;
-    for (var i=0; i<id.length; i++) s += id.charCodeAt(i);
-    return s % SHAPE_COUNT;
-  }
-
-  function bottleSvg(fam, id, w, h){
-    w = w || 140; h = h || 180;
-    var t = FAMILY_TINT[fam] || FAMILY_TINT["Fris"];
-    var light = t[0], dark = t[1];
-    var shape = shapeIndex(id), cap, body, label;
-    if (shape === 1) {
-      body = '<path d="M70 30c-12 0-22 4-22 16v112c0 10 10 18 22 18s22-8 22-18V46c0-12-10-16-22-16Z" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="58" y="16" width="24" height="14" rx="3" fill="#ccc"/><rect x="54" y="4" width="32" height="14" rx="4" fill="#3a3a3a"/>';
-      label = '<rect x="54" y="86" width="32" height="40" rx="4" fill="#FDFCFB" opacity=".78"/><rect x="58" y="96" width="24" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="58" y="104" width="16" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    } else if (shape === 2) {
-      body = '<rect x="20" y="32" width="100" height="118" rx="35" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="50" y="20" width="20" height="12" rx="3" fill="#ccc"/><rect x="46" y="10" width="28" height="12" rx="4" fill="#3a3a3a"/>';
-      label = '<rect x="35" y="70" width="70" height="50" rx="6" fill="#FDFCFB" opacity=".78"/><rect x="45" y="85" width="50" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="45" y="97" width="34" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    } else if (shape === 3) {
-      body = '<path d="M48 32h44l14 20v92c0 10-8 18-18 18H52c-10 0-18-8-18-18V52Z" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="58" y="18" width="24" height="16" rx="2" fill="#ccc"/><rect x="54" y="6" width="32" height="14" rx="3" fill="#3a3a3a"/>';
-      label = '<rect x="34" y="76" width="72" height="48" rx="4" fill="#FDFCFB" opacity=".78"/><rect x="42" y="88" width="50" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="42" y="98" width="34" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    } else if (shape === 4) {
-      body = '<rect x="42" y="36" width="56" height="124" rx="12" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="58" y="20" width="24" height="16" rx="3" fill="#ccc"/><rect x="54" y="8" width="32" height="14" rx="4" fill="#3a3a3a"/>';
-      label = '<rect x="46" y="82" width="48" height="46" rx="4" fill="#FDFCFB" opacity=".78"/><rect x="52" y="94" width="36" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="52" y="104" width="24" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    } else if (shape === 5) {
-      body = '<path d="M34 34c0-4 3-6 7-6h58c4 0 7 2 7 6v26c0 8-16 14-16 36s16 28 16 36v26c0 4-3 6-7 6H41c-4 0-7-2-7-6v-26c0-8 16-14 16-36S34 68 34 60Z" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="58" y="14" width="24" height="16" rx="3" fill="#ccc"/><rect x="54" y="2" width="32" height="14" rx="4" fill="#3a3a3a"/>';
-      label = '<rect x="40" y="70" width="60" height="42" rx="4" fill="#FDFCFB" opacity=".78"/><rect x="48" y="80" width="44" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="48" y="90" width="30" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    } else {
-      body = '<path d="M36 34h40c6 0 10 5 10 11v96c0 8-6 14-14 14H40c-8 0-14-6-14-14V45c0-6 4-11 10-11Z" fill="'+light+'" stroke="'+dark+'" stroke-width="2"/>';
-      cap = '<rect x="44" y="18" width="24" height="16" rx="3" fill="#ccc"/><rect x="40" y="6" width="32" height="16" rx="4" fill="#3a3a3a"/>';
-      label = '<rect x="26" y="70" width="60" height="50" rx="4" fill="#FDFCFB" opacity=".78"/><rect x="32" y="82" width="48" height="4" rx="2" fill="'+dark+'" opacity=".55"/><rect x="32" y="92" width="34" height="4" rx="2" fill="'+dark+'" opacity=".35"/>';
-    }
-    return '<svg viewBox="0 0 140 180" width="'+w+'" height="'+h+'">'+cap+body+label+'</svg>';
-  }
-
-  function bottleVisualHtml(p, w, h){
-    if (p.afbeelding_url) {
-      var fb = FALLBACK_PHOTO[p.geslacht];
-      return '<img class="bottle-photo" src="' + p.afbeelding_url + '" alt="' + p.naam + '" loading="lazy"' +
-        (fb ? ' data-fallback="' + CFG.assetBase + fb + '"' : '') + '>';
-    }
-    var fallback = FALLBACK_PHOTO[p.geslacht];
-    if (fallback) {
-      return '<img class="bottle-photo bottle-photo-fallback" src="' + CFG.assetBase + fallback + '" alt="' + p.naam + '" loading="lazy">' +
-        '<span class="photo-label">Geen productfoto gevonden</span>';
-    }
-    return bottleSvg(p.familie_hoofd, p.id, w, h);
-  }
-
-  function shopBtnHtml(p){
-    return p.affiliate_url ?
-      '<a class="shop-btn" href="' + p.affiliate_url + '" target="_blank" rel="noopener nofollow sponsored">Shop bij ICI Paris XL</a>' :
-      '<button type="button" class="shop-btn shop-btn-empty" disabled>Geen prijs gevonden</button>';
-  }
-
-  function cardHtml(p, badge, pct){
-    var whyItems = matchChecklist(p).map(function(c){
-      return '<li class="' + (c.on ? "match" : "") + '"><span class="tick">' + (c.on ? "&#10003;" : "") + '</span>' + c.label + '</li>';
-    }).join("");
-    return '<article class="perfume-card" style="width:auto">' +
-      (badge ? '<div class="badge' + (badge.grey?' grey':'') + '">' + badge.text + '</div>' : '') +
-      '<span class="match-badge' + (badge?' match-badge-best':'') + '">' + pct + '% match</span>' +
-      '<div class="bottle">' + bottleVisualHtml(p) + '</div>' +
-      '<h3>' + p.naam + '</h3><div class="meta">' + p.merk + ' &middot; ' + p.concentratie + ' &middot; ' + p.prijsklasse + '</div>' +
-      '<p>' + p.beschrijving + '</p>' +
-      shopBtnHtml(p) +
-      '<div class="card-actions-row">' +
-      '<button type="button" class="why-toggle">Waarom goede match?<span class="why-car">&rsaquo;</span></button>' +
-      '<a class="details-link" href="' + CFG.parfumBase + p.id + '/index.html" data-id="' + p.id + '">Bekijk details<span class="why-car">&rsaquo;</span></a>' +
-      '</div>' +
-      '<ul class="why-list">' + whyItems + '</ul>' +
-      '</article>';
-  }
-
-  function capitalize(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
-
-  function tagListHtml(items){
-    return (items||[]).map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
-  }
-
-  // Mirrors build_perfume_page()'s spec_items/notes_html in build.py, so the
-  // modal shows the exact same facts as the standalone product page.
-  function detailModalContentHtml(p){
-    var whyItems = matchChecklist(p).map(function(c){
-      return '<li class="' + (c.on ? "match" : "") + '"><span class="tick">' + (c.on ? "&#10003;" : "") + '</span>' + c.label + '</li>';
-    }).join("");
-    var specs = [
-      ["Merk", p.merk], ["Jaar", p.jaar], ["Concentratie", p.concentratie],
-      ["Geurfamilie", p.familie_hoofd + " &middot; " + p.familie_sub],
-      ["Longevity", capitalize(p.longevity)], ["Sillage", capitalize(p.sillage)],
-      ["Prijsklasse", p.prijsklasse], ["Geslacht", capitalize(p.geslacht)],
-      ["Seizoen", capitalize((p.seizoen||[]).join(", "))]
-    ].map(function(kv){
-      return '<div class="spec-item"><div class="k">' + kv[0] + '</div><div class="v">' + kv[1] + '</div></div>';
-    }).join("");
-    var notes = [["noten_top","Topnoten"],["noten_hart","Hartnoten"],["noten_basis","Basisnoten"]].map(function(kv){
-      var vals = p[kv[0]] || [];
-      return '<div><h4>' + kv[1] + '</h4><p>' + (vals.length ? vals.join(", ") : "n.v.t.") + '</p></div>';
-    }).join("");
-    return '<button type="button" class="detail-modal-close" id="detailModalClose" aria-label="Sluiten">&times;</button>' +
-      '<div class="detail-modal-grid">' +
-      '<div class="detail-modal-photo">' + bottleVisualHtml(p, 220, 280) + '</div>' +
-      '<div>' +
-      '<div class="detail-modal-eyebrow">' + p.merk + '</div>' +
-      '<h3 class="detail-modal-title">' + p.naam + '</h3>' +
-      '<p class="detail-modal-lead">' + p.beschrijving + '</p>' +
-      '<ul class="detail-modal-checklist">' + whyItems + '</ul>' +
-      shopBtnHtml(p) +
-      '</div>' +
-      '</div>' +
-      '<div class="spec-grid">' + specs + '</div>' +
-      '<div class="note-cols">' + notes + '</div>' +
-      '<div>' + tagListHtml(p.persoonlijkheid) + '</div>' +
-      '<div class="detail-modal-fullpage"><a href="' + CFG.parfumBase + p.id + '/index.html">Volledige productpagina &rsaquo;</a></div>';
-  }
-
-  var detailModalOverlay = null;
-
-  function ensureDetailModal(){
-    if (detailModalOverlay) return detailModalOverlay;
-    var overlay = document.createElement("div");
-    overlay.className = "detail-modal-overlay";
-    overlay.innerHTML = '<div class="detail-modal-panel" id="detailModalPanel"></div>';
-    document.body.appendChild(overlay);
-    overlay.addEventListener("click", function(e){ if (e.target === overlay) closeDetailModal(); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetailModal(); });
-    detailModalOverlay = overlay;
-    return overlay;
-  }
-
-  function openDetailModal(id){
-    var p = DATA.filter(function(x){ return x.id === id; })[0];
-    if (!p) return;
-    var overlay = ensureDetailModal();
-    document.getElementById("detailModalPanel").innerHTML = detailModalContentHtml(p);
-    document.getElementById("detailModalClose").onclick = closeDetailModal;
-    overlay.classList.add("show");
-    document.body.classList.add("modal-open");
-  }
-
-  function closeDetailModal(){
-    if (!detailModalOverlay) return;
-    detailModalOverlay.classList.remove("show");
-    document.body.classList.remove("modal-open");
-  }
-
-  var TICK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
-
-  function heroPillsHtml(p){
-    var onItems = matchChecklist(p).filter(function(c){ return c.on; });
-    if (!onItems.length) return "";
-    return '<div class="hero-pills">' + onItems.map(function(c){
-      return '<span class="hero-pill on">' + TICK_SVG + c.label + '</span>';
-    }).join("") + '</div>';
-  }
-
-  function heroCardHtml(p, rank, pct, isTop){
-    return '<div class="hero-row' + (isTop ? ' rank-top' : '') + '">' +
-      '<div class="hero-rank">' + (isTop ? "" : rank) + '</div>' +
-      '<div class="hero-bottle-wrap">' +
-      '<div class="hero-badge-pct"><span class="pct">' + pct + '%</span><span class="lbl">Match</span></div>' +
-      '<div class="hero-bottle">' + bottleVisualHtml(p) + '</div>' +
-      '</div>' +
-      '<div class="hero-body">' +
-      (isTop ? '<span class="hero-toplabel">Onze aanrader</span>' : '') +
-      '<h3 class="hero-name">' + p.naam + '</h3>' +
-      '<div class="hero-meta">' + p.merk + ' &middot; ' + p.concentratie + ' &middot; ' + p.prijsklasse + '</div>' +
-      heroPillsHtml(p) +
-      '<p class="hero-why">' + p.beschrijving + '</p>' +
-      '<div class="hero-actions">' + shopBtnHtml(p) + '<a class="details-mini" href="' + CFG.parfumBase + p.id + '/index.html" data-id="' + p.id + '">Bekijk details &rarr;</a></div>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function runMatchScan(cb){
-    var panel = document.querySelector(".wizard-panel");
-    if (!panel) { cb(); return; }
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) { setTimeout(cb, 150); return; }
-
-    var all = rankedList();
-    var poolCount = liveMatchCount();
-    var finalCount = Math.min(RESULTS_PER_PAGE, all.length);
-
-    var overlay = document.createElement("div");
-    overlay.className = "wizard-scan-overlay";
-    overlay.innerHTML =
-      '<div class="scan-ring-wrap">' +
-      '<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="' + RING_R + '" fill="none" stroke="var(--border)" stroke-width="6"/>' +
-      '<circle id="scanArc" cx="48" cy="48" r="' + RING_R + '" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" ' +
-      'stroke-dasharray="' + RING_C.toFixed(1) + '" stroke-dashoffset="' + RING_C.toFixed(1) + '" transform="rotate(-90 48 48)"/></svg>' +
-      '<div class="scan-ring-center" id="scanRingLabel">' + DATA.length + '</div>' +
-      '</div>' +
-      '<ul class="scan-stage-list">' +
-      '<li><span class="scan-stage-tick">&#10003;</span>Profiel samengesteld</li>' +
-      '<li><span class="scan-stage-tick">&#10003;</span>' + DATA.length + ' parfums doorzocht</li>' +
-      '<li><span class="scan-stage-tick">&#10003;</span>Beste matches geselecteerd</li>' +
-      '</ul>';
-    panel.appendChild(overlay);
-
-    var arc = overlay.querySelector("#scanArc");
-    var label = overlay.querySelector("#scanRingLabel");
-    var items = overlay.querySelectorAll(".scan-stage-list li");
-
-    requestAnimationFrame(function(){
-      overlay.classList.add("show");
-      arc.setAttribute("stroke-dashoffset", "0");
-    });
-
-    setTimeout(function(){ items[0].classList.add("done"); }, 300);
-    setTimeout(function(){ items[1].classList.add("done"); label.textContent = poolCount; }, 850);
-    setTimeout(function(){ items[2].classList.add("done"); label.textContent = finalCount; }, 1400);
-    setTimeout(cb, 1800);
-  }
-
-  function stateToParams(){
-    var sp = new URLSearchParams();
-    if (state.geslacht) sp.set("g", state.geslacht);
-    if (state.persoonlijkheid.length) sp.set("p", state.persoonlijkheid.join(","));
-    if (state.sillage) sp.set("s", state.sillage);
-    if (state.moment.length) sp.set("m", state.moment.join(","));
-    if (state.seizoen.length) sp.set("z", state.seizoen.join(","));
-    if (state.budget) sp.set("b", state.budget);
-    if (state.bekendeGeurId) sp.set("r", state.bekendeGeurId);
-    sp.set("n", state.shown.length);
-    return sp;
-  }
-
-  function updateUrl(){
-    // pushState kan een SecurityError gooien wanneer de pagina via file:// geopend is;
-    // dat mag de wizard niet blokkeren, dus vangen we het stilletjes af.
-    try { history.pushState({}, "", "?" + stateToParams().toString()); } catch (e) {}
-  }
-
-  function paramsToState(sp){
-    var g = sp.get("g");
-    if (!g) return 0;
-    state.geslacht = g;
-    state.persoonlijkheid = sp.get("p") ? sp.get("p").split(",").filter(Boolean) : [];
-    state.sillage = sp.get("s") || null;
-    state.moment = sp.get("m") ? sp.get("m").split(",").filter(Boolean) : [];
-    state.seizoen = sp.get("z") ? sp.get("z").split(",").filter(Boolean) : [];
-    state.budget = sp.get("b") || null;
-    // r draagt het id van de gekozen geur. Oude links hadden een naam: exacte match proberen, anders geen referentie.
-    var r = sp.get("r") || "";
-    var refItem = null;
-    if (r) {
-      refItem = DATA.filter(function(p){ return p.id === r; })[0] || Engine.exactMatch(DATA, state, r);
-    }
-    state.bekendeGeurId = refItem ? refItem.id : null;
-    state.bekendeGeur = refItem ? refItem.naam : "";
-    var n = parseInt(sp.get("n"), 10);
-    return (n && n > 0) ? Math.min(n, MAX_SHOWN) : RESULTS_PER_PAGE;
-  }
-
-  function shareUrl(){
-    return location.href;
-  }
-
-  function shareText(){
-    return "Ik heb via ParfumPicker.nl een paar parfums gevonden, kijk maar:";
-  }
-
-  var SHARE_ICONS = {
-    whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 2v-2.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>',
-    mail: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 15 9"/><path d="M11 6l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M13 18l-1 1a4 4 0 0 1-6-6l1-1"/></svg>',
-    pdf: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>'
+  W.eng = eng;
+  W.clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  W.ease = t => 1 - Math.pow(1 - t, 3);
+  W.easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  W.lerp = (a, b, t) => a + (b - a) * t;
+  const WOORDEN = ['geen', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
+  W.woord = n => WOORDEN[n] || String(n);
+  W.lijst = function (arr) {
+    return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' en ' + arr[arr.length - 1];
   };
+  const SVG = (pad, w = 20) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', w); s.setAttribute('height', w);
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = pad;
+    return s;
+  };
+  W.svg = SVG;
+  const PIJL_TERUG = '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  const VINK = '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  W.VINK = VINK;
 
-  function renderShareBar(){
-    var url = shareUrl();
-    var waHref = "https://wa.me/?text=" + encodeURIComponent(shareText() + " " + url);
-    var mailHref = "mailto:?subject=" + encodeURIComponent("Mijn ParfumPicker-advies") +
-      "&body=" + encodeURIComponent(shareText() + "\n\n" + url);
-    return '<div class="share-section">' +
-      '<h3 class="share-heading">Bewaar of deel je advies!</h3>' +
-      '<p class="share-subtext">Wil je dit advies bewaren? Sla &rsquo;m op als PDF of stuur &rsquo;m met 1 klik door via WhatsApp of de mail.</p>' +
-      '<div class="share-bar">' +
-      '<a class="share-btn" href="' + waHref + '" target="_blank" rel="noopener">' + SHARE_ICONS.whatsapp + '<span>WhatsApp</span></a>' +
-      '<a class="share-btn" href="' + mailHref + '">' + SHARE_ICONS.mail + '<span>E-mail</span></a>' +
-      '<button type="button" class="share-btn" id="copyLinkBtn">' + SHARE_ICONS.link + '<span>Kopieer link</span></button>' +
-      '<button type="button" class="share-btn" id="savePdfBtn">' + SHARE_ICONS.pdf + '<span>Bewaar als PDF</span></button>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function bindShareBar(){
-    var copyBtn = document.getElementById("copyLinkBtn");
-    var copyLabel = copyBtn.querySelector("span");
-    copyBtn.onclick = function(){
-      var url = shareUrl();
-      var done = function(){ copyLabel.textContent = "Gekopieerd!"; setTimeout(function(){ copyLabel.textContent = "Kopieer link"; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done).catch(function(){ window.prompt("Kopieer deze link:", url); });
-      } else {
-        window.prompt("Kopieer deze link:", url);
-      }
-    };
-    document.getElementById("savePdfBtn").onclick = function(){ window.print(); };
-  }
-
-  function showResults(count){
-    var all = rankedList();
-
-    if (!all.length) {
-      try { history.pushState({}, "", "?resultaat=1"); } catch (e) {}
-      root.innerHTML =
-        '<div class="wizard-panel" style="max-width:640px;margin:32px auto;text-align:center">' +
-        '<h2 style="font-size:22px">Geen match gevonden</h2>' +
-        '<p style="color:var(--text-muted)">Voor deze combinatie van antwoorden hebben we nog geen passend advies. Probeer een ruimer budget of begin opnieuw.</p>' +
-        '<button class="btn btn-primary" id="opnieuwBtn">Opnieuw beginnen</button>' +
-        '</div>';
-      document.getElementById("opnieuwBtn").onclick = function(){ resetWizard(); };
-      return;
-    }
-
-    state.shown = all.slice(0, count || RESULTS_PER_PAGE);
-    updateUrl();
-    renderResultsList(all);
-  }
-
-  function renderResultsList(all){
-    var ref = findRef();
-    var topScore = all.length ? scoreItem(all[0], ref) : 0;
-    function pctFor(p){
-      return Engine.pctFor(scoreItem(p, ref), topScore);
-    }
-
-    var heroItems = state.shown.slice(0, 3);
-    var restItems = state.shown.slice(3);
-    var heroHtml = heroItems.map(function(p, i){ return heroCardHtml(p, i+1, pctFor(p), i===0); }).join("");
-    var restCards = restItems.map(function(p){ return cardHtml(p, null, pctFor(p)); }).join("");
-
-    var shownIds = state.shown.map(function(p){ return p.id; });
-    var remaining = all.filter(function(p){ return shownIds.indexOf(p.id) === -1; });
-    var canShowMore = remaining.length > 0 && state.shown.length < MAX_SHOWN;
-    var moreTile = canShowMore ?
-      '<button type="button" class="show-more-tile" id="meerBtn"><span class="show-more-plus">+</span>Laat meer zien</button>' : '';
-    var moreSectionHtml = (restItems.length || canShowMore) ?
-      '<h3 class="results-section-heading results-section-heading-more">Meer aanbevelingen</h3>' +
-      '<div class="perfume-grid" id="resultsGrid">' + restCards + moreTile + '</div>' : '';
-
-    root.innerHTML =
-      '<div class="results-summary container" style="max-width:920px;margin:0 auto">' +
-      '<h1 class="results-title">Uitslag ParfumPicker</h1>' +
-      '<p class="sub" style="margin-bottom:0">Gebaseerd op jouw antwoorden &middot; 100% gratis &middot; We sturen op match, niet op populariteit.</p>' +
-      '</div>' +
-      '<div class="hero-list container" style="max-width:920px;margin:20px auto 0" id="heroList">' +
-      '<h3 class="results-section-heading">Jouw gepersonaliseerde Top 3</h3>' +
-      '<div class="hero-rows-wrap">' + heroHtml + '</div>' +
-      moreSectionHtml +
-      '</div>' +
-      '<div class="container" style="max-width:920px;margin:20px auto 0">' + renderShareBar() + '</div>' +
-      '<div style="text-align:center;margin:28px 0 30px"><button type="button" class="btn btn-outline" id="opnieuwLink">Opnieuw beginnen</button></div>';
-
-    document.getElementById("opnieuwLink").onclick = function(){ resetWizard(); };
-    bindShareBar();
-    staggerGrid(document.querySelector("#heroList .hero-rows-wrap"));
-
-    var grid = document.getElementById("resultsGrid");
-    if (grid) staggerGrid(grid);
-
-    var heroList = document.getElementById("heroList");
-    if (heroList) {
-      heroList.addEventListener("click", function(e){
-        var btn = e.target.closest(".why-toggle");
-        if (btn) {
-          btn.classList.toggle("open");
-          var row = btn.closest(".card-actions-row");
-          var list = row ? row.nextElementSibling : null;
-          if (list) list.classList.toggle("open");
-          return;
+  /* ---------- Gegevens ---------- */
+  const E = () => window.ParfumEngine;
+  let bronnenBelofte = null;
+  W.bronnen = null;
+  W.wachtOpBronnen = function () {
+    if (bronnenBelofte) return bronnenBelofte;
+    bronnenBelofte = new Promise((klaar, fout) => {
+      const kijk = () => {
+        if (window.PP_BRONNEN && window.ParfumEngine) {
+          W.bronnen = window.PP_BRONNEN;
+          W.perId = {};
+          W.bronnen.parfums.forEach((p, i) => { W.perId[p.id] = p; p._i = i; });
+          klaar(W.bronnen);
+          return true;
         }
-        var link = e.target.closest(".details-link, .details-mini");
-        if (link) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          openDetailModal(link.getAttribute("data-id"));
-        }
-      });
-    }
-
-    if (canShowMore) {
-      document.getElementById("meerBtn").onclick = function(){
-        var prevCount = state.shown.length - 3;
-        var room = MAX_SHOWN - state.shown.length;
-        var add = remaining.slice(0, Math.min(RESULTS_PER_PAGE, room));
-        state.shown = state.shown.concat(add);
-        updateUrl();
-        renderResultsList(all);
-        var newGrid = document.getElementById("resultsGrid");
-        var newCard = newGrid && newGrid.children[prevCount];
-        if (newCard) newCard.scrollIntoView({behavior:"smooth", block:"center"});
+        return false;
       };
-    }
-  }
-
-  var STEP_RENDERERS = {
-    geslacht: renderStepGeslacht,
-    bekend: renderStepBekend,
-    persoonlijkheid: renderStepPersoonlijkheid,
-    sillage: renderStepSillage,
-    budget: renderStepBudget,
-    voorkeur: renderStepVoorkeur
+      if (kijk()) return;
+      // Alle defer-scripts, ook het gegevensbestand, zijn uitgevoerd voordat DOMContentLoaded valt.
+      document.addEventListener('DOMContentLoaded', () => { if (!kijk()) fout(new Error('geen gegevens')); });
+      window.addEventListener('load', () => { if (!W.bronnen && !kijk()) fout(new Error('geen gegevens')); });
+    });
+    return bronnenBelofte;
   };
 
-  var renderedStep = null;
-  function render(){
-    var key = STEPS[state.step];
-    var fn = STEP_RENDERERS[key];
-    if (fn) fn();
-    var changed = renderedStep !== null && renderedStep !== state.step;
-    renderedStep = state.step;
-    if (changed) afterStepChange();
+  /* ---------- Toestand en adres ---------- */
+  // Een antwoord dat nog niet gegeven is, is undefined. "Weet ik niet" is een echt antwoord.
+  const KARAKTERS = ['zelfverzekerd', 'elegant', 'fris', 'warm', 'modern', 'gedurfd', 'verfijnd', 'speels', 'klassiek', 'mysterieus', 'sportief', 'stoer'];
+  const RICHTINGEN = [['fris', 'Fris en schoon'], ['bloemig', 'Bloemig en zacht'], ['warm', 'Warm en zoet'], ['houtig', 'Houtig en rustig']];
+  const STERKTES = ['subtiel', 'gemiddeld', 'opvallend'];
+  const MOMENTEN = [['dagelijks', 'Dagelijks'], ['kantoor', 'Op kantoor'], ['avond', '’s Avonds'], ['uitgaan', 'Uitgaan']];
+  const SEIZOENEN = [['lente_zomer', 'Lente en zomer'], ['herfst_winter', 'Herfst en winter']];
+  const BUDGETTEN = [40, 80, 150];
+  const AANTAL = 6;
+  W.RICHTINGEN = RICHTINGEN; W.MOMENTEN = MOMENTEN; W.SEIZOENEN = SEIZOENEN;
+
+  let S = leeg();
+  let stap = 1;                // 1 t/m 6, of 'uitkomst'
+  let wijzigModus = false;     // via "Wijzig" op de uitkomst naar een vraag gesprongen
+  W.metingen = [];
+  W.gerekend = 0;
+
+  function leeg() {
+    return { voor: undefined, wie: undefined, geuren: [], geurWeetNiet: false, richting: undefined,
+      karakter: undefined, sterkte: undefined, moment: undefined, seizoen: [], budget: undefined };
+  }
+  const lijstUit = (v, toegestaan) => (v ? v.split(',').filter(x => toegestaan.includes(x)) : []);
+  function uitAdres(zoek) {
+    const q = new URLSearchParams(zoek);
+    const s = leeg();
+    if (['haar', 'hem', 'zelf'].includes(q.get('voor'))) s.voor = q.get('voor');
+    if (s.voor === 'zelf' && ['dames', 'heren', 'alle'].includes(q.get('wie'))) s.wie = q.get('wie');
+    const g = q.get('geur');
+    if (g === 'weetniet') s.geurWeetNiet = true;
+    else if (g) s.geuren = g.split(',').filter(x => /^[a-z0-9-]+$/.test(x)).slice(0, 2);
+    const r = q.get('richting');
+    if (s.geurWeetNiet && (r === 'weetniet' || RICHTINGEN.some(x => x[0] === r))) s.richting = r;
+    const k = q.get('karakter');
+    if (k === 'weetniet') s.karakter = [];
+    else if (k) s.karakter = lijstUit(k, KARAKTERS).slice(0, 3);
+    const st = q.get('sterkte');
+    if (st === 'weetniet' || STERKTES.includes(st)) s.sterkte = st;
+    const m = q.get('moment');
+    if (m === 'weetniet') s.moment = [];
+    else if (m) s.moment = lijstUit(m, MOMENTEN.map(x => x[0]));
+    s.seizoen = lijstUit(q.get('seizoen'), SEIZOENEN.map(x => x[0]));
+    const b = q.get('budget');
+    if (b === 'geen') s.budget = null;
+    else if (BUDGETTEN.includes(Number(b))) s.budget = Number(b);
+    let st2 = q.get('stap');
+    st2 = st2 === 'uitkomst' ? 'uitkomst' : Math.min(AANTAL, Math.max(1, parseInt(st2, 10) || 1));
+    return { s, stap: st2 };
+  }
+  function naarAdres(s, st) {
+    const q = new URLSearchParams();
+    if (s.voor) q.set('voor', s.voor);
+    if (s.voor === 'zelf' && s.wie) q.set('wie', s.wie);
+    if (s.geuren.length) q.set('geur', s.geuren.join(','));
+    else if (s.geurWeetNiet) q.set('geur', 'weetniet');
+    if (s.geurWeetNiet && s.richting) q.set('richting', s.richting);
+    if (s.karakter) q.set('karakter', s.karakter.length ? s.karakter.join(',') : 'weetniet');
+    if (s.sterkte) q.set('sterkte', s.sterkte);
+    if (s.moment) q.set('moment', s.moment.length ? s.moment.join(',') : 'weetniet');
+    if (s.seizoen.length) q.set('seizoen', s.seizoen.join(','));
+    if (s.budget !== undefined) q.set('budget', s.budget === null ? 'geen' : String(s.budget));
+    if (W.rekenmoment === 'zeef') q.set('rekenmoment', 'zeef');
+    q.set('stap', String(st));
+    return location.pathname + '?' + q.toString().replace(/%2C/g, ',');
+  }
+  /* De antwoorden in de vorm van het engine-contract. */
+  function naarAntwoorden(s) {
+    return {
+      voorWie: s.voor === 'haar' ? 'dames' : s.voor === 'hem' ? 'heren' : s.wie || 'alle',
+      bekendeGeurIds: s.geuren.slice(0, 2),
+      richting: !s.geuren.length && s.geurWeetNiet && RICHTINGEN.some(x => x[0] === s.richting) ? s.richting : null,
+      karakter: (s.karakter || []).slice(0, 3),
+      sterkte: STERKTES.includes(s.sterkte) ? s.sterkte : null,
+      moment: (s.moment || []).slice(),
+      seizoen: s.seizoen.slice(),
+      budgetMax: s.budget == null ? null : s.budget,
+      cadeau: s.voor !== 'zelf'
+    };
+  }
+  W.naarAntwoorden = naarAntwoorden;
+  const geldig = {
+    1: s => !!s.voor && (s.voor !== 'zelf' || !!s.wie),
+    2: s => s.geuren.length > 0 || (s.geurWeetNiet && !!s.richting),
+    3: s => !!s.karakter && s.karakter.length > 0,
+    4: s => !!s.sterkte,
+    5: s => (!!s.moment && s.moment.length > 0) || s.seizoen.length > 0,
+    6: s => s.budget !== undefined
+  };
+  // Beantwoord: geldig, of bewust overgeslagen met "Weet ik niet".
+  const beantwoord = {
+    1: geldig[1], 2: geldig[2], 3: s => !!s.karakter, 4: geldig[4], 5: s => !!s.moment || s.seizoen.length > 0, 6: geldig[6]
+  };
+  const eersteOpen = s => { for (let i = 1; i <= AANTAL; i++) if (!beantwoord[i](s)) return i; return null; };
+
+  /* Voornaamwoorden: vanuit de ontvanger. */
+  function vnw() {
+    if (S.voor === 'hem') return { zij: 'hij', obj: 'hem', draagt: 'Draagt hij', wanneer: 'Wanneer draagt hij het vooral?', omschrijf: 'Hoe zou je hem omschrijven?' };
+    if (S.voor === 'zelf') return { zij: 'je', obj: 'jou', draagt: 'Draag je', wanneer: 'Wanneer draag je het vooral?', omschrijf: 'Hoe zou je jezelf omschrijven?' };
+    return { zij: 'ze', obj: 'haar', draagt: 'Draagt ze', wanneer: 'Wanneer draagt ze het vooral?', omschrijf: 'Hoe zou je haar omschrijven?' };
+  }
+  W.hijZij = () => (W.pp && W.pp.antwoorden && !W.pp.antwoorden.cadeau ? 'je' : W.pp && W.pp.antwoorden.voorWie === 'heren' ? 'hij' : 'ze');
+  W.voorWie = function () {
+    const a = W.pp.antwoorden;
+    if (!a.cadeau) return 'voor jou';
+    return { dames: 'voor haar', heren: 'voor hem' }[a.voorWie] || 'voor iedereen';
+  };
+
+  /* ---------- Bouwstenen van de vragen ---------- */
+  let uid = 0;
+  function radioRij(naam, waarde, tekst, sub, gekozen, opKies) {
+    const id = 'k' + (++uid);
+    const inp = el('input');
+    inp.type = 'radio'; inp.name = naam; inp.value = waarde; inp.id = id; inp.checked = !!gekozen;
+    inp.addEventListener('change', () => { if (inp.checked) opKies(waarde); });
+    const lbl = el('label', 'keuze', inp,
+      el('span', 'keuze-tekst', el('span', 'keuze-naam', tekst), sub ? el('span', 'keuze-sub', sub) : null),
+      el('span', 'keuze-teken', SVG(VINK, 14)));
+    lbl.htmlFor = id;
+    return lbl;
+  }
+  function radioGroep(kopId, naam, opties, huidig, opKies, cls) {
+    const fs = el('fieldset', 'keuzes' + (cls ? ' ' + cls : ''));
+    fs.setAttribute('aria-labelledby', kopId);
+    opties.forEach(([w, t, sub]) => fs.append(radioRij(naam, w, t, sub, huidig === w, opKies)));
+    return fs;
+  }
+  function chip(naam, waarde, tekst, aan, opWissel) {
+    const id = 'k' + (++uid);
+    const inp = el('input');
+    inp.type = 'checkbox'; inp.name = naam; inp.value = waarde; inp.id = id; inp.checked = !!aan;
+    inp.addEventListener('change', () => opWissel(waarde, inp.checked, inp));
+    const lbl = el('label', 'chip', inp, el('span', 'chip-tekst', tekst));
+    lbl.htmlFor = id;
+    return lbl;
+  }
+  function kop(tekst, hint) {
+    const h = el('h1', 'wz-kop', tekst);
+    h.id = 'wz-kop';
+    h.tabIndex = -1;
+    const kopBlok = el('div', 'wz-koptekst', h);
+    if (hint) kopBlok.append(el('p', 'wz-hint', hint));
+    return kopBlok;
+  }
+  function stilKnop(tekst, opKlik) {
+    const b = el('button', 'stil', tekst);
+    b.type = 'button';
+    b.addEventListener('click', opKlik);
+    return b;
   }
 
-  function resetWizard(){
-    state.geslacht = null;
-    state.bekendeGeur = "";
-    state.bekendeGeurId = null;
-    state.persoonlijkheid = [];
-    state.sillage = null;
-    state.moment = [];
-    state.seizoen = [];
-    state.budget = null;
-    state.step = 0;
-    state.shown = [];
-    lastShownCount = null;
-    hasGivenInput = false;
-    try { history.pushState({}, "", location.pathname + location.hash); } catch (e) {}
-    render();
-    root.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  /* ---------- De zes vragen ---------- */
+  const VRAAG = {};
 
-  fetchData().then(function(){
-    var sp = new URLSearchParams(location.search);
-    var sharedCount = paramsToState(sp);
-    if (sharedCount) {
-      var pr = document.getElementById("proofRow");
-      if (pr) pr.style.display = "none";
-      var wh = document.getElementById("wizardHost");
-      if (wh) wh.classList.add("show");
-      showResults(sharedCount);
-    } else {
-      render();
-    }
-    // Op de homepage klapt het paneel open als de bezoeker op start drukt (klasse "show" op de host):
-    // dan scrollt het paneel in beeld, bovenkant net onder de vaste header.
-    var host = document.getElementById("wizardHost");
-    if (host && window.MutationObserver && !host.classList.contains("show")) {
-      var mo = new MutationObserver(function(){
-        if (!host.classList.contains("show")) return;
-        mo.disconnect();
-        var panel = host.querySelector(".wizard-panel") || host;
-        scrollTopTo(panel);
-        focusEl(document.querySelector(".wizard-question"));
+  VRAAG[1] = function () {
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop('Voor wie zoek je een parfum?'));
+    sc.append(radioGroep('wz-kop', 'voor', [['haar', 'Een cadeau voor haar'], ['hem', 'Een cadeau voor hem'], ['zelf', 'Voor mezelf']], S.voor, w => {
+      S.voor = w;
+      if (w !== 'zelf') S.wie = undefined;
+      bewaar();
+      toonZelf();
+    }));
+    const zelf = el('div', 'wz-erbij');
+    const h2 = el('h2', 'wz-subkop', 'Welke geuren wil je zien?');
+    h2.id = 'wz-sub-wie';
+    zelf.append(h2, radioGroep('wz-sub-wie', 'wie', [['dames', 'Damesgeuren'], ['heren', 'Herengeuren'], ['alle', 'Maakt niet uit']], S.wie, w => { S.wie = w; bewaar(); }));
+    sc.append(zelf);
+    function toonZelf() { zelf.hidden = S.voor !== 'zelf'; }
+    toonZelf();
+    return sc;
+  };
+
+  VRAAG[2] = function () {
+    const v = vnw();
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop(S.voor === 'zelf' ? 'Draag je nu al een parfum dat je mooi vindt?' : v.draagt + ' nu al een parfum dat je kent?',
+      'Zoek op naam of merk. We zoeken naar geuren die erop lijken. Hooguit twee.'));
+
+    const gekozen = el('ul', 'gekozen');
+    gekozen.setAttribute('aria-label', 'Gekozen parfums');
+    const zoekBlok = el('div', 'zoek');
+    const inp = el('input', 'zoek-veld');
+    inp.type = 'search';
+    inp.id = 'wz-zoek';
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    inp.setAttribute('autocapitalize', 'off');
+    inp.setAttribute('enterkeyhint', 'search');
+    inp.setAttribute('role', 'combobox');
+    inp.setAttribute('aria-autocomplete', 'list');
+    inp.setAttribute('aria-expanded', 'false');
+    inp.setAttribute('aria-controls', 'wz-opties');
+    inp.setAttribute('aria-labelledby', 'wz-kop');
+    inp.placeholder = 'Bijvoorbeeld Sauvage of Chanel';
+    const lijst = el('ul', 'zoek-lijst');
+    lijst.id = 'wz-opties';
+    lijst.setAttribute('role', 'listbox');
+    lijst.setAttribute('aria-label', 'Gevonden parfums');
+    lijst.hidden = true;
+    const status = el('p', 'zoek-status');
+    status.setAttribute('aria-live', 'polite');
+    const gemeld = el('p', 'sr-only');
+    gemeld.setAttribute('aria-live', 'polite');
+    zoekBlok.append(el('span', 'zoek-icoon', SVG('<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.6-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 20)), inp);
+    const max = el('p', 'zoek-max', 'Twee is genoeg om op te vergelijken. Haal er een weg om te wisselen.');
+
+    const weetNiet = stilKnop('Weet ik niet', () => {
+      S.geurWeetNiet = true; S.geuren = [];
+      bewaar(); teken();
+      const h = sc.querySelector('#wz-sub-richting');
+      if (h) h.focus({ preventScroll: false });
+    });
+    weetNiet.classList.add('stil--weetniet');
+
+    const richting = el('div', 'wz-erbij');
+    const h2 = el('h2', 'wz-subkop', 'Welke kant mag het op?');
+    h2.id = 'wz-sub-richting';
+    h2.tabIndex = -1;
+    richting.append(h2, radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]).concat([['weetniet', 'Weet ik niet']]), S.richting, w => { S.richting = w; bewaar(); }));
+
+    sc.append(gekozen, zoekBlok, lijst, status, gemeld, max, el('div', 'wz-uitweg', weetNiet), richting);
+
+    let treffers = [], actief = -1;
+    function teken() {
+      gekozen.textContent = '';
+      S.geuren.forEach(id => {
+        const p = W.perId && W.perId[id];
+        const naam = p ? p.naam : id;
+        const weg = el('button', 'gekozen-weg', SVG('<path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 16));
+        weg.type = 'button';
+        weg.setAttribute('aria-label', 'Haal ' + naam + ' weg');
+        weg.addEventListener('click', () => {
+          S.geuren = S.geuren.filter(x => x !== id);
+          bewaar(); teken(); inp.focus();
+        });
+        gekozen.append(el('li', 'gekozen-rij',
+          el('span', 'gekozen-teken', SVG(VINK, 14)),
+          el('span', 'gekozen-tekst', el('span', 'gekozen-naam', naam), p ? el('span', 'gekozen-sub', p.merk + ', ' + p.concentratie) : null),
+          weg));
       });
-      mo.observe(host, { attributes: true, attributeFilter: ["class"] });
+      gekozen.hidden = !S.geuren.length;
+      const vol = S.geuren.length >= 2;
+      zoekBlok.hidden = vol;
+      max.hidden = !vol;
+      weetNiet.parentNode.hidden = S.geuren.length > 0;
+      weetNiet.setAttribute('aria-pressed', String(!!S.geurWeetNiet));
+      richting.hidden = !(S.geurWeetNiet && !S.geuren.length);
+      if (vol) sluitLijst();
     }
-  }).catch(function(err){
-    root.innerHTML = '<div class="wizard-panel" style="max-width:640px;margin:32px auto;text-align:center">' +
-      '<p style="color:var(--text-muted)">' + err.message + '</p></div>';
-  });
+    function sluitLijst() {
+      lijst.hidden = true; lijst.textContent = ''; treffers = []; actief = -1;
+      inp.setAttribute('aria-expanded', 'false');
+      inp.removeAttribute('aria-activedescendant');
+    }
+    function zetActief(i) {
+      actief = i;
+      [...lijst.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+      if (i > -1 && lijst.children[i]) {
+        inp.setAttribute('aria-activedescendant', lijst.children[i].id);
+        lijst.children[i].scrollIntoView({ block: 'nearest' });
+      } else inp.removeAttribute('aria-activedescendant');
+    }
+    function kies(p) {
+      if (S.geuren.includes(p.id) || S.geuren.length >= 2) return;
+      S.geuren.push(p.id);
+      S.geurWeetNiet = false; S.richting = undefined;
+      inp.value = '';
+      sluitLijst();
+      status.textContent = '';
+      gemeld.textContent = p.naam + ' gekozen.';
+      bewaar(); teken();
+      if (S.geuren.length < 2) inp.focus();
+      else { const b = gekozen.querySelector('.gekozen-weg'); if (b) b.focus(); }
+    }
+    function zoek() {
+      const q = inp.value;
+      if (!W.bronnen) { status.textContent = 'Even geduld, de lijst laadt nog.'; return; }
+      treffers = zoekParfums(q, 6);
+      lijst.textContent = '';
+      if (!q.trim()) { sluitLijst(); status.textContent = ''; return; }
+      treffers.forEach((p, i) => {
+        const li = el('li', 'zoek-optie', el('span', 'zoek-naam', p.naam), el('span', 'zoek-sub', p.merk + ', ' + p.concentratie));
+        li.id = 'wz-optie-' + i;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        // mousedown: kiezen voordat het veld de focus verliest
+        li.addEventListener('mousedown', e => { e.preventDefault(); kies(p); });
+        lijst.append(li);
+      });
+      lijst.hidden = !treffers.length;
+      inp.setAttribute('aria-expanded', String(treffers.length > 0));
+      actief = -1;
+      status.textContent = treffers.length ? '' : 'Niets gevonden. Probeer alleen de naam, of kies Weet ik niet.';
+    }
+    inp.addEventListener('input', zoek);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' && treffers.length) { e.preventDefault(); zetActief(Math.min(treffers.length - 1, actief + 1)); }
+      else if (e.key === 'ArrowUp' && treffers.length) { e.preventDefault(); zetActief(Math.max(0, actief - 1)); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (treffers.length) kies(treffers[actief > -1 ? actief : 0]); }
+      else if (e.key === 'Escape') { if (!lijst.hidden) { e.preventDefault(); sluitLijst(); } }
+    });
+    if (!W.bronnen) {
+      inp.disabled = true;
+      inp.placeholder = 'Even laden';
+      W.wachtOpBronnen().then(() => { inp.disabled = false; inp.placeholder = 'Bijvoorbeeld Sauvage of Chanel'; teken(); }).catch(() => {});
+    }
+    teken();
+    return sc;
+  };
+
+  /* Zoeken in alle parfums, zonder accenten (de engine normaliseert). Eerst namen die met de
+     zoekterm beginnen, dan merk plus naam, dan een woord in de naam, dan de rest. */
+  let zoekIndex = null;
+  function zoekParfums(q, max) {
+    const N = E().normalize;
+    const n = N(q);
+    if (!n) return [];
+    if (!zoekIndex) zoekIndex = W.bronnen.parfums.map(p => { const naam = N(p.naam), vol = N(p.merk + ' ' + p.naam); return { p, naam, vol, naamZ: naam.replace(/ /g, ''), volZ: vol.replace(/ /g, '') }; });
+    const nz = n.replace(/ /g, '');
+    const uit = [];
+    for (const z of zoekIndex) {
+      if (S.geuren.includes(z.p.id)) continue;
+      let r = -1;
+      if (z.naam.startsWith(n)) r = 0;
+      else if (z.vol.startsWith(n)) r = 1;
+      else if (z.naam.includes(' ' + n) || z.vol.includes(' ' + n)) r = 2;
+      else if (z.naam.includes(n) || z.vol.includes(n)) r = 3;
+      else if (z.naamZ.includes(nz) || z.volZ.includes(nz)) r = 4;
+      if (r > -1) uit.push([r, z.p._i, z.p]);
+    }
+    uit.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return uit.slice(0, max).map(x => x[2]);
+  }
+
+  VRAAG[3] = function () {
+    const v = vnw();
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop(v.omschrijf, 'Kies er hooguit drie.'));
+    const fs = el('fieldset', 'chips');
+    fs.setAttribute('aria-labelledby', 'wz-kop');
+    const noot = el('p', 'chips-noot', 'Dat zijn er drie. Haal er een weg om te wisselen.');
+    noot.setAttribute('aria-live', 'polite');
+    const sel = new Set(S.karakter || []);
+    KARAKTERS.forEach(k => fs.append(chip('karakter', k, k.charAt(0).toUpperCase() + k.slice(1), sel.has(k), (w, aan) => {
+      if (aan) sel.add(w); else sel.delete(w);
+      S.karakter = [...sel];   // in de volgorde waarin ze gekozen zijn
+      bewaar(); grens();
+    })));
+    function grens() {
+      const vol = sel.size >= 3;
+      fs.querySelectorAll('input').forEach(i => { i.disabled = vol && !i.checked; });
+      noot.hidden = !vol;
+    }
+    grens();
+    sc.append(fs, noot, el('div', 'wz-uitweg', stilKnop('Weet ik niet', () => { S.karakter = []; bewaar(); verder(); })));
+    return sc;
+  };
+
+  VRAAG[4] = function () {
+    const v = vnw();
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop('Hoe aanwezig mag de geur zijn?'));
+    const zelf = S.voor === 'zelf';
+    sc.append(radioGroep('wz-kop', 'sterkte', [
+      ['subtiel', 'Subtiel', zelf ? 'Dichtbij, alleen wie naast je staat ruikt het' : 'Dichtbij, alleen wie naast ' + v.obj + ' staat ruikt het'],
+      ['gemiddeld', 'Gemiddeld', 'Merkbaar in een kamer, zonder te overheersen'],
+      ['opvallend', 'Opvallend', zelf ? 'Blijft even hangen als je voorbijloopt' : 'Blijft even hangen als ' + v.zij + ' voorbijloopt'],
+      ['weetniet', 'Weet ik niet']
+    ], S.sterkte, w => { S.sterkte = w; bewaar(); }));
+    return sc;
+  };
+
+  VRAAG[5] = function () {
+    const v = vnw();
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop(v.wanneer, 'Meer dan één mag.'));
+    const fs = el('fieldset', 'chips');
+    fs.setAttribute('aria-labelledby', 'wz-kop');
+    const mSel = new Set(S.moment || []);
+    MOMENTEN.forEach(([w, t]) => fs.append(chip('moment', w, t, mSel.has(w), (x, aan) => {
+      if (aan) mSel.add(x); else mSel.delete(x);
+      S.moment = [...mSel];
+      bewaar();
+    })));
+    const h2 = el('h2', 'wz-subkop wz-subkop--klein', 'Seizoen');
+    h2.id = 'wz-sub-seizoen';
+    const fs2 = el('fieldset', 'chips chips--klein');
+    fs2.setAttribute('aria-labelledby', 'wz-sub-seizoen');
+    const zSel = new Set(S.seizoen);
+    SEIZOENEN.forEach(([w, t]) => fs2.append(chip('seizoen', w, t, zSel.has(w), (x, aan) => {
+      if (aan) zSel.add(x); else zSel.delete(x);
+      S.seizoen = [...zSel];
+      bewaar();
+    })));
+    sc.append(fs, el('div', 'wz-seizoen', el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Mag leeg')), fs2),
+      el('div', 'wz-uitweg', stilKnop('Weet ik niet', () => { S.moment = []; bewaar(); verder(); })));
+    return sc;
+  };
+
+  VRAAG[6] = function () {
+    const sc = el('div', 'wz-vraag');
+    sc.append(kop('Hoeveel wil je uitgeven?', 'We kijken naar de prijs van een fles bij de winkel.'));
+    const opties = BUDGETTEN.map(b => [String(b), 'Tot € ' + b]).concat([['geen', 'Maakt niet uit']]);
+    const fs = radioGroep('wz-kop', 'budget', opties, S.budget === undefined ? undefined : S.budget === null ? 'geen' : String(S.budget), w => {
+      S.budget = w === 'geen' ? null : Number(w);
+      bewaar();
+    });
+    // Bedragen in de keuzes zijn vaste invoerwaarden, geen uitkomst van de engine.
+    fs.querySelectorAll('.keuze-naam').forEach(n => { n.dataset.vast = 'budget'; });
+    sc.append(fs);
+    return sc;
+  };
+
+  /* ---------- Schermen, dok en voortgang ---------- */
+  let main, dok, dokTerug, dokVerder, stapEl, lijnEl, meldEl;
+  let huidigScherm = null, schermAnim = null;
+
+  function maakDok() {
+    dokTerug = el('button', 'dok-terug', SVG(PIJL_TERUG, 22));
+    dokTerug.type = 'button';
+    dokTerug.setAttribute('aria-label', 'Vorige vraag');
+    dokTerug.addEventListener('click', () => { if (typeof stap === 'number' && stap > 1) ga(stap - 1, { richting: -1 }); });
+    dokVerder = el('button', 'knop dok-verder', el('span', 'dok-label', 'Volgende'));
+    dokVerder.type = 'button';
+    dokVerder.addEventListener('click', verder);
+    dok = el('div', 'dok', el('div', 'dok-in', dokTerug, dokVerder));
+    document.body.append(dok);
+  }
+  function werkDokBij() {
+    if (stap === 'uitkomst') { dok.hidden = true; document.body.classList.remove('met-dok'); return; }
+    dok.hidden = false;
+    document.body.classList.add('met-dok');
+    dokTerug.hidden = stap === 1;
+    const ok = geldig[stap](S);
+    dokVerder.disabled = !ok;
+    let label = 'Volgende';
+    if (wijzigModus) label = 'Bereken opnieuw';
+    else if (stap === AANTAL) label = 'Bereken de beste match';
+    dokVerder.firstChild.textContent = label;
+  }
+  function werkVoortgangBij() {
+    if (stap === 'uitkomst') {
+      stapEl.textContent = 'Je uitkomst';
+      lijnEl.style.transform = 'scaleX(1)';
+    } else {
+      stapEl.textContent = 'Vraag ' + stap + ' van ' + AANTAL;
+      lijnEl.style.transform = 'scaleX(' + (stap / AANTAL) + ')';
+    }
+    stapEl.dataset.vast = 'voortgang';
+  }
+  /* Elke wijziging komt in het adres, zodat herladen of delen hetzelfde laat zien. */
+  function bewaar() {
+    history.replaceState(Object.assign({}, history.state, { wz: 1, wijzig: wijzigModus }), '', naarAdres(S, stap));
+    werkDokBij();
+  }
+
+  /* Schermwissel: korte fade met 10 px in de looprichting. Onderbreekbaar: een nieuwe wissel
+     stopt de vorige meteen. Bij reduced motion alleen een zachte crossfade. */
+  function toonScherm(node, richting) {
+    if (schermAnim) { schermAnim.cancel(); schermAnim = null; }
+    const oud = huidigScherm;
+    huidigScherm = node;
+    if (oud) oud.remove();
+    main.querySelectorAll(':scope > .wz-scherm, :scope > .uitkomst').forEach(n => { if (n !== node) n.remove(); });
+    main.append(node);
+    if (richting && node.animate) {
+      const dx = W.reduced() ? 0 : 10 * richting;
+      schermAnim = node.animate(
+        [{ opacity: 0, transform: 'translate3d(' + dx + 'px,0,0)' }, { opacity: 1, transform: 'none' }],
+        { duration: W.reduced() ? 150 : 250, easing: 'cubic-bezier(.22,1,.36,1)' });
+      schermAnim.onfinish = () => { schermAnim = null; };
+    }
+  }
+
+  function tekenVraag(richting) {
+    const sc = el('section', 'wz-scherm');
+    sc.dataset.stap = String(stap);
+    sc.append(VRAAG[stap]());
+    toonScherm(sc, richting);
+    werkVoortgangBij();
+    werkDokBij();
+    window.scrollTo(0, 0);
+    const h = sc.querySelector('#wz-kop');
+    if (h && richting !== 0) h.focus({ preventScroll: true });
+    document.title = sc.querySelector('#wz-kop').textContent + ' | ParfumPicker.nl';
+  }
+
+  function ga(n, opties) {
+    const o = opties || {};
+    if (stap === 'uitkomst' || n === 'uitkomst') wijzigModus = !!o.wijzig;
+    const r = o.richting != null ? o.richting : (typeof stap === 'number' && typeof n === 'number' && n < stap ? -1 : 1);
+    stap = n;
+    history.pushState({ wz: 1, wijzig: wijzigModus }, '', naarAdres(S, stap));
+    tekenVraag(r);
+  }
+  W.wijzig = function (n) { wijzigModus = true; stap = n; history.pushState({ wz: 1, wijzig: true }, '', naarAdres(S, n)); tekenVraag(1); };
+  W.opnieuwBeginnen = function () { S = leeg(); wijzigModus = false; stap = 1; history.pushState({ wz: 1 }, '', naarAdres(S, 1)); tekenVraag(-1); };
+
+  function verder() {
+    if (typeof stap !== 'number') return;
+    if (wijzigModus) {
+      const open = eersteOpen(S);
+      if (open && open !== stap) { ga(open, { wijzig: true, richting: 1 }); return; }
+      bereken();
+      return;
+    }
+    if (!beantwoord[stap](S)) return;
+    if (stap < AANTAL) ga(stap + 1, { richting: 1 });
+    else bereken();
+  }
+
+  /* ---------- Rekenmoment (regie) ---------- */
+  let rekenEl, bgEl, balkEl, inhoudEl, podiumEl, overslaanEl, resEl, reken = null;
+  let raf = 0, timer = 0, bezig = false, startT = 0, duur = 0, isHerhaling = false, soort = 'vol';
+  const KORT = 900;
+
+  function meld(tekst) { meldEl.textContent = ''; setTimeout(() => { meldEl.textContent = tekst; }, 30); }
+
+  function samenvatting() {
+    const u = W.pp.uitvoer;
+    const t = u.top[0];
+    if (!t) return 'Klaar. We vonden niets dat direct te koop is.';
+    const p = W.pp.parfums[t.id];
+    const pnt = F.punten(t.punten) + ' van ' + u.maximum + ' punten';
+    let s = 'Klaar. Beste match die je direct kunt kopen: ' + p.naam + ' van ' + p.merk + ', ' +
+      (u.weinigInfo ? pnt : t.percentage + ' procent, ' + pnt) + '.';
+    if (u.weinigInfo) s += ' We hadden nog weinig informatie, dus de keuze is breed.';
+    return s;
+  }
+  W.zwak = () => { const u = W.pp.uitvoer; return !!(u.weinigInfo || !u.top[0] || u.top[0].percentage < 50); };
+
+  /* De parfums die de uitkomst noemt, met de gegevens die de interface erbij nodig heeft. */
+  function parfumInfo(u) {
+    const ids = new Set(u.referenties.map(r => r.id));
+    for (const l of [u.top, u.zonderPrijs, u.tips, u.zelfdeGeur]) for (const x of l) ids.add(x.id);
+    const info = {};
+    const aanbod = (W.bronnen.aanbod && W.bronnen.aanbod.parfums) || {};
+    ids.forEach(id => {
+      const p = W.perId[id];
+      if (!p) return;
+      info[id] = { naam: p.naam, merk: p.merk, concentratie: p.concentratie, beschrijving: p.beschrijving, geslacht: p.geslacht,
+        foto: (aanbod[id] && aanbod[id].foto) || null };
+    });
+    return info;
+  }
+
+  function reken_() {
+    const antwoorden = naarAntwoorden(S);
+    // De geuren uit het adres alleen houden als ze echt bestaan.
+    antwoorden.bekendeGeurIds = antwoorden.bekendeGeurIds.filter(id => W.perId[id]);
+    const opties = W.rekenmoment === 'zeef' ? { leden: true } : undefined;
+    const uitvoer = E().explain(W.bronnen, antwoorden, opties);
+    W.pp = window.__pp = { antwoorden, opties: opties || null, uitvoer, parfums: parfumInfo(uitvoer), metingen: W.metingen };
+    if (W.rekenmoment === 'zeef') {
+      W.pp.families = {};
+      W.bronnen.parfums.forEach(p => { W.pp.families[p.id] = p.familie_hoofd; });
+    }
+  }
+
+  function zorgVoorReken() {
+    if (reken) return Promise.resolve(reken);
+    const maak = W.rekenmoment === 'zeef' ? W.maakZeef : W.maakWeging;
+    if (maak) { reken = maak(W); return Promise.resolve(reken); }
+    // A (de zeef) laden we alleen als erom gevraagd wordt.
+    return new Promise((klaar, fout) => {
+      const s = document.createElement('script');
+      s.src = CFG.zeef;
+      s.onload = () => { if (W.maakZeef) { reken = W.maakZeef(W); klaar(reken); } else fout(new Error('zeef ontbreekt')); };
+      s.onerror = () => { W.rekenmoment = 'weging'; reken = W.maakWeging(W); klaar(reken); };
+      document.head.append(s);
+    });
+  }
+
+  function maakOverlay() {
+    rekenEl = el('section', 'reken');
+    rekenEl.id = 'reken';
+    rekenEl.hidden = true;
+    rekenEl.setAttribute('aria-label', 'We rekenen');
+    rekenEl.tabIndex = -1;
+    bgEl = el('div', 'reken-bg');
+    overslaanEl = el('button', 'overslaan', 'Sla over');
+    overslaanEl.type = 'button';
+    balkEl = el('div', 'reken-balk', el('p', 'reken-titel', 'We wegen'), overslaanEl);
+    podiumEl = el('div', 'reken-podium');
+    inhoudEl = el('div', 'reken-inhoud', balkEl, podiumEl);
+    rekenEl.append(bgEl, inhoudEl);
+    rekenEl.addEventListener('click', () => { if (!W.framesModus) klaar(); });
+    document.body.append(rekenEl);
+    document.addEventListener('keydown', e => { if (bezig && e.key === 'Escape' && !W.framesModus) klaar(); });
+    window.addEventListener('resize', () => { if (bezig && reken && reken.layout) reken.layout(); });
+  }
+
+  async function bereken() {
+    if (bezig) return;
+    dokVerder.disabled = true;
+    dokVerder.classList.add('bezig');
+    try { await W.wachtOpBronnen(); await zorgVoorReken(); }
+    catch (e) { toonFout(); return; }
+    finally { dokVerder.classList.remove('bezig'); }
+    bezig = true;
+    isHerhaling = W.gerekend > 0;
+    W.gerekend++;
+    startT = performance.now();
+    reken_();
+    // Het resultaat staat al klaar onder het rekenmoment, onzichtbaar, zodat de overgang een doel heeft.
+    const vervang = stap === 'uitkomst';
+    wijzigModus = false;
+    stap = 'uitkomst';
+    history[vervang ? 'replaceState' : 'pushState']({ wz: 1 }, '', naarAdres(S, 'uitkomst'));
+    resEl = W.uitkomst.render();
+    toonScherm(resEl, 0);
+    werkVoortgangBij(); werkDokBij();
+    document.title = 'Je uitkomst | ParfumPicker.nl';
+    resEl.setAttribute('aria-hidden', 'true');
+    resEl.style.opacity = '0';
+    resEl.style.transform = 'translateY(16px)';
+    window.scrollTo(0, 0);
+    rekenEl.hidden = false;
+    document.body.classList.add('rekent');
+    delete document.body.dataset.klaar;
+    bgEl.style.opacity = '1'; balkEl.style.opacity = '1'; inhoudEl.style.opacity = '1';
+    balkEl.firstChild.textContent = reken.titel || 'We wegen';
+    reken.opbouw(podiumEl, isHerhaling);
+    rekenEl.focus({ preventScroll: true });
+    meld(reken.titel === 'We zeven' ? 'We zeven de parfums.' : 'We wegen de parfums.');
+
+    soort = isHerhaling || W.zwak() ? 'kort' : 'vol';
+    if (W.reduced()) {
+      // Zelfde inhoud, zonder beweging: het eindbeeld van het rekenmoment, daarna het resultaat.
+      soort = soort === 'kort' ? 'reduced-kort' : 'reduced';
+      reken.statisch();
+      W.duur = soort === 'reduced' ? 2600 : KORT;
+      if (W.framesModus) return;
+      timer = setTimeout(klaar, W.duur);
+      return;
+    }
+    if (soort === 'kort') {
+      reken.statisch();
+      duur = KORT;
+      W.duur = duur;
+      W.seek = tekenKort;
+      if (W.framesModus) { tekenKort(0); return; }
+      speel(tekenKort, null);
+      return;
+    }
+    duur = reken.duur();
+    W.duur = duur;
+    W.seek = teken;
+    if (W.framesModus) { teken(0); return; }
+    const metVT = typeof document.startViewTransition === 'function' && typeof reken.voorVT === 'function';
+    speel(teken, metVT ? reken.overgangStart() : null);
+  }
+  W.bereken = bereken;
+
+  function speel(tekenFn, vtVanaf) {
+    const t0 = performance.now();
+    const loop = now => {
+      const t = now - t0;
+      if (vtVanaf != null && t >= vtVanaf) { viaViewTransition(); return; }
+      if (t >= duur) { klaar(); return; }
+      tekenFn(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* De winnende rij wordt de kop van de hoofdkaart: de browser morpht de ene in de andere. */
+  function viaViewTransition() {
+    cancelAnimationFrame(raf);
+    reken.voorVT();
+    let doel = null;
+    const vt = document.startViewTransition(() => {
+      klaar(true);
+      doel = document.querySelector('.uitkomst .kaart--eerste .kaart-kern');
+      if (doel) doel.style.viewTransitionName = 'winnaar';
+    });
+    vt.finished.finally(() => {
+      if (doel) doel.style.viewTransitionName = '';
+      afronden(true);
+    });
+  }
+
+  function teken(t) {
+    reken.render(t);
+    const os = reken.overgangStart();
+    const p = W.clamp((t - os) / (duur - os));
+    // Eerst ruimt het rekenmoment op, daarna komt het resultaat; nooit twee lagen tekst tegelijk.
+    const m = reken.menging || { res: 0.4, bg: 0.3 };
+    const e = W.ease(W.clamp((p - m.res) / (1 - m.res)));
+    resEl.style.opacity = String(e);
+    resEl.style.transform = 'translateY(' + ((1 - e) * 16).toFixed(2) + 'px)';
+    bgEl.style.opacity = String(1 - W.clamp((p - m.bg) / 0.5));
+    balkEl.style.opacity = String(1 - W.clamp(p * 3));
+  }
+  function tekenKort(t) {
+    const a = Math.min(W.ease(W.clamp(t / 200)), 1 - W.clamp((t - 470) / 200));
+    inhoudEl.style.opacity = String(a);
+    const e = W.ease(W.clamp((t - 520) / 360));
+    resEl.style.opacity = String(e);
+    resEl.style.transform = 'translateY(' + ((1 - e) * 12).toFixed(2) + 'px)';
+    bgEl.style.opacity = String(1 - W.clamp((t - 470) / 300));
+  }
+
+  function klaar(viaVT) {
+    if (!bezig) return;
+    bezig = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    if (reken.opruimen) reken.opruimen();
+    rekenEl.hidden = true;
+    inhoudEl.style.opacity = '';
+    document.body.classList.remove('rekent');
+    resEl.style.opacity = '';
+    resEl.style.transform = '';
+    resEl.removeAttribute('aria-hidden');
+    // Bij reduced motion een zachte crossfade van het rekenmoment naar de uitkomst.
+    if (W.reduced() && resEl.animate && !W.framesModus) resEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    const h = document.getElementById('kop-top');
+    if (h) h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    meld(samenvatting());
+    if (viaVT !== true) afronden(false);
+  }
+  W.klaar = klaar;
+  function afronden(vt) {
+    W.metingen.push({ soort, herhaling: isHerhaling, viewTransition: vt, ms: Math.round(performance.now() - startT) });
+    document.body.dataset.klaar = '1';
+  }
+
+  /* Uitkomst zonder rekenmoment: na terug of vooruit in de browser. */
+  async function toonUitkomstDirect() {
+    try { await W.wachtOpBronnen(); } catch (e) { toonFout(); return; }
+    reken_();
+    resEl = W.uitkomst.render();
+    toonScherm(resEl, 0);
+    werkVoortgangBij(); werkDokBij();
+    document.title = 'Je uitkomst | ParfumPicker.nl';
+    window.scrollTo(0, 0);
+    const h = document.getElementById('kop-top');
+    if (h) h.focus({ preventScroll: true });
+    document.body.dataset.klaar = '1';
+  }
+
+  function toonFout() {
+    bezig = false;
+    const sc = el('section', 'wz-scherm');
+    sc.append(kop('Dat lukte niet', 'De gegevens konden niet laden. Controleer je verbinding en probeer het opnieuw.'));
+    const b = el('button', 'knop', 'Probeer opnieuw');
+    b.type = 'button';
+    b.addEventListener('click', () => location.reload());
+    sc.append(b);
+    toonScherm(sc, 0);
+    dok.hidden = true;
+  }
+
+  /* ---------- Start ---------- */
+  function vanAdres(richting) {
+    const r = uitAdres(location.search);
+    S = r.s;
+    wijzigModus = !!(history.state && history.state.wijzig);
+    let doel = r.stap;
+    // Niet verder springen dan de eerste open vraag.
+    const open = eersteOpen(S);
+    if (doel === 'uitkomst' && open) doel = open;
+    if (typeof doel === 'number' && open && doel > open) doel = open;
+    return doel;
+  }
+
+  W.init = function () {
+    main = document.getElementById('wz');
+    stapEl = document.getElementById('wz-stap');
+    lijnEl = document.getElementById('wz-lijn');
+    meldEl = document.getElementById('wz-meld');
+    maakDok();
+    maakOverlay();
+    const doel = vanAdres();
+    W.wachtOpBronnen().then(() => {
+      // Bekende geuren uit een gedeelde link die niet (meer) bestaan, vallen weg.
+      const voor = S.geuren.length;
+      S.geuren = S.geuren.filter(id => W.perId[id]);
+      if (S.geuren.length !== voor && stap !== 'uitkomst') bewaar();
+    }).catch(() => {});
+    if (doel === 'uitkomst') {
+      // Een gedeelde link: meteen rekenen, met het volledige rekenmoment.
+      stap = 'uitkomst';
+      history.replaceState({ wz: 1 }, '', naarAdres(S, 'uitkomst'));
+      werkVoortgangBij(); werkDokBij();
+      bereken();
+    } else {
+      stap = doel;
+      history.replaceState({ wz: 1, wijzig: wijzigModus }, '', naarAdres(S, stap));
+      tekenVraag(0);
+    }
+    window.addEventListener('popstate', () => {
+      if (bezig) klaar();
+      const oud = stap;
+      const doel2 = vanAdres();
+      if (doel2 === 'uitkomst') { stap = 'uitkomst'; toonUitkomstDirect(); return; }
+      stap = doel2;
+      tekenVraag(oud === 'uitkomst' || (typeof oud === 'number' && doel2 < oud) ? -1 : 1);
+    });
+    document.body.dataset.geladen = '1';
+  };
 })();
