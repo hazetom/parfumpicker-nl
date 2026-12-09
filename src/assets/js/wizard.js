@@ -283,8 +283,11 @@
   VRAAG[2] = function () {
     const v = vnw();
     const sc = el('div', 'wz-vraag');
-    sc.append(kop(S.voor === 'zelf' ? 'Draag je nu al een parfum dat je mooi vindt?' : v.draagt + ' nu al een parfum dat je kent?',
-      'Zoek op naam of merk. We zoeken naar geuren die erop lijken. Hooguit twee.'));
+    const HINT_ZOEK = 'Zoek op naam of merk. We zoeken naar geuren die erop lijken. Hooguit twee.';
+    const HINT_WEETNIET = 'Geen punt. Dan wegen we op de rest van je antwoorden.';
+    const kopBlok = kop(S.voor === 'zelf' ? 'Draag je nu al een parfum dat je mooi vindt?' : v.draagt + ' nu al een parfum dat je kent?', HINT_ZOEK);
+    const hintEl = kopBlok.querySelector('.wz-hint');
+    sc.append(kopBlok);
 
     const gekozen = el('ul', 'gekozen');
     gekozen.setAttribute('aria-label', 'Gekozen parfums');
@@ -353,6 +356,7 @@
       gekozen.hidden = !S.geuren.length;
       const vol = S.geuren.length >= 2;
       zoekBlok.hidden = vol || S.geurWeetNiet;
+      hintEl.textContent = S.geurWeetNiet && !S.geuren.length ? HINT_WEETNIET : HINT_ZOEK;
       max.hidden = !vol;
       uitweg.hidden = S.geuren.length > 0;
       weetNiet.zet(S.geurWeetNiet);
