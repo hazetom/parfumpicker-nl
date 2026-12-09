@@ -566,7 +566,7 @@ html.wz-aan .wz-balk[hidden]{display:grid!important}
 .wz-sluit svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .wz-sluit:hover{color:var(--inkt);background:rgba(10,31,30,.05)}
 .wz-fout{padding:24px 20px;color:var(--stil)}
-@media(max-width:430px){.wz-logo-tekst{display:none}}
+@media(max-width:760px){.wz-logo-tekst{display:none}}
 @media(min-width:900px){
   html.wz-aan #home{padding-top:8px}
   html.wz-aan .podium{min-height:calc(100svh - 8px);border-radius:40px 40px 34px 34px}

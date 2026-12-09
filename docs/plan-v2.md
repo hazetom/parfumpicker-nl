@@ -165,6 +165,10 @@ Tom keurde de sobere versie van fase 5 af: "lelijk en basic", koopknop zonder kl
 - Licht en luchtig, kaarten als matglas, teal knoppen met diepte, goud alleen voor de winnaar.
 - Signatuur: de kleur van de geur. De vier geurfamilies (Bloemig, Amber, Fris, Houtachtig) hebben elk een vloeistofkleur, die terugkomt in het licht rond de fles en in de puntenbalk als glazen buisje.
 - De wizard draait in de hero van de homepage: de hero is vraag 1 en groeit na een keuze ter plekke uit. `/wizard/` blijft alleen als doorverwijzing voor oude links.
+- Stand (9 december 2026): doorgevoerd. Wizard in Home, alle zes vragen, rekenmoment en uitkomst, parfumpagina's (met prijs, koopknop en commissieregel als het parfum te koop is) en de inhoudspagina's. Eén Reviewer-ronde op schoonheid gedaan en verwerkt (oordeel daarvoor: "net, met mooie onderdelen"); na die verwerking heeft geen Reviewer meer gekeken. Checker nul fouten, 34 tests, geen gebroken links.
+- Engine: `puntenTonen` (punten op één decimaal, naar beneden) en het percentage volgt daaruit, zodat het na te rekenen is.
+- "Hoe het werkt" beschrijft nu het echte rekenmodel en hoe we verdienen (concepttekst; Tom past aan naar eigen stem). Het antwoord in de veelgestelde vragen over gratis klopt weer.
+- Nog te doen: Tom keurt stijl en vragenlijst; v1-functies opruimen; schermlezertest; "onafhankelijk" (wacht op Tom); variant A (zeef) is niet in de nieuwe stijl gezet.
 - Les voor de dirigent: "Apple" is bij Tom rijk en verzorgd, niet kaal. Reviewers oordelen voortaan ook op schoonheid.
 
 ## Hoe we testen

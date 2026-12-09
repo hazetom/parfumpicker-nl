@@ -330,7 +330,7 @@ def trust_row_html():
 def steps_html():
     return '''<section class="steps container" id="hoe-werkt-het">
   <h2>Zo werkt het</h2>
-  <p class="steps-prose">Je beantwoordt een paar simpele vragen: voor wie je een parfum zoekt en hoe je die persoon zou omschrijven. Ken je al een merk dat diegene mooi vindt? Dan vullen we dat aan met details over hoe opvallend de geur mag zijn, wanneer hij gedragen wordt en je budget. Binnen een minuut zetten we al je antwoorden om in persoonlijk parfumadvies, m&eacute;t een duidelijke uitleg waarom elke geur past.</p>
+  <p class="steps-prose">Je beantwoordt zes korte vragen: voor wie je zoekt, of je een geur kent die diegene draagt, hoe je de persoon zou omschrijven, hoe opvallend het mag zijn, wanneer het gedragen wordt en je budget. Daarna wegen we elk parfum en zie je bij de uitkomst precies waarom er één bovenaan staat.</p>
 </section>'''
 
 def explainer_html(base):
@@ -763,10 +763,27 @@ def build_hoe_het_werkt():
 <section class="section container prose">
   <h2>Waarom vragen we dit niet gewoon: &ldquo;welke geur vind jij lekker?&rdquo;</h2>
   <p>Omdat je waarschijnlijk niet voor jezelf shopt. De meeste bezoekers van ParfumPicker zoeken een cadeau voor iemand anders, een partner, ouder, vriend(in) of collega, en kennen diens neus niet uit het hoofd. Daarom vragen we vooral naar dingen die jij wél weet: hoe je die persoon zou omschrijven, hoe opvallend de geur mag zijn, en je budget.</p>
-  <h2>Hoe bepalen we de match?</h2>
-  <p>Onze tool doorzoekt onze database met parfums en geeft elke geur een score op basis van jouw antwoorden: komt de persoonlijkheid overeen, past de sterkte (sillage) bij wat je zocht, valt het binnen budget. Geen zwarte doos, bij elk resultaat leggen we uit waarom het past.</p>
-  <h2>Waarom laten jullie ook "minder populaire" opties zien?</h2>
-  <p>Omdat een eerlijk advies niet alleen bestsellers pusht. Een geur kan populair zijn omdat hij goed en veilig is, maar dat maakt hem niet per se de beste match voor jouw situatie. We laten je daarom altijd meerdere opties zien, en je kunt met één klik meer alternatieven bekijken.</p>
+  <h2 id="zo-rekenen-we">Zo rekenen we</h2>
+  <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
+  <ul>
+    <li>Lijkt op een geur die je noemde: hooguit 5 punten.</li>
+    <li>Past bij het karakter dat je koos: hooguit 3 punten.</li>
+    <li>Wist je geen geur en koos je een richting (fris, bloemig, warm of houtig): hooguit 3 punten.</li>
+    <li>De sterkte: hooguit 2 punten.</li>
+    <li>Het moment: 1 punt. Het seizoen: 1 punt.</li>
+  </ul>
+  <p>Sla je een vraag over, dan telt dat onderdeel niet mee. Het percentage is het deel van de punten dat een parfum haalt, naar beneden afgerond. De punten staan er altijd bij, zodat je het kunt narekenen. Bij elk parfum zie je ook wat minder goed past.</p>
+  <p>Het percentage zegt hoe goed een parfum past bij wat jij invulde. Het voorspelt niet of iemand de geur ook echt lekker vindt. Ruiken blijft het beste bewijs.</p>
+  <h2 id="wat-bovenaan-staat">Wat je bovenaan ziet</h2>
+  <p>Bovenaan staan de parfums die je direct kunt kopen en die binnen je budget passen, op volgorde van hun punten. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
+  <p>Parfums waar we geen prijs voor vonden staan in een eigen groep, met dezelfde punten. Scoort zo'n parfum hoger dan onze eerste keuze, dan zeggen we dat erbij. Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
+  <h2 id="zo-verdienen-we">Zo verdienen we</h2>
+  <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar een winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
+  <ul>
+    <li>De punten komen alleen uit jouw antwoorden. Hoeveel wij ergens aan verdienen telt niet mee. Die bedragen staan niet eens in onze gegevens.</li>
+    <li>Aan parfums zonder prijs verdienen we niets. We laten ze toch zien, met dezelfde punten.</li>
+    <li>Prijzen veranderen. We zetten de datum erbij. De prijs in de winkel zelf is altijd de juiste.</li>
+  </ul>
 </section>
 {slot_html(base, "Klaar om het te proberen?")}
 '''
@@ -788,7 +805,7 @@ def build_over_ons():
     write_page(path, html_out)
 
 FAQS = [
-    ("Is ParfumPicker echt helemaal gratis?", "Ja. Je betaalt niets, wij verdienen (op termijn) via advertenties en eventuele partnerlinks naar winkels, nooit via een account of abonnement."),
+    ("Is ParfumPicker echt helemaal gratis?", "Ja. Je betaalt niets. Koop je iets via een knop op onze site, dan krijgen wij een kleine vergoeding van de winkel. Dat kost jou niets extra en het bepaalt nooit welk parfum we aanraden. Op de pagina Hoe het werkt lees je precies hoe dat zit."),
     ("Moet ik me registreren of een e-mailadres achterlaten?", "Nee. Je kunt de wizard direct gebruiken zonder account, zonder e-mailadres."),
     ("Hoe weten jullie of een parfum echt goed past?", "We combineren data over notenpiramide, geurfamilie en stemmingen met jouw antwoorden over persoonlijkheid, sillage en budget. Bij elk resultaat leggen we uit waarom het past."),
     ("Verkopen jullie zelf parfum?", "Nee, ParfumPicker is geen webshop. We geven onafhankelijk advies; waar je het uiteindelijk koopt is aan jou."),
