@@ -17,7 +17,7 @@ De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de u
 | 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg. **Gedaan** |
 | 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Gedaan**, op de vaste scenario-verwachtingen na (die volgen na 3c) |
 | 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
-| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest. **Ronde 1 gedaan:** A (zeef) en B (weging) staan er. Reviewer kiest B, maar nog niet goed genoeg voor live; ronde 2 verwerkt zijn punten (zie hieronder). |
+| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest. **Twee rondes gedaan:** A (zeef) en B (weging) staan er, de Reviewer kiest B. Wacht op Toms keuze (zie hieronder). |
 | 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
 | 6 | **Review en poetsen.** Reviewer, punchlist, fix. Maximaal twee rondes. Toegankelijkheid en snelheid. | Reviewer, Vormgever | Tom akkoord, daarna pas merge en deploy |
 
@@ -79,6 +79,17 @@ Voor alle drie geldt: eerste keer ongeveer 3,5 tot 4,5 seconde, tikken slaat ove
 Wel overgenomen, tegen het eerdere plan in: geen aflopende teller meer. Tussenstanden als "417" lezen als echte aantallen, dus elk getal verschijnt meteen op zijn eindwaarde.
 
 Niet overgenomen: bij weinig informatie een reden tonen als "veilig cadeau", en bij gelijke stand "bekender gekozen". De engine meet geen van beide; dat signaal staat nog open in het contract.
+
+**Uitkomst ronde 2.** Een tweede Reviewer, zonder kennis van ronde 1, vindt het rekenmoment begrijpelijk en de eerlijkheid het sterkste punt, maar zegt nog nee om vier kleine punten. Die zijn daarna opgelost of verklaard:
+- *Aantal zonder uitleg ("334 in aanmerking"):* de zin zegt nu wat apart staat.
+- *Kloontips met een hoger percentage dan de hoofdkaart:* een tip toont de gelijkenis in woorden, en moet minstens "verwant" zijn (contract aangepast).
+- *CK One, 200 ml goedkoper dan 100 ml:* klopt met de feed (200 ml is afgeprijsd). Er staat nu een regel bij.
+- *Dezelfde geur twee keer in beeld:* nog maar één keer.
+
+Mee naar fase 5 en 6:
+- *Beweging:* de weegstappen gaan te snel om te volgen, de kaartjes tijdens het sorteren ogen druk, de overgang naar de kaart is een knip, en op mobiel leest het raster van vier getallen niet als trechter.
+- *Kaart 2 en 3* herhalen regels die bij alle drie gelijk zijn.
+- *Data:* de zin onder "Hoe het ruikt" is soms zwak of wervend, en CK One staat twee keer in de data (`ck-one` voor heren, `calvin-klein-ck-one` voor dames). Hoort bij de datacontrole.
 
 ## Hoe we testen
 

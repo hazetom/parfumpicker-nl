@@ -193,7 +193,7 @@
   // Het woord bij de gelijkenis volgt uit de score: sterk vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15.
   var NIVEAU_STERK = 0.75, NIVEAU_VERWANT = 0.45, NIVEAU_OVERLAP = 0.15;
   // Een voordelig alternatief komt alleen als tip als de gelijkenis-score minstens dit is.
-  var TIP_MIN_SCORE = 0.15;
+  var TIP_MIN_SCORE = NIVEAU_VERWANT;   // een tip belooft dat hij erop lijkt, dus minstens 'verwant'
   // Weging van de onderdelen van de ruwe gelijkenis.
   var RUW_GEWICHT_ACCORDS = 0.35, RUW_GEWICHT_NOTEN = 0.35, RUW_GEWICHT_GROEPEN = 0.20, RUW_GEWICHT_FAMILIE = 0.10;
   // Prijsklassen: bovengrens in euro voor parfums zonder prijs.

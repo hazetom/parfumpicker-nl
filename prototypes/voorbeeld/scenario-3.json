@@ -1816,76 +1816,6 @@
     "alternatiefVoor": "lancome-la-vie-est-belle",
     "prijsklasse": "€",
     "gelijkeStand": false
-   },
-   {
-    "id": "ajmal-evoke-for-her",
-    "punten": 5.293650794,
-    "percentage": 44,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.15873015873015864,
-      "punten": 0.793650794,
-      "ruw": 0.25555555555555554,
-      "niveau": "overlap",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "vanille",
-       "jasmijn"
-      ],
-      "tekst": "Enige overlap met La Vie Est Belle: deelt vanille en jasmijn"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.5,
-      "punten": 1.5,
-      "raak": [
-       "warm"
-      ],
-      "mis": [
-       "elegant"
-      ],
-      "tekst": "Past bij warm, minder bij elegant"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": null,
-    "alternatiefVoor": "lancome-la-vie-est-belle",
-    "prijsklasse": "€",
-    "gelijkeStand": false
    }
   ],
   "zelfdeGeur": [],
@@ -2878,14 +2808,6 @@
    "merk": "Lattafa",
    "concentratie": "EDP",
    "beschrijving": "Zoete, pralineachtige geur met bloemige diepte, gemaakt voor koelere avonden en speciale gelegenheden.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
-  "ajmal-evoke-for-her": {
-   "naam": "Evoke for Her",
-   "merk": "Ajmal",
-   "concentratie": "EDP",
-   "beschrijving": "Zoete, fruitig-bloemige geur met een romige vanillebasis, de vrouwelijke tegenhanger van Evoke for Him.",
    "familie_hoofd": "Bloemig",
    "foto": null
   }

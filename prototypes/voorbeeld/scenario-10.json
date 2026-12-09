@@ -1617,71 +1617,6 @@
     "alternatiefVoor": "dior-sauvage-edt",
     "prijsklasse": "€",
     "gelijkeStand": false
-   },
-   {
-    "id": "rasasi-hawas-for-him",
-    "punten": 5.012059369,
-    "percentage": 45,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.3024118738404451,
-      "punten": 1.512059369,
-      "ruw": 0.3058441558441558,
-      "niveau": "overlap",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "aromatisch",
-       "bergamot",
-       "lavendel",
-       "geranium",
-       "ambergrijs"
-      ],
-      "tekst": "Enige overlap met Sauvage: deelt aromatisch, bergamot en lavendel"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.3333333333333333,
-      "punten": 1,
-      "raak": [
-       "modern"
-      ],
-      "mis": [
-       "sportief",
-       "stoer"
-      ],
-      "tekst": "Past bij modern, minder bij sportief en stoer"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "opvallend",
-      "klasse": "opvallend",
-      "tekst": "Heeft de sterkte die je koos: opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 0.5,
-      "punten": 0.5,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [
-       "uitgaan"
-      ],
-      "tekst": "Past bij dagelijks, minder bij uitgaan"
-     }
-    ],
-    "koop": null,
-    "alternatiefVoor": "dior-sauvage-edt",
-    "prijsklasse": "€",
-    "gelijkeStand": false
    }
   ],
   "zelfdeGeur": [
@@ -2771,14 +2706,6 @@
    "merk": "Lattafa",
    "concentratie": "EDP",
    "beschrijving": "Frisse, aromatische geur met ambroxan en peper, vaak genoemd als betaalbaar alternatief voor een bekende frisse designer-geur.",
-   "familie_hoofd": "Fris",
-   "foto": null
-  },
-  "rasasi-hawas-for-him": {
-   "naam": "Hawas For Him",
-   "merk": "Rasasi",
-   "concentratie": "EDP",
-   "beschrijving": "Een zeer geprezen budgetvriendelijke geur uit het Midden-Oosten - opvallend goede kwaliteit voor de prijs.",
    "familie_hoofd": "Fris",
    "foto": null
   },

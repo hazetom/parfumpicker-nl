@@ -83,7 +83,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 **5. Groepen.**
 - `top`: te koop, op volgorde. Hooguit 10.
 - `zonderPrijs`: niet te koop, zelfde score, zelfde volgorde. Hooguit 10.
-- `tips`: alleen bij een cadeau met een bekende geur. Voordelige alternatieven waarvan de eigen `lijkt_op` de bekende geur noemt en waarvan de gelijkenis-score minstens 0,15 is. Hooguit 3, met `alternatiefVoor`.
+- `tips`: alleen bij een cadeau met een bekende geur. Voordelige alternatieven waarvan de eigen `lijkt_op` de bekende geur noemt en waarvan de gelijkenis-score minstens 0,45 is (niveau verwant of sterk): een tip belooft dat hij erop lijkt, dus dat moet gemeten zijn. Hooguit 3, met `alternatiefVoor`. De interface toont bij een tip de gelijkenis in woorden en geen percentage, want een hoger percentage dan de hoofdkaart leest als "de goedkope past beter".
 - `zelfdeGeur`: de bekende geur in andere concentraties, met `koop` als die te koop is.
 
 **6. Trechter en teller.** Dezelfde getallen voor de live teller en het rekenmoment:

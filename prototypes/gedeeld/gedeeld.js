@@ -167,6 +167,10 @@
       ul.append(el('li', boven ? 'boven' : '', eng(mp + '.ml', 'ml', 'maat-ml'), ' ', eng(mp + '.prijs', 'euro', 'maat-prijs'),
         boven ? el('span', 'tag tag--budget', 'boven budget') : null));
     });
+    // Een grotere fles die minder kost dan een kleinere leest als een fout; zeg dat het klopt.
+    if (lijstje.some((a, n) => lijstje.slice(n + 1).some(b => b.m.prijs < a.m.prijs))) {
+      ul.append(el('li', 'maten-noot', 'Klopt: de grotere fles is nu goedkoper.'));
+    }
     return ul;
   }
   function koopMeta(pad) {
@@ -239,6 +243,18 @@
     return el('li', 'rij', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), sub, kortScore(t, pad));
   }
 
+  /* Een tip toont de gelijkenis in woorden en geen percentage: een hoger getal dan de hoofdkaart
+     leest als "de goedkope past beter", terwijl we klonen bij een cadeau bewust niet bovenaan zetten. */
+  function tipRij(t, pad) {
+    const p = PP.parfum(t.id);
+    const sub = el('span', 'rij-sub', merkConc(p));
+    if (t.prijsklasse) { sub.append(', prijsklasse '); sub.append(eng(pad + '.prijsklasse', 'tekst')); }
+    const li = el('li', 'rij', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), sub);
+    const j = t.criteria.findIndex(c => c.sleutel === 'gelijkenis');
+    if (j > -1) li.append(eng(pad + '.criteria.' + j + '.tekst', 'tekst', 'rij-sub rij-sub--reden'));
+    return li;
+  }
+
   /* Dezelfde geur in een andere concentratie: als kaart direct onder de hoofdkaart wanneer er een
      maat binnen het budget te koop is; anders klein onderaan. */
   function zelfdeAlsKaart(z) {
@@ -264,9 +280,22 @@
 
     // Kop met de trechter in één zin; de aantallen tellen op (voor wie, kandidaten, budget, te koop).
     const kop = el('header', 'res-kop', el('p', 'eyebrow', 'Je uitkomst'));
-    kop.append(el('p', 'res-samen', 'Van de ', eng('trechter.totaal', 'int', 'mono'), ' parfums zijn er ', eng('trechter.voorWie', 'int', 'mono'), ' ', PP.voorWie(),
-      '. Daarvan komen er ', eng('trechter.kandidaten', 'int', 'mono'), ' in aanmerking, passen er ', eng('trechter.binnenBudget', 'int', 'mono'),
-      ' in je budget en ', tr.teKoop === 1 ? 'is er ' : 'zijn er ', eng('trechter.teKoop', 'int', 'mono'), ' direct te koop.'));
+    const samen = el('p', 'res-samen', 'Van de ', eng('trechter.totaal', 'int', 'mono'), ' parfums zijn er ', eng('trechter.voorWie', 'int', 'mono'), ' ', PP.voorWie(), '. ');
+    // Wat apart staat benoemen we, zodat het volgende aantal niet uit de lucht valt.
+    if (tr.kandidaten < tr.voorWie) {
+      samen.append('Daarvan blijven er ', eng('trechter.kandidaten', 'int', 'mono'), ' over als we ');
+      if (u.referenties.length) samen.append((u.referenties.length > 1 ? 'de geuren die ' : 'de geur die ') + hijZij() + ' al kent');
+      if (u.referenties.length && tr.apartGezet.alternatieven) samen.append(' en ');
+      if (tr.apartGezet.alternatieven) samen.append(eng('trechter.apartGezet.alternatieven', 'int', 'mono'), ' voordelige alternatieven');
+      samen.append(' apart zetten. ');
+    }
+    if (PP.data.scenario.antwoorden.budgetMax != null) {
+      samen.append(eng('trechter.binnenBudget', 'int', 'mono'), ' daarvan passen in je budget en ', eng('trechter.teKoop', 'int', 'mono'),
+        tr.teKoop === 1 ? ' is direct te koop.' : ' zijn direct te koop.');
+    } else {
+      samen.append(eng('trechter.teKoop', 'int', 'mono'), tr.teKoop === 1 ? ' daarvan is direct te koop.' : ' daarvan zijn direct te koop.');
+    }
+    kop.append(samen);
     if (u.weinigInfo) {
       kop.append(el('p', 'melding', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
         ' punten in totaal), dus de keuze is nog breed. Een geur die ' + hijZij() + ' al kent of een karakter maakt de uitkomst scherper.'));
@@ -303,7 +332,8 @@
         const n = PP.criteriumNaam(c);
         w.append(n.charAt(0).toLowerCase() + n.slice(1) + ' ', eng('top.0.criteria.' + j + '.gewicht'));
       });
-      w.append('. Het percentage is het deel van de ', eng('maximum'), ' punten.');
+      if (u.weinigInfo) w.append('. Samen ', eng('maximum'), ' punten.');
+      else w.append('. Het percentage is het deel van de ', eng('maximum'), ' punten.');
       secTop.append(w);
     }
     wrap.append(secTop);
@@ -330,13 +360,15 @@
     const extra = el('div', 'extra');
     if (u.tips.length) {
       const ul = el('ul', 'rijen');
-      u.tips.forEach((t, i) => ul.append(compacteRij(t, 'tips.' + i)));
-      const ref = u.referenties.find(r => r.id === u.tips[0].alternatiefVoor) || u.referenties[0];
+      u.tips.forEach((t, i) => ul.append(tipRij(t, 'tips.' + i)));
+      const ri = Math.max(0, u.referenties.findIndex(r => r.id === u.tips[0].alternatiefVoor));
       extra.append(el('section', '', el('h3', '', 'Voordelig alternatief'),
-        el('p', 'groep-noot', 'We zetten ', eng('trechter.apartGezet.alternatieven'), ' voordelige alternatieven apart; als cadeau staan ze niet bovenaan. Deze lijken het meest op ' +
-          (ref ? ref.naam : 'de bekende geur') + '.'), ul));
+        el('p', 'groep-noot', 'Als cadeau zetten we voordelige alternatieven niet bovenaan, ook als ze hoog scoren. Deze lijken het meest op ',
+          eng('referenties.' + ri + '.naam', 'tekst'), '.'), ul));
     }
-    const overigeZelfde = u.zelfdeGeur.map((z, i) => ({ z, i })).filter(x => !zelfdeAlsKaart(x.z));
+    // Staat er al een kaart met dezelfde geur binnen budget, dan herhalen we de duurdere varianten niet.
+    const kaartGetoond = top3.length > 0 && u.zelfdeGeur.some(zelfdeAlsKaart);
+    const overigeZelfde = kaartGetoond ? [] : u.zelfdeGeur.map((z, i) => ({ z, i }));
     if (overigeZelfde.length) {
       const ul = el('ul', 'rijen');
       overigeZelfde.forEach(({ z, i }) => {
