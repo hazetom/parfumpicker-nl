@@ -158,6 +158,15 @@ Niet overgenomen van de Reviewer: aftellende trechtergetallen (tussenstanden zij
 
 Nog te doen: v1-functies en oude tests opruimen (Bouwer), test met vertraagde CPU en schermlezer, "onafhankelijk" op vijf plekken in `build.py` (wacht op Tom).
 
+## Stijl: Glas en licht (besluit Tom, 9 december 2026)
+
+Tom keurde de sobere versie van fase 5 af: "lelijk en basic", koopknop zonder kleur, en de wizard hoort in Home, niet op een aparte pagina. De logica blijft; de buitenkant gaat opnieuw. Uit twee stijlproeven (`prototypes/stijl-licht/`, `prototypes/stijl-avond/`) koos hij **Glas en licht**.
+
+- Licht en luchtig, kaarten als matglas, teal knoppen met diepte, goud alleen voor de winnaar.
+- Signatuur: de kleur van de geur. De vier geurfamilies (Bloemig, Amber, Fris, Houtachtig) hebben elk een vloeistofkleur, die terugkomt in het licht rond de fles en in de puntenbalk als glazen buisje.
+- De wizard draait in de hero van de homepage: de hero is vraag 1 en groeit na een keuze ter plekke uit. `/wizard/` blijft alleen als doorverwijzing voor oude links.
+- Les voor de dirigent: "Apple" is bij Tom rijk en verzorgd, niet kaal. Reviewers oordelen voortaan ook op schoonheid.
+
 ## Hoe we testen
 
 1. **Engine-tests** (`node tests/engine.test.js`): de negen scenario's met verwachtingen ("moet in de top 10", "mag niet in de top 3"), plus invarianten: geen percentage boven 100, geen ondergrenzen, zelfde invoer geeft zelfde uitkomst, gelijke stand is expliciet, en de ranking verandert niet als je alle affiliate-velden weghaalt.
