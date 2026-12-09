@@ -1,6 +1,6 @@
 # Engine v2: ontwerp en contract
 
-Vastgelegd door de dirigent, 9 december 2026. De Bouwer bouwt dit in `src/assets/js/engine.js`; de Vormgever werkt tegen de uitvoer van `explain()`. Wijzigingen aan dit document lopen via de dirigent.
+Vastgelegd door de dirigent, 9 december 2026. Versie 2, bijgesteld na de eerste echte uitkomsten. De Bouwer bouwt dit in `src/assets/js/engine.js`; de Vormgever werkt tegen de uitvoer van `explain()`. Wijzigingen aan dit document lopen via de dirigent.
 
 ## Uitgangspunten
 
@@ -13,24 +13,29 @@ Vastgelegd door de dirigent, 9 december 2026. De Bouwer bouwt dit in `src/assets
 - `data/parfums.jsonl`: de feiten per parfum (752). Bron voor kennis.
 - `data/accord-map.json`: opgeschoonde woordenlijst. Elk accord krijgt een `kern` (vaste schrijfwijze, 127 stuks) en een `groep` (13 geurgroepen). Noten gebruiken dezelfde lijst waar de term erin staat.
 - `data/kloonmerken.json`: merken die geuren maken naar het voorbeeld van bekende parfums.
+- `data/koppelingen.json`: handmatige beslissingen van de dirigent over welk feedproduct bij welk parfum hoort (`goedgekeurd`) en welke niet (`afgewezen`).
 - `data/aanbod.json`: door `scripts/update_feed.py` gemaakt uit de AWIN-feed. Bron voor alles rond kopen. Vorm:
 
 ```json
 { "bijgewerkt": "2026-12-09", "winkel": "ICI Paris XL",
   "parfums": { "dior-sauvage-edt": {
     "maten": [ { "ml": 100, "prijs": 108.48, "url": "https://www.awin1.com/...", "ean": "3348901250146", "voorraad": 1161 } ],
-    "vanaf": 108.48, "foto": "https://images2.productserve.com/?w=400&h=400&...",
+    "vanaf": 108.48, "foto": "https://www.iciparisxl.nl/medias/prd-front-...jpg?context=...",
     "levertijd": "1 tot 2 werkdagen", "verzendkosten": 0 } } }
 ```
 
-De velden `affiliate_url` en `afbeelding_url` verdwijnen uit `parfums.jsonl`; `build.py` voegt het aanbod bij het bouwen samen. Een parfum is **te koop** als het in `aanbod.json` staat met minstens één maat op voorraad.
+`build.py` voegt het aanbod bij het bouwen samen met de parfums. Een parfum is **te koop** als het in `aanbod.json` staat met minstens één maat op voorraad.
+
+**Foto.** `foto` is de `merchant_image_url` (954×1192). In een echte browser laadt die (55 van 55 getest); scripts en testbrowsers krijgen een 403. De AWIN-proxy (`aw_image_url`, `aw_thumb_url`) geeft alleen een plaatje "No image available" en gebruiken we niet.
+
+**Maten.** Bij een parfum horen alle feedregels met hetzelfde `BP_`-nummer en dezelfde kernnaam. De kernnaam is de productnaam zonder verpakkingswoorden (spray, verstuiver, vapo, navulbaar, hervulbaar, natural, repack), zonder woorden voor wie het is (mannen, vrouwen, dames, heren, damesparfum, herenparfum, pour homme, pour femme, for him, for her, man, men, woman) en zonder herhalingen. Niet als maat tellen: navullingen (navulling, refill), rollers, sets, haarproducten, alles onder 15 ml en alles wat niet in ml is. `vanaf` is de goedkoopste maat die overblijft.
 
 ## Antwoorden (invoer)
 
 ```js
 { voorWie: "dames" | "heren" | "alle",
   bekendeGeurIds: ["chanel-coco-mademoiselle-edp"],   // 0 tot 2, uit alle 752
-  richting: "bloemig" | null,                          // alleen gevraagd zonder bekende geur
+  richting: "fris" | "bloemig" | "warm" | "houtig" | null,   // alleen gevraagd zonder bekende geur
   karakter: ["elegant", "klassiek"],                   // 0 tot 3
   sterkte: "subtiel" | "gemiddeld" | "opvallend" | null,
   moment: ["dagelijks"], seizoen: ["herfst_winter"],
@@ -42,38 +47,54 @@ De definitieve vragenlijst volgt in fase 3c. De engine behandelt elk antwoord al
 
 ## Rekenmodel
 
-**1. Pool (hard).** Voor wie, en budget. Te koop: de goedkoopste maat op voorraad kost hooguit `budgetMax`. Niet te koop: de prijsklasse valt binnen het budget (€ tot 40, €€ tot 80, €€€ tot 150). De bekende geur zelf valt af, en ook dezelfde geur in een andere concentratie (zelfde merk en naam).
+**1. Pool (hard).** Voor wie, en budget. Te koop: de goedkoopste maat op voorraad kost hooguit `budgetMax`. Niet te koop: de prijsklasse valt binnen het budget (€ tot 40, €€ tot 80, €€€ tot 150).
+
+Apart gezet, dus niet in de pool:
+- De bekende geur zelf.
+- **Dezelfde geur in een andere concentratie:** zelfde merk en zelfde basisnaam. De basisnaam is de naam zonder concentratiewoorden aan het eind (eau de parfum, eau de toilette, edp, edt, extrait de parfum, extrait, parfum). "Sauvage", "Sauvage Eau de Parfum" en "Sauvage Parfum" zijn dus één geur; "Sauvage Elixir" en "Le Male Le Parfum" niet. Ze komen in `zelfdeGeur`, zodat de interface ze apart kan noemen.
+- **Bij een cadeau: voordelige alternatieven.** Dat is elk parfum van een merk uit `kloonmerken.json` dat zelf een `lijkt_op` heeft. Ze staan bij een cadeau nooit in `top` of `zonderPrijs`.
 
 **2. Criteria (zacht).** Elk beantwoord criterium geeft een score tussen 0 en 1, maal een gewicht.
 
 | Criterium | Gewicht | Score |
 |---|---|---|
-| Gelijkenis met bekende geur | 4 | niveau: sterk 1, verwant 0,7, enige overlap 0,4, anders 0 |
-| Geurrichting | 3 | 1 als de hoofdgroep past, 0,5 als de richting als nevengroep voorkomt |
+| Gelijkenis met bekende geur | 5 | glijdend, zie hieronder |
+| Geurrichting | 3 | 1 als de hoofdfamilie past, 0,5 als de richting als geurgroep in de accords voorkomt |
 | Karakter | 3 | aandeel gekozen kenmerken dat het parfum heeft |
 | Sterkte | 2 | 1 in de gekozen klasse, 0,5 in de klasse ernaast |
 | Moment | 1 | aandeel gekozen momenten dat past |
 | Seizoen | 1 | 1 als een gekozen seizoen past |
 
-**Gelijkenis** tussen parfum P en bekende geur R:
+**Gelijkenis** tussen parfum P en bekende geur R is alleen gemeten overlap:
 
 ```
-ruw = 0,35 × J(kern-accords) + 0,35 × J(noten) + 0,20 × J(geurgroepen) + 0,10 × [zelfde hoofdfamilie]
+ruw   = 0,35 × J(kern-accords) + 0,35 × J(noten) + 0,20 × J(geurgroepen) + 0,10 × [zelfde hoofdfamilie]
+score = (ruw − 0,20) / 0,35, begrensd tussen 0 en 1
 ```
 
-J is de overlap gedeeld door de vereniging. Niveaus: sterk vanaf 0,50, verwant vanaf 0,38, enige overlap vanaf 0,25. Staat het ene parfum in de `lijkt_op` van het andere (in beide richtingen), dan is het niveau minstens sterk. Bij twee bekende geuren telt de hoogste. De Bouwer rapporteert de verdeling van `ruw` over alle paren; de dirigent stelt daarna de drempels definitief vast.
+J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan over alle paren (twee willekeurige parfums), de bovengrens 0,55 ligt rond het hoogste procent. Het woord erbij volgt uit de score: sterk verwant vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15, anders weinig overlap. Bij twee bekende geuren telt de hoogste.
 
-**3. Percentage.** `punten / maximum × 100`, waarbij het maximum de som van de gewichten van de beantwoorde criteria is. Nummer 1 mag dus 71% zijn. Zonder beantwoorde criteria is er geen percentage.
+`lijkt_op` telt niet mee in de score. Dat veld bleek bij controle niet betrouwbaar genoeg (Sauvage zou op een Aventus-kloon lijken). Het wordt alleen gebruikt om kloon-tips te vinden, en daar moet de gemeten overlap het bevestigen.
 
-**4. Volgorde.** Aflopend op punten. Bij gelijke punten: eerst hogere ruwe gelijkenis, dan meer criteria met score 1, dan alfabetisch op merk en naam. Staat een parfum gelijk met zijn voorganger na de eerste twee regels, dan krijgt het `gelijkMetVorige: true`, zodat de interface dat kan zeggen.
+**3. Percentage.** `punten / maximum × 100`, naar beneden afgerond op een heel getal. Het maximum is de som van de gewichten van de beantwoorde criteria. Nummer 1 mag dus 71% zijn. Zonder beantwoorde criteria is het percentage `null`.
+
+**4. Volgorde.** Aflopend op punten. Bij gelijke punten: eerst hogere ruwe gelijkenis, dan meer criteria met score 1, dan alfabetisch op merk en naam. Is een parfum op de eerste drie regels gelijk aan zijn voorganger, dan krijgt het `gelijkMetVorige: true`, zodat de interface dat kan zeggen.
 
 **5. Groepen.**
-- `top`: te koop, op volgorde.
-- `zonderPrijs`: niet te koop, zelfde score, zelfde volgorde.
-- `tips`: bij `cadeau: true` gaan voordelige alternatieven van de bekende geur niet naar `top` of `zonderPrijs` maar hierheen. Een parfum is een voordelig alternatief als het merk in `kloonmerken.json` staat en het via `lijkt_op` aan de bekende geur gekoppeld is; het krijgt dan `alternatiefVoor`.
+- `top`: te koop, op volgorde. Hooguit 10.
+- `zonderPrijs`: niet te koop, zelfde score, zelfde volgorde. Hooguit 10.
+- `tips`: alleen bij een cadeau met een bekende geur. Voordelige alternatieven waarvan de eigen `lijkt_op` de bekende geur noemt en waarvan de gelijkenis-score minstens 0,15 is. Hooguit 3, met `alternatiefVoor`.
+- `zelfdeGeur`: de bekende geur in andere concentraties, met `koop` als die te koop is.
 
 **6. Trechter en teller.** Dezelfde getallen voor de live teller en het rekenmoment:
-`totaal` (752), `voorWie`, `binnenBudget`, `teKoop`, `volledig` (percentage 100), `goed` (percentage 70 of hoger). `volledig` kan alleen dalen als er antwoorden bijkomen en mag 0 zijn.
+- `totaal`: alle parfums (752).
+- `voorWie`: van het gekozen geslacht.
+- `binnenBudget`: de pool, dus binnen budget en zonder wat apart gezet is.
+- `teKoop`: de pool voor zover te koop.
+- `goed` en `volledig`: te koop met percentage vanaf 70, en met percentage 100.
+- `apartGezet: { zelfdeGeur, alternatieven }`: hoeveel er om die twee redenen buiten de pool bleven.
+
+`volledig` kan alleen dalen als er antwoorden bijkomen (vanaf het eerste criterium) en mag 0 zijn.
 
 **7. Weinig informatie.** Is het maximum kleiner dan 4 punten, dan staat `weinigInfo: true`. De interface zegt dan eerlijk dat de keuze breed is.
 
@@ -83,12 +104,13 @@ J is de overlap gedeeld door de vereniging. Niveaus: sterk vanaf 0,50, verwant v
 
 ```js
 { referenties: [ { id, naam, merk } ],
-  trechter: { totaal: 752, voorWie: 370, binnenBudget: 242, teKoop: 96, volledig: 3, goed: 11 },
-  maximum: 10, weinigInfo: false,
+  trechter: { totaal: 752, voorWie: 370, binnenBudget: 242, teKoop: 96, volledig: 0, goed: 4,
+              apartGezet: { zelfdeGeur: 1, alternatieven: 31 } },
+  maximum: 11, weinigInfo: false,
   top: [ {
-    id, punten: 7.1, percentage: 71, gelijkMetVorige: false,
+    id, punten: 7.05, percentage: 64, gelijkMetVorige: false,
     criteria: [
-      { sleutel: "gelijkenis", gewicht: 4, score: 0.7, punten: 2.8, niveau: "verwant",
+      { sleutel: "gelijkenis", gewicht: 5, score: 0.71, punten: 3.55, ruw: 0.448, niveau: "verwant",
         met: "chanel-coco-mademoiselle-edp", gedeeld: ["patchouli", "muskus", "roos"],
         tekst: "Verwant aan Coco Mademoiselle: deelt patchouli, muskus en roos" },
       { sleutel: "karakter", gewicht: 3, score: 0.5, punten: 1.5, raak: ["elegant"], mis: ["klassiek"],
@@ -96,31 +118,34 @@ J is de overlap gedeeld door de vereniging. Niveaus: sterk vanaf 0,50, verwant v
     koop: { vanaf: 64.95, maat: { ml: 50, prijs: 81.6, url: "..." }, winkel: "ICI Paris XL",
             bijgewerkt: "2026-12-09", levertijd: "1 tot 2 werkdagen" } } ],
   zonderPrijs: [ /* zelfde vorm, koop: null, prijsklasse erbij */ ],
-  tips: [ /* zelfde vorm, met alternatiefVoor */ ] }
+  tips: [ /* zelfde vorm, met alternatiefVoor */ ],
+  zelfdeGeur: [ { id, naam, merk, concentratie, koop } ] }
 ```
 
 `koop.maat` is de grootste maat die binnen het budget past (zonder budget: de goedkoopste). Teksten in `tekst` zijn Nederlands, zonder em-dashes, en beschrijven alleen wat het getal ernaast zegt.
 
 ## Invarianten (tests)
 
-1. Geen percentage boven 100 of onder 0; `punten` is exact de som van de criteria.
+1. Geen percentage boven 100 of onder 0; `punten` is de som van de criteria.
 2. Zelfde invoer geeft zelfde uitvoer; de volgorde van het databestand heeft geen invloed (test: data omkeren).
 3. De volgorde binnen `top` verandert niet als prijzen of links in `aanbod.json` veranderen, zolang dezelfde parfums te koop blijven.
 4. `trechter.volledig` daalt of blijft gelijk bij elk extra antwoord.
 5. Elk accord in `parfums.jsonl` staat in `accord-map.json`.
-6. De negen scenario's uit `docs/scenarios.md` met verwachtingen die de dirigent aanlevert.
+6. Bij een cadeau staat er geen voordelig alternatief in `top` of `zonderPrijs`, en nooit de bekende geur of dezelfde geur in een andere concentratie.
+7. De scenario's uit `tests/fixtures/scenarios-v2.js` met verwachtingen die de dirigent aanlevert.
 
 ## Feed bijwerken: `scripts/update_feed.py <feed.csv.gz> [--datum JJJJ-MM-DD] [--apply]`
 
-- Alleen rijen met categorie `Parfum>Damesgeuren>Geuren` of `Parfum>Herengeuren>Geuren`.
-- Maten van één parfum horen bij elkaar via het `BP_`-nummer in `merchant_deep_link`. Inhoud uit `ShoppingNL:size`.
-- Koppelen aan onze parfums: eerst op bestaand product-id, dan op EAN, dan op naam met de bestaande logica uit `import_awin_feed.py` (alleen zekere treffers; twijfel gaat naar het rapport).
+- Alleen rijen met `merchant_product_category_path` gelijk aan `Parfum>Damesgeuren>Geuren` of `Parfum>Herengeuren>Geuren`.
+- Koppelen aan onze parfums, in deze volgorde: `goedgekeurd` uit `koppelingen.json` (de EAN wijst het product aan, zonder naamcontrole), dan de EAN's uit het vorige `aanbod.json`, dan op naam (alleen zekere treffers). Zekere kandidaten met hetzelfde BP-nummer en dezelfde kernnaam zijn één product, geen twijfelgeval.
+- Wat in `afgewezen` staat wordt niet gekoppeld en niet opnieuw als twijfelgeval gemeld.
 - Zonder `--apply` alleen een rapport: nieuw gekoppeld, verdwenen, prijs gewijzigd, twijfelgevallen. Met `--apply` wordt `data/aanbod.json` geschreven.
 - Let op: `delivery_cost` gebruikt soms een komma als decimaalteken.
 - Zeven parfums bestaan in twee concentraties met dezelfde naam (bijvoorbeeld Terre d'Hermès EDT en EDP). Het script houdt ze uit elkaar op concentratie; de interface toont de concentratie altijd bij de naam.
 
 ## Nog open
 
-- De vragenlijst (fase 3c), na onderzoek A.
+- De vragenlijst (fase 3c), na onderzoek A. De gewichten kunnen daarna nog verschuiven.
 - Een signaal voor "veilige keuze". De feed bevat geen beoordelingen, dus dat moet uit onze eigen data of een aparte bron komen.
-- Slimme vervolgvraag bij gelijke stand: de engine stelt de ene vraag die de gelijk scorende parfums het best uit elkaar trekt.
+- Slimme vervolgvraag bij gelijke stand of weinig informatie: de engine stelt de ene vraag die de gelijk scorende parfums het best uit elkaar trekt. Tot die er is beslist het alfabet bij gelijke stand, en dat is geen inhoudelijke reden.
+- Controle van de parfumgegevens zelf. Er staat minstens één parfum in dat niet bestaat ("Maison Francis Kurkdjian Gentleman Boisée") en `lijkt_op` bevat fouten.

@@ -1,0 +1,384 @@
+{
+ "_uitleg": "Handmatige beslissingen over het koppelen van onze parfums aan de AWIN-feed van ICI Paris XL. 'goedgekeurd': parfum-id naar de EAN van één flesmaat; het feedscript neemt dan het hele product waar die EAN bij hoort. 'afgewezen': parfum-id naar BP-nummers die bekeken zijn en een ander parfum blijken (flanker of andere concentratie); het feedscript meldt die niet opnieuw als twijfelgeval. Beheer: dirigent. Beoordeeld op 9 december 2026.",
+ "goedgekeurd": {
+  "armani-emporio-swy-absolutely": {
+   "ean": "3614273336383",
+   "feednaam": "Stronger With You Absolutely Eau De Parfum Mannen"
+  },
+  "azzaro-the-most-wanted": {
+   "ean": "3614273521307",
+   "feednaam": "The Most Wanted Eau De Parfum Intense Mannen"
+  },
+  "azzaro-the-most-wanted-parfum": {
+   "ean": "3614273638852",
+   "feednaam": "The Most Wanted Parfum Intense Voor Heren"
+  },
+  "boss-bottled-infinite": {
+   "ean": "3614228220903",
+   "feednaam": "Boss Bottled Infinite Eau De Parfum Natural Spray"
+  },
+  "boss-the-scent-elixir": {
+   "ean": "3616305040626",
+   "feednaam": "Boss The Scent Elixir For Him Parfum"
+  },
+  "calvin-klein-ck-one": {
+   "ean": "88300107407",
+   "feednaam": "Ck One Eau De Toilette Spray"
+  },
+  "chloe-eau-de-parfum-intense": {
+   "ean": "3616303445584",
+   "feednaam": "L´eau De Parfum Intense"
+  },
+  "ck-one": {
+   "ean": "88300107438",
+   "feednaam": "Ck One Eau De Toilette"
+  },
+  "davidoff-cool-water": {
+   "ean": "3616306969742",
+   "feednaam": "Cool Water Man Eau De Toilette"
+  },
+  "davidoff-cool-water-intense": {
+   "ean": "3616306969773",
+   "feednaam": "Cool Water Intense For Him Eau De Parfum"
+  },
+  "dior-dior-homme-parfum": {
+   "ean": "3348901682534",
+   "feednaam": "Dior Homme Parfum Parfum"
+  },
+  "dior-diorissimo": {
+   "ean": "3348901780315",
+   "feednaam": "Diorissimo Eau De Toilette"
+  },
+  "dior-dolce-vita": {
+   "ean": "3348901780193",
+   "feednaam": "Dolce Vita Eau De Toilette"
+  },
+  "dior-homme-cologne": {
+   "ean": "3348901126342",
+   "feednaam": "Dior Homme Dior Homme Cologne"
+  },
+  "dior-homme-intense": {
+   "ean": "3348900838178",
+   "feednaam": "Dior Homme Dior Homme Intense Eau De Parfum Intense"
+  },
+  "dior-jadore-edp": {
+   "ean": "3348901738224",
+   "feednaam": "J'adore Eau De Parfum Eau De Parfum"
+  },
+  "dior-jadore-lor": {
+   "ean": "3348901664653",
+   "feednaam": "J'adore L'or Parfum Met Bloemennoten"
+  },
+  "dior-miss-dior-edp": {
+   "ean": "3348901811644",
+   "feednaam": "Miss Dior Eau De Parfum Damesgeuren"
+  },
+  "dior-sauvage-elixir": {
+   "ean": "3348901567572",
+   "feednaam": "Sauvage Elixir"
+  },
+  "dolce-gabbana-3-limperatrice": {
+   "ean": "8057971182053",
+   "feednaam": "L'imperatrice Eau De Toilette"
+  },
+  "emporio-armani-he": {
+   "ean": "3614274222142",
+   "feednaam": "Emporio Armani Classic He Eau De Toilette"
+  },
+  "giorgio-armani-my-way": {
+   "ean": "3614273875752",
+   "feednaam": "My Way Eau De Parfum"
+  },
+  "giorgio-armani-si-passione-intense": {
+   "ean": "3614274151008",
+   "feednaam": "Sì Passione Eau De Parfum Intense"
+  },
+  "givenchy-gentleman-boisee": {
+   "ean": "3274872482005",
+   "feednaam": "Gentleman Givenchy Eau De Parfum Boisée"
+  },
+  "gucci-flora-gorgeous-gardenia": {
+   "ean": "3616302022465",
+   "feednaam": "Gucci Flora Gorgeous Gardenia Eau De Parfum"
+  },
+  "guerlain-lhomme-ideal-extreme": {
+   "ean": "3346470304345",
+   "feednaam": "L'homme Idèal Extrême Eau De Parfum"
+  },
+  "jean-paul-gaultier-le-beau-le-parfum": {
+   "ean": "8435415062213",
+   "feednaam": "Le Beau Le Parfum Eau De Parfum Intense"
+  },
+  "jean-paul-gaultier-le-male-le-parfum": {
+   "ean": "8435415032278",
+   "feednaam": "Le Male Le Parfum Eau De Parfum"
+  },
+  "jpg-le-male-elixir": {
+   "ean": "8435415076937",
+   "feednaam": "Le Male Le Male Elixir"
+  },
+  "kenzo-leau-par-kenzo": {
+   "ean": "3274872440999",
+   "feednaam": "L'eau Kenzo Pour Femme Eau De Toilette"
+  },
+  "mugler-alien": {
+   "ean": "3614273606400",
+   "feednaam": "Alien Eau De Parfum Vrouwen"
+  },
+  "nina-ricci-lair-du-temps": {
+   "ean": "3137370207023",
+   "feednaam": "Air Du Temps Eau De Toilette"
+  },
+  "paco-invictus-victory": {
+   "ean": "3349668683031",
+   "feednaam": "Invictus Victory Eau De Parfum Extrême"
+  },
+  "paco-rabanne-invictus-victory-elixir": {
+   "ean": "3349668681020",
+   "feednaam": "Invictus Victory Elixir Eau De Parfum"
+  },
+  "prada-lhomme-intense": {
+   "ean": "8435137764730",
+   "feednaam": "L'homme Intense Eau De Parfum Intense Mannen"
+  },
+  "prada-paradoxe-intense": {
+   "ean": "3614273961653",
+   "feednaam": "Paradoxe Eau De Parfum Intense"
+  },
+  "valentino-donna-born-in-roma": {
+   "ean": "3614272761421",
+   "feednaam": "Born In Roma Donna Eau De Parfum"
+  },
+  "valentino-uomo-born-in-roma": {
+   "ean": "3614272761469",
+   "feednaam": "Born In Roma Uomo Eau De Toilette Mannen"
+  },
+  "versace-man-eau-fraiche": {
+   "ean": "8018365500037",
+   "feednaam": "Eau Fraîche Eau De Toilette Spray"
+  },
+  "vr-flowerbomb-extreme": {
+   "ean": "3614273987868",
+   "feednaam": "Flowerbomb Extreme Eau De Parfum"
+  },
+  "ysl-lhomme-le-parfum": {
+   "ean": "3614272890626",
+   "feednaam": "L'homme Le Parfum Eau De Parfum"
+  },
+  "ysl-y-edp-intense": {
+   "ean": "3614273898461",
+   "feednaam": "Y Intense Eau De Parfum Mannen"
+  },
+  "ysl-y-le-parfum": {
+   "ean": "3614274266801",
+   "feednaam": "Y Le Parfum Eau De Parfum"
+  },
+  "ysl-yvresse": {
+   "ean": "3365440037045",
+   "feednaam": "Yvresse Yvresse Edt Vapo 80ml Repack"
+  }
+ },
+ "afgewezen": {
+  "armani-adg-profondo": [
+   "BP_1307858"
+  ],
+  "azzaro-the-most-wanted": [
+   "BP_1305296"
+  ],
+  "boucheron-pour-femme": [
+   "BP_737867"
+  ],
+  "bvlgari-omnia": [
+   "BP_1329355",
+   "BP_1376493"
+  ],
+  "calvin-klein-eternity-air-for-men": [
+   "BP_38560"
+  ],
+  "calvin-klein-eternity-aqua-for-men": [
+   "BP_38560"
+  ],
+  "calvin-klein-euphoria": [
+   "BP_1413761",
+   "BP_1413768",
+   "BP_1413754"
+  ],
+  "carolina-herrera-212-nyc-men": [
+   "BP_18552"
+  ],
+  "carolina-herrera-good-girl-legere": [
+   "BP_1017342"
+  ],
+  "ch-212-sexy-men": [
+   "BP_18552"
+  ],
+  "ch-212-vip-men": [
+   "BP_18552"
+  ],
+  "ck-eternity-intense": [
+   "BP_38560"
+  ],
+  "davidoff-cool-water": [
+   "BP_1327479"
+  ],
+  "davidoff-cool-water-deep": [
+   "BP_36364"
+  ],
+  "dior-homme-intense": [
+   "BP_1451603"
+  ],
+  "dior-miss-dior-absolutely-blooming": [
+   "BP_1193254"
+  ],
+  "dior-miss-dior-edp": [
+   "BP_1061680",
+   "BP_1193254",
+   "BP_1290596"
+  ],
+  "dolce-gabbana-light-blue-eau-intense": [
+   "BP_1416449"
+  ],
+  "dolce-gabbana-pour-homme-intenso": [
+   "BP_13126"
+  ],
+  "dsquared2-wood": [
+   "BP_992254",
+   "BP_1156530"
+  ],
+  "elie-saab-le-parfum-rose-couture": [
+   "BP_1400699"
+  ],
+  "emporio-armani-in-love-with-you": [
+   "BP_1006555"
+  ],
+  "emporio-armani-stronger-with-you-tobacco": [
+   "BP_1006555"
+  ],
+  "giorgio-armani-eau-pour-homme": [
+   "BP_1427551"
+  ],
+  "giorgio-armani-my-way-intense": [
+   "BP_1090394"
+  ],
+  "givenchy-ange-ou-demon": [
+   "BP_463761"
+  ],
+  "givenchy-gentleman": [
+   "BP_1149110",
+   "BP_1150965",
+   "BP_1197888",
+   "BP_625062"
+  ],
+  "givenchy-linterdit-eau-de-parfum-intense": [
+   "BP_989412"
+  ],
+  "givenchy-very-irresistible": [
+   "BP_1287404"
+  ],
+  "gucci-flora-by-gucci": [
+   "BP_1132716"
+  ],
+  "gucci-flora-gorgeous-gardenia": [
+   "BP_1324833"
+  ],
+  "gucci-guilty-black-pour-homme": [
+   "BP_531507"
+  ],
+  "hermes-terre-dhermes-edp": [
+   "BP_982783",
+   "BP_1165056"
+  ],
+  "hugo-boss-the-scent-le-parfum": [
+   "BP_1405340"
+  ],
+  "issey-miyake-leau-dissey-florale": [
+   "BP_12078"
+  ],
+  "issey-miyake-leau-dissey-pour-homme-intense": [
+   "BP_1158490"
+  ],
+  "issey-miyake-nuit-dissey": [
+   "BP_763963"
+  ],
+  "jean-paul-gaultier-ultra-male-le-parfum": [
+   "BP_1086670"
+  ],
+  "joop-homme-le-parfum": [
+   "BP_1142978"
+  ],
+  "moschino-couture": [
+   "BP_1053798"
+  ],
+  "narciso-rodriguez-for-her-musc-noir": [
+   "BP_1151119"
+  ],
+  "narciso-rodriguez-narciso": [
+   "BP_801756",
+   "BP_1165350"
+  ],
+  "paco-invictus-victory": [
+   "BP_1193569",
+   "BP_1361324"
+  ],
+  "paco-rabanne-1-million-lucky": [
+   "BP_412178"
+  ],
+  "paco-rabanne-black-xs-for-her": [
+   "BP_949204"
+  ],
+  "paco-rabanne-lady-million-lucky": [
+   "BP_507490"
+  ],
+  "paco-rabanne-olympea-intense": [
+   "BP_1428496"
+  ],
+  "paco-rabanne-pure-xs-for-her": [
+   "BP_949204"
+  ],
+  "prada-lhomme": [
+   "BP_913742"
+  ],
+  "prada-luna-rossa-sport": [
+   "BP_600422"
+  ],
+  "ralph-lauren-polo": [
+   "BP_804367"
+  ],
+  "ralph-lauren-polo-blue-parfum": [
+   "BP_804367"
+  ],
+  "rochas-eau-de-rochas": [
+   "BP_1358104"
+  ],
+  "valentino-donna": [
+   "BP_1042381"
+  ],
+  "valentino-uomo": [
+   "BP_1047435"
+  ],
+  "valentino-uomo-intense": [
+   "BP_1194808"
+  ],
+  "versace-pour-homme": [
+   "BP_831821"
+  ],
+  "vr-bonbon-intense": [
+   "BP_677849"
+  ],
+  "ysl-black-opium-neon": [
+   "BP_703098"
+  ],
+  "ysl-la-nuit-de-lhomme-le-parfum": [
+   "BP_545122"
+  ],
+  "ysl-lhomme-eau-de-parfum": [
+   "BP_1072600"
+  ],
+  "ysl-lhomme-ultime": [
+   "BP_1072600"
+  ],
+  "ysl-nuit-homme-intense": [
+   "BP_446842"
+  ]
+ }
+}

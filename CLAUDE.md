@@ -7,12 +7,13 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 - `PRODUCT.md` en `DESIGN.md`: merk en ontwerpprincipes. Leidend.
 - `docs/plan-v2.md`: het lopende plan (ronde 2: wow-factor en vertrouwen), fases, team, open vragen.
 - `docs/audit-v2.md`: wat er nu goed, basic en kapot is, met meetgegevens.
+- `docs/engine-contract.md`: het rekenmodel van engine v2 en de vorm van `explain()`. Engine en interface praten alleen via die vorm.
 - `docs/scenarios.md`: de negen cadeau-scenario's waarmee we testen.
 - `docs/research/prompts.md`: onderzoeksprompts; resultaten komen in dezelfde map.
 
 ## Stand van zaken
 
-Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Fase 2 (fundament) is klaar: zelfde gedrag, nieuwe structuur. Werkbranch: `ronde-2-wow`. Daarna: fase 3a (snelle reparaties), 3b (engine v2) en 4 (prototypes).
+Fase 1 (audit en plan) is klaar, 9 december 2026. Toms besluiten staan onderaan het plan. Fase 2 (fundament) en 3a (snelle reparaties) zijn klaar. Werkbranch: `ronde-2-wow`. Fase 3b (engine v2 en feedscript) loopt; het ontwerp staat in `docs/engine-contract.md`. Daarna: 3c (vragenlijst) en 4 (prototypes). De wizard draait tot fase 5 op de oude engine-functies.
 
 Agents staan in `.claude/agents/` (bouwer, vormgever, reviewer). Ze laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
 

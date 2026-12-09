@@ -13,9 +13,9 @@ De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de u
 | Fase | Wat | Wie | Klaar als |
 |---|---|---|---|
 | 1 | Audit, onderzoeksprompts, plan | Dirigent | Gedaan |
-| 2 | **Fundament.** Bronbestanden uit `dist/` naar `src/`, `build.py` kopieert ze, `dist/` uit git (CI bouwt al). Engine als losse module zonder DOM, gedrag ongewijzigd. Capture-script en scenario-test in de repo. | Bouwer, alleen | Zelfde uitkomsten als nu, alle checks groen |
-| 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg |
-| 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen |
+| 2 | **Fundament.** Bronbestanden uit `dist/` naar `src/`, `build.py` kopieert ze, `dist/` uit git (CI bouwt al). Engine als losse module zonder DOM, gedrag ongewijzigd. Capture-script en scenario-test in de repo. | Bouwer, alleen | Zelfde uitkomsten als nu, alle checks groen. **Gedaan** |
+| 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg. **Gedaan** |
+| 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Loopt** |
 | 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
 | 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest |
 | 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
@@ -112,6 +112,15 @@ Onderzoek B (vraag 7 en 8) moet uitwijzen of een uitleg op Over ons genoeg is. D
 
 ### Nog nodig van Tom
 
-- Een verse download van de AWIN-feed (Toolbox, Links & Tools, Create-a-Feed; zelfde kolommen als `datafeed_879793.csv.gz`), in `C:\ParfumIdee`.
+- Nakijken in AWIN: stond er bij Create-a-Feed een productselectie aan? De feed van december is veel kleiner dan die van juli en Chanel ontbreekt (zie hieronder).
 - De vier onderzoeken uit `docs/research/prompts.md`. A en C zijn het eerst nodig.
 - Later, in fase 3a: een account bij de gekozen statistiekdienst. Voorstel volgt na onderzoek B.
+
+### Feed van december 2026
+
+Ontvangen op 9 december, in `C:\ParfumIdee\Feeddec2026`. Het ontwerp van engine v2 staat in `docs/engine-contract.md`.
+
+- 2.684 regels (juli: 17.896), waarvan 1.130 verschillende parfums van 63 merken. Chanel staat er niet meer in, Tom Ford grotendeels niet.
+- Van de 336 bestaande kooplinks bestaan er nog 247. Het feedscript koppelt daarnaast parfums die we nog niet gekoppeld hadden; het definitieve aantal volgt uit fase 3b.
+- Prijs per flesmaat bij 93% van de regels, plus voorraad, levertijd en verzendkosten. Geen beoordelingen.
+
