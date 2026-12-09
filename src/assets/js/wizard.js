@@ -1,28 +1,20 @@
 (function(){
   "use strict";
 
-  var PRICE_RANK = {"€":1,"€€":2,"€€€":3,"€€€€":4};
+  var Engine = window.ParfumEngine;
   var PERSONALITY_OPTIONS = ["gedurfd","zelfverzekerd","stoer","warm","fris","klassiek","modern","elegant","verfijnd","mysterieus","sportief","speels"];
   var AUTO_ADVANCE_DELAY = 220;
   var MAX_SHOWN = 12;
   var RESULTS_PER_PAGE = 6;
 
-  var SILLAGE_OPTIONS = [
-    {v:"subtiel", l:"Liever subtiel", match:["licht","intiem"]},
-    {v:"gemiddeld", l:"Gemiddeld, hoeft niet op te vallen", match:["gemiddeld"]},
-    {v:"opvallend", l:"Mag goed opvallen", match:["sterk","zeer sterk"]},
-    {v:"geen_voorkeur", l:"Maakt me niet uit", match:null}
-  ];
+  var SILLAGE_OPTIONS = Engine.SILLAGE_OPTIONS;
   var MOMENT_OPTIONS = [
     {v:"dagelijks", l:"Dagelijks"},
     {v:"kantoor", l:"Op werk / kantoor"},
     {v:"avond", l:"'s Avonds"},
     {v:"uitgaan", l:"Uitgaan"}
   ];
-  var SEIZOEN_OPTIONS = [
-    {v:"lente_zomer", l:"Lente / Zomer", match:["lente","zomer"]},
-    {v:"herfst_winter", l:"Herfst / Winter", match:["herfst","winter"]}
-  ];
+  var SEIZOEN_OPTIONS = Engine.SEIZOEN_OPTIONS;
   var BUDGET_OPTIONS = [
     {v:"€", p:"€", l:"Tot €40"},{v:"€€", p:"€€", l:"€40 tot €80"},
     {v:"€€€", p:"€€€", l:"€80 tot €150"},{v:"€€€€", p:"€€€€", l:"Geen limiet"}
@@ -712,105 +704,16 @@
     navForward(true, "Bekijk mijn advies", function(){ runMatchScan(showResults); }, function(){ state.moment=[]; state.seizoen=[]; state.bekendheid={uniek:false,bekend:false}; runMatchScan(showResults); });
   }
 
-  function sillageBucket(){
-    return SILLAGE_OPTIONS.filter(function(o){ return o.v === state.sillage; })[0] || null;
-  }
-
-  function seizoenOverlapCount(item){
-    var n = 0;
-    state.seizoen.forEach(function(sKey){
-      var bucket = SEIZOEN_OPTIONS.filter(function(o){ return o.v === sKey; })[0];
-      if (bucket && item.seizoen.some(function(s){ return bucket.match.indexOf(s) > -1; })) n++;
-    });
-    return n;
-  }
-
-  function scoreItem(item, ref){
-    var score = 0;
-    state.persoonlijkheid.forEach(function(t){ if (item.persoonlijkheid.indexOf(t) > -1) score += 2; });
-    var bucket = sillageBucket();
-    if (bucket && bucket.match && bucket.match.indexOf(item.sillage) > -1) score += 2;
-    state.moment.forEach(function(m){ if (item.moment.indexOf(m) > -1) score += 1; });
-    score += seizoenOverlapCount(item);
-    if (ref && ref.id !== item.id) {
-      var overlap = item.accords.filter(function(a){ return ref.accords.indexOf(a) > -1; }).length;
-      score += overlap * 1.2;
-      if ((item.lijkt_op||[]).some(function(n){ return n.toLowerCase().indexOf(ref.naam.toLowerCase())>-1; })) score += 4;
-    }
-    return score;
-  }
-
+  // De matching-logica zit in engine.js (window.ParfumEngine); hier alleen dunne aanroepen met de wizard-state.
   function findMatches(query, limit, pool){
-    var q = (query||"").trim().toLowerCase();
-    if (!q) return [];
-    var src = pool || autocompletePool();
-    var out = [];
-    for (var i = 0; i < src.length && out.length < limit; i++) {
-      var p = src[i];
-      if (p.naam.toLowerCase().indexOf(q) > -1 || (p.merk+" "+p.naam).toLowerCase().indexOf(q) > -1) out.push(p);
-    }
-    return out;
+    return Engine.findMatches(query, limit, pool || Engine.autocompletePool(DATA, state));
   }
-
-  function findRef(){
-    return findMatches(state.bekendeGeur, 1)[0] || null;
-  }
-
-  function genderPool(){
-    if (!state.geslacht || state.geslacht === "unisex") return DATA;
-    return DATA.filter(function(p){ return p.geslacht === state.geslacht; });
-  }
-
-  // Voor "ken je al een geur": mag ook unisex tonen naast het gekozen geslacht
-  // (bij heren dus heren + unisex, niet alleen strikt heren).
-  function autocompletePool(){
-    if (!state.geslacht || state.geslacht === "unisex") return DATA;
-    return DATA.filter(function(p){ return p.geslacht === state.geslacht || p.geslacht === "unisex"; });
-  }
-
-  // Elk criterium is een keiharde AND-filter (meerdere keuzes binnen hetzelfde
-  // criterium tellen als OR: één overlap is genoeg). Dat garandeert dat het
-  // aantal alleen kan dalen of gelijk blijven naarmate je meer kiest — nooit
-  // stijgen, zoals de score-drempel van vroeger soms deed. De "bekende geur"
-  // telt hier bewust niet mee: die is een zachte hint voor de eindresultaten,
-  // geen expliciete eis, dus hij mag de teller niet laten springen.
-  function itemMatchesCriteria(item){
-    if (state.persoonlijkheid.length && !state.persoonlijkheid.some(function(t){ return item.persoonlijkheid.indexOf(t) > -1; })) return false;
-    if (state.sillage && state.sillage !== "geen_voorkeur") {
-      var bucket = sillageBucket();
-      if (bucket && bucket.match && bucket.match.indexOf(item.sillage) === -1) return false;
-    }
-    if (state.moment.length && !state.moment.some(function(m){ return item.moment.indexOf(m) > -1; })) return false;
-    if (state.seizoen.length && seizoenOverlapCount(item) === 0) return false;
-    return true;
-  }
-
-  function liveMatchCount(){
-    var pool = genderPool();
-    if (state.budget) {
-      var budgetRank = PRICE_RANK[state.budget] || 4;
-      pool = pool.filter(function(p){ return PRICE_RANK[p.prijsklasse] <= budgetRank; });
-    }
-    var count = 0;
-    for (var i = 0; i < pool.length; i++) {
-      if (itemMatchesCriteria(pool[i])) count++;
-    }
-    // Vloer: de teller (en dus de belofte "zoveel passen er") mag nooit op
-    // (bijna) nul uitkomen voor een ongebruikelijke combinatie — het
-    // eindresultaat rangschikt sowieso altijd de hele pool op score, dus er
-    // worden hoe dan ook parfums getoond; deze vloer houdt dat getal daarmee
-    // in lijn i.p.v. iets te beloven dat kleiner is dan wat je straks ziet.
-    return Math.max(count, Math.min(6, pool.length));
-  }
-
-  function rankedList(){
-    var budgetRank = PRICE_RANK[state.budget] || 4;
-    var ref = findRef();
-    var pool = genderPool().filter(function(p){ return PRICE_RANK[p.prijsklasse] <= budgetRank; });
-    pool = pool.map(function(p){ return {p:p, s: scoreItem(p, ref)}; });
-    pool.sort(function(a,b){ return b.s - a.s; });
-    return pool.map(function(x){ return x.p; });
-  }
+  function findRef(){ return Engine.findRef(DATA, state); }
+  function autocompletePool(){ return Engine.autocompletePool(DATA, state); }
+  function liveMatchCount(){ return Engine.liveMatchCount(DATA, state); }
+  function rankedList(){ return Engine.rankedList(DATA, state); }
+  function scoreItem(item, ref){ return Engine.scoreItem(state, item, ref); }
+  function matchChecklist(p){ return Engine.matchChecklist(state, p); }
 
   // Mirrors build.py's FAMILY_TINT / bottle_svg() / bottle_visual_html() exactly,
   // so a perfume renders identically here and in the statically-built pages.
@@ -867,18 +770,6 @@
         '<span class="photo-label">Geen productfoto gevonden</span>';
     }
     return bottleSvg(p.familie_hoofd, p.id, w, h);
-  }
-
-  function matchChecklist(p){
-    var bucket = sillageBucket();
-    var overlap = state.persoonlijkheid.filter(function(t){ return p.persoonlijkheid.indexOf(t)>-1; });
-    var momentOverlap = state.moment.filter(function(m){ return p.moment.indexOf(m)>-1; });
-    return [
-      {label: overlap.length ? "sluit aan bij " + overlap.join(", ") : "past bij je persoonlijkheid", on: overlap.length > 0},
-      {label: "heeft de sterkte die je zocht", on: !!(bucket && bucket.match && bucket.match.indexOf(p.sillage) > -1)},
-      {label: "past bij hoe je 'm wil dragen", on: momentOverlap.length > 0},
-      {label: "past bij het seizoen dat je koos", on: seizoenOverlapCount(p) > 0}
-    ];
   }
 
   function shopBtnHtml(p){
@@ -1151,7 +1042,7 @@
     var ref = findRef();
     var topScore = all.length ? scoreItem(all[0], ref) : 0;
     function pctFor(p){
-      return topScore > 0 ? Math.max(45, Math.min(100, Math.round((scoreItem(p, ref)/topScore)*100))) : 60;
+      return Engine.pctFor(scoreItem(p, ref), topScore);
     }
 
     var heroItems = state.shown.slice(0, 3);

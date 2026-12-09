@@ -1,0 +1,1019 @@
+{
+ "1": {
+  "ref": "chanel-coco-mademoiselle-edp",
+  "teller": 40,
+  "poolGrootte": 242,
+  "top10": [
+   {
+    "id": "lancome-tresor",
+    "score": 10.6,
+    "pct": 100
+   },
+   {
+    "id": "guerlain-idylle",
+    "score": 10.6,
+    "pct": 100
+   },
+   {
+    "id": "van-cleef-arpels-van-cleef",
+    "score": 9.4,
+    "pct": 89
+   },
+   {
+    "id": "ysl-parisienne",
+    "score": 8.6,
+    "pct": 81
+   },
+   {
+    "id": "ysl-paris",
+    "score": 8.2,
+    "pct": 77
+   },
+   {
+    "id": "boucheron-place-vendome",
+    "score": 8.2,
+    "pct": 77
+   },
+   {
+    "id": "gucci-bamboo",
+    "score": 8.2,
+    "pct": 77
+   },
+   {
+    "id": "calvin-klein-eternity",
+    "score": 8.2,
+    "pct": 77
+   },
+   {
+    "id": "jpg-classique",
+    "score": 8.2,
+    "pct": 77
+   },
+   {
+    "id": "kenzo-flower-labsolue",
+    "score": 8.2,
+    "pct": 77
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij elegant, klassiek",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij elegant, klassiek",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij elegant, klassiek",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "2": {
+  "ref": "dior-sauvage-edt",
+  "teller": 29,
+  "poolGrootte": 279,
+  "top10": [
+   {
+    "id": "burberry-hero",
+    "score": 11.4,
+    "pct": 100
+   },
+   {
+    "id": "lattafa-fakhar",
+    "score": 11.2,
+    "pct": 98
+   },
+   {
+    "id": "rasasi-hawas-for-him",
+    "score": 10.2,
+    "pct": 89
+   },
+   {
+    "id": "trussardi-riflesso",
+    "score": 10.2,
+    "pct": 89
+   },
+   {
+    "id": "azzaro-wanted",
+    "score": 9.4,
+    "pct": 82
+   },
+   {
+    "id": "giorgio-armani-code-colonia",
+    "score": 9.4,
+    "pct": 82
+   },
+   {
+    "id": "paco-phantom",
+    "score": 9,
+    "pct": 79
+   },
+   {
+    "id": "chanel-bleu-edt",
+    "score": 8.6,
+    "pct": 75
+   },
+   {
+    "id": "prada-luna-rossa",
+    "score": 8.6,
+    "pct": 75
+   },
+   {
+    "id": "adidas-fresh-impact",
+    "score": 8.6,
+    "pct": 75
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij modern",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij sportief",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij modern",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "3": {
+  "ref": "lancome-la-vie-est-belle",
+  "teller": 56,
+  "poolGrootte": 346,
+  "top10": [
+   {
+    "id": "armaf-odyssey-mademoiselle",
+    "score": 12.4,
+    "pct": 100
+   },
+   {
+    "id": "lattafa-hayaati-gold-edition",
+    "score": 12.4,
+    "pct": 100
+   },
+   {
+    "id": "ysl-mon-paris-intense",
+    "score": 11.6,
+    "pct": 94
+   },
+   {
+    "id": "vr-flowerbomb",
+    "score": 11.2,
+    "pct": 90
+   },
+   {
+    "id": "azzaro-wanted-girl",
+    "score": 10.6,
+    "pct": 85
+   },
+   {
+    "id": "boucheron-jaipur-bracelet",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "van-cleef-arpels-feerie",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "juicy-couture-viva-la-juicy",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "guerlain-mon-guerlain",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "vr-bonbon",
+    "score": 10.4,
+    "pct": 84
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij warm, elegant",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": false
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij warm, elegant",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": false
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij warm, elegant",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ]
+  ]
+ },
+ "4": {
+  "ref": null,
+  "teller": 15,
+  "poolGrootte": 79,
+  "top10": [
+   {
+    "id": "cacharel-noa",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "moschino-fresh-couture",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "lancome-o-de-lancome",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "calvin-klein-ck-one",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "calvin-klein-euphoria-blossom",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "calvin-klein-contradiction",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "lacoste-l1212-pour-elle-elegant",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "lacoste-l1212-pour-elle-natural",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "rasasi-al-reef-rose",
+    "score": 3,
+    "pct": 100
+   },
+   {
+    "id": "armaf-tres-nuit-femme",
+    "score": 3,
+    "pct": 100
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "5": {
+  "ref": "hermes-terre-dhermes",
+  "teller": 64,
+  "poolGrootte": 346,
+  "top10": [
+   {
+    "id": "chanel-bleu-edt",
+    "score": 12.4,
+    "pct": 100
+   },
+   {
+    "id": "kenzo-homme-boisee",
+    "score": 12.2,
+    "pct": 98
+   },
+   {
+    "id": "chanel-platinum-egoiste",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "chanel-pour-monsieur",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "versace-pour-homme",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "issey-miyake-leau-dissey-pour-homme-intense",
+    "score": 10.4,
+    "pct": 84
+   },
+   {
+    "id": "guerlain-vetiver",
+    "score": 9.2,
+    "pct": 74
+   },
+   {
+    "id": "armani-emporio-pour-homme",
+    "score": 9.2,
+    "pct": 74
+   },
+   {
+    "id": "ch-men",
+    "score": 9.2,
+    "pct": 74
+   },
+   {
+    "id": "dior-eau-sauvage-parfum",
+    "score": 9.2,
+    "pct": 74
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij klassiek, verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij klassiek, verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "6": {
+  "ref": null,
+  "teller": 18,
+  "poolGrootte": 79,
+  "top10": [
+   {
+    "id": "cacharel-amor-amor",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "moschino-cheap-and-chic",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "ariana-grande-cloud-pink",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "victorias-secret-love-spell",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "victorias-secret-pure-seduction",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "rasasi-hawas-for-her",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "lattafa-fakhar-women",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "lattafa-eclaire",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "afnan-supremacy-in-white",
+    "score": 8,
+    "pct": 100
+   },
+   {
+    "id": "afnan-highness-silver",
+    "score": 8,
+    "pct": 100
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij speels, fris",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij speels, fris",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij speels, fris",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": true
+    }
+   ]
+  ]
+ },
+ "7": {
+  "ref": "chanel-no5-edp",
+  "teller": 159,
+  "poolGrootte": 346,
+  "top10": [
+   {
+    "id": "rochas-mystere",
+    "score": 6.8,
+    "pct": 100
+   },
+   {
+    "id": "rochas-madame-rochas",
+    "score": 6.8,
+    "pct": 100
+   },
+   {
+    "id": "dior-pure-poison",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "dior-addict-edp",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "van-cleef-arpels-van-cleef",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "cacharel-eden",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "azzaro-couture",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "lancome-tresor",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "guerlain-mon-guerlain",
+    "score": 5.6,
+    "pct": 82
+   },
+   {
+    "id": "nina-ricci-lextase",
+    "score": 5.6,
+    "pct": 82
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "8": {
+  "ref": null,
+  "teller": 382,
+  "poolGrootte": 382,
+  "top10": [
+   {
+    "id": "dior-sauvage-edt",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "dior-sauvage-elixir",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-bleu-edt",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-bleu-parfum",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-allure-sport",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-egoiste",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-allure-edition-blanche",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "chanel-antaeus",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "versace-eros-edt",
+    "score": 0,
+    "pct": 60
+   },
+   {
+    "id": "versace-eros-parfum",
+    "score": 0,
+    "pct": 60
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": false
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": false
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "past bij je persoonlijkheid",
+     "on": false
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": false
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": false
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ },
+ "9": {
+  "ref": null,
+  "teller": 42,
+  "poolGrootte": 242,
+  "top10": [
+   {
+    "id": "hermes-caleche",
+    "score": 9,
+    "pct": 100
+   },
+   {
+    "id": "lacoste-l1212-pour-elle-elegant",
+    "score": 9,
+    "pct": 100
+   },
+   {
+    "id": "burberry-touch-for-women",
+    "score": 9,
+    "pct": 100
+   },
+   {
+    "id": "lattafa-ana-abiyedh-dames",
+    "score": 9,
+    "pct": 100
+   },
+   {
+    "id": "dior-jadore-edt",
+    "score": 7,
+    "pct": 78
+   },
+   {
+    "id": "dior-dolce-vita",
+    "score": 7,
+    "pct": 78
+   },
+   {
+    "id": "ysl-paris",
+    "score": 7,
+    "pct": 78
+   },
+   {
+    "id": "gucci-flora-by-gucci",
+    "score": 7,
+    "pct": 78
+   },
+   {
+    "id": "prada-candy-florale",
+    "score": 7,
+    "pct": 78
+   },
+   {
+    "id": "nina-ricci-premier-jour",
+    "score": 7,
+    "pct": 78
+   }
+  ],
+  "checklistTop3": [
+   [
+    {
+     "label": "sluit aan bij klassiek, elegant, verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij klassiek, elegant, verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ],
+   [
+    {
+     "label": "sluit aan bij klassiek, elegant, verfijnd",
+     "on": true
+    },
+    {
+     "label": "heeft de sterkte die je zocht",
+     "on": true
+    },
+    {
+     "label": "past bij hoe je 'm wil dragen",
+     "on": true
+    },
+    {
+     "label": "past bij het seizoen dat je koos",
+     "on": false
+    }
+   ]
+  ]
+ }
+}
