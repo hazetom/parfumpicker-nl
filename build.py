@@ -10,7 +10,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-glas1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -195,7 +195,7 @@ def header_html(base, active=""):
     <a href="{rel("/", base)}" class="logo"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="38" height="38">ParfumPicker</a>
     <nav class="nav-links">{links}</nav>
     <div class="header-actions">
-      <a href="{rel("/wizard/", base)}" class="btn btn-primary">Start ParfumPicker</a>
+      <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker</a>
       <button class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Menu openen">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -206,7 +206,7 @@ def header_html(base, active=""):
   <div class="panel">
     <button class="close" onclick="document.getElementById('mobileNav').classList.remove('open')" aria-label="Sluiten">&times;</button>
     {mobile_links}
-    <a href="{rel("/wizard/", base)}" class="btn btn-primary btn-block">Start ParfumPicker</a>
+    <a href="{rel("/", base)}" class="btn btn-primary btn-block">Start ParfumPicker</a>
   </div>
 </div>'''
 
@@ -236,7 +236,7 @@ def footer_html(base):
         <li><a href="{rel("/faq/", base)}">FAQ</a></li>
       </ul></div>
       <div><h4>Ontdekken</h4><ul>
-        <li><a href="{rel("/wizard/", base)}">Start ParfumPicker</a></li>
+        <li><a href="{rel("/", base)}">Start ParfumPicker</a></li>
         <li><a href="{rel("/cadeau-inspiratie/", base)}">Cadeau-inspiratie</a></li>
         <li><a href="{rel("/#top10", base)}">Top 10 populaire geuren</a></li>
       </ul></div>
@@ -251,7 +251,7 @@ def footer_html(base):
   </div>
 </footer>'''
 
-def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head=""):
+def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head="", hero=""):
     base = depth_base(path)
     canonical = SITE_URL + path
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
@@ -267,7 +267,6 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <link rel="icon" href="{rel("/assets/img/logo.svg", base)}" type="image/svg+xml">
 <link rel="preload" href="{rel("/assets/fonts/Geist-Regular.woff2", base)}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel("/assets/fonts/Geist-SemiBold.woff2", base)}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel("/assets/vendor/open-props.min.css", base)}?v={ASSET_VERSION}">
 <link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={ASSET_VERSION}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -277,11 +276,23 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 </head>
 <body>
 {header_html(base, active_nav)}
-{content}
-{footer_html(base)}
+{body_inhoud(hero, content, base)}
 <script src="{rel("/assets/js/main.js", base)}?v={ASSET_VERSION}" defer></script>
 </body>
 </html>'''
+
+def body_inhoud(hero, content, base):
+    """Gewone pagina: inhoud plus voet. Homepage: de hero met de wizard staat los, de rest van de
+    pagina (met de voet) staat in #home-rest, zodat de wizard die als geheel kan verbergen."""
+    if not hero:
+        return f"<main>{content}</main>" + chr(10) + footer_html(base)
+    return f'''<main id="home">
+{hero}
+<div id="home-rest">
+{content}
+{footer_html(base)}
+</div>
+</main>'''
 
 def write_page(rel_path, html_str):
     if rel_path.endswith("/"):
@@ -398,41 +409,123 @@ def datum_nl(iso):
     j, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {MAANDEN[m - 1]}"
 
+HERO_KEUZES = [
+    ("haar", "Een cadeau voor haar", "Ook als je haar smaak half kent", "gift"),
+    ("hem", "Een cadeau voor hem", "Ook als je zijn smaak half kent", "gift"),
+    ("zelf", "Voor mezelf", "Je eigen smaak, of iets nieuws", "flacon"),
+]
+LENS = {
+    "gift": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13.5h20v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M4.5 9.5h23v4h-23z"/><path d="M16 9.5v19"/><path d="M16 9.5c-1.6-3.8-6.6-5.6-7.4-2.6-.6 2.3 3.8 2.6 7.4 2.6zM16 9.5c1.6-3.8 6.6-5.6 7.4-2.6.6 2.3-3.8 2.6-7.4 2.6z"/></svg>',
+    "flacon": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 4.5h7v4h-7z"/><path d="M14 8.5v3M18 8.5v3"/><path d="M9.5 11.5h13a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-12a2 2 0 0 1 2-2z"/><path d="M11 19.5c3-1.6 7-1.6 10 0"/></svg>',
+}
+CHEVRON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>'
+SLUIT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+
 def hero_html(base):
-    """De rustige hero: kop, één zin, één knop naar /wizard/ en één eerlijke regel met echte aantallen."""
+    """De hero is vraag 1 van de wizard: statische HTML met echte radioknoppen, direct zichtbaar.
+    Na een keuze laadt de wizard (als dat nog niet gebeurd was) en groeit de hero uit tot het podium."""
     totaal = len(PERFUMES)
     koop, winkel, datum = te_koop_aantal()
-    return f'''<section class="hero">
-  <div class="container">
-    <h1>Zes vragen.<br><span class="zacht">E&eacute;n parfum dat past.</span></h1>
-    <p class="lead">Vertel ons voor wie je zoekt. Wij wegen elk parfum in onze database en laten zien waarom er &eacute;&eacute;n bovenaan staat.</p>
-    <div class="hero-actie">
-      <a href="{rel("/wizard/", base)}" class="btn btn-primary">Begin met de eerste vraag {icon('arrow')}</a>
-      <p class="hero-feit"><b data-bron="parfums.jsonl">{totaal}</b> parfums, waarvan <b data-bron="aanbod.json">{koop}</b> nu te koop bij {esc(winkel)} (prijzen van {datum_nl(datum)})</p>
+    keuzes = "\n".join(
+        f'''      <label class="hkeuze" data-voor="{w}"><input type="radio" name="voor" value="{w}"><span class="lens" aria-hidden="true">{LENS[ic]}</span><span class="hkeuze-tekst"><b>{esc(t)}</b><small>{esc(sub)}</small></span><span class="hkeuze-pijl" aria-hidden="true">{CHEVRON}</span></label>'''
+        for w, t, sub, ic in HERO_KEUZES)
+    return f'''<section class="podium" id="wizard" aria-labelledby="hero-kop">
+  <div class="podium-licht" aria-hidden="true"><i class="licht-prisma"></i><i class="licht-straal"></i><i class="licht-fam"></i></div>
+  <div class="hero" id="hero">
+    <p class="eyebrow"><span class="eyebrow-stip" aria-hidden="true"></span>Gratis keuzehulp, zonder account</p>
+    <h1 id="hero-kop" class="hero-titel" tabindex="-1">Voor wie zoek je een parfum?</h1>
+    <p class="lead">Zes korte vragen, ongeveer een minuut. Daarna zie je welk parfum het best past, en waarom.</p>
+    <fieldset class="hero-keuzes" aria-labelledby="hero-kop">
+{keuzes}
+    </fieldset>
+    <p class="feit"><span class="feit-stip" aria-hidden="true"></span><span><b data-bron="parfums.jsonl">{totaal}</b> parfums in de weging, <b data-bron="aanbod.json">{koop}</b> direct te koop bij {esc(winkel)} (prijzen van <span data-bron="aanbod.json">{datum_nl(datum)}</span>)</span></p>
+    <noscript><p class="feit">De vragen en de berekening draaien in je browser. Zet JavaScript aan om te beginnen.</p></noscript>
+  </div>
+  <div class="wz-balk" id="wz-balk" hidden>
+    <a href="{rel("/", base)}" class="logo wz-logo"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="30" height="30"><span class="wz-logo-tekst">ParfumPicker</span></a>
+    <div class="wz-voortgang"><p class="wz-stap" id="wz-stap"></p><span class="wz-buis" aria-hidden="true"><i id="wz-lijn"></i></span></div>
+    <a class="wz-sluit" id="wz-sluit" href="{rel("/", base)}" aria-label="Sluiten en terug naar het begin">{SLUIT}</a>
+  </div>
+  <div id="wz" class="wz-main" tabindex="-1" hidden></div>
+</section>
+<div class="sr-only" id="wz-meld" aria-live="polite"></div>'''
+
+FAMILIE_KLEUR = [("Bloemig", "roz&eacute;"), ("Amber", "amber"), ("Fris", "zeegroen"), ("Houtachtig", "cognac")]
+
+def kleur_sectie_html():
+    """Elke geur heeft een kleur: de vier families met het echte aantal parfums per familie."""
+    tel = {}
+    for p in PERFUMES:
+        tel[p.get("familie_hoofd")] = tel.get(p.get("familie_hoofd"), 0) + 1
+    hoogste = max(tel.get(f, 0) for f, _ in FAMILIE_KLEUR) or 1
+    flesjes = "\n".join(
+        f'''      <li class="flesje-item"><span class="flesje fam-{f.lower()}" style="--h:{tel.get(f, 0) / hoogste * 0.86:.3f}" aria-hidden="true"><span class="flesje-sap"></span><span class="flesje-glans"></span></span><span class="flesje-naam">{f}</span><span class="flesje-aantal"><b data-bron="parfums.jsonl">{tel.get(f, 0)}</b> parfums</span><span class="flesje-kleur">{k}</span></li>'''
+        for f, k in FAMILIE_KLEUR)
+    return f'''<section class="home-sectie kleur" id="geurfamilies" aria-labelledby="kleur-kop">
+  <div class="container kleur-grid">
+    <div class="kleur-tekst">
+      <p class="eyebrow eyebrow--klein">Hoe we wegen</p>
+      <h2 id="kleur-kop" class="sectie-titel">Elke geur heeft een kleur.</h2>
+      <p>We delen alle parfums in vier families in. Die kleur zie je terug in de uitkomst: in het licht achter de fles en in het buisje dat zich per criterium vult. Zo zie je meteen welke kant een parfum op gaat.</p>
+      <p class="zacht">Elk parfum krijgt punten per criterium. Je ziet altijd hoeveel, en ook wat minder goed past.</p>
     </div>
+    <ul class="flesjes" aria-label="Aantal parfums per geurfamilie">
+{flesjes}
+    </ul>
   </div>
 </section>'''
 
-print("componenten geladen")
+def lijstjes_html(base):
+    return f'''<section class="home-sectie" id="hoe-werkt-het">
+  <div class="container duo">
+    <article class="glaskaart">
+      <h2>Zo werkt het</h2>
+      <p>Je beantwoordt zes korte vragen: voor wie je zoekt, of je een geur kent die diegene draagt, hoe je de persoon zou omschrijven, hoe opvallend het mag zijn, wanneer het gedragen wordt en je budget. Daarna wegen we elk parfum en zie je bij de uitkomst precies waarom er &eacute;&eacute;n bovenaan staat.</p>
+      <a class="tekstlink" href="{rel("/hoe-het-werkt/", base)}">Hoe wij rekenen en verdienen {icon('arrow')}</a>
+    </article>
+    <article class="glaskaart">
+      <h2>Liever meteen een lijstje?</h2>
+      <p>Geen zin in vragen? Dan zijn er kant-en-klare lijstjes: van de tien meest gedragen geuren tot gidsen per gelegenheid.</p>
+      <div class="knoppenrij">
+        <a href="#top10" class="btn btn-outline">Top 10 geuren</a>
+        <a href="{rel("/cadeau-inspiratie/", base)}" class="btn btn-outline">Alle lijstjes en gidsen</a>
+      </div>
+    </article>
+  </div>
+</section>'''
 
 # ---------- homepage ----------
 def build_homepage():
     path = "/"
     base = depth_base(path)
+    v = ASSET_VERSION
     top10 = [BY_ID[i] for i in TOP10_IDS if i in BY_ID]
     cards = "\n".join(perfume_card_html(p, base, rank=idx+1) for idx, p in enumerate(top10))
+    # De wizard laadt pas bij de eerste interactie of op een rustig moment (main.js); zie PP_CONFIG.laad.
+    cfg = json.dumps({
+        "home": rel("/", base),
+        "hoeHetWerkt": rel("/hoe-het-werkt/", base),
+        "img": base + "assets/img/",
+        "zeef": rel("/assets/js/wizard-zeef.js", base) + "?v=" + v,
+        "laad": {
+            "css": rel("/assets/css/wizard.css", base) + "?v=" + v,
+            "js": [rel("/assets/js/" + n, base) + "?v=" + v for n in ("engine.js", "wizard.js", "wizard-uitkomst.js", "wizard-weging.js")],
+            "data": base + "assets/data/bronnen.js?v=" + BRONNEN_VERSIE,
+        },
+    })
+    extra_head = f'''<script>
+(function(){{if(/[?&](stap|voor)=/.test(location.search))document.documentElement.classList.add('wz-aan','wz-laadt');}})();
+window.PP_CONFIG = {cfg};
+</script>'''
     content = f'''
-{hero_html(base)}
+{kleur_sectie_html()}
 
-{trust_row_html()}
-
-{explainer_html(base)}
-
-<section class="section" id="top10">
+<section class="home-sectie" id="top10" aria-labelledby="top10-kop">
   <div class="container">
-    <div class="section-head reveal">
-      <h2>Top 10 populaire geuren</h2>
-      <p class="sub">Populair bij velen, geliefd om een reden.</p>
+    <div class="sectie-kop">
+      <p class="eyebrow eyebrow--klein">Populair</p>
+      <h2 id="top10-kop" class="sectie-titel">Top 10 populaire geuren</h2>
+      <p class="zacht">Veel gedragen, en niet zonder reden.</p>
     </div>
     <div class="perfume-scroll-wrap">
       <div class="perfume-scroll" id="top10Scroll">{cards}</div>
@@ -441,22 +534,28 @@ def build_homepage():
   </div>
 </section>
 
-<section class="ink-band">
-  <div class="container center reveal">
-    <h2>Niet zeker welke je moet kiezen?</h2>
-    <p class="sub">Onze wizard stelt een paar simpele vragen en laat je precies zien welke geur bij wie past, inclusief een eerlijke reden waarom.</p>
-    <a href="{rel("/wizard/", base)}" class="btn btn-on-ink">Start ParfumPicker {icon('arrow')}</a>
+{lijstjes_html(base)}
+
+<section class="home-sectie slot">
+  <div class="container slot-binnen">
+    <h2 class="sectie-titel">Klaar om te kiezen?</h2>
+    <p class="zacht">Zes vragen, daarna zie je welk parfum past en waarom.</p>
+    <a href="#wizard" class="btn btn-primary btn-groot">Naar de eerste vraag {icon('arrow')}</a>
   </div>
 </section>
 '''
     html_out = base_page(
         title="ParfumPicker.nl: gratis parfumadvies voor het perfecte cadeau",
-        description="Vind in een paar klikken het parfum dat écht bij hem of haar past. Gratis, geen account, geen abonnement.",
+        description="Vind in zes korte vragen het parfum dat echt bij hem of haar past, met uitleg waarom. Gratis, geen account, geen abonnement.",
         content=content,
         path=path,
         active_nav="",
+        extra_head=extra_head,
+        hero=hero_html(base),
     )
     write_page(path, html_out)
+
+print("componenten geladen")
 
 build_homepage()
 print("homepage geschreven")
@@ -521,7 +620,7 @@ def build_perfume_page(p):
     <p class="lead" style="font-size:16.5px">{esc(p["beschrijving"])}</p>
     <div style="margin:16px 0">{_tag_list(p.get("persoonlijkheid", []))}</div>
     <div class="hero-cta">
-      <a href="{rel("/wizard/", base)}" class="btn btn-primary">Check de match {icon('arrow')}</a>
+      <a href="{rel("/", base)}" class="btn btn-primary">Check de match {icon('arrow')}</a>
     </div>
   </div>
 </section>
@@ -541,7 +640,7 @@ def build_perfume_page(p):
   <div class="container" style="text-align:center">
     <h2 style="font-size:22px">Twijfel je nog?</h2>
     <p class="sub">Doe de gratis wizard en krijg een advies op maat, inclusief eerlijke alternatieven.</p>
-    <a href="{rel("/wizard/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
+    <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
   </div>
 </section>
 '''
@@ -554,64 +653,32 @@ for p in PERFUMES:
     build_perfume_page(p)
 print(f"{len(PERFUMES)} parfumpagina's geschreven")
 
-# ---------- wizard-pagina ----------
-# Een eigen, gefocuste pagina: alleen logo, voortgang en sluiten, geen site-navigatie. De vragen, het
-# rekenmoment en de uitkomst bouwt wizard.js op. Scripts staan met defer in de kop, in deze volgorde:
-# de kleine scripts eerst, zodat de eerste vraag er staat voordat het gegevensbestand binnen is.
+# ---------- /wizard/: doorverwijzing ----------
+# De wizard draait op de homepage. /wizard/ blijft bestaan voor oude en gedeelde links en stuurt met
+# behoud van de query (de toestand van de wizard) door naar /.
 def build_wizard_page():
     path = "/wizard/"
     base = depth_base(path)
-    v = ASSET_VERSION
-    js = lambda naam: f'<script src="{rel("/assets/js/" + naam, base)}?v={v}" defer></script>'
-    cfg = json.dumps({
-        "home": rel("/", base),
-        "hoeHetWerkt": rel("/hoe-het-werkt/", base),
-        "img": base + "assets/img/",
-        "zeef": rel("/assets/js/wizard-zeef.js", base) + "?v=" + v,
-    })
+    doel = rel("/", base)
     html_out = f'''<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vind een parfum dat past | ParfumPicker.nl</title>
-<meta name="description" content="Zes korte vragen, daarna wegen we elk parfum in onze database en laten we zien waarom er &eacute;&eacute;n bovenaan staat. Gratis, zonder account.">
-<link rel="canonical" href="{SITE_URL}{path}">
-<meta name="theme-color" content="#FDFCFB">
-<link rel="icon" href="{rel("/assets/img/logo.svg", base)}" type="image/svg+xml">
-<link rel="preload" href="{rel("/assets/fonts/Geist-Regular.woff2", base)}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{rel("/assets/fonts/Geist-SemiBold.woff2", base)}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{rel("/assets/fonts/GeistMono-Regular.woff2", base)}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={v}">
-<link rel="stylesheet" href="{rel("/assets/css/wizard.css", base)}?v={v}">
-<meta property="og:title" content="Vind een parfum dat past | ParfumPicker.nl">
-<meta property="og:description" content="Zes korte vragen en een eerlijk, uitgelegd advies uit onze database.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{SITE_URL}{path}">
-<script>window.PP_CONFIG = {cfg};</script>
-{js("engine.js")}
-{js("wizard.js")}
-{js("wizard-uitkomst.js")}
-{js("wizard-weging.js")}
-<script src="{base}assets/data/bronnen.js?v={BRONNEN_VERSIE}" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naar de keuzehulp | ParfumPicker.nl</title>
+<link rel="canonical" href="{SITE_URL}/">
+<meta name="robots" content="noindex,follow">
+<script>location.replace({json.dumps(doel)} + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={doel}">
 </head>
-<body class="wz">
-<header class="wz-balk">
-  <a class="wz-logo" href="{rel("/", base)}" aria-label="ParfumPicker, naar de homepage"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="26" height="26"><span>ParfumPicker</span></a>
-  <p class="wz-stap" id="wz-stap" aria-live="off"></p>
-  <a class="wz-sluit" href="{rel("/", base)}" aria-label="Sluiten en terug naar de homepage"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-  <div class="wz-lijn" aria-hidden="true"><i id="wz-lijn"></i></div>
-</header>
-<main id="wz" class="wz-main" tabindex="-1">
-  <noscript><div class="wz-scherm"><h1 class="wz-kop">Zet JavaScript aan</h1><p class="wz-hint">De vragen en de berekening draaien in je browser. Zonder JavaScript kunnen we niets wegen.</p></div></noscript>
-</main>
-<div class="sr-only" id="wz-meld" aria-live="polite"></div>
+<body>
+<p>De keuzehulp staat nu op de <a href="{doel}">homepage</a>.</p>
 </body>
 </html>'''
     write_page(path, html_out)
 
 build_wizard_page()
-print("wizardpagina geschreven (gegevens in assets/data/bronnen.js)")
+print("doorverwijzing /wizard/ geschreven (gegevens in assets/data/bronnen.js)")
 
 # ---------- subpagina's ----------
 def build_hoe_het_werkt():
@@ -633,7 +700,7 @@ def build_hoe_het_werkt():
 </section>
 <section class="section bg-soft"><div class="container" style="text-align:center">
   <h2 style="font-size:22px">Klaar om het te proberen?</h2>
-  <a href="{rel("/wizard/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
+  <a href="{rel("/", base)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
 </div></section>
 '''
     html_out = base_page("Hoe het werkt | ParfumPicker.nl", "Zo werkt de gratis ParfumPicker-wizard: geen account, geen abonnement, gewoon een eerlijk, uitgelegd parfumadvies.", content, path, active_nav="/hoe-het-werkt/")
@@ -697,7 +764,7 @@ ARTICLES = [
 <h2>Houtachtig</h2><p>Cederhout, vetiver, sandelhout. Warm en aards, vaak veelzijdig genoeg voor overdag én 's avonds.</p>
 <h2>Amber (voorheen "oosters")</h2><p>Vanille, kruiden, hars. Warm, soms zoet, meestal een avondkeuze.</p>
 <h2>Bloemig</h2><p>Minder gangbaar bij herenparfum, maar wel aanwezig als subtiele laag in veel geuren.</p>
-<p>Twijfel je nog steeds? Onze <a href="../../wizard/index.html">gratis wizard</a> vertaalt dit automatisch voor je.</p>''',
+<p>Twijfel je nog steeds? Onze <a href="../../index.html">gratis wizard</a> vertaalt dit automatisch voor je.</p>''',
     },
     {
         "slug": "wat-betekent-edt-edp-parfum",
@@ -707,7 +774,7 @@ ARTICLES = [
 <h2>Het draait om concentratie</h2><p>Deze letters verwijzen naar het percentage geurolie in het flesje. Hoe meer geurolie, hoe intenser de geur ruikt en hoe langer hij blijft hangen. Eau de Toilette (EDT) zit meestal rond de 5-15%, Eau de Parfum (EDP) rond de 15-20%, en Parfum (of Extrait) kan boven de 20% zitten.</p>
 <h2>Wat betekent dat in de praktijk?</h2><p>Een EDT is over het algemeen lichter en frisser, en werkt goed voor overdag of als je liever een subtiele geur draagt. Een EDP of Parfum trekt meer aandacht, houdt langer stand, vaak 6 tot 8 uur of meer, en is meestal ook duurder per flesje, al gebruik je er doorgaans ook minder van per keer.</p>
 <h2>Wat betekent dit voor een cadeau?</h2><p>Voor een cadeau is dit vooral relevant als je weet hoe iemand geuren draagt. Houdt de ontvanger van een subtiele, alledaagse geur? Dan is een EDT een veilige keuze. Zoekt diegene juist iets met meer statement voor de avond of een speciale gelegenheid? Dan is een EDP of Parfum vaak een betere match.</p>
-<p>Twijfel je welke concentratie bij iemand past? Onze <a href="../../wizard/index.html">gratis wizard</a> houdt hier automatisch rekening mee.</p>''',
+<p>Twijfel je welke concentratie bij iemand past? Onze <a href="../../index.html">gratis wizard</a> houdt hier automatisch rekening mee.</p>''',
     },
     {
         "slug": "hoe-lang-blijft-parfum-ruiken",
@@ -717,7 +784,7 @@ ARTICLES = [
 <h2>Longevity: hoe lang je 'm zelf nog ruikt</h2><p>Longevity is de tijd dat je de geur op je eigen huid kunt blijven waarnemen. Dit varieert van een paar uur bij lichte, frisse geuren tot een hele dag bij zwaardere, houtachtige of amberachtige parfums. Concentratie speelt hierin een grote rol, zie ook ons artikel over EDT versus EDP.</p>
 <h2>Sillage: wat anderen ruiken</h2><p>Sillage (Frans voor "spoor") is hoeveel geur er om je heen hangt, en hoe ver anderen het kunnen ruiken. Een parfum kan een prima longevity hebben maar toch een intieme sillage, wat betekent dat je 'm zelf nog goed ruikt terwijl anderen het pas merken als ze dichtbij komen.</p>
 <h2>Wat is realistisch?</h2><p>Verwacht geen wondermiddel: huidtype, temperatuur en zelfs wat je eet kunnen invloed hebben op hoe een parfum zich gedraagt. Wat wij aangeven bij elke geur op ParfumPicker is een realistische inschatting op basis van het type parfum, geen belofte, maar een handvat om te weten wat je kunt verwachten.</p>
-<p>Zoek je een geur die de hele dag meegaat? Geef dat aan in <a href="../../wizard/index.html">de wizard</a> en we houden er rekening mee.</p>''',
+<p>Zoek je een geur die de hele dag meegaat? Geef dat aan in <a href="../../index.html">de wizard</a> en we houden er rekening mee.</p>''',
     },
     {
         "slug": "veelgemaakte-fouten-parfum-cadeau",
@@ -728,7 +795,7 @@ ARTICLES = [
 <h2>Een te opvallende geur voor een onbekende gelegenheid</h2><p>Een sterke, gedurfde avondgeur is geweldig, voor de juiste gelegenheid. Als je niet zeker weet wanneer of waar iemand het gaat dragen, is een veelzijdigere, minder uitgesproken geur vaak de veiligere keuze.</p>
 <h2>Afgaan op prijs in plaats van match</h2><p>Duurder is niet automatisch beter passend. Een goedkopere geur die precies bij iemand past, is een beter cadeau dan een prijzige fles die niemand ooit opmaakt.</p>
 <h2>Geen idee hebben en dan maar gokken</h2><p>Begrijpelijk, parfumjargon is ontoegankelijk als je er niet middenin zit. Maar gokken op een merknaam die je toevallig kent, is niet nodig. Beantwoord een paar simpele vragen over de ontvanger en laat een tool het uitzoeken.</p>
-<p>Precies hiervoor bestaat <a href="../../wizard/index.html">onze gratis wizard</a>: geen giswerk, wel een onderbouwd advies.</p>''',
+<p>Precies hiervoor bestaat <a href="../../index.html">onze gratis wizard</a>: geen giswerk, wel een onderbouwd advies.</p>''',
     },
     {
         "slug": "prijsklasses-parfum-cadeau-uitgelegd",
@@ -740,7 +807,7 @@ ARTICLES = [
 <h2>&euro;&euro;&euro; - &euro;80 tot &euro;150</h2><p>Hier kom je in het segment van geconcentreerdere versies (EDP, Parfum) en meer exclusieve merken. Een goede keuze als je net iets meer wilt uitgeven voor een verjaardag of jubileum.</p>
 <h2>&euro;&euro;&euro;&euro; - geen limiet</h2><p>Niche- en luxemerken, vaak met een meer uitgesproken karakter en kleinere oplages. Voor wie echt indruk wil maken of houdt van iets minder alledaags.</p>
 <h2>Duurder is niet automatisch beter</h2><p>Het belangrijkste om te onthouden: een hogere prijs betekent niet automatisch een betere match. Een geur van &euro;35 die precies bij iemand past, is een beter cadeau dan een fles van &euro;120 die niet aanslaat.</p>
-<p>Geef je budget aan in <a href="../../wizard/index.html">de wizard</a> en we zoeken binnen die grens naar de beste match.</p>''',
+<p>Geef je budget aan in <a href="../../index.html">de wizard</a> en we zoeken binnen die grens naar de beste match.</p>''',
     },
     {
         "slug": "parfum-cadeau-verjaardag",
@@ -750,7 +817,7 @@ ARTICLES = [
 <h2>Ken je de persoon goed? Ga wat gedurfder</h2><p>Bij een verjaardag van een partner, goede vriend of familielid die je goed kent, kun je iets specifieker kiezen, een geur die echt bij zijn of haar persoonlijkheid past, ook als die iets uitgesprokener is.</p>
 <h2>Ken je de persoon minder goed? Kies veelzijdig</h2><p>Voor een collega of iemand die je minder goed kent, is een breed inzetbare, niet te overheersende geur de veiligere keuze. Klassiekers als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> of <a href="../../parfums/chanel-bleu-edt/index.html">Bleu de Chanel</a> werken bij bijna iedereen, precies omdat ze veelzijdig zijn.</p>
 <h2>Budget hoeft geen probleem te zijn</h2><p>Een verjaardagscadeau hoeft niet duur te zijn om goed te zijn, zie ook ons artikel over prijsklasses. Een geur die goed past, wint het altijd van een dure geur die niet aanslaat.</p>
-<p>Beantwoord een paar vragen in <a href="../../wizard/index.html">de wizard</a> en ontvang een advies afgestemd op deze specifieke verjaardag.</p>''',
+<p>Beantwoord een paar vragen in <a href="../../index.html">de wizard</a> en ontvang een advies afgestemd op deze specifieke verjaardag.</p>''',
     },
     {
         "slug": "parfum-cadeau-kerst-sinterklaas",
@@ -760,7 +827,7 @@ ARTICLES = [
 <h2>Warmere, rijkere geuren passen bij het seizoen</h2><p>Winterse gelegenheden zijn een goed moment voor houtachtige of amberachtige geuren, warmer en voller dan de frisse geuren die in de zomer populair zijn. Denk aan geuren met kruidige, houtige of vanille-achtige accenten.</p>
 <h2>Het cadeau-moment zelf mag ook meespelen</h2><p>Bij Kerst wordt een cadeau vaak in gezelschap uitgepakt, en bij Sinterklaas hoort er soms een gedicht of verpakking bij. Een net iets mooiere doos of een bekender merk kan hier net dat beetje extra feestelijkheid geven, zonder dat het cadeau zelf duurder hoeft te zijn.</p>
 <h2>Twijfel je? Een breed toepasbare geur is nooit fout</h2><p>Als je niet zeker weet wat iemand mooi vindt, blijft een veelzijdige, herkenbare geur als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> of <a href="../../parfums/chanel-bleu-parfum/index.html">Bleu de Chanel Parfum</a> een solide keuze voor onder de kerstboom.</p>
-<p>Laat <a href="../../wizard/index.html">onze wizard</a> een geur uitzoeken die past bij het seizoen én bij de ontvanger.</p>''',
+<p>Laat <a href="../../index.html">onze wizard</a> een geur uitzoeken die past bij het seizoen én bij de ontvanger.</p>''',
     },
     {
         "slug": "parfum-cadeau-valentijn",
@@ -770,7 +837,7 @@ ARTICLES = [
 <h2>Ga voor iets met meer karakter</h2><p>Waar je bij een verjaardag of kantoorcadeau vaak kiest voor iets veelzijdigs, mag een Valentijnscadeau best iets gedurfder of sensueler zijn. Geuren als <a href="../../parfums/versace-eros-edt/index.html">Eros</a> zijn precies om deze reden populair rond Valentijn, warm, opvallend, gemaakt om herinnerd te worden.</p>
 <h2>Denk aan het moment waarop het gedragen wordt</h2><p>Een Valentijnsgeur wordt meestal 's avonds gedragen, vaak tijdens een etentje of avondje uit. Dat betekent dat een geur met wat meer sillage (de "wolk" om iemand heen) hier juist goed op zijn plek is, in tegenstelling tot een subtiele kantoorgeur.</p>
 <h2>Persoonlijk, maar niet te specifiek</h2><p>Het blijft een cadeau, dus je hoeft niet te gokken op iets heel specifieks. Een geur die bij de persoonlijkheid van je partner past, gedurfd, klassiek, speels, is een betere gok dan een geur die alleen "romantisch" moet klinken.</p>
-<p><a href="../../wizard/index.html">Onze wizard</a> vraagt naar persoonlijkheid en hoe opvallend de geur mag zijn, dus je krijgt automatisch geuren die bij dit soort avond passen.</p>''',
+<p><a href="../../index.html">Onze wizard</a> vraagt naar persoonlijkheid en hoe opvallend de geur mag zijn, dus je krijgt automatisch geuren die bij dit soort avond passen.</p>''',
     },
     {
         "slug": "parfum-cadeau-jubileum",
@@ -780,7 +847,7 @@ ARTICLES = [
 <h2>Kies iets met net iets meer statuur</h2><p>Bij een jubileum is dit een goed moment om net een stap hoger te gaan dan je normaal zou doen, bijvoorbeeld een geconcentreerdere variant (EDP of Parfum in plaats van EDT) van een geur die de persoon al kent en waardeert, zoals <a href="../../parfums/chanel-bleu-parfum/index.html">Bleu de Chanel Parfum</a>.</p>
 <h2>Klassieke, tijdloze geuren werken goed</h2><p>Een jubileum vraagt niet om het nieuwste, meest opvallende parfum, maar eerder om iets tijdloos, een geur waarvan je weet dat hij over jaren nog steeds relevant aanvoelt. Klassiekers hebben die status niet voor niets.</p>
 <h2>De verpakking en presentatie mogen meetellen</h2><p>Bij een mijlpaalcadeau als dit hoort vaak ook een mooiere verpakking of een iets uitgebreidere presentatie. Dat verandert niets aan de geur zelf, maar versterkt wel het gevoel dat het cadeau bij de gelegenheid past.</p>
-<p>Kies in <a href="../../wizard/index.html">de wizard</a> voor een verfijnde, klassieke persoonlijkheid en een iets hoger budget voor een advies dat recht doet aan het moment.</p>''',
+<p>Kies in <a href="../../index.html">de wizard</a> voor een verfijnde, klassieke persoonlijkheid en een iets hoger budget voor een advies dat recht doet aan het moment.</p>''',
     },
     {
         "slug": "frisse-geuren-uitgelegd",
@@ -790,7 +857,7 @@ ARTICLES = [
 <h2>Wat maakt een geur "fris"?</h2><p>Frisse geuren leunen op citrusnoten (bergamot, citroen, grapefruit), groene of aromatische tonen en soms watergedreven accenten. Ze missen de zwaarte van amber of hout, wat ze luchtiger en directer laat aanvoelen.</p>
 <h2>Wanneer werkt een frisse geur het beste?</h2><p>Overdag, op kantoor, in warmere maanden en bij dagelijks gebruik, dit zijn de momenten waar frisse geuren het meest op hun plek zijn. Ze zijn subtieler dan een zware avondgeur en vallen minder snel op in een besloten ruimte zoals een kantoor.</p>
 <h2>Goede voorbeelden</h2><p>Geuren als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> combineren frisheid met net genoeg diepte om ook 's avonds te werken, precies waarom ze zo populair zijn als allround keuze.</p>
-<p>Wil je weten of een frisse geur bij iemand past? <a href="../../wizard/index.html">Onze wizard</a> houdt rekening met de geurfamilie op basis van persoonlijkheid en hoe opvallend de geur mag zijn. Lees ook onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a> voor het volledige overzicht.</p>''',
+<p>Wil je weten of een frisse geur bij iemand past? <a href="../../index.html">Onze wizard</a> houdt rekening met de geurfamilie op basis van persoonlijkheid en hoe opvallend de geur mag zijn. Lees ook onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a> voor het volledige overzicht.</p>''',
     },
     {
         "slug": "amber-oosterse-geuren-uitgelegd",
@@ -800,7 +867,7 @@ ARTICLES = [
 <h2>Wat maakt een geur "amber"?</h2><p>Denk aan vanille, kruiden zoals kaneel of kardemom, harsachtige noten en soms tabak of leer. Deze noten geven een geur meer gewicht en een langere nazin dan de meeste frisse geuren.</p>
 <h2>Voor wie is dit een goed cadeau?</h2><p>Amber-geuren passen goed bij iemand met een zelfverzekerde, warme of gedurfde persoonlijkheid, iemand die niet bang is om op te vallen. Het is ook een sterke keuze voor de koudere maanden, wanneer een frisse geur soms wat te licht aanvoelt.</p>
 <h2>Wanneer werkt het het beste?</h2><p>'s Avonds, in de herfst en winter, en bij gelegenheden waar een geur mag opvallen, denk aan een avondje uit of een feestelijke gelegenheid. Geuren zoals <a href="../../parfums/paco-1million/index.html">1 Million</a> zijn een goed voorbeeld van hoe amber-accenten een geur direct herkenbaar en gedurfd maken.</p>
-<p>Twijfel je of amber bij iemand past? <a href="../../wizard/index.html">De wizard</a> vraagt naar persoonlijkheid en moment, en weegt dat automatisch mee.</p>''',
+<p>Twijfel je of amber bij iemand past? <a href="../../index.html">De wizard</a> vraagt naar persoonlijkheid en moment, en weegt dat automatisch mee.</p>''',
     },
     {
         "slug": "houtachtige-geuren-uitgelegd",
@@ -810,7 +877,7 @@ ARTICLES = [
 <h2>Wat maakt een geur "houtachtig"?</h2><p>De basis ligt in noten als cederhout, vetiver, sandelhout en patchouli, aardse, droge tonen die een geur warmte geven zonder dat het meteen zwaar of zoet wordt.</p>
 <h2>Waarom deze categorie zo veelzijdig is</h2><p>Houtachtige geuren zitten precies tussen fris en amber in qua karakter. Ze werken overdag én 's avonds, in de zomer én de winter, wat ze tot een van de veiligste keuzes maakt als je niet zeker weet in welke context de geur gedragen gaat worden.</p>
 <h2>Goede voorbeelden</h2><p>Klassiekers als <a href="../../parfums/chanel-bleu-edt/index.html">Bleu de Chanel</a> laten precies zien waarom deze familie zo populair is: elegant genoeg voor kantoor, veelzijdig genoeg voor de avond.</p>
-<p>Zoek je een geur die niet te uitgesproken is, maar ook niet saai? <a href="../../wizard/index.html">Onze wizard</a> houdt hier rekening mee. Meer weten over de andere families? Bekijk onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a>.</p>''',
+<p>Zoek je een geur die niet te uitgesproken is, maar ook niet saai? <a href="../../index.html">Onze wizard</a> houdt hier rekening mee. Meer weten over de andere families? Bekijk onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a>.</p>''',
     },
     {
         "slug": "lijkt-op-parfums-dupes-uitgelegd",
@@ -849,7 +916,7 @@ def build_cadeau_inspiratie():
 <section class="container reveal" style="max-width:900px;margin:0 auto 8px"><div class="bottle" style="height:220px;border-radius:var(--radius-lg)">{marketing_photo_html(a["slug"], a["title"])}</div></section>
 <section class="container prose">{a["body"]}</section>
 <section class="section bg-soft"><div class="container" style="text-align:center">
-  <a href="{rel("/wizard/", abase)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
+  <a href="{rel("/", abase)}" class="btn btn-primary">Start ParfumPicker {icon('arrow')}</a>
 </div></section>
 '''
         ahtml = base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="/cadeau-inspiratie/")
@@ -863,7 +930,7 @@ print("subpaginas geschreven")
 
 # ---------- sitemap & robots (blijven absolute site-URLs, dit is voor Google, niet voor lokaal bekijken) ----------
 def build_sitemap():
-    static_paths = ["/", "/wizard/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/cadeau-inspiratie/"]
+    static_paths = ["/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/cadeau-inspiratie/"]
     static_paths += [f'/cadeau-inspiratie/{a["slug"]}/' for a in ARTICLES]
     perfume_paths = [f'/parfums/{p["id"]}/' for p in PERFUMES]
     all_paths = static_paths + perfume_paths

@@ -94,9 +94,9 @@
         return false;
       };
       if (kijk()) return;
-      // Alle defer-scripts, ook het gegevensbestand, zijn uitgevoerd voordat DOMContentLoaded valt.
-      document.addEventListener('DOMContentLoaded', () => { if (!kijk()) fout(new Error('geen gegevens')); });
-      window.addEventListener('load', () => { if (!W.bronnen && !kijk()) fout(new Error('geen gegevens')); });
+      // De homepage laadt het gegevensbestand pas na de code (main.js); die meldt wanneer het binnen is.
+      window.addEventListener('pp-bronnen', () => { if (!kijk()) fout(new Error('geen gegevens')); });
+      window.addEventListener('pp-bronnen-fout', () => fout(new Error('geen gegevens')));
     });
     return bronnenBelofte;
   };
@@ -207,31 +207,59 @@
 
   /* ---------- Bouwstenen van de vragen ---------- */
   let uid = 0;
-  function radioRij(naam, waarde, tekst, sub, gekozen, opKies) {
+  /* Het vinkje in een glazen bolletje: vult zich teal als de keuze aan staat. */
+  const vink = () => el('span', 'vink', SVG(VINK, 16));
+  /* Een keuze als glazen kaart: echte radioknop, de hele kaart is het tikdoel.
+     `voor` is een optioneel element vóór de tekst (een lens, een druppel, golven). */
+  function radioRij(naam, waarde, tekst, sub, gekozen, opKies, voor) {
     const id = 'k' + (++uid);
     const inp = el('input');
     inp.type = 'radio'; inp.name = naam; inp.value = waarde; inp.id = id; inp.checked = !!gekozen;
     inp.addEventListener('change', () => { if (inp.checked) opKies(waarde); });
-    const lbl = el('label', 'keuze', inp,
+    const lbl = el('label', 'keuze', inp, voor || null,
       el('span', 'keuze-tekst', el('span', 'keuze-naam', tekst), sub ? el('span', 'keuze-sub', sub) : null),
-      el('span', 'keuze-teken', SVG(VINK, 14)));
+      vink());
     lbl.htmlFor = id;
+    lbl.dataset.waarde = waarde;
     return lbl;
   }
-  function radioGroep(kopId, naam, opties, huidig, opKies, cls) {
+  function radioGroep(kopId, naam, opties, huidig, opKies, cls, voorFn) {
     const fs = el('fieldset', 'keuzes' + (cls ? ' ' + cls : ''));
     fs.setAttribute('aria-labelledby', kopId);
-    opties.forEach(([w, t, sub]) => fs.append(radioRij(naam, w, t, sub, huidig === w, opKies)));
+    opties.forEach(([w, t, sub]) => fs.append(radioRij(naam, w, t, sub, huidig === w, opKies, voorFn ? voorFn(w) : null)));
     return fs;
   }
+  /* Een pil: echte checkbox, met het glazen vinkje ervoor. */
   function chip(naam, waarde, tekst, aan, opWissel) {
     const id = 'k' + (++uid);
     const inp = el('input');
     inp.type = 'checkbox'; inp.name = naam; inp.value = waarde; inp.id = id; inp.checked = !!aan;
     inp.addEventListener('change', () => opWissel(waarde, inp.checked, inp));
-    const lbl = el('label', 'chip', inp, el('span', 'chip-tekst', tekst));
+    const lbl = el('label', 'pil', inp, vink(), el('span', 'pil-tekst', tekst));
     lbl.htmlFor = id;
     return lbl;
+  }
+  /* Lenzen en tekens bij de keuzes (alleen decoratie). */
+  const LENS = {
+    gift: '<path d="M6 13.5h20v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M4.5 9.5h23v4h-23z"/><path d="M16 9.5v19"/><path d="M16 9.5c-1.6-3.8-6.6-5.6-7.4-2.6-.6 2.3 3.8 2.6 7.4 2.6zM16 9.5c1.6-3.8 6.6-5.6 7.4-2.6.6 2.3-3.8 2.6-7.4 2.6z"/>',
+    flacon: '<path d="M12.5 4.5h7v4h-7z"/><path d="M14 8.5v3M18 8.5v3"/><path d="M9.5 11.5h13a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-12a2 2 0 0 1 2-2z"/><path d="M11 19.5c3-1.6 7-1.6 10 0"/>'
+  };
+  function lens(naam) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 32 32'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = LENS[naam];
+    return el('span', 'lens', s);
+  }
+  // Richting en geurfamilie: dezelfde kleur als straks in de uitkomst.
+  const RICHTING_FAM = { fris: 'fris', bloemig: 'bloemig', warm: 'amber', houtig: 'houtachtig' };
+  const druppel = w => el('span', 'druppel fam-' + RICHTING_FAM[w]);
+  // Sterkte: één, twee of drie golven.
+  function golven(w) {
+    const n = { subtiel: 1, gemiddeld: 2, opvallend: 3 }[w] || 1;
+    const b = el('span', 'golven golven--' + n);
+    b.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i++) b.append(el('i'));
+    return b;
   }
   function kop(tekst, hint) {
     const h = el('h1', 'wz-kop', tekst);
@@ -245,7 +273,7 @@
      Een schakelaar (aria-pressed): aan wist de keuzes, een keuze zet hem weer uit.
      Hij gaat niet zelf door; de knop onderaan doet dat, zoals op elk scherm. */
   function weetNietKnop(aan, opWissel) {
-    const b = el('button', 'weetniet', el('span', 'weetniet-teken', SVG(VINK, 12)), el('span', 'weetniet-tekst', 'Weet ik niet'));
+    const b = el('button', 'weetniet', vink(), el('span', 'weetniet-tekst', 'Weet ik niet'));
     b.type = 'button';
     b.setAttribute('aria-pressed', String(!!aan));
     b.addEventListener('click', () => {
@@ -264,16 +292,19 @@
   VRAAG[1] = function () {
     const sc = el('div', 'wz-vraag');
     sc.append(kop('Voor wie zoek je een parfum?'));
-    sc.append(radioGroep('wz-kop', 'voor', [['haar', 'Een cadeau voor haar'], ['hem', 'Een cadeau voor hem'], ['zelf', 'Voor mezelf']], S.voor, w => {
+    sc.append(radioGroep('wz-kop', 'voor', [
+      ['haar', 'Een cadeau voor haar', 'Ook als je haar smaak half kent'],
+      ['hem', 'Een cadeau voor hem', 'Ook als je zijn smaak half kent'],
+      ['zelf', 'Voor mezelf', 'Je eigen smaak, of iets nieuws']], S.voor, w => {
       S.voor = w;
       if (w !== 'zelf') S.wie = undefined;
       bewaar();
       toonZelf();
-    }));
+    }, 'keuzes--voor', w => lens(w === 'zelf' ? 'flacon' : 'gift')));
     const zelf = el('div', 'wz-erbij');
     const h2 = el('h2', 'wz-subkop', 'Welke geuren wil je zien?');
     h2.id = 'wz-sub-wie';
-    zelf.append(h2, radioGroep('wz-sub-wie', 'wie', [['dames', 'Damesgeuren'], ['heren', 'Herengeuren'], ['alle', 'Maakt niet uit']], S.wie, w => { S.wie = w; bewaar(); }));
+    zelf.append(h2, radioGroep('wz-sub-wie', 'wie', [['dames', 'Damesgeuren'], ['heren', 'Herengeuren'], ['alle', 'Maakt niet uit']], S.wie, w => { S.wie = w; bewaar(); }, 'keuzes--rij'));
     sc.append(zelf);
     function toonZelf() { zelf.hidden = S.voor !== 'zelf'; }
     toonZelf();
@@ -331,7 +362,7 @@
     const h2 = el('h2', 'wz-subkop', 'Welke kant mag het op?');
     h2.id = 'wz-sub-richting';
     richting.append(el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')),
-      radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]), S.richting, w => { S.richting = w; bewaar(); }));
+      radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]), S.richting, w => { S.richting = w; bewaar(); }, 'keuzes--twee', druppel));
 
     sc.append(gekozen, zoekBlok, lijst, status, gemeld, max, uitweg, richting);
 
@@ -452,7 +483,7 @@
     const v = vnw();
     const sc = el('div', 'wz-vraag');
     sc.append(kop(v.omschrijf, 'Kies er hooguit drie.'));
-    const fs = el('fieldset', 'chips');
+    const fs = el('fieldset', 'chips pillen');
     fs.setAttribute('aria-labelledby', 'wz-kop');
     const noot = el('p', 'chips-noot', 'Dat zijn er drie. Haal er een weg om te wisselen.');
     noot.setAttribute('aria-live', 'polite');
@@ -470,7 +501,7 @@
     })));
     function grens() {
       const vol = sel.size >= 3;
-      fs.querySelectorAll('input').forEach(i => { i.disabled = vol && !i.checked; });
+      fs.querySelectorAll('input').forEach(i => { i.disabled = vol && !i.checked; i.closest('.pil').classList.toggle('pil--vol', i.disabled); });
       noot.hidden = !vol;
     }
     grens();
@@ -487,7 +518,7 @@
       ['subtiel', 'Subtiel', zelf ? 'Dichtbij, alleen wie naast je staat ruikt het' : 'Dichtbij, alleen wie naast ' + v.obj + ' staat ruikt het'],
       ['gemiddeld', 'Gemiddeld', 'Merkbaar in een kamer, zonder te overheersen'],
       ['opvallend', 'Opvallend', zelf ? 'Blijft even hangen als je voorbijloopt' : 'Blijft even hangen als ' + v.zij + ' voorbijloopt']
-    ], S.sterkte, w => { S.sterkte = w; uitweg.firstChild.zet(false); bewaar(); }));
+    ], S.sterkte, w => { S.sterkte = w; uitweg.firstChild.zet(false); bewaar(); }, 'keuzes--sterkte', golven));
     const uitweg = weetNietKnop(S.sterkte === 'weetniet', aan => {
       zetUit(sc);
       S.sterkte = aan ? 'weetniet' : undefined;
@@ -501,7 +532,7 @@
     const v = vnw();
     const sc = el('div', 'wz-vraag');
     sc.append(kop(v.wanneer, 'Meer dan één mag.'));
-    const fs = el('fieldset', 'chips');
+    const fs = el('fieldset', 'chips pillen');
     fs.setAttribute('aria-labelledby', 'wz-kop');
     const mSel = new Set(S.moment || []);
     const uitweg = weetNietKnop(!!S.moment && !S.moment.length && !S.seizoen.length, aan => {
@@ -518,7 +549,7 @@
     })));
     const h2 = el('h2', 'wz-subkop wz-subkop--klein', 'Seizoen');
     h2.id = 'wz-sub-seizoen';
-    const fs2 = el('fieldset', 'chips chips--klein');
+    const fs2 = el('fieldset', 'chips pillen pillen--klein');
     fs2.setAttribute('aria-labelledby', 'wz-sub-seizoen');
     const zSel = new Set(S.seizoen);
     SEIZOENEN.forEach(([w, t]) => fs2.append(chip('seizoen', w, t, zSel.has(w), (x, aan) => {
@@ -540,7 +571,7 @@
     const fs = radioGroep('wz-kop', 'budget', opties, S.budget === undefined ? undefined : S.budget === null ? 'geen' : String(S.budget), w => {
       S.budget = w === 'geen' ? null : Number(w);
       bewaar();
-    });
+    }, 'keuzes--twee keuzes--budget');
     // Bedragen in de keuzes zijn vaste invoerwaarden, geen uitkomst van de engine.
     fs.querySelectorAll('.keuze-naam').forEach(n => { n.dataset.vast = 'budget'; });
     sc.append(fs);
@@ -556,16 +587,17 @@
     dokTerug.type = 'button';
     dokTerug.setAttribute('aria-label', 'Vorige vraag');
     dokTerug.addEventListener('click', () => { if (typeof stap === 'number' && stap > 1) ga(stap - 1, { richting: -1 }); });
-    dokVerder = el('button', 'knop dok-verder', el('span', 'dok-label', 'Volgende'));
+    dokVerder = el('button', 'btn btn-primary dok-verder', el('span', 'dok-label', 'Volgende'));
     dokVerder.type = 'button';
     dokVerder.addEventListener('click', verder);
+    // Het dok staat in het podium, direct onder de vraag; op mobiel plakt het onderaan het scherm.
     dok = el('div', 'dok', el('div', 'dok-in', dokTerug, dokVerder));
-    document.body.append(dok);
+    dok.hidden = true;
+    main.after(dok);
   }
   function werkDokBij() {
-    if (stap === 'uitkomst') { dok.hidden = true; document.body.classList.remove('met-dok'); return; }
+    if (stap === 'uitkomst' || !actief) { dok.hidden = true; return; }
     dok.hidden = false;
-    document.body.classList.add('met-dok');
     dokTerug.hidden = stap === 1;
     const ok = geldig[stap](S);
     dokVerder.disabled = !ok;
@@ -579,11 +611,21 @@
       stapEl.textContent = 'Je uitkomst';
       lijnEl.style.transform = 'scaleX(1)';
     } else {
-      stapEl.textContent = 'Vraag ' + stap + ' van ' + AANTAL;
+      stapEl.textContent = '';
+      stapEl.append('Vraag ', el('b', '', String(stap)), ' van ' + AANTAL);
       lijnEl.style.transform = 'scaleX(' + (stap / AANTAL) + ')';
     }
     stapEl.dataset.vast = 'voortgang';
+    gloed(stap === 'uitkomst' && W.pp && W.pp.uitvoer.top[0] ? (W.pp.parfums[W.pp.uitvoer.top[0].id] || {}).familie_hoofd : null);
   }
+  /* Het licht in het podium neemt bij de uitkomst de kleur van de geur aan. */
+  const FAMS = ['bloemig', 'amber', 'fris', 'houtachtig'];
+  function gloed(fam) {
+    const f = fam ? String(fam).toLowerCase() : null;
+    FAMS.forEach(x => podium.classList.toggle('fam-' + x, x === f));
+    podium.classList.toggle('gloeit', !!f && FAMS.includes(f));
+  }
+  W.famKlasse = fam => 'fam-' + (fam && FAMS.includes(String(fam).toLowerCase()) ? String(fam).toLowerCase() : 'overig');
   /* Elke wijziging komt in het adres, zodat herladen of delen hetzelfde laat zien. */
   function bewaar() {
     history.replaceState(Object.assign({}, history.state, { wz: 1, wijzig: wijzigModus }), '', naarAdres(S, stap));
@@ -615,7 +657,7 @@
     toonScherm(sc, richting);
     werkVoortgangBij();
     werkDokBij();
-    window.scrollTo(0, 0);
+    naarBoven();
     const h = sc.querySelector('#wz-kop');
     if (h && richting !== 0) h.focus({ preventScroll: true });
     document.title = sc.querySelector('#wz-kop').textContent + ' | ParfumPicker.nl';
@@ -675,6 +717,7 @@
       const p = W.perId[id];
       if (!p) return;
       info[id] = { naam: p.naam, merk: p.merk, concentratie: p.concentratie, beschrijving: p.beschrijving, geslacht: p.geslacht,
+        familie_hoofd: p.familie_hoofd || null,
         foto: (aanbod[id] && aanbod[id].foto) || null };
     });
     return info;
@@ -750,7 +793,7 @@
     resEl.setAttribute('aria-hidden', 'true');
     resEl.style.opacity = '0';
     resEl.style.transform = 'translateY(16px)';
-    window.scrollTo(0, 0);
+    naarBoven();
     rekenEl.hidden = false;
     document.body.classList.add('rekent');
     delete document.body.dataset.klaar;
@@ -800,18 +843,20 @@
     raf = requestAnimationFrame(loop);
   }
 
-  /* De winnende rij wordt de kop van de hoofdkaart: de browser morpht de ene in de andere. */
+  /* De winnende rij vloeit in de hoofdkaart: foto, naam en buisje morphen elk naar hun plek. */
+  const VT_DOELEN = [['winnaar', '.uitkomst .kaart--eerste .kaart-kern'], ['win-foto', '.uitkomst .kaart--eerste .kaart-foto'], ['win-buis', '.uitkomst .kaart--eerste .kaart-buis .buis']];
   function viaViewTransition() {
     cancelAnimationFrame(raf);
     reken.voorVT();
-    let doel = null;
+    const doelen = [];
+    document.documentElement.classList.add('vt-reken');
     const vt = document.startViewTransition(() => {
       klaar(true);
-      doel = document.querySelector('.uitkomst .kaart--eerste .kaart-kern');
-      if (doel) doel.style.viewTransitionName = 'winnaar';
+      VT_DOELEN.forEach(([naam, sel]) => { const d = document.querySelector(sel); if (d) { d.style.viewTransitionName = naam; doelen.push(d); } });
     });
     vt.finished.finally(() => {
-      if (doel) doel.style.viewTransitionName = '';
+      doelen.forEach(d => { d.style.viewTransitionName = ''; });
+      document.documentElement.classList.remove('vt-reken');
       afronden(true);
     });
   }
@@ -853,7 +898,7 @@
     if (W.reduced() && resEl.animate && !W.framesModus) resEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     const h = document.getElementById('kop-top');
     if (h) h.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    naarBoven();
     meld(samenvatting());
     if (viaVT !== true) afronden(false);
   }
@@ -871,7 +916,7 @@
     toonScherm(resEl, 0);
     werkVoortgangBij(); werkDokBij();
     document.title = 'Je uitkomst | ParfumPicker.nl';
-    window.scrollTo(0, 0);
+    naarBoven();
     const h = document.getElementById('kop-top');
     if (h) h.focus({ preventScroll: true });
     document.body.dataset.klaar = '1';
@@ -881,7 +926,7 @@
     bezig = false;
     const sc = el('section', 'wz-scherm');
     sc.append(kop('Dat lukte niet', 'De gegevens konden niet laden. Controleer je verbinding en probeer het opnieuw.'));
-    const b = el('button', 'knop', 'Probeer opnieuw');
+    const b = el('button', 'btn btn-primary', 'Probeer opnieuw');
     b.type = 'button';
     b.addEventListener('click', () => location.reload());
     sc.append(b);
@@ -902,20 +947,50 @@
     return doel;
   }
 
-  W.init = function () {
-    main = document.getElementById('wz');
-    stapEl = document.getElementById('wz-stap');
-    lijnEl = document.getElementById('wz-lijn');
-    meldEl = document.getElementById('wz-meld');
-    maakDok();
-    maakOverlay();
+  /* ---------- De wizard op de homepage: openen en sluiten ---------- */
+  // De hero is vraag 1. Na een keuze groeit hij uit tot het podium; de rest van de homepage is dan
+  // verborgen (hidden, dus ook onbereikbaar voor toetsenbord en schermlezer).
+  let actief = false, podium, heroEl, restEl, balkEl2, sluitEl, kopbalk, titel0;
+  const metToestand = () => /[?&](stap|voor)=/.test(location.search);
+  function naarBoven() { window.scrollTo(0, 0); }
+  function aan() {
+    if (actief) return;
+    actief = true;
+    document.documentElement.classList.add('wz-aan');
+    document.documentElement.classList.remove('wz-laadt');
+    heroEl.hidden = true; restEl.hidden = true; if (kopbalk) kopbalk.hidden = true;
+    balkEl2.hidden = false; main.hidden = false;
+  }
+  function sluit() {
+    if (bezig) klaar();
+    actief = false;
+    document.documentElement.classList.remove('wz-aan', 'wz-laadt');
+    main.textContent = ''; main.hidden = true; huidigScherm = null;
+    balkEl2.hidden = true; dok.hidden = true;
+    heroEl.hidden = false; restEl.hidden = false; if (kopbalk) kopbalk.hidden = false;
+    heroEl.querySelectorAll('input').forEach(i => { i.checked = false; });
+    gloed(null);
+    S = leeg(); stap = 1; wijzigModus = false;
+    document.title = titel0;
+    naarBoven();
+    const h = document.getElementById('hero-kop');
+    if (h) h.focus({ preventScroll: true });
+  }
+  W.sluit = sluit;
+
+  /* Start vanuit de hero (keuze = haar, hem of zelf) of vanuit het adres (keuze leeg). */
+  W.start = function (keuze) {
+    aan();
+    if (keuze) {
+      S = leeg(); S.voor = keuze; wijzigModus = false;
+      stap = 1;
+      history.pushState({ wz: 1 }, '', naarAdres(S, 1));
+      // Voor haar of hem is vraag 1 met de keuze in de hero beantwoord; voor jezelf volgt nog welke geuren.
+      if (keuze !== 'zelf') { stap = 2; history.pushState({ wz: 1 }, '', naarAdres(S, 2)); }
+      tekenVraag(1);
+      return;
+    }
     const doel = vanAdres();
-    W.wachtOpBronnen().then(() => {
-      // Bekende geuren uit een gedeelde link die niet (meer) bestaan, vallen weg.
-      const voor = S.geuren.length;
-      S.geuren = S.geuren.filter(id => W.perId[id]);
-      if (S.geuren.length !== voor && stap !== 'uitkomst') bewaar();
-    }).catch(() => {});
     if (doel === 'uitkomst') {
       // Een gedeelde link: meteen rekenen, met het volledige rekenmoment.
       stap = 'uitkomst';
@@ -927,8 +1002,38 @@
       history.replaceState({ wz: 1, wijzig: wijzigModus }, '', naarAdres(S, stap));
       tekenVraag(0);
     }
+  };
+
+  W.init = function () {
+    main = document.getElementById('wz');
+    stapEl = document.getElementById('wz-stap');
+    lijnEl = document.getElementById('wz-lijn');
+    meldEl = document.getElementById('wz-meld');
+    podium = document.getElementById('wizard');
+    heroEl = document.getElementById('hero');
+    restEl = document.getElementById('home-rest');
+    balkEl2 = document.getElementById('wz-balk');
+    sluitEl = document.getElementById('wz-sluit');
+    kopbalk = document.querySelector('.site-header');
+    titel0 = document.title;
+    maakDok();
+    maakOverlay();
+    sluitEl.addEventListener('click', e => {
+      e.preventDefault();
+      history.pushState(null, '', location.pathname);
+      sluit();
+    });
+    W.wachtOpBronnen().then(() => {
+      // Bekende geuren uit een gedeelde link die niet (meer) bestaan, vallen weg.
+      const voor = S.geuren.length;
+      S.geuren = S.geuren.filter(id => W.perId[id]);
+      if (actief && S.geuren.length !== voor && stap !== 'uitkomst') bewaar();
+    }).catch(() => {});
     window.addEventListener('popstate', () => {
       if (bezig) klaar();
+      // Terug tot voor de eerste vraag: de hero komt terug.
+      if (!metToestand()) { if (actief) sluit(); return; }
+      aan();
       const oud = stap;
       const doel2 = vanAdres();
       if (doel2 === 'uitkomst') { stap = 'uitkomst'; toonUitkomstDirect(); return; }
@@ -936,5 +1041,6 @@
       tekenVraag(oud === 'uitkomst' || (typeof oud === 'number' && doel2 < oud) ? -1 : 1);
     });
     document.body.dataset.geladen = '1';
+    W.klaarVoorStart = true;
   };
 })();

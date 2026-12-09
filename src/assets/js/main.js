@@ -45,3 +45,86 @@
   }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
   items.forEach(function(el){ io.observe(el); });
 })();
+/* De wizard op de homepage. Bij binnenkomst laadt de homepage geen engine, wizardcode of gegevens.
+   Die komen bij de eerste interactie met de hero, of eerder op een rustig moment (niet bij Save-Data).
+   Staat er al een toestand in het adres (een gedeelde link, of terug in de browser), dan meteen. */
+(function(){
+  "use strict";
+  var cfg = window.PP_CONFIG && window.PP_CONFIG.laad;
+  var hero = document.getElementById("hero");
+  if (!cfg || !hero) return;
+  var html = document.documentElement;
+  var code = null, data = null;
+
+  function script(src){
+    return new Promise(function(ok, fout){
+      var s = document.createElement("script");
+      s.src = src; s.async = false;
+      s.onload = ok; s.onerror = fout;
+      document.head.appendChild(s);
+    });
+  }
+  function laadCode(){
+    if (code) return code;
+    var css = new Promise(function(ok){
+      var l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = cfg.css;
+      l.onload = ok; l.onerror = ok;
+      document.head.appendChild(l);
+    });
+    // async=false: de scripts draaien in volgorde, ook al laden ze tegelijk.
+    var js = Promise.all(cfg.js.map(script));
+    data = script(cfg.data).then(function(){
+      window.dispatchEvent(new Event("pp-bronnen"));
+    }, function(){
+      window.dispatchEvent(new Event("pp-bronnen-fout"));
+    });
+    code = Promise.all([css, js]);
+    return code;
+  }
+  function klaar(){ return !!(window.PPW && window.PPW.klaarVoorStart); }
+
+  function open(keuze){
+    var start = function(){ window.PPW.start(keuze); };
+    if (klaar()) {
+      var vt = document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (vt) document.startViewTransition(start); else start();
+      return;
+    }
+    // Nog niet geladen: het podium schuift meteen open (binnen de tik), de vraag volgt zodra de code er is.
+    html.classList.add("wz-aan", "wz-laadt");
+    hero.hidden = true;
+    var rest = document.getElementById("home-rest"); if (rest) rest.hidden = true;
+    var kop = document.querySelector(".site-header"); if (kop) kop.hidden = true;
+    var balk = document.getElementById("wz-balk"); if (balk) balk.hidden = false;
+    window.scrollTo(0, 0);
+    laadCode().then(start, function(){
+      html.classList.remove("wz-laadt");
+      var wz = document.getElementById("wz");
+      if (wz) { wz.hidden = false; wz.innerHTML = '<p class="wz-fout">De keuzehulp kon niet laden. Controleer je verbinding en <a href="">probeer het opnieuw</a>.</p>'; }
+    });
+  }
+
+  hero.addEventListener("change", function(e){
+    var t = e.target;
+    if (t && t.name === "voor" && t.checked) open(t.value);
+  });
+  // Eerste teken van interesse: alvast laden, zodat de tik direct reageert.
+  ["pointerdown", "pointerover", "focusin", "touchstart"].forEach(function(ev){
+    hero.addEventListener(ev, function(){ laadCode(); }, { once: true, passive: true });
+  });
+
+  if (/[?&](stap|voor)=/.test(location.search)) {
+    laadCode().then(function(){ window.PPW.start(null); });
+    return;
+  }
+  // Rustig moment: na het laden, als de browser niets te doen heeft. Niet bij Save-Data.
+  var c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      var ric = window.requestIdleCallback || function(f){ return setTimeout(f, 1); };
+      ric(function(){ laadCode(); }, { timeout: 4000 });
+    }, 2500);
+  });
+})();

@@ -28,10 +28,13 @@
 
   /* Productfoto: vaste verhouding (4:5, zoals de foto's van de winkel), lazy behalve de eerste.
      Laadt hij niet, dan de bestaande algemene fles, met erbij dat het niet dit product is. */
+  const fam = id => W.famKlasse(parfum(id).familie_hoofd);
+  /* De fles op een podium van licht: een tint van de geurfamilie, een gloed eronder en een
+     zachte schaduw op de tafel. Vaste radiale verlopen, geen filters. */
   function foto(id, groot) {
     const p = parfum(id);
     const fb = (W.cfg.img || '../assets/img/') + (p.geslacht === 'heren' ? 'fallback-heren.jpg' : 'fallback-dames.jpg');
-    const box = el('div', 'kaart-foto' + (groot ? ' kaart-foto--groot' : ''));
+    const box = el('div', 'kaart-foto foto-podium ' + fam(id) + (groot ? ' kaart-foto--groot' : ''), el('span', 'foto-gloed'), el('span', 'foto-vloer'));
     const img = el('img');
     img.alt = '';
     img.width = 400; img.height = 500;
@@ -54,12 +57,13 @@
 
   /* De gesegmenteerde balk: één vak per criterium, breedte = gewicht, vulling = score.
      Dezelfde balk als in het rekenmoment, met dezelfde regel eronder die zegt welk vak wat is. */
-  function segBalk(t, cls) {
-    const s = el('div', 'seg' + (cls ? ' ' + cls : ''));
+  /* Het glazen buisje: één vak per criterium, breedte = gewicht, vulling = score, in de kleur van de familie. */
+  function buis(t, cls) {
+    const s = el('div', 'buis ' + fam(t.id) + (cls ? ' ' + cls : ''));
     s.setAttribute('aria-hidden', 'true');
+    s.style.gridTemplateColumns = t.criteria.map(c => c.gewicht + 'fr').join(' ');
     t.criteria.forEach(c => {
-      const v = el('span', 'seg-vak');
-      v.style.setProperty('--g', c.gewicht);
+      const v = el('span', 'buis-vak');
       const i = el('i');
       i.style.transform = 'scaleX(' + c.score + ')';
       v.append(i);
@@ -67,10 +71,11 @@
     });
     return s;
   }
-  W.segBalk = segBalk;
+  W.buis = buis;
+  W.segBalk = buis;
   /* "De balk, van links naar rechts: lijkt op Sauvage, karakter, sterkte en moment." */
   W.balkLegenda = function (criteria) {
-    const p = el('p', 'seg-legenda', 'De balk, van links naar rechts: ');
+    const p = el('p', 'seg-legenda', 'Het buisje, van links naar rechts: ');
     criteria.forEach((c, i) => {
       if (i) p.append(i === criteria.length - 1 ? ' en ' : ', ');
       if (c.sleutel === 'gelijkenis') {
@@ -165,7 +170,7 @@
     const box = el('div', 'koop');
     const lijst = prijsLijst(k, pad);
     if (lijst) box.append(lijst);
-    box.append(koopLink(k, eerste ? 'knop koop-knop' : 'knop knop--stil koop-knop'));
+    box.append(koopLink(k, eerste ? 'btn btn-primary koop-knop' : 'btn btn-glas koop-knop'));
     const onder = el('div', 'koop-onder', ...prijsNoten(k, pad), koopMeta(pad));
     if (eerste) onder.append(verdienNoot());
     box.append(onder);
@@ -238,31 +243,41 @@
     const h1 = eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h1');
     h1.id = 'kop-top';
     h1.tabIndex = -1;
-    const kern = el('div', 'kaart-kern', el('p', 'kaart-label kaart-label--boven', 'Hoogste score, direct te koop'), h1, el('p', 'merk', merkConc(p)));
-    if (p.beschrijving) kern.append(eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p'));
-    kern.append(scoreBlok(t, pad, true));
+    art.classList.add(fam(t.id));
+    const label = el('p', 'label-goud', W.svg(STER, 14), 'Hoogste score, direct te koop');
+    const kern = el('div', 'kaart-kern', h1, el('p', 'merk', merkConc(p)), scoreBlok(t, pad, true));
     const r = redenLijsten(t, pad);
-    const inhoud = el('div', 'kaart-inhoud', kern);
+    const inhoud = el('div', 'kaart-inhoud');
     if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) inhoud.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
+    inhoud.append(el('div', 'kaart-buis', buis(t, 'buis--groot'), W.balkLegenda(t.criteria)));
     inhoud.append(r.hoofd);
     if (t.koop) inhoud.append(koopBlok(t.koop, pad, true));
-    const waarom = el('div', 'waarom-blok', el('h2', 'waarom-kop', 'Waarom deze'), segBalk(t, 'seg--kaart'), W.balkLegenda(t.criteria));
-    if (r.rest) waarom.append(r.rest);
+    if (p.beschrijving) inhoud.append(el('div', 'geur-blok', el('h2', 'waarom-kop', 'Zo ruikt het'), eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p')));
+    const waarom = el('div', 'waarom-blok');
+    if (r.rest) waarom.append(el('h2', 'waarom-kop', 'Wat ook past'), r.rest);
     waarom.append(weging(t, pad));
     inhoud.append(waarom);
-    art.append(el('div', 'kaart-beeld', foto(t.id, true)), inhoud);
+    art.append(label, el('div', 'kaart-beeld', foto(t.id, true), famLabel(t.id)), kern, inhoud);
     return art;
+  }
+  const STER = '<path d="M12 3.4l2.5 5.5 6 .6-4.5 4.1 1.3 5.9L12 16.4l-5.3 3.1 1.3-5.9L3.5 9.5l6-.6z" fill="currentColor"/>';
+  /* Familie als druppel in de kleur, met de naam uit de gegevens. */
+  function famLabel(id) {
+    return el('p', 'fam-label', el('i', 'fam-druppel ' + fam(id)), eng('parfums.' + id + '.familie_hoofd', 'tekst'));
   }
   /* Kaart 2 en 3: kleiner, met wat er anders is dan nummer 1. */
   function kaart(t, i) {
     const p = parfum(t.id);
     const pad = 'top.' + i;
-    const art = el('article', 'kaart kaart--rest');
+    const art = el('article', 'kaart kaart--rest ' + fam(t.id));
     art.dataset.id = t.id;
     const kern = el('div', 'kaart-kern');
     const gl = gelijkMet(u().top, i, true);
     if (gl) kern.append(gl);
-    kern.append(eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h3'), el('p', 'merk', merkConc(p)), scoreBlok(t, pad, false));
+    const rang = el('span', 'rang', String(i + 1));
+    rang.dataset.vast = 'rang';
+    kern.append(el('p', 'kaart-rang', rang, el('i', 'fam-druppel ' + fam(t.id)), eng('parfums.' + t.id + '.familie_hoofd', 'tekst')),
+      eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h3'), el('p', 'merk', merkConc(p)), scoreBlok(t, pad, false), buis(t, 'buis--klein'));
     art.append(el('div', 'kaart-kop', foto(t.id, false), kern));
     if (p.beschrijving) art.append(eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p'));
     if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) art.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
@@ -311,7 +326,7 @@
   }
   function zelfdeKaart(z, i) {
     const pad = 'zelfdeGeur.' + i;
-    return el('article', 'kaart kaart--zelfde',
+    return el('article', 'kaart kaart--zelfde ' + fam(u().referenties[0] ? u().referenties[0].id : ''),
       el('div', 'zelfde-tekst',
         el('p', 'kaart-label kaart-label--stil', 'Dezelfde geur, andere concentratie'),
         eng(pad + '.naam', 'tekst', 'kaart-naam', 'h3'),
@@ -388,13 +403,13 @@
   /* De trechter onder de hoofdkaart: dezelfde rij als in het rekenmoment, met één zin over wat apart staat. */
   function trechterBlok() {
     const uu = u(), tr = uu.trechter;
-    const ol = el('ol', 'trechter trechter--uk');
+    const ol = el('ol', 'trechter-mini');
     ol.setAttribute('aria-label', 'Van alle parfums naar wat direct te koop is');
-    W.trechterReeks().forEach(([pad, lbl]) => {
-      const balk = el('span', 'tr-balk', el('i'));
-      balk.firstChild.style.transform = 'scaleX(' + Math.max(0.004, W.waarde(pad) / tr.totaal).toFixed(4) + ')';
-      ol.append(el('li', 'tr-stap', eng(pad, 'int', 'tr-getal'), el('span', 'tr-label', lbl), balk));
+    W.trechterReeks().forEach(([pad, lbl], i) => {
+      ol.append(el('li', 'tm-stap', i ? W.svg('<path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>', 14) : null,
+        eng(pad, 'int', 'tr-getal'), ' ', el('span', 'tr-label', lbl)));
     });
+    void tr;
     const box = el('div', 'uk-trechter', ol);
     const apart = [];
     if (uu.referenties.length) apart.push([(uu.referenties.length > 1 ? 'de geuren die ' : 'de geur die ') + hijZij() + ' al kent']);
@@ -515,7 +530,7 @@
     }
     if (extra.childNodes.length) wrap.append(extra);
 
-    const opnieuw = el('button', 'knop knop--stil', 'Opnieuw beginnen');
+    const opnieuw = el('button', 'btn btn-glas', 'Opnieuw beginnen');
     opnieuw.type = 'button';
     opnieuw.addEventListener('click', () => W.opnieuwBeginnen());
     const deel = el('button', 'stil deel-knop', 'Kopieer de link naar deze uitkomst');

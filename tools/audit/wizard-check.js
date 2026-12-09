@@ -1,4 +1,4 @@
-// Controle van de wizard op /wizard/ (fase 5), naar het voorbeeld van prototypes/capture.js.
+// Controle van de wizard op de homepage (sinds de stijl Glas en licht), naar het voorbeeld van prototypes/capture.js.
 // Bouwt niets zelf: verwacht een gebouwde dist/ op een poort, bijvoorbeeld
 //   python -m http.server 4176 --bind 127.0.0.1 --directory dist
 // Gebruik: node tools/audit/wizard-check.js <uitvoermap> [poort]
@@ -12,7 +12,9 @@
 // - los: cijfers in zichtbare tekst die niet uit de engine komen;
 // - mono: Geist Mono buiten de trechtergetallen en "Zo is dit gewogen";
 // - vouw (mobiel): naam, score, reden, prijs en koopknop van de hoofdkaart op het eerste scherm;
-// - console, overloop (ook op 360 breed), cls, terugknop, stilstand bij reduced motion en de duren.
+// - console, overloop (ook op 360 breed), cls, terugknop (tot en met de hero), stilstand bij reduced motion en de duren;
+// - gewicht: wat de homepage bij binnenkomst laadt, en wat erbij komt na de eerste tik;
+// - doorverwijzing: /wizard/?... komt met dezelfde query uit op /.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +26,8 @@ const SCENARIOS = require(path.join(ROOT, 'tests', 'fixtures', 'scenarios-v2.js'
 const OUT = process.argv[2] || 'C:/Users/Tom/AppData/Local/Temp/claude/s/298095043808/scratchpad/wizard1';
 const PORT = Number(process.argv[3] || process.env.PORT) || 4176;
 const EXE = process.env.CHROME || 'C:/Users/Tom/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe';
-const BASE = 'http://127.0.0.1:' + PORT + '/wizard/index.html';
+const HOST = 'http://127.0.0.1:' + PORT;
+const BASE = HOST + '/index.html';
 const VPS = {
   mobiel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }
@@ -70,13 +73,17 @@ async function verzamel(page) {
     const zichtbaar = e => !e.closest('[hidden],[aria-hidden="true"]');
     const engine = [...document.querySelectorAll('[data-engine]')].filter(zichtbaar).map(e => ({ pad: e.dataset.engine, fmt: e.dataset.fmt || 'int', tekst: e.textContent }));
     const los = [];
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = w.nextNode())) {
-      if (!/\d/.test(n.nodeValue)) continue;
-      const p = n.parentElement;
-      if (!p || p.closest('[data-engine],[data-vast],.sr-only,script,style,noscript,[hidden]')) continue;
-      los.push(n.nodeValue.trim().slice(0, 60));
+    // Alleen de wizard zelf (het podium op de homepage, het rekenmoment en het dok); de rest van de
+    // homepage is geen uitvoer van de engine. Aantallen die bij het bouwen uit de gegevens komen, dragen data-bron.
+    for (const wortel of document.querySelectorAll('#wizard, #reken, .dok')) {
+      const w = document.createTreeWalker(wortel, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        if (!/\d/.test(n.nodeValue)) continue;
+        const p = n.parentElement;
+        if (!p || p.closest('[data-engine],[data-vast],[data-bron],.sr-only,script,style,noscript,[hidden]')) continue;
+        los.push(n.nodeValue.trim().slice(0, 60));
+      }
     }
     const links = [...document.querySelectorAll('.uitkomst a[href^="http"]')].map(a => ({ t: a.target, rel: a.rel, txt: a.textContent }));
     const fotos = [...document.querySelectorAll('.uitkomst .kaart-foto img')].map(i => ({ rp: i.referrerPolicy, w: i.getAttribute('width'), h: i.getAttribute('height') }));
@@ -119,12 +126,16 @@ async function stil(page) { await page.evaluate(() => new Promise(r => requestAn
 
 /* De wizard doorlopen zoals een bezoeker, met de antwoorden van een scenario. */
 async function doorloop(page, a, opVraag) {
-  await page.waitForSelector('#wz-kop');
-  // 1. Voor wie
-  if (a.cadeau) await page.check(`input[name="voor"][value="${a.voorWie === 'heren' ? 'hem' : 'haar'}"]`);
-  else { await page.check('input[name="voor"][value="zelf"]'); await page.check(`input[name="wie"][value="${a.voorWie}"]`); }
+  // 1. Voor wie: de hero van de homepage is vraag 1. Een cadeau gaat meteen door naar vraag 2.
+  await page.waitForSelector('#hero input[name="voor"]');
   await opVraag(1);
-  await page.click('.dok-verder');
+  if (a.cadeau) await page.check(`#hero input[name="voor"][value="${a.voorWie === 'heren' ? 'hem' : 'haar'}"]`);
+  else {
+    await page.check('#hero input[name="voor"][value="zelf"]');
+    await page.waitForSelector('.wz-scherm[data-stap="1"]');
+    await page.check(`#wz input[name="wie"][value="${a.voorWie}"]`);
+    await page.click('.dok-verder');
+  }
   // 2. Bekende geur
   await page.waitForSelector('.wz-scherm[data-stap="2"]');
   await page.waitForFunction(() => !document.querySelector('#wz-zoek') || !document.querySelector('#wz-zoek').disabled);
@@ -192,7 +203,7 @@ const clsScript = () => {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
-  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {}, doorverwijzing: '' };
   const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
   try {
     for (const [vpNaam, vp] of Object.entries(VPS)) {
@@ -258,8 +269,13 @@ const clsScript = () => {
         await page.goBack();
         await page.waitForSelector('.wz-scherm[data-stap="5"]');
         terug.push(await page.evaluate(() => new URLSearchParams(location.search).get('stap')));
+        // Verder terug: elke tik één vraag, en voor vraag 1 komt de hero terug.
+        for (const n of [4, 3, 2, 1]) { await page.goBack(); await page.waitForSelector(`.wz-scherm[data-stap="${n}"]`); terug.push(String(n)); }
+        await page.goBack();
+        await page.waitForSelector('#hero:not([hidden])');
+        terug.push(await page.evaluate(() => (document.getElementById('home-rest').hidden || document.getElementById('wz').hidden === false) ? 'hero (FOUT: rest verborgen)' : 'hero'));
         rapport.terugknop[sl] = terug.join(' > ');
-        if (terug.join(',') !== '6,5') { rapport.fouten++; rapport.terugknop[sl] += ' (FOUT)'; }
+        if (terug.join(',') !== '6,5,4,3,2,1,hero') { rapport.fouten++; rapport.terugknop[sl] += ' (FOUT)'; }
         await ctx.close();
 
         // 4. Contactvel van het rekenmoment (tijd stilgezet, frames op vaste momenten), via de deelbare link.
@@ -300,12 +316,13 @@ const clsScript = () => {
         await contactvel(fctx, frames, f('rekenmoment-contactvel'), mob);
         await fctx.close();
 
-        // 5. Overslaan (eerste keer, na 700 ms) via dezelfde deelbare link.
+        // 5. Overslaan (eerste keer, na 300 ms) via dezelfde deelbare link.
         const sctx = await browser.newContext({ ...vp, locale: 'nl-NL' });
         const sp = await sctx.newPage();
         await sp.goto(deelbaar, { waitUntil: 'load' });
         await sp.waitForSelector('#reken:not([hidden])');
-        await sp.waitForTimeout(700);
+        // Na 300 ms: ook de korte versie (900 ms, bij een zwakke uitkomst) staat dan nog in beeld.
+        await sp.waitForTimeout(300);
         await sp.click('.overslaan');
         await sp.waitForSelector('body[data-klaar]', { timeout: 10000 });
         rapport.duur[sl + '/deelbare-link-overgeslagen'] = await sp.evaluate(() => window.__pp.metingen);
@@ -319,11 +336,14 @@ const clsScript = () => {
         rp.on('pageerror', e => { rapport.console.push(`${sl} rm pageerror: ${e.message}`); rapport.fouten++; });
         await rp.goto(deelbaar, { waitUntil: 'load' });
         await rp.waitForSelector('#reken:not([hidden])');
-        await rp.waitForTimeout(150);
-        const b1 = await rp.screenshot({ path: f('reduced-rekenmoment') });
-        await rp.waitForTimeout(400);
-        const b2 = await rp.screenshot();
-        rapport.beweging[sl] = b1.equals(b2) ? 'stil (twee frames 400 ms uit elkaar zijn identiek)' : 'BEWEEGT';
+        // Foto's die nog binnenkomen (of terugvallen op de algemene fles) zijn geen beweging: wacht daar kort op.
+        await rp.waitForFunction(() => [...document.querySelectorAll('#reken img')].every(i => i.complete), null, { timeout: 300 }).catch(() => {});
+        const b1 = await rp.screenshot({ path: f('reduced-rekenmoment'), scale: 'css' });
+        await rp.waitForTimeout(250);
+        const b2 = await rp.screenshot({ scale: 'css' });
+        const nogInBeeld = await rp.evaluate(() => !document.getElementById('reken').hidden);
+        if (!nogInBeeld) { rapport.console.push(`${sl} rm: tweede frame viel na het rekenmoment`); rapport.fouten++; }
+        rapport.beweging[sl] = b1.equals(b2) ? 'stil (twee frames 250 ms uit elkaar zijn identiek)' : 'BEWEEGT';
         if (!b1.equals(b2)) rapport.fouten++;
         await rp.waitForSelector('body[data-klaar]', { timeout: 10000 });
         rapport.duur[sl + '/reduced'] = await rp.evaluate(() => window.__pp.metingen);
@@ -349,16 +369,44 @@ const clsScript = () => {
       await ctx.close();
     }
 
-    // 8. Paginagewicht van /wizard/ (alles wat de pagina laadt, zonder productfoto's).
-    const gctx = await browser.newContext({ ...VPS.desktop });
+    // 8. Gewicht van de homepage: bij binnenkomst (tot 'load' plus een seconde, voor het rustige moment)
+    //    en na de eerste tik op de hero. Productfoto's van winkels tellen apart.
+    const gctx = await browser.newContext({ ...VPS.mobiel });
     const gp = await gctx.newPage();
-    const bytes = {};
+    const fase = { naam: 'binnenkomst' };
+    const bytes = { binnenkomst: {}, eersteTik: {} };
+    const extern = { binnenkomst: 0, eersteTik: 0 };
     gp.on('response', async r => {
-      try { if (r.url().startsWith('http://127.0.0.1')) bytes[r.url().replace(/\?.*$/, '').replace(/^.*?\/\/[^/]+/, '')] = (await r.body()).length; } catch (e) { /* */ }
+      const f = fase.naam;
+      try {
+        const n = (await r.body()).length;
+        if (r.url().startsWith(HOST)) bytes[f][r.url().replace(/\?.*$/, '').replace(HOST, '')] = n;
+        else extern[f] += n;
+      } catch (e) { /* */ }
     });
-    await gp.goto(BASE, { waitUntil: 'networkidle' });
-    rapport.gewicht = { bestanden: bytes, totaal: Object.values(bytes).reduce((s, b) => s + b, 0) };
+    await gp.goto(BASE, { waitUntil: 'load' });
+    await gp.waitForTimeout(1000);
+    fase.naam = 'eersteTik';
+    await gp.check('#hero input[name="voor"][value="haar"]');
+    await gp.waitForSelector('.wz-scherm[data-stap="2"]');
+    await gp.waitForLoadState('networkidle');
+    await gp.waitForTimeout(300);
+    const som = o => Object.values(o).reduce((x, y) => x + y, 0);
+    rapport.gewicht = {
+      binnenkomst: { bestanden: bytes.binnenkomst, totaal: som(bytes.binnenkomst), fotosExtern: extern.binnenkomst },
+      eersteTik: { bestanden: bytes.eersteTik, totaal: som(bytes.eersteTik), fotosExtern: extern.eersteTik }
+    };
+    for (const naam of Object.keys(bytes.binnenkomst)) if (/engine|wizard|bronnen/.test(naam)) { rapport.console.push(naam + ' laadt al bij binnenkomst'); rapport.fouten++; };
     await gctx.close();
+
+    // 9. Doorverwijzing: /wizard/ met een toestand komt met dezelfde query op / uit.
+    const dctx = await browser.newContext({ ...VPS.desktop });
+    const dp = await dctx.newPage();
+    await dp.goto(HOST + '/wizard/index.html?voor=haar&stap=2', { waitUntil: 'load' });
+    await dp.waitForSelector('.wz-scherm[data-stap="2"]', { timeout: 10000 });
+    rapport.doorverwijzing = new URL(dp.url()).pathname + new URL(dp.url()).search;
+    if (!/\/index\.html\?voor=haar&stap=2$/.test(rapport.doorverwijzing)) { rapport.fouten++; rapport.doorverwijzing += ' (FOUT)'; }
+    await dctx.close();
   } finally {
     await browser.close();
   }
