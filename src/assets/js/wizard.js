@@ -345,7 +345,7 @@
     status.setAttribute('aria-live', 'polite');
     const gemeld = el('p', 'sr-only');
     gemeld.setAttribute('aria-live', 'polite');
-    zoekBlok.append(el('span', 'zoek-icoon', SVG('<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.6-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 20)), inp);
+    zoekBlok.append(el('span', 'zoek-icoon', SVG('<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.6-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 20)), inp, lijst);
     const max = el('p', 'zoek-max', 'Twee is genoeg om op te vergelijken. Haal er een weg om te wisselen.');
 
     // Zonder bekende geur verdwijnt het zoekveld en komt de richting ervoor in de plaats; de focus
@@ -364,7 +364,7 @@
     richting.append(el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')),
       radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]), S.richting, w => { S.richting = w; bewaar(); }, 'keuzes--twee', druppel));
 
-    sc.append(gekozen, zoekBlok, lijst, status, gemeld, max, uitweg, richting);
+    sc.append(gekozen, zoekBlok, status, gemeld, max, uitweg, richting);
 
     let treffers = [], actief = -1;
     function teken() {
@@ -574,6 +574,26 @@
     }, 'keuzes--twee keuzes--budget');
     // Bedragen in de keuzes zijn vaste invoerwaarden, geen uitkomst van de engine.
     fs.querySelectorAll('.keuze-naam').forEach(n => { n.dataset.vast = 'budget'; });
+    // Tweede regel per tegel: hoeveel parfums met deze grens direct te koop zijn. Dezelfde telling
+    // (trechter.teKoop) als straks in het rekenmoment; de ruimte staat er al, zodat niets verspringt.
+    const regels = [...fs.querySelectorAll('.keuze')].map(k => {
+      const r = el('span', 'keuze-sub keuze-telling', ' ');
+      k.querySelector('.keuze-tekst').append(r);
+      return [k.dataset.waarde, r];
+    });
+    const tel = () => {
+      regels.forEach(([w, r]) => {
+        const ant = naarAntwoorden(Object.assign({}, S, { budget: w === 'geen' ? null : Number(w) }));
+        ant.bekendeGeurIds = ant.bekendeGeurIds.filter(id => W.perId[id]);
+        let n;
+        try { n = E().explain(W.bronnen, ant).trechter.teKoop; } catch (e) { return; }
+        const getal = el('span', '', String(n));
+        getal.dataset.telling = w;
+        r.textContent = '';
+        r.append(getal, n === 1 ? ' parfum te koop' : ' parfums te koop');
+      });
+    };
+    if (W.bronnen && E()) tel(); else W.wachtOpBronnen().then(tel, () => {});
     sc.append(fs);
     return sc;
   };
@@ -699,7 +719,7 @@
     const t = u.top[0];
     if (!t) return 'Klaar. We vonden niets dat direct te koop is.';
     const p = W.pp.parfums[t.id];
-    const pnt = F.punten(t.punten) + ' van ' + u.maximum + ' punten';
+    const pnt = F.punten(t.puntenTonen) + ' van ' + u.maximum + ' punten';
     let s = 'Klaar. Beste match die je direct kunt kopen: ' + p.naam + ' van ' + p.merk + ', ' +
       (u.weinigInfo ? pnt : t.percentage + ' procent, ' + pnt) + '.';
     if (u.weinigInfo) s += ' We hadden nog weinig informatie, dus de keuze is breed.';

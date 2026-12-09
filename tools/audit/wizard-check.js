@@ -81,7 +81,7 @@ async function verzamel(page) {
       while ((n = w.nextNode())) {
         if (!/\d/.test(n.nodeValue)) continue;
         const p = n.parentElement;
-        if (!p || p.closest('[data-engine],[data-vast],[data-bron],.sr-only,script,style,noscript,[hidden]')) continue;
+        if (!p || p.closest('[data-engine],[data-vast],[data-bron],[data-telling],.sr-only,script,style,noscript,[hidden]')) continue;
         los.push(n.nodeValue.trim().slice(0, 60));
       }
     }
@@ -106,6 +106,14 @@ function controleer(v) {
     const f = verwacht[e.fmt];
     if (!f) { fouten.push(`${e.pad}: onbekende opmaak ${e.fmt}`); continue; }
     if (f(w) !== e.tekst) fouten.push(`${e.pad}: toont "${e.tekst}", uitvoer geeft "${f(w)}"`);
+    // Het totaal van een parfum staat altijd als puntenTonen in beeld (per criterium blijft het punten).
+    if (/^(top|zonderPrijs|tips)\.\d+\.punten$/.test(e.pad)) fouten.push(`${e.pad}: toon puntenTonen, niet punten`);
+    // Het percentage moet na te rekenen zijn uit het getoonde puntental.
+    const pm = /^(top|zonderPrijs)\.(\d+)\.percentage$/.exec(e.pad);
+    if (pm) {
+      const item = v.pp.uitvoer[pm[1]][+pm[2]], max = v.pp.uitvoer.maximum;
+      if (item && max > 0 && Math.floor(item.puntenTonen / max * 100 + 1e-9) !== item.percentage) fouten.push(`${e.pad}: percentage volgt niet uit puntenTonen`);
+    }
   }
   // De uitvoer in de browser moet gelijk zijn aan explain() in Node op de volledige data.
   const node = E.explain(bronnen, v.pp.antwoorden, v.pp.opties || undefined);
@@ -121,7 +129,25 @@ function controleer(v) {
   return fouten;
 }
 
-async function overloop(page) { return page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); }
+async function overloop(page) {
+  return page.evaluate(() => {
+    const pagina = document.documentElement.scrollWidth - window.innerWidth;
+    // Ook inhoud die buiten beeld valt binnen een vlak dat overloop verbergt (het podium) telt mee.
+    let binnen = 0;
+    for (const e of document.querySelectorAll('#wizard *')) {
+      if (e.closest('[hidden],.reken,.zoek-lijst,.podium-licht') || !e.getClientRects().length) continue;
+      // Bewust afgekapt (beletselteken in een vlak dat zelf binnen beeld blijft) telt niet.
+      let geknipt = false;
+      for (let x = e.parentElement; x && x.id !== 'wizard'; x = x.parentElement) {
+        if (getComputedStyle(x).overflowX !== 'visible' && x.getBoundingClientRect().right <= window.innerWidth + 1) { geknipt = true; break; }
+      }
+      if (geknipt) continue;
+      const r = e.getBoundingClientRect();
+      if (r.width && r.right - window.innerWidth > binnen) binnen = r.right - window.innerWidth;
+    }
+    return Math.max(pagina, Math.floor(binnen));
+  });
+}
 async function stil(page) { await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await page.waitForTimeout(300); }
 
 /* De wizard doorlopen zoals een bezoeker, met de antwoorden van een scenario. */
@@ -229,6 +255,16 @@ const clsScript = () => {
           if (o > 0) ov.push(`vraag ${k}: ${o}px`);
           const v = await verzamel(page);
           if (v.los.length) fout('los', `${sl}/vraag${k}`, v.los.join(' | '));
+          // Vraag 6: elke budgettegel noemt hoeveel parfums direct te koop zijn; dat moet trechter.teKoop
+          // van explain() in Node zijn, met dezelfde antwoorden en die grens.
+          if (k === 6) {
+            const tellingen = await page.$$eval('[data-telling]', els => els.map(e => [e.dataset.telling, e.textContent]));
+            if (tellingen.length !== 4) fout('engine', `${sl}/vraag6`, `verwacht 4 budgettellingen, zag ${tellingen.length}`);
+            for (const [w, tekst] of tellingen) {
+              const n = E.explain(bronnen, { ...sc.a, budgetMax: w === 'geen' ? null : Number(w) }).trechter.teKoop;
+              if (String(n) !== tekst) fout('engine', `${sl}/vraag6`, `budget ${w}: toont ${tekst}, explain() geeft ${n}`);
+            }
+          }
         });
         rapport.cls[sl] = Math.round((await page.evaluate(() => window.__cls)) * 1000) / 1000;
         if (rapport.cls[sl] > 0) rapport.fouten++;

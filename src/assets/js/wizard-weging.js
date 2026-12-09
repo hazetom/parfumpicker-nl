@@ -82,8 +82,8 @@
         const b = W.buis(t, 'buis--rij');
         const vul = [...b.querySelectorAll('.buis-vak i')];
         const pct = u.weinigInfo
-          ? el('span', 'wr-pct wr-pct--pnt', el('span', 'pnt', eng('top.' + r + '.punten', 'punten'), ' van ', eng('maximum'), ' punten'))
-          : el('span', 'wr-pct', eng('top.' + r + '.percentage', 'pct', 'wr-pct-getal'), el('span', 'pnt', eng('top.' + r + '.punten', 'punten'), ' van ', eng('maximum'), ' punten'));
+          ? el('span', 'wr-pct wr-pct--pnt', el('span', 'pnt', eng('top.' + r + '.puntenTonen', 'punten'), ' van ', eng('maximum'), ' punten'))
+          : el('span', 'wr-pct', eng('top.' + r + '.percentage', 'pct', 'wr-pct-getal'), el('span', 'pnt', eng('top.' + r + '.puntenTonen', 'punten'), ' van ', eng('maximum'), ' punten'));
         const ring = el('span', 'wr-ring');
         ring.setAttribute('aria-hidden', 'true');
         const rang = el('span', 'wr-rang', String(r + 1));
@@ -133,7 +133,8 @@
 
       const pct = ease(clamp((t - PCT) / 240));
       const licht = ease(clamp((t - LICHT) / 300));
-      gloedEl.style.opacity = String(licht * (1 - clamp(ov * 1.5)));
+      // Het licht van de winnaar blijft staan tot de uitkomst er is: die heeft hetzelfde licht (podium.gloeit).
+      gloedEl.style.opacity = String(licht);
       rij.forEach((tt, r) => {
         const e = rijEls[r];
         const a = ease(clamp((t - RIJ_START - r * RIJ_TUSSEN) / RIJ_DUUR));
