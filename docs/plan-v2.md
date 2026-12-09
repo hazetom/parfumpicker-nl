@@ -76,7 +76,9 @@ Voor alle drie geldt: eerste keer ongeveer 3,5 tot 4,5 seconde, tikken slaat ove
 - *Prijs:* altijd de flesmaat bij het bedrag.
 - *Waarom deze:* tekst die ook zegt wat niet past, en dezelfde balk als in het rekenmoment.
 
-Niet overgenomen van de Reviewer: de trechter helemaal zonder aflopende teller (het plan stond een teller tussen twee echte getallen toe; in ronde 2 verschijnt elk getal toch meteen op zijn eindwaarde, omdat tussenstanden als "417" lezen als echte aantallen).
+Wel overgenomen, tegen het eerdere plan in: geen aflopende teller meer. Tussenstanden als "417" lezen als echte aantallen, dus elk getal verschijnt meteen op zijn eindwaarde.
+
+Niet overgenomen: bij weinig informatie een reden tonen als "veilig cadeau", en bij gelijke stand "bekender gekozen". De engine meet geen van beide; dat signaal staat nog open in het contract.
 
 ## Hoe we testen
 
