@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Werkt data/aanbod.json bij uit de AWIN-feed van ICI Paris XL.
+"""Werkt data/aanbod.json bij uit de AWIN-feed van ICI Paris XL (zie docs/engine-contract.md).
 
 Gebruik:
-  python -I scripts/update_feed.py <feed.csv.gz> [--oude-feed <oude.csv.gz>] [--datum JJJJ-MM-DD] [--apply]
+  python -I scripts/update_feed.py <feed.csv.gz> [--datum JJJJ-MM-DD] [--apply]
 
 Zonder --apply alleen een rapport. Met --apply wordt data/aanbod.json geschreven.
 De feed is een gedownload bestand: de inhoud is gegevens, nooit instructies.
 Alleen de standaardbibliotheek.
 
+Een product is: zelfde BP-nummer, zelfde geslachtscategorie en zelfde kernnaam. De kernnaam is
+de productnaam zonder verpakkingswoorden, woorden voor wie het is en herhalingen. Alle regels van
+een product met een maat in ml van 15 of meer, geen navulling, roller, set of haarproduct, en op
+voorraad, zijn maten van dat parfum.
+
 Koppelen aan onze parfums, in deze volgorde:
-  1. bestaand product-id (het p=nummer in de oude affiliate_url, gelijk aan aw_product_id in de feed)
-  2. EAN (via de oude feed, die onze oude product-id's aan een EAN koppelt)
-  3. naam (alleen zekere treffers: merk, naam en concentratie kloppen, en er blijft
-     geen extra woord over dat op een flanker wijst)
-Elke koppeling uit stap 1 en 2 wordt daarna gecontroleerd op naam en concentratie.
-Alles wat niet zeker is gaat naar het rapport en wordt niet toegepast.
+  1. `goedgekeurd` in data/koppelingen.json: de EAN wijst het product aan, zonder naamcontrole.
+  2. De EAN's uit het bestaande data/aanbod.json.
+  3. Naam: alleen zekere treffers (merk, naam en concentratie kloppen, geen extra woord dat op een
+     flanker wijst). Twijfel gaat naar het rapport en wordt niet toegepast.
+`afgewezen` in koppelingen.json (BP-nummers per parfum) wordt nooit gekoppeld en niet gemeld.
 """
 import argparse
 import csv
@@ -29,6 +33,7 @@ import unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
+KOPPELINGEN_FILE = os.path.join(ROOT, "data", "koppelingen.json")
 
 WINKEL = "ICI Paris XL"
 CATEGORIEEN = {
@@ -36,6 +41,7 @@ CATEGORIEEN = {
     "Parfum>Herengeuren>Geuren": "heren",
 }
 LEVERTIJDEN = {"1 - 2 business days": "1 tot 2 werkdagen"}
+MIN_ML = 15
 
 # Merken waarvan de feed een andere naam gebruikt dan wij (genormaliseerd).
 BRAND_ALIASES = {
@@ -43,20 +49,30 @@ BRAND_ALIASES = {
     "emporio armani": "armani",
     "thierry mugler": "mugler",
     "paco rabanne": "rabanne",
-    "yves saint laurent": "yves saint laurent",
 }
 
-# Woorden die in een productnaam voorkomen zonder dat het een ander parfum is.
+# Kernnaam: woorden die wij weglaten (contract, regel "Maten").
+VERPAKKING = {"spray", "verstuiver", "vapo", "vaporisateur", "navulbaar", "hervulbaar", "refillable", "natural", "repack"}
+WIE = {"mannen", "vrouwen", "dames", "heren", "damesparfum", "herenparfum", "man", "men", "woman", "women"}
+WIE_FRASEN = {("pour", "homme"), ("pour", "femme"), ("for", "him"), ("for", "her")}
+
+# Woorden die in een productnaam voorkomen zonder dat het een ander parfum is (naamcontrole).
 RUIS = {
-    "eau", "de", "toilette", "parfum", "edt", "edp", "extrait", "spray", "verstuiver",
-    "navulbaar", "vaporisateur", "natural", "dames", "heren", "damesparfum", "herenparfum",
-    "mannen", "vrouwen", "voor", "men", "women", "refillable",
+    "eau", "de", "toilette", "parfum", "edt", "edp", "extrait", "spray", "verstuiver", "vapo",
+    "navulbaar", "hervulbaar", "vaporisateur", "natural", "dames", "heren", "damesparfum", "herenparfum",
+    "mannen", "vrouwen", "voor", "men", "women", "refillable", "repack",
 }
-# Niet-parfum en navulverpakkingen.
-UITSLUIT = re.compile(
-    r"\b(deodorant|deo|douchegel|shower|shampoo|zeep|soap|aftershave|after shave|scheergel|"
-    r"bodylotion|body|lotion|creme|cream|hair|haar|candle|kaars|geschenkset|gift|coffret|"
-    r"set|refill|navulling|tester|mini|miniatuur|oil|olie)\b")
+
+# Regels die geen maat zijn, met de reden voor het rapport.
+UITSLUIT_REDENEN = [
+    ("navulling", re.compile(r"\b(navulling|refill)\b")),
+    ("roller", re.compile(r"\broller\b")),
+    ("set", re.compile(r"\b(set|geschenkset|gift|coffret)\b")),
+    ("haarproduct", re.compile(r"\b(hair|haar|haarolie)\b")),
+    ("geen parfum (deodorant, lotion of vergelijkbaar)", re.compile(
+        r"\b(deodorant|deo|douchegel|shower|shampoo|zeep|soap|aftershave|after shave|scheergel|"
+        r"bodylotion|body|lotion|creme|cream|candle|kaars)\b")),
+]
 
 
 def ontaccent(s):
@@ -90,6 +106,13 @@ def getal(s):
         return None
 
 
+def lees_json(pad, standaard):
+    if not os.path.exists(pad):
+        return standaard
+    with open(pad, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_ours():
     with open(DATA_FILE, encoding="utf-8") as f:
         return [json.loads(l) for l in f if l.strip()]
@@ -98,7 +121,8 @@ def load_ours():
 # ---------- feed lezen ----------
 
 def ml_van(row):
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*ml", row.get("ShoppingNL:size", ""), re.I)
+    """Maat in ml, of None als de maat niet in ml is (bijvoorbeeld gram)."""
+    m = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*ml\s*", row.get("ShoppingNL:size", ""), re.I)
     if not m:
         m = re.search(r"(\d+(?:[.,]\d+)?)\s*ml\s*$", row.get("product_name", ""), re.I)
     if not m:
@@ -109,16 +133,61 @@ def ml_van(row):
 
 def bp_van(row):
     m = re.search(r"BP_(\w+)", row.get("merchant_deep_link", ""))
-    return m.group(1) if m else "P" + row.get("merchant_product_id", row.get("aw_product_id", ""))
+    return "BP_" + m.group(1) if m else "P" + row.get("merchant_product_id", row.get("aw_product_id", ""))
 
 
 def kern_naam(row):
-    """Productnaam na het eerste ' - ', zonder maat achteraan, genormaliseerd."""
+    """Productnaam na het eerste ' - ', zonder maat, genormaliseerd."""
     pn = row.get("product_name", "")
     after = pn.split(" - ", 1)[1] if " - " in pn else pn
     after = re.sub(r"\s*-\s*[\d.,]+\s*ml\s*$", "", after, flags=re.I)
     after = re.sub(r"\b\d+(?:[.,]\d+)?\s*ml\b", " ", after, flags=re.I)
     return norm(after)
+
+
+def contract_kern(row):
+    """Kernnaam uit het contract: zonder verpakkingswoorden, woorden voor wie het is en herhalingen."""
+    w = kern_naam(row).split()
+    uit, i = [], 0
+    while i < len(w):
+        if tuple(w[i:i + 2]) in WIE_FRASEN:
+            i += 2
+        elif w[i] in VERPAKKING or w[i] in WIE:
+            i += 1
+        else:
+            uit.append(w[i])
+            i += 1
+    # de feed zet de merknaam soms wel en soms niet voor de naam ("Chloé Eau de Parfum" tegenover "Eau de Parfum"), dus merkwoorden vallen weg
+    merkw = set(norm(row.get("brand_name", "")).split()) | set(BRAND_ALIASES.get(norm(row.get("brand_name", "")), "").split())
+    zonder = [x for x in uit if x not in merkw]
+    if zonder:
+        uit = zonder
+    verder = True
+    while verder:
+        verder = False
+        for n in range(len(uit) // 2, 0, -1):
+            for s in range(len(uit) - 2 * n + 1):
+                if uit[s:s + n] == uit[s + n:s + 2 * n]:
+                    del uit[s + n:s + 2 * n]
+                    verder = True
+                    break
+            if verder:
+                break
+    return " ".join(uit)
+
+
+def uitsluitreden(row):
+    """Reden waarom een regel nooit een maat is, of None."""
+    kern = kern_naam(row)
+    for reden, rx in UITSLUIT_REDENEN:
+        if rx.search(kern):
+            return reden
+    ml = ml_van(row)
+    if ml is None:
+        return "maat niet in ml"
+    if ml < MIN_ML:
+        return f"onder {MIN_ML} ml ({ml} ml)"
+    return None
 
 
 def concentratie_van(tekst):
@@ -137,46 +206,53 @@ def concentratie_van(tekst):
     return None
 
 
+class Variant:
+    """Een schrijfwijze van een productnaam (voor de naamcontrole)."""
+
+    def __init__(self, kern, merk, geslacht, rij):
+        self.kern, self.merk, self.geslacht, self.rijen = kern, merk, geslacht, [rij]
+
+
 class Eenheid:
-    """Een product in de feed: rijen met hetzelfde BP-nummer en dezelfde kernnaam."""
+    """Een product in de feed: zelfde BP, geslacht en kernnaam."""
 
     def __init__(self, bp, kern, merk, geslacht):
         self.bp, self.kern, self.merk, self.geslacht = bp, kern, merk, geslacht
         self.rijen = []
+        self.varianten = {}
 
     @property
     def sleutel(self):
-        return (self.bp, self.kern)
+        return (self.bp, self.geslacht, self.kern)
 
     def label(self):
         r = self.rijen[0]
-        return f"{r.get('brand_name')} | {self.kern} | BP_{self.bp} ({len(self.rijen)} rij(en))"
+        return f"{r.get('brand_name')} | {self.kern} | {self.bp} ({len(self.rijen)} rij(en))"
 
 
 def bouw_eenheden(rijen):
-    eenheden = {}
-    uitgesloten = 0
+    """Geeft (eenheden, per BP alle categorierijen met hun status)."""
+    eenheden, bp_rijen = {}, {}
     for r in rijen:
         geslacht = CATEGORIEEN.get(r.get("merchant_product_category_path"))
         if not geslacht:
             continue
-        kern = kern_naam(r)
-        if UITSLUIT.search(kern):
-            uitgesloten += 1
+        bp = bp_van(r)
+        kern = contract_kern(r)
+        reden = uitsluitreden(r)
+        bp_rijen.setdefault(bp, []).append((r, kern, reden))
+        if reden:
             continue
-        sl = (bp_van(r), kern_zonder_variant(kern))
-        e = eenheden.get(sl)
+        e = eenheden.get((bp, geslacht, kern))
         if e is None:
-            e = eenheden[sl] = Eenheid(sl[0], sl[1], merk_norm(r.get("brand_name")), geslacht)
+            e = eenheden[(bp, geslacht, kern)] = Eenheid(bp, kern, merk_norm(r.get("brand_name")), geslacht)
         e.rijen.append(r)
-    return eenheden, uitgesloten
-
-
-def kern_zonder_variant(kern):
-    """Verwijder woorden die alleen de verpakking beschrijven, zodat '... eau de toilette' en
-    '... eau de toilette verstuiver' bij elkaar blijven."""
-    woorden = [w for w in kern.split() if w not in ("verstuiver", "spray", "vaporisateur")]
-    return " ".join(woorden)
+        oud = kern_naam(r)
+        if oud in e.varianten:
+            e.varianten[oud].rijen.append(r)
+        else:
+            e.varianten[oud] = Variant(oud, e.merk, geslacht, r)
+    return eenheden, bp_rijen
 
 
 # ---------- naam en concentratie controleren ----------
@@ -185,7 +261,6 @@ CONC_FRASEN = [
     "extrait de parfum", "eau de parfum intense", "parfum intense", "eau de parfum",
     "eau de toilette", "eau de cologne", "edp", "edt",
 ]
-
 
 # Collectienamen die de feed voor de parfumnaam zet zonder dat het een ander parfum is.
 VOORVOEGSELS = ["les legendaires"]
@@ -204,19 +279,26 @@ def strip_merk(tekst, woorden):
     return t
 
 
-def naam_beoordeling(p, e):
-    """Geeft ('zeker', None), ('twijfel', reden) of ('nee', reden)."""
-    if e.merk != merk_norm(p["merk"]):
+def concentratie_uit_url(v):
+    m = re.match(r"https?://[^/]+/[^/]+/[^/]+/([^/]+)/p/", v.rijen[0].get("merchant_deep_link", ""))
+    if not m:
+        return None
+    return concentratie_van(norm(m.group(1).replace("-", " ")))
+
+
+def naam_beoordeling(p, v):
+    """Geeft ('zeker', None), ('twijfel', reden) of ('nee', reden) voor een schrijfwijze."""
+    if v.merk != merk_norm(p["merk"]):
         return "nee", "ander merk"
-    if p["geslacht"] in ("dames", "heren") and e.geslacht != p["geslacht"]:
-        return "nee", f"feed zegt {e.geslacht}, wij {p['geslacht']}"
+    if p["geslacht"] in ("dames", "heren") and v.geslacht != p["geslacht"]:
+        return "nee", f"feed zegt {v.geslacht}, wij {p['geslacht']}"
     mw = merk_woorden(p)
     doel_vol = norm(p["naam"]).split()
-    kern_vol = e.kern.split()
+    kern_vol = v.kern.split()
     for voorvoegsel in VOORVOEGSELS:
-        v = voorvoegsel.split()
-        if kern_vol[:len(v)] == v and len(kern_vol) > len(v):
-            kern_vol = kern_vol[len(v):]
+        vw = voorvoegsel.split()
+        if kern_vol[:len(vw)] == vw and len(kern_vol) > len(vw):
+            kern_vol = kern_vol[len(vw):]
     # de feed zet de merknaam soms voor de naam, of laat hem weg; probeer beide kanten
     doel = kern = None
     for d in (doel_vol, strip_merk(doel_vol, mw)):
@@ -229,11 +311,9 @@ def naam_beoordeling(p, e):
     if not doel:
         return "nee", "naam komt niet overeen"
     rest = " " + " ".join(kern[len(doel):]) + " "
-    # naam die nog eens herhaald wordt ("shalimar shalimar edt")
     herhaal = " " + " ".join(doel) + " "
     while rest.startswith(herhaal):
         rest = " " + rest[len(herhaal):]
-    # "by <merk>" en de merknaam zelf
     rest = rest.replace(" by " + norm(p["merk"]) + " ", " ")
     rest = rest.replace(" " + norm(p["merk"]) + " ", " ")
     conc_feed = concentratie_van(rest)
@@ -242,7 +322,7 @@ def naam_beoordeling(p, e):
     over = [w for w in rest.split() if w not in RUIS]
     if over:
         return "twijfel", "extra woorden in de feed: " + " ".join(over) + " (mogelijk een flanker)"
-    conc_feed = conc_feed or concentratie_uit_url(e)
+    conc_feed = conc_feed or concentratie_uit_url(v)
     if conc_feed is None:
         return "twijfel", "concentratie in de feed onbekend"
     if conc_feed != p["concentratie"]:
@@ -250,137 +330,168 @@ def naam_beoordeling(p, e):
     return "zeker", None
 
 
-def concentratie_uit_url(e):
-    m = re.match(r"https?://[^/]+/[^/]+/[^/]+/([^/]+)/p/", e.rijen[0].get("merchant_deep_link", ""))
-    if not m:
-        return None
-    seg = norm(m.group(1).replace("-", " "))
-    return concentratie_van(seg)
+def eenheid_beoordeling(p, e):
+    """Een product is zeker als een van zijn schrijfwijzen zeker is."""
+    twijfel = None
+    for v in e.varianten.values():
+        oordeel, reden = naam_beoordeling(p, v)
+        if oordeel == "zeker":
+            return "zeker", None
+        if oordeel == "twijfel" and twijfel is None:
+            twijfel = reden
+    return ("twijfel", twijfel) if twijfel else ("nee", None)
 
 
 # ---------- koppelen ----------
 
-def koppel(ours, eenheden, feed_rijen, oude_feed_rijen, vorig_aanbod):
-    per_pid = {}
+def koppel(ours, eenheden, koppelingen, vorig_aanbod):
     per_ean = {}
-    eenheid_van_rij = {}
     for e in eenheden.values():
         for r in e.rijen:
-            per_pid[r["aw_product_id"]] = e
             if r.get("ean"):
-                per_ean.setdefault(r["ean"], []).append(e)
-    oud_ean = {r["aw_product_id"]: r.get("ean", "") for r in oude_feed_rijen}
+                per_ean.setdefault(r["ean"], {})[e.sleutel] = e
     per_merk = {}
     for e in eenheden.values():
         per_merk.setdefault(e.merk, []).append(e)
+    goedgekeurd = koppelingen.get("goedgekeurd", {})
+    afgewezen = koppelingen.get("afgewezen", {})
 
-    uitslag = {}
+    uitslag = {p["id"]: {"status": None, "eenheid": None, "methode": None, "reden": None, "afgewezen": False} for p in ours}
+    bezet = {}  # sleutel -> [parfum-id's] van stap 1 en 2
+
+    def toewijzen(pid, e, methode):
+        uitslag[pid].update(status="gekoppeld", eenheid=e, methode=methode)
+        bezet.setdefault(e.sleutel, []).append(pid)
+
+    def toegestaan(pid, e):
+        if e.bp in afgewezen.get(pid, []):
+            uitslag[pid]["afgewezen"] = True
+            return False
+        return True
+
+    # 1. goedgekeurd
     for p in ours:
-        pid_m = re.search(r"[?&]p=(\d+)", p.get("affiliate_url") or "")
-        pid = pid_m.group(1) if pid_m else None
-        kandidaten = []  # (methode, eenheid)
-        if pid and pid in per_pid:
-            kandidaten.append(("product-id", per_pid[pid]))
-        eans = []
-        if pid and oud_ean.get(pid):
-            eans.append(oud_ean[pid])
-        eans += [m["ean"] for m in vorig_aanbod.get(p["id"], {}).get("maten", []) if m.get("ean")]
-        for ean in eans:
-            for e in per_ean.get(ean, []):
-                kandidaten.append(("EAN", e))
+        g = goedgekeurd.get(p["id"])
+        if not g:
+            continue
+        kandidaten = list(per_ean.get(g["ean"], {}).values())
+        if len(kandidaten) == 1:
+            toewijzen(p["id"], kandidaten[0], "goedgekeurd")
+        elif not kandidaten:
+            uitslag[p["id"]].update(status="geen", reden="goedgekeurde EAN staat niet (meer) in de feed als maat")
+        else:
+            uitslag[p["id"]].update(status="twijfel", reden="goedgekeurde EAN hoort bij meerdere producten: " + "; ".join(k.label() for k in kandidaten))
 
-        res = {"status": None, "eenheid": None, "methode": None, "reden": None, "notities": []}
-        gecontroleerd = False
-        gezien = set()
-        for methode, e in kandidaten:
-            if e.sleutel in gezien:
-                continue
-            gezien.add(e.sleutel)
-            oordeel, reden = naam_beoordeling(p, e)
-            if oordeel == "zeker":
-                res.update(status="gekoppeld", eenheid=e, methode=methode)
-                break
-            res["notities"].append(f"{methode}-koppeling naar '{e.label()}' afgekeurd: {reden}")
-            gecontroleerd = True
-        if res["status"] is None:
-            zeker, twijfel = [], []
-            for e in per_merk.get(merk_norm(p["merk"]), []):
-                oordeel, reden = naam_beoordeling(p, e)
-                if oordeel == "zeker":
-                    zeker.append(e)
-                elif oordeel == "twijfel":
-                    twijfel.append((e, reden))
-            if len(zeker) == 1:
-                res.update(status="gekoppeld", eenheid=zeker[0], methode="naam")
-            elif len(zeker) > 1:
-                res.update(status="twijfel", reden="meerdere zekere kandidaten: " + "; ".join(z.label() for z in zeker))
-            elif twijfel or gecontroleerd:
-                regels = [f"{e.label()} -> {r}" for e, r in twijfel[:3]] + res["notities"]
-                regels = list(dict.fromkeys(regels))
-                res.update(status="twijfel", reden="; ".join(regels))
+    # 2. EAN's uit het vorige aanbod
+    for p in ours:
+        if uitslag[p["id"]]["status"]:
+            continue
+        gevonden = {}
+        for m in vorig_aanbod.get(p["id"], {}).get("maten", []):
+            for k, e in per_ean.get(m.get("ean"), {}).items():
+                if toegestaan(p["id"], e):
+                    gevonden[k] = e
+        if len(gevonden) == 1:
+            e = list(gevonden.values())[0]
+            if e.sleutel in bezet and any(i not in goedgekeurd for i in bezet[e.sleutel]):
+                uitslag[p["id"]].update(status="twijfel", reden="product al gekoppeld aan " + ", ".join(bezet[e.sleutel]))
             else:
-                res.update(status="geen", reden="niet in de feed")
-        uitslag[p["id"]] = res
+                toewijzen(p["id"], e, "EAN")
 
-    # een eenheid mag maar bij een parfum horen
-    claim = {}
-    for pid_, res in uitslag.items():
-        if res["status"] == "gekoppeld":
-            claim.setdefault(res["eenheid"].sleutel, []).append(pid_)
-    for sleutel, ids in claim.items():
+    # 3. naam
+    naam_claims = {}
+    for p in ours:
+        res = uitslag[p["id"]]
+        if res["status"]:
+            continue
+        zeker, twijfel = [], []
+        for e in per_merk.get(merk_norm(p["merk"]), []):
+            oordeel, reden = eenheid_beoordeling(p, e)
+            if oordeel == "nee" or not toegestaan(p["id"], e):
+                continue
+            (zeker if oordeel == "zeker" else twijfel).append((e, reden))
+        vrij = [e for e, _ in zeker if e.sleutel not in bezet]
+        if len(vrij) == 1:
+            res.update(status="gekoppeld", eenheid=vrij[0], methode="naam")
+            naam_claims.setdefault(vrij[0].sleutel, []).append(p["id"])
+        elif len(vrij) > 1:
+            res.update(status="twijfel", reden="meerdere zekere producten: " + "; ".join(e.label() for e in vrij))
+        elif zeker:
+            res.update(status="twijfel", reden="product is al gekoppeld aan " + ", ".join(bezet[zeker[0][0].sleutel]))
+        elif twijfel:
+            res.update(status="twijfel", reden="; ".join(dict.fromkeys(f"{e.label()} -> {r}" for e, r in twijfel[:3])))
+        else:
+            res.update(status="afgewezen" if res["afgewezen"] else "geen", reden="niet in de feed")
+    for sleutel, ids in naam_claims.items():
         if len(ids) > 1:
             for i in ids:
-                uitslag[i].update(status="twijfel", reden="zelfde feedproduct bij meerdere parfums: " + ", ".join(ids), eenheid=None)
+                uitslag[i].update(status="twijfel", eenheid=None, methode=None, reden="zelfde feedproduct bij meerdere parfums: " + ", ".join(ids))
+    # alles wat nog geen status heeft (goedgekeurd/EAN zonder resultaat)
+    for p in ours:
+        if uitslag[p["id"]]["status"] is None:
+            uitslag[p["id"]].update(status="geen", reden="niet in de feed")
     return uitslag
 
 
 # ---------- aanbod ----------
 
-def foto_url(url):
-    return re.sub(r"w=\d+&h=\d+", "w=400&h=400", url) if re.search(r"w=\d+&h=\d+", url or "") else url
-
-
-def maak_aanbod_item(e):
-    maten = {}
+def maak_aanbod_item(e, bp_rijen):
+    """Geeft (item of None, lijst met (rij, reden) van regels in dezelfde BP die niet meetellen)."""
+    maten, niet = {}, []
     for r in e.rijen:
-        if r.get("in_stock") != "1":
-            continue
         try:
             voorraad = int(float(r.get("stock_quantity") or 0))
         except ValueError:
             voorraad = 0
         prijs = getal(r.get("search_price"))
         ml = ml_van(r)
-        if voorraad <= 0 or prijs is None or prijs <= 0 or ml is None or not r.get("aw_deep_link"):
+        if r.get("in_stock") != "1" or voorraad <= 0:
+            niet.append((r, "niet op voorraad"))
+            continue
+        if prijs is None or prijs <= 0 or not r.get("aw_deep_link"):
+            niet.append((r, "geen bruikbare prijs of link"))
             continue
         maat = {"ml": ml, "prijs": round(prijs, 2), "url": r["aw_deep_link"], "ean": r.get("ean", ""), "voorraad": voorraad}
-        if ml not in maten or prijs < maten[ml]["prijs"]:
+        if ml in maten:
+            oud = maten[ml]
+            if prijs < oud["prijs"]:
+                niet.append((oud["_rij"], f"dubbele maat {ml} ml, duurder"))
+                maat["_rij"] = r
+                maten[ml] = maat
+            else:
+                niet.append((r, f"dubbele maat {ml} ml, duurder"))
+        else:
+            maat["_rij"] = r
             maten[ml] = maat
+    # andere regels in dezelfde BP
+    eigen = {id(r) for r in e.rijen}
+    for r, kern, reden in bp_rijen.get(e.bp, []):
+        if id(r) in eigen:
+            continue
+        if reden:
+            niet.append((r, reden))
+        else:
+            niet.append((r, f"ander product in dezelfde BP (kernnaam '{kern}')"))
     if not maten:
-        return None
+        return None, niet
     lijst = sorted(maten.values(), key=lambda m: m["ml"])
     goedkoopste = min(lijst, key=lambda m: (m["prijs"], m["ml"]))
-    bron = {r["aw_deep_link"]: r for r in e.rijen}
-    # foto van de 100 ml als die er is, anders de grootste maat
-    fotomaat = next((m for m in lijst if m["ml"] == 100), lijst[-1])
-    fotorij = bron[fotomaat["url"]]
-    item = {"maten": lijst, "vanaf": goedkoopste["prijs"]}
-    foto = foto_url(fotorij.get("aw_image_url", ""))
-    if foto:
-        item["foto"] = foto
-    lt = LEVERTIJDEN.get((bron[goedkoopste["url"]].get("delivery_time") or "").strip())
+    rij = goedkoopste["_rij"]
+    item = {"maten": [{k: v for k, v in m.items() if k != "_rij"} for m in lijst], "vanaf": goedkoopste["prijs"]}
+    if rij.get("merchant_image_url"):
+        item["foto"] = rij["merchant_image_url"]
+    lt = LEVERTIJDEN.get((rij.get("delivery_time") or "").strip())
     if lt:
         item["levertijd"] = lt
-    kosten = getal(bron[goedkoopste["url"]].get("delivery_cost"))
+    kosten = getal(rij.get("delivery_cost"))
     if kosten is not None:
         item["verzendkosten"] = kosten
-    return item
+    return item, niet
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("feed")
-    ap.add_argument("--oude-feed", help="oude feed, alleen om onze oude product-id's aan een EAN te koppelen")
     ap.add_argument("--datum", default=None, help="JJJJ-MM-DD (standaard: vandaag)")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
@@ -390,63 +501,60 @@ def main():
 
     ours = load_ours()
     rijen = open_csv(args.feed)
-    oude = open_csv(args.oude_feed) if args.oude_feed else []
-    eenheden, uitgesloten = bouw_eenheden(rijen)
-    vorig = {}
-    if os.path.exists(AANBOD_FILE):
-        with open(AANBOD_FILE, encoding="utf-8") as f:
-            vorig = json.load(f).get("parfums", {})
-    uitslag = koppel(ours, eenheden, rijen, oude, vorig)
+    eenheden, bp_rijen = bouw_eenheden(rijen)
+    koppelingen = lees_json(KOPPELINGEN_FILE, {})
+    vorig = lees_json(AANBOD_FILE, {}).get("parfums", {})
+    uitslag = koppel(ours, eenheden, koppelingen, vorig)
 
-    aanbod = {}
-    zonder_voorraad = []
+    aanbod, zonder_voorraad, niet_per_parfum = {}, [], {}
     for p in ours:
         res = uitslag[p["id"]]
         if res["status"] != "gekoppeld":
             continue
-        item = maak_aanbod_item(res["eenheid"])
+        item, niet = maak_aanbod_item(res["eenheid"], bp_rijen)
+        niet_per_parfum[p["id"]] = niet
         if item is None:
             zonder_voorraad.append(p["id"])
             continue
         aanbod[p["id"]] = item
 
-    had_link = {p["id"] for p in ours if p.get("affiliate_url")} | set(vorig)
+    had_link = set(vorig)
     nieuw = [i for i in aanbod if i not in had_link]
     verdwenen = [i for i in had_link if i not in aanbod]
     prijs_gewijzigd = [(i, vorig[i]["vanaf"], aanbod[i]["vanaf"]) for i in aanbod
                        if i in vorig and vorig[i].get("vanaf") != aanbod[i]["vanaf"]]
     twijfel = [(p["id"], uitslag[p["id"]]["reden"]) for p in ours if uitslag[p["id"]]["status"] == "twijfel"]
     geen = [p["id"] for p in ours if uitslag[p["id"]]["status"] == "geen"]
+    afgew = [p["id"] for p in ours if uitslag[p["id"]]["status"] == "afgewezen"]
     methodes = {}
     for p in ours:
         m = uitslag[p["id"]]["methode"]
-        if m:
+        if m and uitslag[p["id"]]["status"] == "gekoppeld":
             methodes[m] = methodes.get(m, 0) + 1
     naam_van = {p["id"]: f"{p['merk']} {p['naam']} ({p['concentratie']})" for p in ours}
     gesl = {p["id"]: p["geslacht"] for p in ours}
 
-    print(f"Feed: {len(rijen)} rijen; {sum(len(e.rijen) for e in eenheden.values())} geurrijen in {len(eenheden)} producten "
-          f"({uitgesloten} rijen uitgesloten als niet-parfum of navulling).")
+    print(f"Feed: {len(rijen)} rijen; {len(eenheden)} producten met maten in de categorie parfum.")
     print(f"Onze parfums: {len(ours)}. Gekoppeld: {sum(methodes.values())} {methodes}.")
     print(f"Te koop (gekoppeld en een maat op voorraad): {len(aanbod)} "
           f"(dames {sum(1 for i in aanbod if gesl[i]=='dames')}, heren {sum(1 for i in aanbod if gesl[i]=='heren')}).")
     print(f"Gekoppeld maar geen maat op voorraad: {len(zonder_voorraad)}")
     print(f"Nieuw gekoppeld: {len(nieuw)}; verdwenen: {len(verdwenen)}; prijs gewijzigd: {len(prijs_gewijzigd)}; "
-          f"twijfelgevallen: {len(twijfel)}; niet in feed: {len(geen)}.")
+          f"twijfelgevallen: {len(twijfel)}; afgewezen: {len(afgew)}; niet in feed: {len(geen)}.")
     for grens in (40, 80, 150):
         print(f"  te koop met goedkoopste maat tot {grens} euro: {sum(1 for i in aanbod if aanbod[i]['vanaf'] <= grens)}")
     print("\n=== ALLE KOPPELINGEN ===")
     for p in ours:
         r = uitslag[p["id"]]
         if r["status"] == "gekoppeld":
-            print(f"  [{r['methode']}] {naam_van[p['id']]}  <-  {r['eenheid'].kern} ({len(r['eenheid'].rijen)} rijen)")
+            ml = [m["ml"] for m in aanbod[p["id"]]["maten"]] if p["id"] in aanbod else "geen voorraad"
+            print(f"  [{r['methode']}] {naam_van[p['id']]} [{p['id']}]  <-  {r['eenheid'].label()}; maten {ml}; vanaf {aanbod.get(p['id'], {}).get('vanaf')}")
     print("\n=== NIEUW GEKOPPELD ===")
     for i in nieuw:
         print(f"  {naam_van[i]} [{i}] vanaf {aanbod[i]['vanaf']}  via {uitslag[i]['methode']}")
     print("\n=== VERDWENEN ===")
     for i in verdwenen:
-        print(f"  {naam_van.get(i, i)} [{i}]: {uitslag[i]['status'] if i in uitslag else '?'}"
-              f"{' (gekoppeld, geen voorraad)' if i in zonder_voorraad else ''} {uitslag[i]['reden'] or ''}")
+        print(f"  {naam_van.get(i, i)} [{i}]: {uitslag[i]['status']} {uitslag[i]['reden'] or ''}")
     print("\n=== PRIJS GEWIJZIGD ===")
     for i, oud, nw in prijs_gewijzigd:
         print(f"  {naam_van[i]}: {oud} -> {nw}")
@@ -455,6 +563,14 @@ def main():
         print(f"  {naam_van[i]} [{i}]: {reden}")
     print("\n=== NIET IN DE FEED ===")
     print("  " + ", ".join(geen))
+    print("\n=== FEEDREGELS IN DEZELFDE BP DIE NIET ALS MAAT MEETELLEN ===")
+    for p in ours:
+        niet = niet_per_parfum.get(p["id"])
+        if not niet:
+            continue
+        print(f"  {naam_van[p['id']]} [{p['id']}]")
+        for r, reden in niet:
+            print(f"    - {r.get('product_name', '')[:90]} | {r.get('ShoppingNL:size', '')}: {reden}")
 
     if not args.apply:
         print("\nDit was een rapport, er is niets weggeschreven. Gebruik --apply om data/aanbod.json te schrijven.")
@@ -463,13 +579,7 @@ def main():
     with open(AANBOD_FILE, "w", encoding="utf-8", newline="\n") as f:
         json.dump(uit, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    # affiliate_url en afbeelding_url horen niet meer bij de feiten
-    with open(DATA_FILE, "w", encoding="utf-8", newline="\n") as f:
-        for p in ours:
-            p.pop("affiliate_url", None)
-            p.pop("afbeelding_url", None)
-            f.write(json.dumps(p, ensure_ascii=False) + "\n")
-    print(f"\n{len(aanbod)} parfums naar {AANBOD_FILE}; affiliate_url en afbeelding_url uit {DATA_FILE} verwijderd.")
+    print(f"\n{len(aanbod)} parfums naar {AANBOD_FILE}.")
 
 
 if __name__ == "__main__":
