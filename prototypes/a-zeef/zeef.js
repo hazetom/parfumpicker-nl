@@ -7,9 +7,11 @@
   'use strict';
   const KLEUR = { Fris: '#4E9C9A', Bloemig: '#CF8A9C', Amber: '#C79A46', Houtachtig: '#8B7658' };
   const GEEST = 'rgba(28,32,36,0.085)';
-  const INTRO = 480, STAP = 800, FADE_SPREIDING = 240, FADE = 220, RUST = 160, OVERGANG = 540;
+  // Ronde 3: alles op 0,76 van de oorspronkelijke tijd, zodat de eerste keer binnen 3,5 s blijft.
+  const S = 0.76;
+  const INTRO = 480 * S, STAP = 800 * S, FADE_SPREIDING = 240 * S, FADE = 220 * S, RUST = 160 * S, OVERGANG = 540 * S;
   // De beste drie groeien al terwijl de rest dooft; bij de andere stappen schuift het veld pas daarna op.
-  const BEWEEG_START = k => (k === 4 ? 140 : 360), BEWEEG = k => (k === 4 ? 620 : 440);
+  const BEWEEG_START = k => (k === 4 ? 140 : 360) * S, BEWEEG = k => (k === 4 ? 620 : 440) * S;
   const GOUDEN_HOEK = Math.PI * (3 - Math.sqrt(5));
 
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -129,7 +131,7 @@
         // intro: van binnen naar buiten opkomen
         const p0 = p.pos[0];
         const afstand = Math.hypot(p0[0] - geo.cx, p0[1] - geo.cy) / geo.R;
-        const inA = clamp((t - afstand * 260) / 260);
+        const inA = clamp((t - afstand * 260 * S) / (260 * S));
         // positie en straal door de stappen heen
         let x = p0[0], y = p0[1], r = geo.r[0];
         const tot = Math.min(p.lvl, 4);

@@ -75,6 +75,7 @@
   function foto(id) {
     const img = el('img');
     img.alt = '';
+    img.referrerPolicy = 'no-referrer';
     img.onerror = function () { if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = PP.fallback(); } };
     img.src = PP.parfum(id).foto || PP.fallback();
     return img;
@@ -140,7 +141,7 @@
   }
   PP.segBalk = segBalk;
 
-  /* Score: normaal het percentage met de punten eronder. Bij weinig informatie geen
+  /* Score: het percentage staat nooit los van "x van y punten". Bij weinig informatie geen
      groot percentage, maar in gewone tekst hoeveel van de punten het parfum haalt. */
   function scoreBlok(t, pad, groot) {
     const pnt = [eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten'];
@@ -151,27 +152,47 @@
     return el('div', 'score' + (groot ? ' score--groot' : ''), eng(pad + '.percentage', 'pct', 'pct'), el('span', 'pnt', ...pnt));
   }
   function kortScore(t, pad) {
-    if (PP.data.uitvoer.weinigInfo) return el('span', 'rij-pct rij-pct--pnt', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'));
-    return el('span', 'rij-pct', eng(pad + '.percentage', 'pct'));
+    if (PP.data.uitvoer.weinigInfo) return el('span', 'rij-pct rij-pct--pnt', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten');
+    return el('span', 'rij-pct', eng(pad + '.percentage', 'pct'),
+      el('small', '', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten'));
   }
-  const gelijkLabel = t => (t.gelijkeStand ? el('span', 'tag tag--gelijk', 'gelijke score') : null);
 
-  /* Prijzen: elke prijs met zijn maat, uit koop.maten. Boven budget duidelijk gemarkeerd. */
+  /* Gelijke stand: het label zegt met wie. Een groep is een reeks parfums in dezelfde lijst met
+     gelijkeStand en dezelfde punten. */
+  function gelijkMet(lijst, i, groot) {
+    const t = lijst[i];
+    if (!t || !t.gelijkeStand) return null;
+    const anderen = lijst.map((x, j) => ({ x, j })).filter(o => o.j !== i && o.x.gelijkeStand && Math.abs(o.x.punten - t.punten) < 1e-9);
+    if (!anderen.length) return null;
+    const n = el(groot ? 'p' : 'span', groot ? 'kaart-label kaart-label--gelijk' : 'tag tag--gelijk', groot ? 'Zelfde score als ' : 'zelfde score als ');
+    if (anderen.length <= 2) anderen.forEach((o, k) => { if (k) n.append(' en '); n.append(eng('parfums.' + o.x.id + '.naam', 'tekst')); });
+    else n.append(PP.woord(anderen.length) + ' andere');
+    return n;
+  }
+
+  /* Prijzen: elke prijs met zijn maat, uit koop.maten. Maten boven het budget samen op één rustige regel. */
   function maten(k, pad) {
     const budget = PP.data.scenario.antwoorden.budgetMax;
     const lijstje = k.maten.map((m, i) => ({ m, i })).sort((a, b) => a.m.ml - b.m.ml);
-    const ul = el('ul', 'maten');
-    lijstje.forEach(({ m, i }) => {
-      const mp = pad + '.koop.maten.' + i;
-      const boven = budget != null && m.prijs > budget;
-      ul.append(el('li', boven ? 'boven' : '', eng(mp + '.ml', 'ml', 'maat-ml'), ' ', eng(mp + '.prijs', 'euro', 'maat-prijs'),
-        boven ? el('span', 'tag tag--budget', 'boven budget') : null));
-    });
+    const binnen = lijstje.filter(o => budget == null || o.m.prijs <= budget);
+    const boven = lijstje.filter(o => budget != null && o.m.prijs > budget);
+    const maat = o => { const mp = pad + '.koop.maten.' + o.i; return [eng(mp + '.ml', 'ml', 'maat-ml'), ' ', eng(mp + '.prijs', 'euro', 'maat-prijs')]; };
+    const box = el('div', 'prijzen');
+    if (binnen.length) {
+      const ul = el('ul', 'maten');
+      binnen.forEach(o => ul.append(el('li', '', ...maat(o))));
+      box.append(ul);
+    }
+    if (boven.length) {
+      const p = el('p', 'maten-boven', 'Boven je budget: ');
+      boven.forEach((o, n) => { if (n) p.append(' · '); p.append(el('span', 'nowrap', ...maat(o))); });
+      box.append(p);
+    }
     // Een grotere fles die minder kost dan een kleinere leest als een fout; zeg dat het klopt.
     if (lijstje.some((a, n) => lijstje.slice(n + 1).some(b => b.m.prijs < a.m.prijs))) {
-      ul.append(el('li', 'maten-noot', 'Klopt: de grotere fles is nu goedkoper.'));
+      box.append(el('p', 'maten-noot', 'Klopt: de grotere fles is nu goedkoper.'));
     }
-    return ul;
+    return box;
   }
   function koopMeta(pad) {
     return el('p', 'koop-detail', eng(pad + '.koop.winkel', 'tekst'), ', levertijd ', eng(pad + '.koop.levertijd', 'tekst'),
@@ -185,14 +206,54 @@
     return a;
   }
 
-  function waaromLijst(t, pad) {
-    const ul = el('ul', 'waarom');
+  /* Waarom deze (hoofdkaart): hooguit drie redenen en één voorbehoud, alleen met de tekst uit de engine.
+     Redenen: de criteria met de meeste punten. Voorbehoud: het criterium met het grootste verlies
+     (gewicht min punten), alleen als er verlies is. */
+  function redenen(t, pad) {
+    const crit = t.criteria.map((c, j) => ({ c, j }));
+    let vb = null;
+    crit.forEach(o => { const v = o.c.gewicht - o.c.punten; if (v > 1e-9 && (!vb || v > vb.c.gewicht - vb.c.punten)) vb = o; });
+    // Een criterium dat maar deels past leest in de engine-tekst als bezwaar ("iets minder sterk");
+    // als reden tellen alleen criteria die grotendeels passen (score vanaf 0,75). De rest staat in de weging.
+    const vol = o => o.c.score >= 0.75;
+    const opPunten = (a, b) => b.c.punten - a.c.punten || a.j - b.j;
+    let top = crit.filter(o => o !== vb && o.c.punten > 0 && vol(o)).sort(opPunten).slice(0, 3);
+    if (!top.length) top = crit.filter(o => o !== vb && o.c.punten > 0).sort(opPunten).slice(0, 1);
+    const ul = el('ul', 'redenen');
+    top.forEach(o => ul.append(el('li', 'reden' + (vol(o) ? '' : ' reden--voorbehoud'), eng(pad + '.criteria.' + o.j + '.tekst', 'tekst'))));
+    if (vb) ul.append(el('li', 'reden reden--voorbehoud', eng(pad + '.criteria.' + vb.j + '.tekst', 'tekst')));
+    return ul;
+  }
+  /* Kaart 2 en 3: de gelijkenisregel en alleen de criteria waar de punten afwijken van nummer 1. */
+  function verschillen(t, pad) {
+    const eerste = PP.data.uitvoer.top[0];
+    const ul = el('ul', 'redenen');
     t.criteria.forEach((c, j) => {
-      const cp = pad + '.criteria.' + j;
-      ul.append(el('li', '', eng(cp + '.tekst', 'tekst', 'w-tekst'),
-        el('span', 'w-pnt', el('b', '', eng(cp + '.punten', 'punten')), ' / ', eng(cp + '.gewicht', 'int'))));
+      const ref = eerste.criteria.find(x => x.sleutel === c.sleutel);
+      const anders = !ref || Math.abs(ref.punten - c.punten) > 1e-9;
+      if (c.sleutel === 'gelijkenis' || anders) {
+        const verlies = c.gewicht - c.punten > 1e-9 && ref && c.punten < ref.punten;
+        ul.append(el('li', 'reden' + (verlies ? ' reden--voorbehoud' : ''), eng(pad + '.criteria.' + j + '.tekst', 'tekst')));
+      }
     });
     return ul;
+  }
+  /* De volledige weging, uitklapbaar. */
+  function weging(t, pad) {
+    const d = el('details', 'weging-uit');
+    const ul = el('ul', 'weging-lijst');
+    t.criteria.forEach((c, j) => {
+      const cp = pad + '.criteria.' + j;
+      const spoor = el('span', 'seg-vak seg-vak--los');
+      const i = el('i');
+      i.style.transform = 'scaleX(' + c.score + ')';
+      spoor.append(i);
+      ul.append(el('li', '',
+        el('div', 'wl-kop', el('span', 'wl-naam', PP.criteriumNaam(c)), el('span', 'w-pnt', el('b', '', eng(cp + '.punten', 'punten')), ' / ', eng(cp + '.gewicht', 'int'))),
+        spoor, eng(cp + '.tekst', 'tekst', 'wl-tekst')));
+    });
+    d.append(el('summary', '', el('span', '', 'Zo is dit gewogen'), el('span', 'sum-pijl')), ul);
+    return d;
   }
 
   function kaart(t, i) {
@@ -200,12 +261,14 @@
     const pad = 'top.' + i;
     const eerste = i === 0;
     const naamBlok = el('div', 'kaart-naam');
-    if (t.gelijkeStand) naamBlok.append(el('p', 'kaart-label kaart-label--gelijk', 'Gelijke score'));
+    const gl = gelijkMet(PP.data.uitvoer.top, i, true);
+    if (gl) naamBlok.append(gl);
     else if (eerste) naamBlok.append(el('p', 'kaart-label', 'Hoogste score'));
     naamBlok.append(eng('parfums.' + t.id + '.naam', 'tekst', '', 'h3'), el('p', 'merk', merkConc(p)));
     const kop = el('div', 'kaart-kop', el('div', 'kaart-foto', foto(t.id)), naamBlok, scoreBlok(t, pad, eerste));
 
-    const waarom = el('div', 'waarom-blok', el('h4', 'waarom-kop', 'Waarom deze'), segBalk(t, 'seg--kaart'), waaromLijst(t, pad));
+    const waarom = el('div', 'waarom-blok', el('h4', 'waarom-kop', eerste ? 'Waarom deze' : 'Wat anders is dan bij de hoogste score'),
+      segBalk(t, 'seg--kaart'), eerste ? redenen(t, pad) : verschillen(t, pad), weging(t, pad));
     const geur = p.beschrijving ? el('p', 'geur', el('span', 'geur-lbl', 'Hoe het ruikt. '), eng('parfums.' + t.id + '.beschrijving', 'tekst')) : null;
 
     const koop = el('div', 'koop');
@@ -226,19 +289,19 @@
     const li = el('li', 'zwak');
     li.append(
       el('div', 'zwak-kop',
-        el('div', '', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), el('span', 'rij-sub', merkConc(p)), gelijkLabel(t)),
+        el('div', '', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), el('span', 'rij-sub', merkConc(p)), gelijkMet(PP.data.uitvoer.top, i)),
         kortScore(t, pad)),
       segBalk(t, 'seg--klein'),
-      waaromLijst(t, pad));
+      verschillen(t, pad));
     if (t.koop) li.append(el('div', 'zwak-koop', maten(t.koop, pad), koopLink(t.koop, 'tekstlink')));
     return li;
   }
 
-  function compacteRij(t, pad) {
+  function compacteRij(t, pad, lijst, i) {
     const p = PP.parfum(t.id);
     const sub = el('span', 'rij-sub', merkConc(p));
     if (t.prijsklasse) { sub.append(', prijsklasse '); sub.append(eng(pad + '.prijsklasse', 'tekst')); }
-    const g = gelijkLabel(t);
+    const g = lijst ? gelijkMet(lijst, i) : null;
     if (g) sub.append(g);
     return el('li', 'rij', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), sub, kortScore(t, pad));
   }
@@ -337,6 +400,13 @@
       secTop.append(w);
     }
     wrap.append(secTop);
+    // Voorstel voor Tom: één keer, onder de kop en voor de eerste koopknop, alleen als er een kooplink staat.
+    if (secTop.querySelector('a[rel~="sponsored"]')) {
+      const link = el('a', 'tekstlink', 'Hoe wij rekenen en verdienen');
+      link.href = '#';
+      secTop.insertBefore(el('p', 'verdien-noot', 'Bovenaan staat wat je nu kunt kopen. Via een koopknop krijgen wij een kleine commissie van de winkel. ' +
+        'Jij betaalt niets extra, en de commissie telt niet mee in de volgorde. ', link), kaarten);
+    }
 
     // Geen prijs gevonden: ingeklapt, met het aantal in de kop.
     if (u.zonderPrijs.length) {
@@ -349,7 +419,7 @@
           ' hoger dan de bovenste kaart, maar we vonden er geen winkel met een prijs voor. Daarom ' + (hoger.length > 1 ? 'staan ze' : 'staat hij') + ' niet bovenaan.'));
       }
       const ul = el('ul', 'rijen');
-      u.zonderPrijs.forEach((t, i) => ul.append(compacteRij(t, 'zonderPrijs.' + i)));
+      u.zonderPrijs.forEach((t, i) => ul.append(compacteRij(t, 'zonderPrijs.' + i, u.zonderPrijs, i)));
       const det = el('details', 'inklap');
       det.append(el('summary', '', el('span', 'sum-tekst', 'Geen prijs gevonden (', eng('zonderPrijs.length'), ')'), el('span', 'sum-pijl')),
         el('p', 'groep-noot', 'Op dezelfde manier gescoord, maar zonder winkel met een prijs. Je kunt ze zelf zoeken.'), ul);
@@ -405,8 +475,9 @@
   }
 
   /* ---------- Regie ---------- */
-  let beginEl, rekenEl, resEl, bgEl, balkEl, podiumEl, meldEl, overslaanEl;
-  let raf = 0, timer = 0, bezig = false, startT = 0, duur = 0, snelheid = 1, isHerhaling = false;
+  let beginEl, rekenEl, resEl, bgEl, balkEl, inhoudEl, podiumEl, meldEl, overslaanEl;
+  let raf = 0, timer = 0, bezig = false, startT = 0, duur = 0, isHerhaling = false, soort = 'vol';
+  const KORT = 900;
   PP.metingen = [];
 
   function meld(tekst) { meldEl.textContent = ''; setTimeout(() => { meldEl.textContent = tekst; }, 30); }
@@ -416,10 +487,15 @@
     const t = u.top[0];
     if (!t) return 'Klaar. We vonden niets dat direct te koop is.';
     const p = PP.parfum(t.id);
-    let s = 'Klaar. Beste match die je direct kunt kopen: ' + p.naam + ' van ' + p.merk + ', ' + t.percentage + ' procent van de punten.';
+    const pnt = PP.fmt.punten(t.punten) + ' van ' + u.maximum + ' punten';
+    let s = 'Klaar. Beste match die je direct kunt kopen: ' + p.naam + ' van ' + p.merk + ', ' +
+      (u.weinigInfo ? pnt : t.percentage + ' procent, ' + pnt) + '.';
     if (u.weinigInfo) s += ' We hadden nog weinig informatie, dus de keuze is breed.';
     return s;
   }
+
+  /* Bij een zwakke uitkomst geen opbouw en geen winnaar die omhoog schuift: dan de korte versie. */
+  PP.zwak = () => { const u = PP.data.uitvoer; return !!(u.weinigInfo || !u.top[0] || u.top[0].percentage < 50); };
 
   function bereken(herhaling) {
     if (bezig) return;
@@ -437,25 +513,60 @@
     document.body.removeAttribute('data-klaar');
     bgEl.style.opacity = '1';
     balkEl.style.opacity = '1';
+    inhoudEl.style.opacity = '1';
     PP.reken.opbouw(podiumEl, isHerhaling);
     overslaanEl.focus({ preventScroll: true });
 
-    duur = PP.reken.duur();
     if (PP.reduced()) {
+      soort = 'reduced';
       PP.reken.statisch();
       timer = setTimeout(klaar, 2600);
       return;
     }
-    snelheid = isHerhaling ? duur / 820 : 1;
-    if (PP.framesModus) { PP.duur = duur; teken(0); return; }
+    soort = isHerhaling || PP.zwak() ? 'kort' : 'vol';
+    if (soort === 'kort') {
+      // korte versie: het eindbeeld van het rekenmoment, even in beeld, dan het resultaat
+      PP.reken.statisch();
+      duur = KORT;
+      PP.duur = duur;
+      if (PP.framesModus) { tekenKort(0); PP.seek = tekenKort; return; }
+      speel(tekenKort, null);
+      return;
+    }
+    duur = PP.reken.duur();
+    PP.duur = duur;
+    PP.seek = teken;
+    if (PP.framesModus) { teken(0); return; }
+    const metVT = typeof document.startViewTransition === 'function' && typeof PP.reken.voorVT === 'function';
+    speel(teken, metVT ? PP.reken.overgangStart() : null);
+  }
+
+  function speel(tekenFn, vtVanaf) {
     const t0 = performance.now();
     const loop = now => {
-      const t = (now - t0) * snelheid;
+      const t = now - t0;
+      if (vtVanaf != null && t >= vtVanaf) { viaViewTransition(); return; }
       if (t >= duur) { klaar(); return; }
-      teken(t);
+      tekenFn(t);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
+  }
+
+  /* De winnende rij wordt de hoofdkaart: de browser morpht de ene naar de andere. */
+  function viaViewTransition() {
+    cancelAnimationFrame(raf);
+    PP.reken.voorVT();
+    let kaartEl = null;
+    const vt = document.startViewTransition(() => {
+      klaar(true);
+      kaartEl = document.querySelector('#resultaat .kaart--eerste .kaart-kop');
+      if (kaartEl) kaartEl.style.viewTransitionName = 'winnaar';
+    });
+    vt.finished.finally(() => {
+      if (kaartEl) kaartEl.style.viewTransitionName = '';
+      afronden(true);
+    });
   }
 
   function teken(t) {
@@ -469,24 +580,36 @@
     bgEl.style.opacity = String(1 - PP.clamp((p - 0.3) / 0.5));
     balkEl.style.opacity = String(1 - PP.clamp(p * 3));
   }
-  PP.seek = t => teken(t);
+  function tekenKort(t) {
+    const a = Math.min(PP.ease(PP.clamp(t / 200)), 1 - PP.clamp((t - 470) / 200));
+    inhoudEl.style.opacity = String(a);
+    const e = PP.ease(PP.clamp((t - 520) / 360));
+    resEl.style.opacity = String(e);
+    resEl.style.transform = 'translateY(' + ((1 - e) * 12).toFixed(2) + 'px)';
+    bgEl.style.opacity = String(1 - PP.clamp((t - 470) / 300));
+  }
+  PP.seek = teken;
 
-  function klaar() {
+  function klaar(viaVT) {
     if (!bezig) return;
     bezig = false;
     cancelAnimationFrame(raf);
     clearTimeout(timer);
     if (PP.reken.opruimen) PP.reken.opruimen();
     rekenEl.hidden = true;
+    inhoudEl.style.opacity = '';
     document.body.classList.remove('rekent');
     resEl.style.opacity = '';
     resEl.style.transform = '';
     resEl.removeAttribute('aria-hidden');
-    PP.metingen.push({ herhaling: isHerhaling, reduced: PP.reduced(), ms: Math.round(performance.now() - startT) });
-    document.body.dataset.klaar = '1';
     document.getElementById('kop-top').focus({ preventScroll: true });
     window.scrollTo(0, 0);
     meld(samenvatting());
+    if (viaVT !== true) afronden(false);
+  }
+  function afronden(vt) {
+    PP.metingen.push({ soort, herhaling: isHerhaling, viewTransition: vt, ms: Math.round(performance.now() - startT) });
+    document.body.dataset.klaar = '1';
   }
   PP.klaar = klaar;
 
@@ -520,7 +643,8 @@
     overslaanEl.type = 'button';
     balkEl = el('div', 'reken-balk', el('p', 'eyebrow', PP.reken_titel || 'We rekenen'), overslaanEl);
     podiumEl = el('div', 'reken-podium');
-    rekenEl.append(bgEl, el('div', 'reken-inhoud', balkEl, podiumEl));
+    inhoudEl = el('div', 'reken-inhoud', balkEl, podiumEl);
+    rekenEl.append(bgEl, inhoudEl);
     rekenEl.addEventListener('click', () => { if (!PP.framesModus) klaar(); });
 
     resEl = el('section', 'resultaat');

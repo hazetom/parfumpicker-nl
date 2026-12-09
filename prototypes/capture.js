@@ -155,11 +155,13 @@ async function contactvel(ctx, frames, file, mobiel) {
         rapport.overflow[`${kort}/${vpNaam}`] = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
         // 5 en 6. s=2 en s=4 (s=4 met overslaan door te tikken)
-        for (const [s, naam, overslaan] of [[2, '5-resultaat-vol-s2', false], [4, '6-resultaat-vol-s4', true]]) {
+        // s=4 is een zwakke uitkomst (korte versie); die meten we. Overslaan testen we op s=2.
+        for (const [s, naam, overslaan] of [[2, '5-resultaat-vol-s2', true], [4, '6-resultaat-vol-s4', false]]) {
           await laad(page, url(s));
           await page.click('#bereken');
           if (overslaan) { await page.waitForTimeout(700); await page.mouse.click(20, 400); }
           await wachtKlaar(page);
+          rapport.duur[`${kort}/${vpNaam}/s${s}${overslaan ? '-overgeslagen' : ''}`] = await page.evaluate(() => PP.metingen);
           await page.waitForTimeout(900);
           await page.screenshot({ path: f(naam), fullPage: true });
         }

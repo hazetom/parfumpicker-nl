@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 body.rekent{overflow:hidden}
 h1,h2,h3,h4,p,ul{margin:0}
-ul{padding:0;list-style:none}
+ul,ol{padding:0;list-style:none}
 button{font:inherit;color:inherit}
 a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -95,7 +95,7 @@ a{color:inherit}
 .score{text-align:right}
 .score .pct{display:block;font:500 24px/1 var(--mono);letter-spacing:-.03em;color:var(--ink)}
 .score--groot .pct{font-size:30px}
-.score .pnt{display:block;margin-top:6px;font:400 11.5px/1.3 var(--mono);color:var(--text-muted);white-space:nowrap}
+.score .pnt{display:block;margin-top:6px;font:400 11.5px/1.3 var(--mono);color:var(--text-muted);max-width:7.5em;margin-left:auto}
 .score-zin{grid-column:2/-1;margin-top:8px;font-size:14px;color:var(--text)}
 .deels{font-size:14px;color:var(--text-muted);padding:9px 12px;border-radius:12px;background:var(--bg-soft)}
 .waarom-kop{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
@@ -116,6 +116,38 @@ a{color:inherit}
 .koop .knop{margin-top:8px;width:100%}
 .tag{display:inline-block;font:400 10.5px/1 var(--mono);padding:4px 7px;border-radius:999px;background:var(--bg-soft);color:var(--text-muted);margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tag--budget{background:#FBEFE6;color:#8A4B1C}
+
+/* ronde 3: redenen, voorbehoud, uitklapbare weging, prijzen */
+.redenen{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.reden{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45;color:var(--text)}
+.reden::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.reden--voorbehoud{color:var(--text-muted)}
+.reden--voorbehoud::before{background:transparent;box-shadow:inset 0 0 0 1.5px #9AA1AB}
+.weging-uit{margin-top:12px}
+.weging-uit summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:36px;font-size:13.5px;font-weight:500;color:var(--accent)}
+.weging-uit summary::-webkit-details-marker{display:none}
+.weging-uit .sum-pijl{width:7px;height:7px;border-color:var(--accent)}
+.weging-uit[open] .sum-pijl{transform:rotate(-135deg) translate(-2px,-2px)}
+.weging-lijst{display:grid;gap:12px;padding:6px 0 4px}
+.wl-kop{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink);font-weight:500}
+.seg-vak--los{display:block;height:5px;margin:5px 0 4px}
+.wl-tekst{display:block;font-size:13px;color:var(--text-muted);line-height:1.4}
+.prijzen{display:grid;gap:4px}
+.maten-boven{font:400 12.5px/1.5 var(--sans);color:#8A9099}
+.maten-boven [data-engine]{font-family:var(--mono)}
+.nowrap{white-space:nowrap}
+.maten-noot{font-size:12.5px;color:var(--text-muted)}
+.verdien-noot{font-size:12.5px;line-height:1.55;color:var(--text-muted);max-width:640px;margin:-4px 0 16px}
+.verdien-noot .tekstlink{font-size:12.5px}
+.rij-pct small{display:block;margin-top:4px;font:400 11px/1.2 var(--mono);color:var(--text-muted);white-space:nowrap}
+.kaart-label--gelijk{display:block;white-space:normal;text-transform:none;letter-spacing:0;padding:0;background:none;border-radius:0;font:400 12.5px/1.35 var(--sans);color:var(--text-muted);margin-bottom:6px}
+.kaart-label--gelijk [data-engine]{font-weight:600}
+.tag--gelijk [data-engine]{font-weight:600}
+
+/* overgang via View Transitions (alleen B, alleen zonder reduced motion) */
+::view-transition-group(winnaar){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+::view-transition-old(winnaar),::view-transition-new(winnaar){animation-duration:.42s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
 
 /* dezelfde geur in een andere concentratie */
 .kaart--zelfde{box-shadow:none;background:var(--bg-soft);border-color:transparent}
@@ -185,6 +217,7 @@ a{color:inherit}
   .kaart--eerste .kaart-foto{width:96px;height:120px}
   .kaart--eerste h3{font-size:32px}
   .kaart--eerste .score--groot .pct{font-size:40px}
+  .score .pnt{max-width:none;white-space:nowrap}
   .kaart--eerste .waarom-blok{grid-column:1}
   .kaart--eerste .geur{grid-column:1}
   .kaart--eerste .koop{grid-column:2;grid-row:2/5;border-top:0;padding-top:0;border-left:1px solid var(--border);padding-left:30px}
