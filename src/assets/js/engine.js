@@ -394,7 +394,7 @@
     if (niveau === "sterk") tekst = "Sterk verwant aan " + beste.r.naam + deelt;
     else if (niveau === "verwant") tekst = "Verwant aan " + beste.r.naam + deelt;
     else if (niveau === "overlap") tekst = "Enige overlap met " + beste.r.naam + deelt;
-    else tekst = "Weinig overlap met " + beste.r.naam;
+    else tekst = gedeeld.length ? "Weinig overlap met " + beste.r.naam : "Geen gedeelde geurnoten met " + beste.r.naam;
     var c = maakCriterium("gelijkenis", beste.score, {ruw: beste.ruw, niveau: niveau, met: beste.r.id, gedeeld: gedeeld, tekst: tekst});
     return {criterium: c, ruw: beste.ruw};
   }
@@ -415,7 +415,8 @@
   function karakterCriterium(p, karakter){
     var raak = karakter.filter(function(k){ return (p.persoonlijkheid || []).indexOf(k) > -1; });
     var mis = karakter.filter(function(k){ return raak.indexOf(k) === -1; });
-    var tekst = raak.length ? "Past bij " + opsomming(raak) : "Past bij geen van de gekozen kenmerken (" + opsomming(karakter) + ")";
+    var tekst = !raak.length ? "Past niet bij " + opsomming(karakter) :
+      "Past bij " + opsomming(raak) + (mis.length ? ", minder bij " + opsomming(mis) : "");
     return maakCriterium("karakter", raak.length / karakter.length, {raak: raak, mis: mis, tekst: tekst});
   }
 
@@ -426,15 +427,19 @@
     var score = 0, tekst;
     var eigenNaam = eigen > -1 ? STERKTE_KLASSEN[eigen].v : "onbekend";
     if (eigen === gekozen) { score = 1; tekst = "Heeft de sterkte die je koos: " + sterkte; }
-    else if (eigen > -1 && Math.abs(eigen - gekozen) === 1) { score = 0.5; tekst = "Een klasse naast je keuze: dit parfum is " + eigenNaam; }
-    else tekst = "Heeft een andere sterkte dan je koos: " + eigenNaam;
+    else if (eigen > -1 && Math.abs(eigen - gekozen) === 1) {
+      score = 0.5;
+      tekst = (eigen < gekozen ? "Iets minder sterk dan je zocht: " : "Iets sterker dan je zocht: ") + eigenNaam + " in plaats van " + sterkte;
+    }
+    else tekst = "Andere sterkte dan je zocht: " + eigenNaam + " in plaats van " + sterkte;
     return maakCriterium("sterkte", score, {sterkte: sterkte, klasse: eigenNaam, tekst: tekst});
   }
 
   function momentCriterium(p, momenten){
     var raak = momenten.filter(function(m){ return (p.moment || []).indexOf(m) > -1; });
     var mis = momenten.filter(function(m){ return raak.indexOf(m) === -1; });
-    var tekst = raak.length ? "Past bij " + opsomming(raak) : "Past bij geen van de gekozen momenten (" + opsomming(momenten) + ")";
+    var tekst = !raak.length ? "Past niet bij " + opsomming(momenten) :
+      "Past bij " + opsomming(raak) + (mis.length ? ", minder bij " + opsomming(mis) : "");
     return maakCriterium("moment", raak.length / momenten.length, {raak: raak, mis: mis, tekst: tekst});
   }
 
@@ -458,7 +463,8 @@
         .reduce(function(m, x){ return !m || x.ml > m.ml ? x : m; }, null) || goedkoopste;
     }
     return {
-      vanaf: goedkoopste.prijs, maat: {ml: maat.ml, prijs: maat.prijs, url: maat.url},
+      vanaf: goedkoopste.prijs, vanafMl: goedkoopste.ml, maat: {ml: maat.ml, prijs: maat.prijs, url: maat.url},
+      maten: maten.slice().sort(function(x, y){ return x.ml - y.ml; }).map(function(m){ return {ml: m.ml, prijs: m.prijs, url: m.url}; }),
       winkel: idx.winkel, bijgewerkt: idx.bijgewerkt, levertijd: a.levertijd || null
     };
   }
@@ -475,6 +481,10 @@
   function markeerGelijk(lijst){
     lijst.forEach(function(x, i){
       x.item.gelijkMetVorige = i > 0 && lijst[i - 1].pk === x.pk && lijst[i - 1].rk === x.rk && lijst[i - 1].enen === x.enen;
+    });
+    // gelijkeStand staat op elk parfum van een groep met gelijke stand, dus ook op het eerste
+    lijst.forEach(function(x, i){
+      x.item.gelijkeStand = x.item.gelijkMetVorige || (i + 1 < lijst.length && lijst[i + 1].item.gelijkMetVorige);
     });
   }
 
@@ -576,7 +586,8 @@
     var uit = {
       referenties: refs.map(function(r){ return {id: r.id, naam: r.naam, merk: r.merk}; }),
       trechter: {
-        totaal: parfums.length, voorWie: voorWieLijst.length, binnenBudget: binnenBudget.length, teKoop: top.length,
+        totaal: parfums.length, voorWie: voorWieLijst.length, kandidaten: pool.length,
+        binnenBudget: binnenBudget.length, teKoop: top.length,
         volledig: top.filter(function(x){ return x.item.percentage === 100; }).length,
         goed: top.filter(function(x){ return x.item.percentage != null && x.item.percentage >= GOED_VANAF; }).length,
         apartGezet: {zelfdeGeur: zelfdeGeurLijst.length, alternatieven: alternatieven.length}

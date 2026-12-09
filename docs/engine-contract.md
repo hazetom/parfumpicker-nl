@@ -78,7 +78,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 
 **3. Percentage.** `punten / maximum × 100`, naar beneden afgerond op een heel getal. Het maximum is de som van de gewichten van de beantwoorde criteria. Nummer 1 mag dus 71% zijn. Zonder beantwoorde criteria is het percentage `null`.
 
-**4. Volgorde.** Aflopend op punten. Bij gelijke punten: eerst hogere ruwe gelijkenis, dan meer criteria met score 1, dan alfabetisch op merk en naam. Is een parfum op de eerste drie regels gelijk aan zijn voorganger, dan krijgt het `gelijkMetVorige: true`, zodat de interface dat kan zeggen.
+**4. Volgorde.** Aflopend op punten. Bij gelijke punten: eerst hogere ruwe gelijkenis, dan meer criteria met score 1, dan alfabetisch op merk en naam. Is een parfum op de eerste drie regels gelijk aan zijn voorganger, dan krijgt het `gelijkMetVorige: true`. Elk parfum in zo'n groep, ook het eerste, krijgt `gelijkeStand: true`, zodat de interface het bij allemaal kan zeggen of bij geen.
 
 **5. Groepen.**
 - `top`: te koop, op volgorde. Hooguit 10.
@@ -89,7 +89,8 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 **6. Trechter en teller.** Dezelfde getallen voor de live teller en het rekenmoment:
 - `totaal`: alle parfums (752).
 - `voorWie`: van het gekozen geslacht.
-- `binnenBudget`: de pool, dus binnen budget en zonder wat apart gezet is.
+- `kandidaten`: `voorWie` min de bekende geur en wat apart gezet is. Zo telt elke stap zichtbaar op.
+- `binnenBudget`: de kandidaten binnen budget. Dit is de pool.
 - `teKoop`: de pool voor zover te koop.
 - `goed` en `volledig`: te koop met percentage vanaf 70, en met percentage 100.
 - `apartGezet: { zelfdeGeur, alternatieven }`: hoeveel er om die twee redenen buiten de pool bleven, geteld binnen "voor wie" en los van het budget.
@@ -98,7 +99,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 
 `volledig` kan alleen dalen als er antwoorden bijkomen (vanaf het eerste criterium) en mag 0 zijn.
 
-**7. Weinig informatie.** Is het maximum kleiner dan 4 punten, dan staat `weinigInfo: true`. De interface zegt dan eerlijk dat de keuze breed is.
+**7. Weinig informatie.** Is het maximum kleiner dan 4 punten, dan staat `weinigInfo: true`. De interface zegt dan eerlijk dat de keuze breed is en toont geen percentage als blikvanger: "100%" op drie punten is verzonnen zekerheid.
 
 ## Uitvoer van `explain(bronnen, antwoorden)`
 
@@ -126,7 +127,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 
 Met `explain(bronnen, antwoorden, { leden: true })` komt er `trechterLeden: { voorWie, binnenBudget, teKoop, goed }` bij: de id's per stap, voor een beeld waarin elk parfum een punt is. De voorbeeldbestanden in `prototypes/voorbeeld/` bevatten die, plus `families` (hoofdfamilie per parfum).
 
-`koop.maat` is de grootste maat die binnen het budget past (zonder budget: de goedkoopste). Teksten in `tekst` zijn Nederlands, zonder em-dashes, en beschrijven alleen wat het getal ernaast zegt.
+`koop.maat` is de grootste maat die binnen het budget past (zonder budget: de goedkoopste). `koop.vanafMl` is de maat bij de `vanaf`-prijs en `koop.maten` zijn alle maten op voorraad, zodat de interface bij elke prijs de maat kan noemen. Teksten in `tekst` zijn Nederlands, zonder em-dashes, en beschrijven alleen wat het getal ernaast zegt.
 
 ## Invarianten (tests)
 

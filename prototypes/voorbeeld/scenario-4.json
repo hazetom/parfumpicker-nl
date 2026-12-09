@@ -21,6 +21,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 370,
+   "kandidaten": 335,
    "binnenBudget": 42,
    "teKoop": 6,
    "volledig": 1,
@@ -62,15 +63,29 @@
     ],
     "koop": {
      "vanaf": 39.99,
+     "vanafMl": 200,
      "maat": {
       "ml": 200,
       "prijs": 39.99,
       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 51.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "cacharel-anais-anais",
@@ -85,7 +100,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -101,15 +116,29 @@
     ],
     "koop": {
      "vanaf": 39.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.2,
       "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448509&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "davidoff-cool-water-woman",
@@ -135,20 +164,34 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": {
      "vanaf": 36.8,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 36.8,
       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 36.8,
+       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 72,
+       "url": "https://www.awin1.com/pclick.php?p=23404447047&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "cacharel-amor-amor",
@@ -163,7 +206,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -174,20 +217,39 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": {
      "vanaf": 39.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.2,
       "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448159&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404448155&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "versace-crystal-noir",
@@ -202,7 +264,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -213,20 +275,39 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": {
      "vanaf": 39.99,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.99,
       "url": "https://www.awin1.com/pclick.php?p=23488706493&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=23488706493&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 76,
+       "url": "https://www.awin1.com/pclick.php?p=35417153045&a=879793&m=16319"
+      },
+      {
+       "ml": 90,
+       "prijs": 64.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404448079&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "vr-flowerbomb",
@@ -241,7 +322,7 @@
       "punten": 0,
       "sterkte": "subtiel",
       "klasse": "opvallend",
-      "tekst": "Heeft een andere sterkte dan je koos: opvallend"
+      "tekst": "Andere sterkte dan je zocht: opvallend in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -252,20 +333,44 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": {
      "vanaf": 29.99,
+     "vanafMl": 20,
      "maat": {
       "ml": 20,
       "prijs": 29.99,
       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
@@ -297,7 +402,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "calvin-klein-euphoria-blossom",
@@ -327,7 +433,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-l1212-pour-elle-elegant",
@@ -357,7 +464,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-l1212-pour-elle-natural",
@@ -387,7 +495,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lancome-o-de-lancome",
@@ -417,7 +526,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "ariana-grande-ari",
@@ -443,11 +553,12 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "hugo-boss-orange-women",
@@ -473,11 +584,12 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-l1212-pour-elle-sparkling",
@@ -503,11 +615,12 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-pour-femme",
@@ -522,7 +635,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -537,7 +650,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-touch-of-pink",
@@ -563,11 +677,12 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+      "tekst": "Past niet bij kantoor"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    }
   ],
   "tips": [],

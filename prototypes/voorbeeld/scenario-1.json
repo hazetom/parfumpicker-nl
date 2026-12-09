@@ -32,6 +32,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 370,
+   "kandidaten": 333,
    "binnenBudget": 210,
    "teKoop": 71,
    "volledig": 0,
@@ -76,7 +77,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -101,15 +102,39 @@
     ],
     "koop": {
      "vanaf": 73.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 73.2,
       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.2,
+       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 106,
+       "url": "https://www.awin1.com/pclick.php?p=45697662918&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.4,
+       "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 180.8,
+       "url": "https://www.awin1.com/pclick.php?p=45697662919&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "vr-flowerbomb",
@@ -147,7 +172,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -156,7 +181,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "opvallend",
-      "tekst": "Een klasse naast je keuze: dit parfum is opvallend"
+      "tekst": "Iets sterker dan je zocht: opvallend in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -172,15 +197,39 @@
     ],
     "koop": {
      "vanaf": 29.99,
+     "vanafMl": 20,
      "maat": {
       "ml": 30,
       "prijs": 75.2,
       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "chloe-chloe",
@@ -238,15 +287,39 @@
     ],
     "koop": {
      "vanaf": 62.4,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 62.4,
       "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 62.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 86.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404448633&a=879793&m=16319"
+      },
+      {
+       "ml": 75,
+       "prijs": 104,
+       "url": "https://www.awin1.com/pclick.php?p=23404448637&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 125.6,
+       "url": "https://www.awin1.com/pclick.php?p=34156556085&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "calvin-klein-eternity",
@@ -305,15 +378,29 @@
     ],
     "koop": {
      "vanaf": 66.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 66.4,
       "url": "https://www.awin1.com/pclick.php?p=34879248563&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 66.4,
+       "url": "https://www.awin1.com/pclick.php?p=34879248563&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 89.6,
+       "url": "https://www.awin1.com/pclick.php?p=34156555885&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "elie-saab-le-parfum",
@@ -366,20 +453,39 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 57.6,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 57.6,
       "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 57.6,
+       "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404450317&a=879793&m=16319"
+      },
+      {
+       "ml": 90,
+       "prijs": 113.6,
+       "url": "https://www.awin1.com/pclick.php?p=35028955377&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "jpg-classique",
@@ -437,15 +543,29 @@
     ],
     "koop": {
      "vanaf": 78.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 78.4,
       "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 78.4,
+       "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 107.92,
+       "url": "https://www.awin1.com/pclick.php?p=23404448563&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "issey-miyake-leau-dissey",
@@ -502,15 +622,29 @@
     ],
     "koop": {
      "vanaf": 78.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 78.4,
       "url": "https://www.awin1.com/pclick.php?p=35320904299&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 78.4,
+       "url": "https://www.awin1.com/pclick.php?p=35320904299&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108,
+       "url": "https://www.awin1.com/pclick.php?p=34580355113&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-jadore-edp",
@@ -569,15 +703,39 @@
     ],
     "koop": {
      "vanaf": 73.16,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 73.16,
       "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.16,
+       "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=40305930788&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=40305930792&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 180.76,
+       "url": "https://www.awin1.com/pclick.php?p=40305930791&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "gucci-bloom",
@@ -633,15 +791,34 @@
     ],
     "koop": {
      "vanaf": 64.8,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 64.8,
       "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 64.8,
+       "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 94.4,
+       "url": "https://www.awin1.com/pclick.php?p=42120894374&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 131.2,
+       "url": "https://www.awin1.com/pclick.php?p=41748072263&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "lancome-idole",
@@ -676,7 +853,7 @@
        "elegant",
        "klassiek"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (elegant en klassiek)"
+      "tekst": "Past niet bij elegant en klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -701,15 +878,34 @@
     ],
     "koop": {
      "vanaf": 64,
+     "vanafMl": 25,
      "maat": {
       "ml": 25,
       "prijs": 64,
       "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 25,
+       "prijs": 64,
+       "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 103.2,
+       "url": "https://www.awin1.com/pclick.php?p=35006507169&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 138.4,
+       "url": "https://www.awin1.com/pclick.php?p=36628652643&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
@@ -770,7 +966,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-van-cleef",
@@ -828,7 +1025,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "kenzo-flower-labsolue",
@@ -885,7 +1083,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "boucheron-place-vendome",
@@ -943,7 +1142,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "ysl-parisienne",
@@ -977,7 +1177,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1001,7 +1201,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "rochas-madame-rochas",
@@ -1056,11 +1257,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "azzaro-pour-elle",
@@ -1095,7 +1297,7 @@
        "elegant",
        "klassiek"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (elegant en klassiek)"
+      "tekst": "Past niet bij elegant en klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1119,7 +1321,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "nina-ricci-premier-jour",
@@ -1162,7 +1365,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -1177,7 +1380,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "lacoste-l1212-pour-elle-elegant",
@@ -1220,7 +1424,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -1235,7 +1439,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "giorgio-armani-my-way-intense",
@@ -1270,7 +1475,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1294,7 +1499,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": true
    }
   ],
   "tips": [],

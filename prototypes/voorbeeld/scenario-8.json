@@ -19,6 +19,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 382,
+   "kandidaten": 344,
    "binnenBudget": 344,
    "teKoop": 99,
    "volledig": 0,
@@ -39,15 +40,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 68.8,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 68.8,
       "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 68.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 92.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404447035&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "azzaro-the-most-wanted",
@@ -57,15 +72,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 94.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 94.4,
       "url": "https://www.awin1.com/pclick.php?p=35647175120&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 94.4,
+       "url": "https://www.awin1.com/pclick.php?p=35647175120&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 125.6,
+       "url": "https://www.awin1.com/pclick.php?p=31855476731&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "azzaro-the-most-wanted-parfum",
@@ -75,15 +104,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 102.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 102.4,
       "url": "https://www.awin1.com/pclick.php?p=36969030293&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 102.4,
+       "url": "https://www.awin1.com/pclick.php?p=36969030293&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 134.4,
+       "url": "https://www.awin1.com/pclick.php?p=36969030292&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "azzaro-wanted",
@@ -93,15 +136,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 78.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 78.4,
       "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 78.4,
+       "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 103.2,
+       "url": "https://www.awin1.com/pclick.php?p=33214392191&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "burberry-hero",
@@ -111,15 +168,34 @@
     "criteria": [],
     "koop": {
      "vanaf": 69.6,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 69.6,
       "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 69.6,
+       "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 96,
+       "url": "https://www.awin1.com/pclick.php?p=41810609911&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 116,
+       "url": "https://www.awin1.com/pclick.php?p=43030935796&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "burberry-hero-parfum",
@@ -129,15 +205,39 @@
     "criteria": [],
     "koop": {
      "vanaf": 93.6,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 93.6,
       "url": "https://www.awin1.com/pclick.php?p=46695102838&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 93.6,
+       "url": "https://www.awin1.com/pclick.php?p=46695102838&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 130.4,
+       "url": "https://www.awin1.com/pclick.php?p=41212849572&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 155.2,
+       "url": "https://www.awin1.com/pclick.php?p=42256229917&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 155.2,
+       "url": "https://www.awin1.com/pclick.php?p=43030935947&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "ck-eternity",
@@ -147,15 +247,24 @@
     "criteria": [],
     "koop": {
      "vanaf": 74.4,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 74.4,
       "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 74.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "ck-one",
@@ -165,15 +274,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 39.99,
+     "vanafMl": 200,
      "maat": {
       "ml": 200,
       "prijs": 39.99,
       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 51.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "ch-212-men",
@@ -183,15 +306,29 @@
     "criteria": [],
     "koop": {
      "vanaf": 69.04,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 69.04,
       "url": "https://www.awin1.com/pclick.php?p=31378174751&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 69.04,
+       "url": "https://www.awin1.com/pclick.php?p=31378174751&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 94.04,
+       "url": "https://www.awin1.com/pclick.php?p=35856682350&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "davidoff-cool-water",
@@ -201,15 +338,34 @@
     "criteria": [],
     "koop": {
      "vanaf": 29.99,
+     "vanafMl": 125,
      "maat": {
       "ml": 125,
       "prijs": 29.99,
       "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 40,
+       "prijs": 36,
+       "url": "https://www.awin1.com/pclick.php?p=23404448539&a=879793&m=16319"
+      },
+      {
+       "ml": 75,
+       "prijs": 53.6,
+       "url": "https://www.awin1.com/pclick.php?p=23404448537&a=879793&m=16319"
+      },
+      {
+       "ml": 125,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
@@ -220,7 +376,8 @@
     "gelijkMetVorige": false,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": true
    },
    {
     "id": "adidas-dynamic-pulse",
@@ -229,7 +386,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "adidas-fresh-impact",
@@ -238,7 +396,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "adidas-ice-dive",
@@ -247,7 +406,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "adidas-team-force",
@@ -256,7 +416,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "adidas-victory-league",
@@ -265,7 +426,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "amouage-epic-man",
@@ -274,7 +436,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€€€€"
+    "prijsklasse": "€€€€",
+    "gelijkeStand": true
    },
    {
     "id": "amouage-interlude-man",
@@ -283,7 +446,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€€€€"
+    "prijsklasse": "€€€€",
+    "gelijkeStand": true
    },
    {
     "id": "amouage-jubilation-xxv-man",
@@ -292,7 +456,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€€€€"
+    "prijsklasse": "€€€€",
+    "gelijkeStand": true
    },
    {
     "id": "amouage-portrayal-man",
@@ -301,7 +466,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
-    "prijsklasse": "€€€€"
+    "prijsklasse": "€€€€",
+    "gelijkeStand": true
    }
   ],
   "tips": [],

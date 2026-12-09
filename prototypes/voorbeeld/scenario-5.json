@@ -33,6 +33,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 382,
+   "kandidaten": 342,
    "binnenBudget": 307,
    "teKoop": 98,
    "volledig": 0,
@@ -78,7 +79,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek en verfijnd)"
+      "tekst": "Past niet bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -104,15 +105,29 @@
     ],
     "koop": {
      "vanaf": 95.2,
+     "vanafMl": 60,
      "maat": {
       "ml": 100,
       "prijs": 128.8,
       "url": "https://www.awin1.com/pclick.php?p=23404468723&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 60,
+       "prijs": 95.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404468721&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 128.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404468723&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "guerlain-vetiver",
@@ -170,15 +185,24 @@
     ],
     "koop": {
      "vanaf": 102.6,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 102.6,
       "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 102.6,
+       "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "burberry-hero",
@@ -213,7 +237,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek en verfijnd)"
+      "tekst": "Past niet bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -222,7 +246,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "opvallend",
-      "tekst": "Een klasse naast je keuze: dit parfum is opvallend"
+      "tekst": "Iets sterker dan je zocht: opvallend in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -239,15 +263,34 @@
     ],
     "koop": {
      "vanaf": 69.6,
+     "vanafMl": 50,
      "maat": {
       "ml": 150,
       "prijs": 116,
       "url": "https://www.awin1.com/pclick.php?p=43030935796&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 69.6,
+       "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 96,
+       "url": "https://www.awin1.com/pclick.php?p=41810609911&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 116,
+       "url": "https://www.awin1.com/pclick.php?p=43030935796&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "ysl-lhomme",
@@ -280,7 +323,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek en verfijnd)"
+      "tekst": "Past niet bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -306,15 +349,29 @@
     ],
     "koop": {
      "vanaf": 86.4,
+     "vanafMl": 60,
      "maat": {
       "ml": 100,
       "prijs": 115.2,
       "url": "https://www.awin1.com/pclick.php?p=36191821428&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 60,
+       "prijs": 86.4,
+       "url": "https://www.awin1.com/pclick.php?p=35727847058&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 115.2,
+       "url": "https://www.awin1.com/pclick.php?p=36191821428&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "armani-acqua-di-gio",
@@ -347,7 +404,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek en verfijnd)"
+      "tekst": "Past niet bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -373,15 +430,34 @@
     ],
     "koop": {
      "vanaf": 67.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 100,
       "prijs": 79.99,
       "url": "https://www.awin1.com/pclick.php?p=37064876225&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 67.2,
+       "url": "https://www.awin1.com/pclick.php?p=43218874851&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 80,
+       "url": "https://www.awin1.com/pclick.php?p=37064876231&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 79.99,
+       "url": "https://www.awin1.com/pclick.php?p=37064876225&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "kenzo-homme",
@@ -415,7 +491,7 @@
       "mis": [
        "verfijnd"
       ],
-      "tekst": "Past bij klassiek"
+      "tekst": "Past bij klassiek, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -441,15 +517,34 @@
     ],
     "koop": {
      "vanaf": 48,
+     "vanafMl": 40,
      "maat": {
       "ml": 110,
       "prijs": 87.2,
       "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 40,
+       "prijs": 48,
+       "url": "https://www.awin1.com/pclick.php?p=44717410619&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 65.6,
+       "url": "https://www.awin1.com/pclick.php?p=35274068705&a=879793&m=16319"
+      },
+      {
+       "ml": 110,
+       "prijs": 87.2,
+       "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "prada-luna-rossa-ocean",
@@ -482,7 +577,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek en verfijnd)"
+      "tekst": "Past niet bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -504,20 +599,39 @@
       "mis": [
        "kantoor"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij kantoor"
      }
     ],
     "koop": {
      "vanaf": 80.8,
+     "vanafMl": 50,
      "maat": {
       "ml": 150,
       "prijs": 129.6,
       "url": "https://www.awin1.com/pclick.php?p=45719872435&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 80.8,
+       "url": "https://www.awin1.com/pclick.php?p=35274068653&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108,
+       "url": "https://www.awin1.com/pclick.php?p=35274068655&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 129.6,
+       "url": "https://www.awin1.com/pclick.php?p=45719872435&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "guerlain-habit-rouge",
@@ -570,20 +684,39 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij kantoor"
+      "tekst": "Past bij kantoor, minder bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 74.44,
+     "vanafMl": 50,
      "maat": {
       "ml": 150,
       "prijs": 121.6,
       "url": "https://www.awin1.com/pclick.php?p=35977935384&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 74.44,
+       "url": "https://www.awin1.com/pclick.php?p=42256229505&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 102.6,
+       "url": "https://www.awin1.com/pclick.php?p=41840751957&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 121.6,
+       "url": "https://www.awin1.com/pclick.php?p=35977935384&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "montblanc-legend",
@@ -616,7 +749,7 @@
       "mis": [
        "verfijnd"
       ],
-      "tekst": "Past bij klassiek"
+      "tekst": "Past bij klassiek, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -642,15 +775,34 @@
     ],
     "koop": {
      "vanaf": 39.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 100,
       "prijs": 76.8,
       "url": "https://www.awin1.com/pclick.php?p=23404461239&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=38661886440&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 55.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404461237&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 76.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404461239&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-eau-sauvage",
@@ -690,7 +842,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -707,15 +859,29 @@
     ],
     "koop": {
      "vanaf": 79.2,
+     "vanafMl": 50,
      "maat": {
       "ml": 100,
       "prijs": 108.48,
       "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 79.2,
+       "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108.48,
+       "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
@@ -753,7 +919,7 @@
       "mis": [
        "verfijnd"
       ],
-      "tekst": "Past bij klassiek"
+      "tekst": "Past bij klassiek, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -778,7 +944,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "issey-miyake-leau-dissey-pour-homme-intense",
@@ -838,7 +1005,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "bvlgari-man-wood-essence",
@@ -874,7 +1042,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij verfijnd"
+      "tekst": "Past bij verfijnd, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -899,7 +1067,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "chanel-platinum-egoiste",
@@ -956,7 +1125,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "dior-eau-sauvage-extreme",
@@ -1016,7 +1186,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "versace-pour-homme",
@@ -1074,7 +1245,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "dior-eau-sauvage-parfum",
@@ -1133,7 +1305,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "kenzo-homme-boisee",
@@ -1189,11 +1362,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij kantoor"
+      "tekst": "Past bij kantoor, minder bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "ch-men",
@@ -1251,7 +1425,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "bvlgari-man-glacial-essence",
@@ -1285,7 +1460,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij verfijnd"
+      "tekst": "Past bij verfijnd, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1310,7 +1485,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    }
   ],
   "tips": [],

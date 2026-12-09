@@ -33,6 +33,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 370,
+   "kandidaten": 332,
    "binnenBudget": 210,
    "teKoop": 71,
    "volledig": 0,
@@ -86,7 +87,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -97,20 +98,39 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 73.16,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 73.16,
       "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.16,
+       "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=34846111731&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-jadore-edp",
@@ -155,7 +175,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -171,15 +191,39 @@
     ],
     "koop": {
      "vanaf": 73.16,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 73.16,
       "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.16,
+       "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=40305930788&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=40305930792&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 180.76,
+       "url": "https://www.awin1.com/pclick.php?p=40305930791&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "jpg-classique",
@@ -223,7 +267,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -239,15 +283,29 @@
     ],
     "koop": {
      "vanaf": 78.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 78.4,
       "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 78.4,
+       "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 107.92,
+       "url": "https://www.awin1.com/pclick.php?p=23404448563&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "kenzo-amour",
@@ -283,7 +341,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -308,15 +366,29 @@
     ],
     "koop": {
      "vanaf": 58.4,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 58.4,
       "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 58.4,
+       "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 82.4,
+       "url": "https://www.awin1.com/pclick.php?p=35039340937&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "chloe-chloe",
@@ -359,7 +431,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -375,15 +447,39 @@
     ],
     "koop": {
      "vanaf": 62.4,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 62.4,
       "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 62.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 86.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404448633&a=879793&m=16319"
+      },
+      {
+       "ml": 75,
+       "prijs": 104,
+       "url": "https://www.awin1.com/pclick.php?p=23404448637&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 125.6,
+       "url": "https://www.awin1.com/pclick.php?p=34156556085&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "cacharel-eden",
@@ -418,7 +514,7 @@
        "elegant",
        "verfijnd"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (klassiek, elegant en verfijnd)"
+      "tekst": "Past niet bij klassiek, elegant en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -427,7 +523,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -443,15 +539,24 @@
     ],
     "koop": {
      "vanaf": 76,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 76,
       "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 76,
+       "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "elie-saab-le-parfum",
@@ -493,7 +598,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -504,20 +609,39 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 57.6,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 57.6,
       "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 57.6,
+       "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404450317&a=879793&m=16319"
+      },
+      {
+       "ml": 90,
+       "prijs": 113.6,
+       "url": "https://www.awin1.com/pclick.php?p=35028955377&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "giorgio-armani-my-way",
@@ -552,7 +676,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -577,15 +701,34 @@
     ],
     "koop": {
      "vanaf": 74.4,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 74.4,
       "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 74.4,
+       "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 109.6,
+       "url": "https://www.awin1.com/pclick.php?p=27075281935&a=879793&m=16319"
+      },
+      {
+       "ml": 90,
+       "prijs": 150.4,
+       "url": "https://www.awin1.com/pclick.php?p=27075281931&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-miss-dior-edp",
@@ -620,7 +763,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant en verfijnd"
+      "tekst": "Past bij elegant en verfijnd, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -629,7 +772,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -645,15 +788,39 @@
     ],
     "koop": {
      "vanaf": 73.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 73.2,
       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.2,
+       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 106,
+       "url": "https://www.awin1.com/pclick.php?p=45697662918&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.4,
+       "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 180.8,
+       "url": "https://www.awin1.com/pclick.php?p=45697662919&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "gucci-bloom",
@@ -695,7 +862,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -711,15 +878,34 @@
     ],
     "koop": {
      "vanaf": 64.8,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 64.8,
       "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 64.8,
+       "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 94.4,
+       "url": "https://www.awin1.com/pclick.php?p=42120894374&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 131.2,
+       "url": "https://www.awin1.com/pclick.php?p=41748072263&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
@@ -767,7 +953,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -778,11 +964,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "rochas-madame-rochas",
@@ -828,7 +1015,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -839,11 +1026,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "hermes-caleche",
@@ -903,7 +1091,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-van-cleef",
@@ -941,7 +1130,7 @@
       "mis": [
        "verfijnd"
       ],
-      "tekst": "Past bij klassiek en elegant"
+      "tekst": "Past bij klassiek en elegant, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -950,7 +1139,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -965,7 +1154,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "azzaro-couture",
@@ -1001,7 +1191,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant en verfijnd"
+      "tekst": "Past bij elegant en verfijnd, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1010,7 +1200,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -1021,11 +1211,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-first",
@@ -1071,7 +1262,7 @@
       "punten": 0,
       "sterkte": "subtiel",
       "klasse": "opvallend",
-      "tekst": "Heeft een andere sterkte dan je koos: opvallend"
+      "tekst": "Andere sterkte dan je zocht: opvallend in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -1082,11 +1273,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "ariana-grande-ari",
@@ -1123,7 +1315,7 @@
        "klassiek",
        "verfijnd"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -1147,7 +1339,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "nina-ricci-premier-jour",
@@ -1184,7 +1377,7 @@
       "mis": [
        "verfijnd"
       ],
-      "tekst": "Past bij klassiek en elegant"
+      "tekst": "Past bij klassiek en elegant, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -1208,7 +1401,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "nina-ricci-lextase",
@@ -1244,7 +1438,7 @@
       "mis": [
        "klassiek"
       ],
-      "tekst": "Past bij elegant en verfijnd"
+      "tekst": "Past bij elegant en verfijnd, minder bij klassiek"
      },
      {
       "sleutel": "sterkte",
@@ -1253,7 +1447,7 @@
       "punten": 1,
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -1264,11 +1458,12 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "lacoste-l1212-pour-elle-elegant",
@@ -1324,7 +1519,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    }
   ],
   "tips": [],

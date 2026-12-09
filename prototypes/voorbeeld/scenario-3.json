@@ -34,6 +34,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 370,
+   "kandidaten": 334,
    "binnenBudget": 311,
    "teKoop": 109,
    "volledig": 0,
@@ -87,7 +88,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -114,15 +115,24 @@
     ],
     "koop": {
      "vanaf": 140.8,
+     "vanafMl": 80,
      "maat": {
       "ml": 80,
       "prijs": 140.8,
       "url": "https://www.awin1.com/pclick.php?p=41053841021&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 80,
+       "prijs": 140.8,
+       "url": "https://www.awin1.com/pclick.php?p=41053841021&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-addict-edp",
@@ -164,7 +174,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -191,15 +201,29 @@
     ],
     "koop": {
      "vanaf": 105.88,
+     "vanafMl": 50,
      "maat": {
       "ml": 100,
       "prijs": 146.36,
       "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=23404456635&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "elie-saab-girl-of-now-forever",
@@ -242,7 +266,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -269,15 +293,29 @@
     ],
     "koop": {
      "vanaf": 53.6,
+     "vanafMl": 30,
      "maat": {
       "ml": 50,
       "prijs": 77.6,
       "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 53.6,
+       "url": "https://www.awin1.com/pclick.php?p=23404470155&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 77.6,
+       "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "guerlain-samsara",
@@ -311,7 +349,7 @@
       "mis": [
        "elegant"
       ],
-      "tekst": "Past bij warm"
+      "tekst": "Past bij warm, minder bij elegant"
      },
      {
       "sleutel": "sterkte",
@@ -347,15 +385,24 @@
     ],
     "koop": {
      "vanaf": 123.28,
+     "vanafMl": 75,
      "maat": {
       "ml": 75,
       "prijs": 123.28,
       "url": "https://www.awin1.com/pclick.php?p=41748072279&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 75,
+       "prijs": 123.28,
+       "url": "https://www.awin1.com/pclick.php?p=41748072279&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "vr-flowerbomb",
@@ -389,7 +436,7 @@
       "mis": [
        "warm"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij warm"
      },
      {
       "sleutel": "sterkte",
@@ -425,15 +472,39 @@
     ],
     "koop": {
      "vanaf": 29.99,
+     "vanafMl": 20,
      "maat": {
       "ml": 100,
       "prijs": 147.24,
       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-jadore-lor",
@@ -466,7 +537,7 @@
       "mis": [
        "warm"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij warm"
      },
      {
       "sleutel": "sterkte",
@@ -502,15 +573,34 @@
     ],
     "koop": {
      "vanaf": 116.2,
+     "vanafMl": 35,
      "maat": {
       "ml": 50,
       "prijs": 149.8,
       "url": "https://www.awin1.com/pclick.php?p=36248201898&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 35,
+       "prijs": 116.2,
+       "url": "https://www.awin1.com/pclick.php?p=38677150225&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 149.8,
+       "url": "https://www.awin1.com/pclick.php?p=36248201898&a=879793&m=16319"
+      },
+      {
+       "ml": 80,
+       "prijs": 203.16,
+       "url": "https://www.awin1.com/pclick.php?p=38677150239&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "lancome-tresor",
@@ -551,7 +641,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -578,15 +668,24 @@
     ],
     "koop": {
      "vanaf": 143.2,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 143.2,
       "url": "https://www.awin1.com/pclick.php?p=34127360001&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 143.2,
+       "url": "https://www.awin1.com/pclick.php?p=34127360001&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-pure-poison",
@@ -620,7 +719,7 @@
       "mis": [
        "warm"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij warm"
      },
      {
       "sleutel": "sterkte",
@@ -629,7 +728,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -656,15 +755,34 @@
     ],
     "koop": {
      "vanaf": 73.16,
+     "vanafMl": 30,
      "maat": {
       "ml": 100,
       "prijs": 146.36,
       "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.16,
+       "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=34846111731&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "mugler-angel-nova",
@@ -700,7 +818,7 @@
       "mis": [
        "elegant"
       ],
-      "tekst": "Past bij warm"
+      "tekst": "Past bij warm, minder bij elegant"
      },
      {
       "sleutel": "sterkte",
@@ -736,15 +854,34 @@
     ],
     "koop": {
      "vanaf": 72.8,
+     "vanafMl": 25,
      "maat": {
       "ml": 100,
       "prijs": 137.64,
       "url": "https://www.awin1.com/pclick.php?p=35856682381&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 25,
+       "prijs": 72.8,
+       "url": "https://www.awin1.com/pclick.php?p=41332458370&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 100.8,
+       "url": "https://www.awin1.com/pclick.php?p=37892086256&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 137.64,
+       "url": "https://www.awin1.com/pclick.php?p=35856682381&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "hermes-24-faubourg",
@@ -786,7 +923,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -813,15 +950,24 @@
     ],
     "koop": {
      "vanaf": 148,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 148,
       "url": "https://www.awin1.com/pclick.php?p=37685506172&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 148,
+       "url": "https://www.awin1.com/pclick.php?p=37685506172&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
@@ -892,7 +1038,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "chanel-allure-edp",
@@ -934,7 +1081,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -960,7 +1107,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "elie-saab-le-parfum-intense",
@@ -1028,7 +1176,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "azzaro-couture",
@@ -1063,7 +1212,7 @@
       "mis": [
        "warm"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij warm"
      },
      {
       "sleutel": "sterkte",
@@ -1072,7 +1221,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1098,7 +1247,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "givenchy-linterdit-eau-de-parfum-intense",
@@ -1133,7 +1283,7 @@
       "mis": [
        "elegant"
       ],
-      "tekst": "Past bij warm"
+      "tekst": "Past bij warm, minder bij elegant"
      },
      {
       "sleutel": "sterkte",
@@ -1168,7 +1318,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "juicy-couture-couture-couture",
@@ -1210,7 +1361,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1236,7 +1387,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "chopard-enchanted",
@@ -1277,7 +1429,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1303,7 +1455,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "giorgio-armani-my-way-intense",
@@ -1345,7 +1498,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1371,7 +1524,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "jpg-classique-edp",
@@ -1406,7 +1560,7 @@
       "mis": [
        "warm"
       ],
-      "tekst": "Past bij elegant"
+      "tekst": "Past bij elegant, minder bij warm"
      },
      {
       "sleutel": "sterkte",
@@ -1441,7 +1595,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "chloe-love-story",
@@ -1483,7 +1638,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1509,7 +1664,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    }
   ],
   "tips": [
@@ -1557,7 +1713,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1584,7 +1740,8 @@
     ],
     "koop": null,
     "alternatiefVoor": "lancome-la-vie-est-belle",
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "lattafa-hayaati-gold-edition",
@@ -1630,7 +1787,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1657,7 +1814,8 @@
     ],
     "koop": null,
     "alternatiefVoor": "lancome-la-vie-est-belle",
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "ajmal-evoke-for-her",
@@ -1690,7 +1848,7 @@
       "mis": [
        "elegant"
       ],
-      "tekst": "Past bij warm"
+      "tekst": "Past bij warm, minder bij elegant"
      },
      {
       "sleutel": "sterkte",
@@ -1699,7 +1857,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1726,7 +1884,8 @@
     ],
     "koop": null,
     "alternatiefVoor": "lancome-la-vie-est-belle",
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    }
   ],
   "zelfdeGeur": [],

@@ -34,6 +34,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 382,
+   "kandidaten": 341,
    "binnenBudget": 341,
    "teKoop": 96,
    "volledig": 0,
@@ -83,7 +84,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -92,7 +93,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -105,20 +106,34 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 80.8,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 80.8,
       "url": "https://www.awin1.com/pclick.php?p=33731452761&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 80.8,
+       "url": "https://www.awin1.com/pclick.php?p=33731452761&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108,
+       "url": "https://www.awin1.com/pclick.php?p=33065827971&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "azzaro-wanted",
@@ -156,7 +171,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -165,7 +180,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -178,20 +193,34 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 78.4,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 78.4,
       "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 78.4,
+       "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 103.2,
+       "url": "https://www.awin1.com/pclick.php?p=33214392191&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "prada-luna-rossa",
@@ -228,7 +257,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -237,7 +266,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -250,20 +279,34 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 80.8,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 80.8,
       "url": "https://www.awin1.com/pclick.php?p=33193216065&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 80.8,
+       "url": "https://www.awin1.com/pclick.php?p=33193216065&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108,
+       "url": "https://www.awin1.com/pclick.php?p=36628652625&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-homme-cologne",
@@ -299,7 +342,7 @@
        "stoer",
        "modern"
       ],
-      "tekst": "Past bij sportief"
+      "tekst": "Past bij sportief, minder bij stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -308,7 +351,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -321,20 +364,39 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 86.96,
+     "vanafMl": 75,
      "maat": {
       "ml": 75,
       "prijs": 86.96,
       "url": "https://www.awin1.com/pclick.php?p=23404451749&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 75,
+       "prijs": 86.96,
+       "url": "https://www.awin1.com/pclick.php?p=23404451749&a=879793&m=16319"
+      },
+      {
+       "ml": 125,
+       "prijs": 119.64,
+       "url": "https://www.awin1.com/pclick.php?p=41802063572&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 162.68,
+       "url": "https://www.awin1.com/pclick.php?p=41861395990&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dolce-gabbana-k-edt",
@@ -371,7 +433,7 @@
        "stoer",
        "modern"
       ],
-      "tekst": "Past bij sportief"
+      "tekst": "Past bij sportief, minder bij stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -380,7 +442,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -393,20 +455,29 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 100.8,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 100.8,
       "url": "https://www.awin1.com/pclick.php?p=40303298716&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 100.8,
+       "url": "https://www.awin1.com/pclick.php?p=40303298716&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dior-homme-sport",
@@ -442,7 +513,7 @@
        "stoer",
        "modern"
       ],
-      "tekst": "Past bij sportief"
+      "tekst": "Past bij sportief, minder bij stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -451,7 +522,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -464,20 +535,39 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": {
      "vanaf": 86.96,
+     "vanafMl": 75,
      "maat": {
       "ml": 75,
       "prijs": 86.96,
       "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 75,
+       "prijs": 86.96,
+       "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
+      },
+      {
+       "ml": 125,
+       "prijs": 119.64,
+       "url": "https://www.awin1.com/pclick.php?p=41802063975&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 162.68,
+       "url": "https://www.awin1.com/pclick.php?p=35274068963&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "davidoff-cool-water-intense",
@@ -514,7 +604,7 @@
       "mis": [
        "sportief"
       ],
-      "tekst": "Past bij stoer en modern"
+      "tekst": "Past bij stoer en modern, minder bij sportief"
      },
      {
       "sleutel": "sterkte",
@@ -536,20 +626,29 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij uitgaan"
+      "tekst": "Past bij uitgaan, minder bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 75.2,
+     "vanafMl": 100,
      "maat": {
       "ml": 100,
       "prijs": 75.2,
       "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "paco-invictus",
@@ -583,7 +682,7 @@
       "mis": [
        "modern"
       ],
-      "tekst": "Past bij sportief en stoer"
+      "tekst": "Past bij sportief en stoer, minder bij modern"
      },
      {
       "sleutel": "sterkte",
@@ -609,15 +708,34 @@
     ],
     "koop": {
      "vanaf": 53.06,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 53.06,
       "url": "https://www.awin1.com/pclick.php?p=45732524102&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 53.06,
+       "url": "https://www.awin1.com/pclick.php?p=45732524102&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 74.04,
+       "url": "https://www.awin1.com/pclick.php?p=23404451939&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 98.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404451941&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "dolce-gabbana-k-edp",
@@ -653,7 +771,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -675,20 +793,34 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij uitgaan"
+      "tekst": "Past bij uitgaan, minder bij dagelijks"
      }
     ],
     "koop": {
      "vanaf": 81.6,
+     "vanafMl": 50,
      "maat": {
       "ml": 50,
       "prijs": 81.6,
       "url": "https://www.awin1.com/pclick.php?p=27054064543&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 81.6,
+       "url": "https://www.awin1.com/pclick.php?p=27054064543&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 112,
+       "url": "https://www.awin1.com/pclick.php?p=37140472071&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "ysl-y-edp-intense",
@@ -725,7 +857,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -746,20 +878,34 @@
        "dagelijks",
        "uitgaan"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks en uitgaan)"
+      "tekst": "Past niet bij dagelijks en uitgaan"
      }
     ],
     "koop": {
      "vanaf": 107.2,
+     "vanafMl": 60,
      "maat": {
       "ml": 60,
       "prijs": 107.2,
       "url": "https://www.awin1.com/pclick.php?p=37007285186&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 60,
+       "prijs": 107.2,
+       "url": "https://www.awin1.com/pclick.php?p=37007285186&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 140.8,
+       "url": "https://www.awin1.com/pclick.php?p=37007285187&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
@@ -798,7 +944,7 @@
        "stoer",
        "modern"
       ],
-      "tekst": "Past bij sportief"
+      "tekst": "Past bij sportief, minder bij stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -807,7 +953,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -820,11 +966,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "diesel-only-the-brave-tattoo",
@@ -861,7 +1008,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -870,7 +1017,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -886,7 +1033,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "issey-miyake-fusion-dissey",
@@ -924,7 +1072,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -933,7 +1081,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -946,11 +1094,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "adidas-fresh-impact",
@@ -989,7 +1138,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -998,7 +1147,7 @@
       "punten": 0,
       "sterkte": "opvallend",
       "klasse": "subtiel",
-      "tekst": "Heeft een andere sterkte dan je koos: subtiel"
+      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1011,11 +1160,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "police-to-be-or-not-to-be",
@@ -1053,7 +1203,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1062,7 +1212,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1078,7 +1228,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "chopard-1000-miglia",
@@ -1115,7 +1266,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1124,7 +1275,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1137,11 +1288,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "calvin-klein-eternity-air-for-men",
@@ -1179,7 +1331,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1188,7 +1340,7 @@
       "punten": 0,
       "sterkte": "opvallend",
       "klasse": "subtiel",
-      "tekst": "Heeft een andere sterkte dan je koos: subtiel"
+      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1201,11 +1353,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "parfums-de-marly-percival",
@@ -1243,7 +1396,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1252,7 +1405,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1265,11 +1418,12 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
-    "prijsklasse": "€€€"
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
    },
    {
     "id": "paco-rabanne-invictus-platinum",
@@ -1305,7 +1459,7 @@
       "mis": [
        "stoer"
       ],
-      "tekst": "Past bij sportief en modern"
+      "tekst": "Past bij sportief en modern, minder bij stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1314,7 +1468,7 @@
       "punten": 1,
       "sterkte": "opvallend",
       "klasse": "gemiddeld",
-      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
      },
      {
       "sleutel": "moment",
@@ -1330,7 +1484,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    },
    {
     "id": "paco-rabanne-phantom-legion",
@@ -1367,7 +1522,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1392,7 +1547,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€€"
+    "prijsklasse": "€€",
+    "gelijkeStand": false
    }
   ],
   "tips": [
@@ -1433,7 +1589,7 @@
        "stoer",
        "modern"
       ],
-      "tekst": "Past bij sportief"
+      "tekst": "Past bij sportief, minder bij stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -1459,7 +1615,8 @@
     ],
     "koop": null,
     "alternatiefVoor": "dior-sauvage-edt",
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    },
    {
     "id": "rasasi-hawas-for-him",
@@ -1496,7 +1653,7 @@
        "sportief",
        "stoer"
       ],
-      "tekst": "Past bij modern"
+      "tekst": "Past bij modern, minder bij sportief en stoer"
      },
      {
       "sleutel": "sterkte",
@@ -1518,12 +1675,13 @@
       "mis": [
        "uitgaan"
       ],
-      "tekst": "Past bij dagelijks"
+      "tekst": "Past bij dagelijks, minder bij uitgaan"
      }
     ],
     "koop": null,
     "alternatiefVoor": "dior-sauvage-edt",
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": false
    }
   ],
   "zelfdeGeur": [
@@ -1534,11 +1692,34 @@
     "concentratie": "EDP",
     "koop": {
      "vanaf": 75.76,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 75.76,
       "url": "https://www.awin1.com/pclick.php?p=35890839359&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 75.76,
+       "url": "https://www.awin1.com/pclick.php?p=35890839359&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 89.52,
+       "url": "https://www.awin1.com/pclick.php?p=23404466175&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 125.68,
+       "url": "https://www.awin1.com/pclick.php?p=23404466179&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 188.52,
+       "url": "https://www.awin1.com/pclick.php?p=31781705929&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
@@ -1551,11 +1732,34 @@
     "concentratie": "Parfum",
     "koop": {
      "vanaf": 90.36,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 90.36,
       "url": "https://www.awin1.com/pclick.php?p=35908720207&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 90.36,
+       "url": "https://www.awin1.com/pclick.php?p=35908720207&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 106.72,
+       "url": "https://www.awin1.com/pclick.php?p=24586903923&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 149.8,
+       "url": "https://www.awin1.com/pclick.php?p=24586903921&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 216.92,
+       "url": "https://www.awin1.com/pclick.php?p=27117552727&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"

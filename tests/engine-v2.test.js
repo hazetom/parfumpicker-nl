@@ -159,7 +159,7 @@ test('zonder antwoorden: geen percentage, maximum 0, weinigInfo, alfabetisch en 
   assert.strictEqual(u.weinigInfo, true);
   assert.ok(u.top.every(x => x.percentage === null && x.punten === 0));
   assert.deepStrictEqual(u.top.map(x => x.gelijkMetVorige), [false, true]);
-  assert.deepStrictEqual(u.trechter, { totaal: 6, voorWie: 5, binnenBudget: 5, teKoop: 2, volledig: 0, goed: 0, apartGezet: { zelfdeGeur: 0, alternatieven: 0 } });
+  assert.deepStrictEqual(u.trechter, { totaal: 6, voorWie: 5, kandidaten: 5, binnenBudget: 5, teKoop: 2, volledig: 0, goed: 0, apartGezet: { zelfdeGeur: 0, alternatieven: 0 } });
 });
 
 test('percentage is punten gedeeld door het maximum van de beantwoorde criteria', () => {
@@ -259,5 +259,25 @@ test('trechterLeden: met de optie leden kloppen de lijsten met de aantallen in d
     assert.ok(l.goed.every((id) => teKoop.has(id)), 'goed valt binnen teKoop');
     assert.ok(u.top.every((x) => teKoop.has(x.id)), 'top valt binnen teKoop');
     assert.strictEqual(E.explain(bronnen(), sc.a).trechterLeden, undefined, 'zonder optie geen leden');
+  }
+});
+
+test('trechter telt op: voorWie min wat apart staat is kandidaten, en gelijkeStand staat op de hele groep', () => {
+  for (const sc of SCENARIOS) {
+    const u = E.explain(bronnen(), sc.a);
+    const t = u.trechter;
+    const voorWie = sc.a.voorWie || 'alle';
+    const refs = u.referenties.filter((r) => voorWie === 'alle' || PARFUMS.find((p) => p.id === r.id).geslacht === voorWie).length;
+    assert.strictEqual(t.kandidaten, t.voorWie - refs - t.apartGezet.zelfdeGeur - t.apartGezet.alternatieven, 'kandidaten scenario ' + sc.id);
+    assert.ok(t.binnenBudget <= t.kandidaten && t.teKoop <= t.binnenBudget, 'trechter loopt af, scenario ' + sc.id);
+    for (const lijst of [u.top, u.zonderPrijs]) {
+      lijst.forEach((x, i) => {
+        if (x.gelijkMetVorige) assert.ok(x.gelijkeStand && lijst[i - 1].gelijkeStand, 'gelijkeStand op beide, scenario ' + sc.id);
+      });
+    }
+    for (const x of u.top) {
+      assert.strictEqual(x.koop.vanaf, Math.min(...x.koop.maten.map((m) => m.prijs)), 'vanaf is de goedkoopste maat');
+      assert.ok(x.koop.maten.some((m) => m.ml === x.koop.vanafMl && m.prijs === x.koop.vanaf), 'vanafMl hoort bij vanaf');
+    }
   }
 });

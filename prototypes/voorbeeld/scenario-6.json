@@ -26,6 +26,7 @@
   "trechter": {
    "totaal": 752,
    "voorWie": 370,
+   "kandidaten": 335,
    "binnenBudget": 42,
    "teKoop": 6,
    "volledig": 1,
@@ -90,15 +91,34 @@
     ],
     "koop": {
      "vanaf": 39.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.2,
       "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448159&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404448155&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "calvin-klein-ck-one",
@@ -125,7 +145,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -152,15 +172,29 @@
     ],
     "koop": {
      "vanaf": 39.99,
+     "vanafMl": 200,
      "maat": {
       "ml": 200,
       "prijs": 39.99,
       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 51.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "davidoff-cool-water-woman",
@@ -187,7 +221,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -214,15 +248,29 @@
     ],
     "koop": {
      "vanaf": 36.8,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 36.8,
       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 36.8,
+       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 72,
+       "url": "https://www.awin1.com/pclick.php?p=23404447047&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "cacharel-anais-anais",
@@ -241,7 +289,7 @@
       "mis": [
        "speels"
       ],
-      "tekst": "Past bij fris"
+      "tekst": "Past bij fris, minder bij speels"
      },
      {
       "sleutel": "sterkte",
@@ -277,15 +325,29 @@
     ],
     "koop": {
      "vanaf": 39.2,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.2,
       "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448509&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": false
    },
    {
     "id": "versace-crystal-noir",
@@ -303,7 +365,7 @@
        "speels",
        "fris"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (speels en fris)"
+      "tekst": "Past niet bij speels en fris"
      },
      {
       "sleutel": "sterkte",
@@ -323,7 +385,7 @@
       "mis": [
        "dagelijks"
       ],
-      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+      "tekst": "Past niet bij dagelijks"
      },
      {
       "sleutel": "seizoen",
@@ -339,15 +401,34 @@
     ],
     "koop": {
      "vanaf": 39.99,
+     "vanafMl": 30,
      "maat": {
       "ml": 30,
       "prijs": 39.99,
       "url": "https://www.awin1.com/pclick.php?p=23488706493&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=23488706493&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 76,
+       "url": "https://www.awin1.com/pclick.php?p=35417153045&a=879793&m=16319"
+      },
+      {
+       "ml": 90,
+       "prijs": 64.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404448079&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    },
    {
     "id": "vr-flowerbomb",
@@ -365,7 +446,7 @@
        "speels",
        "fris"
       ],
-      "tekst": "Past bij geen van de gekozen kenmerken (speels en fris)"
+      "tekst": "Past niet bij speels en fris"
      },
      {
       "sleutel": "sterkte",
@@ -374,7 +455,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "opvallend",
-      "tekst": "Een klasse naast je keuze: dit parfum is opvallend"
+      "tekst": "Iets sterker dan je zocht: opvallend in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -401,15 +482,39 @@
     ],
     "koop": {
      "vanaf": 29.99,
+     "vanafMl": 20,
      "maat": {
       "ml": 20,
       "prijs": 29.99,
       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
      },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
-    }
+    },
+    "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
@@ -464,7 +569,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "moschino-cheap-and-chic",
@@ -517,7 +623,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "victorias-secret-love-spell",
@@ -570,7 +677,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "victorias-secret-pure-seduction",
@@ -623,7 +731,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "ariana-grande-ari",
@@ -650,7 +759,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -676,7 +785,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "calvin-klein-euphoria-blossom",
@@ -703,7 +813,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -729,7 +839,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "hugo-boss-orange-women",
@@ -756,7 +867,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -782,7 +893,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-l1212-pour-elle-sparkling",
@@ -809,7 +921,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -835,7 +947,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "lacoste-touch-of-pink",
@@ -862,7 +975,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -888,7 +1001,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    },
    {
     "id": "moschino-funny",
@@ -915,7 +1029,7 @@
       "punten": 1,
       "sterkte": "gemiddeld",
       "klasse": "subtiel",
-      "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
      },
      {
       "sleutel": "moment",
@@ -941,7 +1055,8 @@
      }
     ],
     "koop": null,
-    "prijsklasse": "€"
+    "prijsklasse": "€",
+    "gelijkeStand": true
    }
   ],
   "tips": [],
