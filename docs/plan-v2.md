@@ -150,6 +150,12 @@ Tom: "Ga door", met toestemming voor een flinke herziening: professioneel ontwer
 
 Nog niet erin: een vraag bij gelijke stand, "net boven je budget" als eigen groep, en een signaal voor een veilige keuze. Die vragen eerst iets van de engine.
 
+**Stand (9 december 2026):** gebouwd en twee keer gepoetst. `/wizard/` is een eigen flow van zes vragen op engine v2; de homepage heeft een rustige hero met echte aantallen. De gegevens staan in `dist/assets/data/bronnen.js` (624 KB, 106 KB gzip) en komen binnen terwijl de bezoeker vraag 1 leest; de homepage ging van 719 naar 20 KB. Op de uitkomst staat het parfum bovenaan: naam, percentage met punten, hoofdreden, prijs en knop passen op het eerste mobiele scherm, de commissieregel staat onder de knop en de trechter is dezelfde rij van vier getallen als in het rekenmoment. Controle met `tools/audit/wizard-check.js`: nul fouten op scenario 2, 3 en 4, mobiel en desktop.
+
+Niet overgenomen van de Reviewer: aftellende trechtergetallen (tussenstanden zijn geen echte aantallen) en automatisch doorgaan na één keuze (elk scherm werkt hetzelfde, ook met toetsenbord).
+
+Nog te doen: v1-functies en oude tests opruimen (Bouwer), test met vertraagde CPU en schermlezer, "onafhankelijk" op vijf plekken in `build.py` (wacht op Tom).
+
 ## Hoe we testen
 
 1. **Engine-tests** (`node tests/engine.test.js`): de negen scenario's met verwachtingen ("moet in de top 10", "mag niet in de top 3"), plus invarianten: geen percentage boven 100, geen ondergrenzen, zelfde invoer geeft zelfde uitkomst, gelijke stand is expliciet, en de ranking verandert niet als je alle affiliate-velden weghaalt.
