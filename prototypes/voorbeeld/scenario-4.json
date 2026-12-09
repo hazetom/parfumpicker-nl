@@ -22,9 +22,9 @@
       "totaal": 752,
       "voorWie": 370,
       "binnenBudget": 42,
-      "teKoop": 5,
-      "volledig": 0,
-      "goed": 0,
+      "teKoop": 6,
+      "volledig": 1,
+      "goed": 1,
       "apartGezet": {
         "zelfdeGeur": 0,
         "alternatieven": 35
@@ -33,6 +33,45 @@
     "maximum": 3,
     "weinigInfo": true,
     "top": [
+      {
+        "id": "calvin-klein-ck-one",
+        "punten": 3,
+        "percentage": 100,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "kantoor"
+            ],
+            "mis": [],
+            "tekst": "Past bij kantoor"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.99,
+          "maat": {
+            "ml": 200,
+            "prijs": 39.99,
+            "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
       {
         "id": "cacharel-anais-anais",
         "punten": 2,
@@ -231,40 +270,10 @@
     ],
     "zonderPrijs": [
       {
-        "id": "calvin-klein-ck-one",
-        "punten": 3,
-        "percentage": 100,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "kantoor"
-            ],
-            "mis": [],
-            "tekst": "Past bij kantoor"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
         "id": "calvin-klein-contradiction",
         "punten": 3,
         "percentage": 100,
-        "gelijkMetVorige": true,
+        "gelijkMetVorige": false,
         "criteria": [
           {
             "sleutel": "sterkte",
@@ -529,12 +538,50 @@
         ],
         "koop": null,
         "prijsklasse": "€"
+      },
+      {
+        "id": "lacoste-touch-of-pink",
+        "punten": 2,
+        "percentage": 66,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "kantoor"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
       }
     ],
     "tips": [],
     "zelfdeGeur": []
   },
   "parfums": {
+    "calvin-klein-ck-one": {
+      "naam": "CK One",
+      "merk": "Calvin Klein",
+      "concentratie": "EDT",
+      "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
+      "familie_hoofd": "Fris",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+    },
     "cacharel-anais-anais": {
       "naam": "Anaïs Anaïs",
       "merk": "Cacharel",
@@ -574,14 +621,6 @@
       "beschrijving": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
       "familie_hoofd": "Bloemig",
       "foto": "https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE"
-    },
-    "calvin-klein-ck-one": {
-      "naam": "CK One",
-      "merk": "Calvin Klein",
-      "concentratie": "EDT",
-      "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
-      "familie_hoofd": "Fris",
-      "foto": null
     },
     "calvin-klein-contradiction": {
       "naam": "Contradiction",
@@ -652,6 +691,14 @@
       "merk": "Lacoste",
       "concentratie": "EDP",
       "beschrijving": "Warme bloemig-fruitige geur met peer en gardenia op een vanilleachtige basis, klassiek Frans elegant.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "lacoste-touch-of-pink": {
+      "naam": "Touch of Pink",
+      "merk": "Lacoste",
+      "concentratie": "EDT",
+      "beschrijving": "Speelse, roze verpakte fruitig-bloemige geur met grapefruit en framboos, populair als instapparfum.",
       "familie_hoofd": "Bloemig",
       "foto": null
     }

@@ -20,7 +20,7 @@
       "totaal": 752,
       "voorWie": 382,
       "binnenBudget": 344,
-      "teKoop": 98,
+      "teKoop": 99,
       "volledig": 0,
       "goed": 0,
       "apartGezet": {
@@ -158,6 +158,24 @@
         }
       },
       {
+        "id": "ck-one",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 39.99,
+          "maat": {
+            "ml": 200,
+            "prijs": 39.99,
+            "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
         "id": "ch-212-men",
         "punten": 0,
         "percentage": null,
@@ -187,24 +205,6 @@
             "ml": 125,
             "prijs": 29.99,
             "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "davidoff-cool-water-intense",
-        "punten": 0,
-        "percentage": null,
-        "gelijkMetVorige": true,
-        "criteria": [],
-        "koop": {
-          "vanaf": 75.2,
-          "maat": {
-            "ml": 100,
-            "prijs": 75.2,
-            "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -364,6 +364,14 @@
       "familie_hoofd": "Fris",
       "foto": "https://www.iciparisxl.nl/medias/prd-front-13551-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw"
     },
+    "ck-one": {
+      "naam": "One",
+      "merk": "Calvin Klein",
+      "concentratie": "EDT",
+      "beschrijving": "Het genderneutrale flesje dat in de jaren negentig een hele generatie op frisse citrus zette - simpel, licht en nog altijd relevant.",
+      "familie_hoofd": "Fris",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+    },
     "ch-212-men": {
       "naam": "212 Men",
       "merk": "Carolina Herrera",
@@ -379,14 +387,6 @@
       "beschrijving": "De klassieker die de hele 'aquatische' herenparfum-categorie lanceerde in 1988 - betaalbaar en tijdloos.",
       "familie_hoofd": "Fris",
       "foto": "https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw"
-    },
-    "davidoff-cool-water-intense": {
-      "naam": "Cool Water Intense",
-      "merk": "Davidoff",
-      "concentratie": "EDP",
-      "beschrijving": "Geconcentreerde versie van Cool Water met munt, lavendel en amberhout, sterker en langduriger.",
-      "familie_hoofd": "Houtachtig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1327479-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMxMzE5fGltYWdlL2pwZWd8YURZd0wyZzNNQzh4TVRFd01qa3lPRFEzTURBME5pOXdjbVF0Wm5KdmJuUXRNVE15TnpRM09WODVOVFI0TVRFNU1pNXFjR2N8N2I0MWFmNWQyNjkzMmNiY2M0ZjBlYjEyOTIxYzE5MTMxOWJhZGExZTY0ZmFhZWExMjMyYWIxMTYwMDcwMmUxMQ"
     },
     "acqua-di-parma-profumo": {
       "naam": "Profumo",

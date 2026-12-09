@@ -27,9 +27,9 @@
       "totaal": 752,
       "voorWie": 370,
       "binnenBudget": 42,
-      "teKoop": 5,
+      "teKoop": 6,
       "volledig": 1,
-      "goed": 3,
+      "goed": 4,
       "apartGezet": {
         "zelfdeGeur": 0,
         "alternatieven": 35
@@ -101,10 +101,72 @@
         }
       },
       {
-        "id": "davidoff-cool-water-woman",
+        "id": "calvin-klein-ck-one",
         "punten": 6,
         "percentage": 85,
         "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": {
+          "vanaf": 39.99,
+          "maat": {
+            "ml": 200,
+            "prijs": 39.99,
+            "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "davidoff-cool-water-woman",
+        "punten": 6,
+        "percentage": 85,
+        "gelijkMetVorige": true,
         "criteria": [
           {
             "sleutel": "karakter",
@@ -617,59 +679,6 @@
         "prijsklasse": "€"
       },
       {
-        "id": "calvin-klein-ck-one",
-        "punten": 6,
-        "percentage": 85,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "speels",
-              "fris"
-            ],
-            "mis": [],
-            "tekst": "Past bij speels en fris"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "gemiddeld",
-            "klasse": "subtiel",
-            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          },
-          {
-            "sleutel": "seizoen",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "lente_zomer"
-            ],
-            "mis": [],
-            "tekst": "Past bij lente en zomer"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
         "id": "calvin-klein-euphoria-blossom",
         "punten": 6,
         "percentage": 85,
@@ -880,6 +889,59 @@
         ],
         "koop": null,
         "prijsklasse": "€"
+      },
+      {
+        "id": "moschino-funny",
+        "punten": 6,
+        "percentage": 85,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 1,
+            "punten": 3,
+            "raak": [
+              "speels",
+              "fris"
+            ],
+            "mis": [],
+            "tekst": "Past bij speels en fris"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "gemiddeld",
+            "klasse": "subtiel",
+            "tekst": "Een klasse naast je keuze: dit parfum is subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          },
+          {
+            "sleutel": "seizoen",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "lente_zomer"
+            ],
+            "mis": [],
+            "tekst": "Past bij lente en zomer"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
       }
     ],
     "tips": [],
@@ -893,6 +955,14 @@
       "beschrijving": "Een speelse fruitig-bloemige geur met rood fruit en sinaasappelbloesem, populair bij een jonger publiek.",
       "familie_hoofd": "Bloemig",
       "foto": "https://www.iciparisxl.nl/medias/zoom-front-31644-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTQ0NTV8aW1hZ2UvanBlZ3xhREJqTDJnek9TODRPVGd6TXpJNE5UZzNPREEyTDNwdmIyMHRabkp2Ym5RdE16RTJORFJmT1RVMGVERXhPVEl8MWJmMzI2NTYyMDkzZjFlN2EzYmMzMWY0YzQ0MDY0NGMwYWFmYjRkNWE2NjVmNTQzMjIwZjc5MTI4ZjE5ZDhiOQ"
+    },
+    "calvin-klein-ck-one": {
+      "naam": "CK One",
+      "merk": "Calvin Klein",
+      "concentratie": "EDT",
+      "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
+      "familie_hoofd": "Fris",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
     },
     "davidoff-cool-water-woman": {
       "naam": "Cool Water Woman",
@@ -966,14 +1036,6 @@
       "familie_hoofd": "Bloemig",
       "foto": null
     },
-    "calvin-klein-ck-one": {
-      "naam": "CK One",
-      "merk": "Calvin Klein",
-      "concentratie": "EDT",
-      "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
     "calvin-klein-euphoria-blossom": {
       "naam": "Euphoria Blossom",
       "merk": "Calvin Klein",
@@ -1004,6 +1066,14 @@
       "concentratie": "EDT",
       "beschrijving": "Speelse, roze verpakte fruitig-bloemige geur met grapefruit en framboos, populair als instapparfum.",
       "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "moschino-funny": {
+      "naam": "Funny!",
+      "merk": "Moschino",
+      "concentratie": "EDT",
+      "beschrijving": "Een luchtige, fruitig-frisse geur met groene appel, bedoeld als vrolijke casual dagparfum.",
+      "familie_hoofd": "Fris",
       "foto": null
     }
   }

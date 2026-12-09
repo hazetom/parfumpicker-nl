@@ -86,8 +86,8 @@
    "feednaam": "Emporio Armani Classic He Eau De Toilette"
   },
   "giorgio-armani-my-way": {
-   "ean": "3614273875752",
-   "feednaam": "My Way Eau De Parfum"
+   "ean": "3614272907652",
+   "feednaam": "My Way Eau De Parfum - Navulbaar Damesparfum"
   },
   "giorgio-armani-si-passione-intense": {
    "ean": "3614274151008",
@@ -142,8 +142,8 @@
    "feednaam": "L'homme Intense Eau De Parfum Intense Mannen"
   },
   "prada-paradoxe-intense": {
-   "ean": "3614273961653",
-   "feednaam": "Paradoxe Eau De Parfum Intense"
+   "ean": "3614273961738",
+   "feednaam": "Paradoxe Eau De Parfum Intense - Navulbaar Dames Parfum"
   },
   "valentino-donna-born-in-roma": {
    "ean": "3614272761421",
@@ -201,7 +201,8 @@
   "calvin-klein-euphoria": [
    "BP_1413761",
    "BP_1413768",
-   "BP_1413754"
+   "BP_1413754",
+   "BP_1442860"
   ],
   "carolina-herrera-212-nyc-men": [
    "BP_18552"
@@ -267,7 +268,10 @@
    "BP_1149110",
    "BP_1150965",
    "BP_1197888",
-   "BP_625062"
+   "BP_625062",
+   "BP_1296854",
+   "BP_1356732",
+   "BP_1413264"
   ],
   "givenchy-linterdit-eau-de-parfum-intense": [
    "BP_989412"
@@ -314,7 +318,8 @@
   ],
   "narciso-rodriguez-narciso": [
    "BP_801756",
-   "BP_1165350"
+   "BP_1165350",
+   "BP_1360099"
   ],
   "paco-invictus-victory": [
    "BP_1193569",

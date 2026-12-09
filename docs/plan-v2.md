@@ -15,7 +15,7 @@ De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de u
 | 1 | Audit, onderzoeksprompts, plan | Dirigent | Gedaan |
 | 2 | **Fundament.** Bronbestanden uit `dist/` naar `src/`, `build.py` kopieert ze, `dist/` uit git (CI bouwt al). Engine als losse module zonder DOM, gedrag ongewijzigd. Capture-script en scenario-test in de repo. | Bouwer, alleen | Zelfde uitkomsten als nu, alle checks groen. **Gedaan** |
 | 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg. **Gedaan** |
-| 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Loopt** |
+| 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Gedaan**, op de vaste scenario-verwachtingen na (die volgen na 3c) |
 | 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
 | 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest |
 | 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
@@ -101,10 +101,10 @@ Voor alle drie geldt: eerste keer ongeveer 3,5 tot 4,5 seconde, tikken slaat ove
 ### Hoe we dit eerlijk uitwerken
 
 - **Twee groepen, één maatstaf.** Beide groepen tonen dezelfde, echte matchscore. De kop boven de top 3 zegt wat hij is: "Beste matches die je direct kunt kopen". Scoort een parfum zonder kooplink hoger dan nummer 1, dan is dat in de tweede groep gewoon te zien.
-- **Beide getallen zijn echt:** 752 parfums doorzocht, waarvan 336 nu te koop (171 dames, 165 heren).
+- **Beide getallen zijn echt:** 752 parfums doorzocht, waarvan 209 nu te koop (110 dames, 99 heren). Stand van de feed van december 2026.
 - **Echte prijzen.** De feed heeft per flesinhoud een prijs, voorraad en verzendkosten. De kaart toont "vanaf" met de datum van de feed. Parfums die uit de feed verdwijnen of niet op voorraad zijn, schuiven vanzelf naar de groep zonder prijs.
 - **Maandelijks bijwerken** gaat via `scripts/update_feed.py` (fase 3b): feed inlezen, prijs, voorraad, link en foto bijwerken, en een kort rapport van wat veranderde of verdween. Het script kan later ongewijzigd in een geplande GitHub Action draaien als maandelijks te traag blijkt.
-- **Kleine foto's van AWIN** (200×200) in plaats van 954×1192 van de winkel.
+- **Foto's komen van de winkel zelf** (954×1192). De kleine AWIN-foto's bleken alleen "No image available" te geven.
 
 ### Openstaand punt: affiliate-melding
 
@@ -121,6 +121,7 @@ Onderzoek B (vraag 7 en 8) moet uitwijzen of een uitleg op Over ons genoeg is. D
 Ontvangen op 9 december, in `C:\ParfumIdee\Feeddec2026`. Het ontwerp van engine v2 staat in `docs/engine-contract.md`.
 
 - 2.684 regels (juli: 17.896), waarvan 1.130 verschillende parfums van 63 merken. Chanel staat er niet meer in, Tom Ford grotendeels niet.
-- Van de 336 bestaande kooplinks bestaan er nog 247. Het feedscript koppelt daarnaast parfums die we nog niet gekoppeld hadden; het definitieve aantal volgt uit fase 3b.
+- Van de 336 oude kooplinks bestonden er nog 247. Daarvan wezen er 57 naar een ander parfum of een andere concentratie; die zijn weg. Na controle per geval zijn er nu 209 parfums te koop, waarvan 9 met een fles tot €40 en 119 tot €80.
+- De beslissingen per koppeling staan in `data/koppelingen.json` en blijven gelden bij elke nieuwe feed.
 - Prijs per flesmaat bij 93% van de regels, plus voorraad, levertijd en verzendkosten. Geen beoordelingen.
 

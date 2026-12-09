@@ -39,6 +39,7 @@ WINKEL = "ICI Paris XL"
 CATEGORIEEN = {
     "Parfum>Damesgeuren>Geuren": "dames",
     "Parfum>Herengeuren>Geuren": "heren",
+    "Parfum>Unisex geuren>Geuren": "unisex",  # past bij onze dames- en herenparfums (bijvoorbeeld CK One)
 }
 LEVERTIJDEN = {"1 - 2 business days": "1 tot 2 werkdagen"}
 MIN_ML = 15
@@ -290,7 +291,7 @@ def naam_beoordeling(p, v):
     """Geeft ('zeker', None), ('twijfel', reden) of ('nee', reden) voor een schrijfwijze."""
     if v.merk != merk_norm(p["merk"]):
         return "nee", "ander merk"
-    if p["geslacht"] in ("dames", "heren") and v.geslacht != p["geslacht"]:
+    if p["geslacht"] in ("dames", "heren") and v.geslacht not in (p["geslacht"], "unisex"):
         return "nee", f"feed zegt {v.geslacht}, wij {p['geslacht']}"
     mw = merk_woorden(p)
     doel_vol = norm(p["naam"]).split()
@@ -378,7 +379,8 @@ def koppel(ours, eenheden, koppelingen, vorig_aanbod):
         if len(kandidaten) == 1:
             toewijzen(p["id"], kandidaten[0], "goedgekeurd")
         elif not kandidaten:
-            uitslag[p["id"]].update(status="geen", reden="goedgekeurde EAN staat niet (meer) in de feed als maat")
+            # niet afsluiten: stap 2 en 3 mogen het parfum nog koppelen; lukt dat niet, dan is het een twijfelgeval
+            uitslag[p["id"]]["goedgekeurd_mist"] = "goedgekeurde EAN " + g["ean"] + " staat niet (meer) in de feed als maat"
         else:
             uitslag[p["id"]].update(status="twijfel", reden="goedgekeurde EAN hoort bij meerdere producten: " + "; ".join(k.label() for k in kandidaten))
 
@@ -428,8 +430,11 @@ def koppel(ours, eenheden, koppelingen, vorig_aanbod):
                 uitslag[i].update(status="twijfel", eenheid=None, methode=None, reden="zelfde feedproduct bij meerdere parfums: " + ", ".join(ids))
     # alles wat nog geen status heeft (goedgekeurd/EAN zonder resultaat)
     for p in ours:
-        if uitslag[p["id"]]["status"] is None:
-            uitslag[p["id"]].update(status="geen", reden="niet in de feed")
+        res = uitslag[p["id"]]
+        if res["status"] is None:
+            res.update(status="geen", reden="niet in de feed")
+        if res.get("goedgekeurd_mist") and res["status"] in ("geen", "afgewezen"):
+            res.update(status="twijfel", reden=res["goedgekeurd_mist"])
     return uitslag
 
 

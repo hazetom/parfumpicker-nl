@@ -34,7 +34,7 @@
       "totaal": 752,
       "voorWie": 370,
       "binnenBudget": 210,
-      "teKoop": 69,
+      "teKoop": 71,
       "volledig": 0,
       "goed": 1,
       "apartGezet": {
@@ -520,6 +520,74 @@
         }
       },
       {
+        "id": "giorgio-armani-my-way",
+        "punten": 6.06456044,
+        "percentage": 55,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "gelijkenis",
+            "gewicht": 5,
+            "score": 0.4129120879120878,
+            "punten": 2.06456044,
+            "ruw": 0.34451923076923074,
+            "niveau": "overlap",
+            "met": "chanel-no5-edp",
+            "gedeeld": [
+              "vanille",
+              "jasmijn",
+              "muskus"
+            ],
+            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
+          },
+          {
+            "sleutel": "karakter",
+            "gewicht": 3,
+            "score": 0.3333333333333333,
+            "punten": 1,
+            "raak": [
+              "elegant"
+            ],
+            "mis": [
+              "klassiek",
+              "verfijnd"
+            ],
+            "tekst": "Past bij elegant"
+          },
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "dagelijks"
+            ],
+            "mis": [],
+            "tekst": "Past bij dagelijks"
+          }
+        ],
+        "koop": {
+          "vanaf": 74.4,
+          "maat": {
+            "ml": 30,
+            "prijs": 74.4,
+            "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
         "id": "dior-miss-dior-edp",
         "punten": 5.679945055,
         "percentage": 51,
@@ -647,73 +715,6 @@
             "ml": 30,
             "prijs": 64.8,
             "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "narciso-rodriguez-for-her-eau-de-toilette",
-        "punten": 5.483516484,
-        "percentage": 49,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.09670329670329673,
-            "punten": 0.483516484,
-            "ruw": 0.23384615384615387,
-            "niveau": "geen",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "muskus",
-              "vanille"
-            ],
-            "tekst": "Weinig overlap met No 5 Eau de Parfum"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [
-              "klassiek"
-            ],
-            "tekst": "Past bij elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 56,
-          "maat": {
-            "ml": 30,
-            "prijs": 56,
-            "url": "https://www.awin1.com/pclick.php?p=36304137079&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -1409,6 +1410,14 @@
       "familie_hoofd": "Bloemig",
       "foto": "https://www.iciparisxl.nl/medias/zoom-front-546403-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODY5NDh8aW1hZ2UvanBlZ3xhRFkzTDJoaU1DODRPVGM0TlRreE9UQTNPRGN3TDNwdmIyMHRabkp2Ym5RdE5UUTJOREF6WHprMU5IZ3hNVGt5fDI4NGRhZTkyZDYwYzgxNDk4ODExY2IzYjIwOTlhMGU1YmRkOWJkNGQ5YjI5ZWYyY2ViNTc2NzdlZWE0MjRjNzc"
     },
+    "giorgio-armani-my-way": {
+      "naam": "My Way",
+      "merk": "Giorgio Armani",
+      "concentratie": "EDP",
+      "beschrijving": "Lichte, bloemige geur met tubereuze en sinaasappelbloesem, ontworpen als een moderne, tijdloze klassieker.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1090394-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMzMjczfGltYWdlL2pwZWd8YURRekwyaGhaaTh4TWpjM016TXdOalE1T1RFd01pOXdjbVF0Wm5KdmJuUXRNVEE1TURNNU5GODVOVFI0TVRFNU1pNXFjR2N8NTc0ZTlkMzU5NWIwMGIzZTk5OGZhMGYxNTU1NjAzZjY3NzAxYmZjNmY4NTViYmIxYjBkM2VkYzk0OGU1OWY4NQ"
+    },
     "dior-miss-dior-edp": {
       "naam": "Miss Dior",
       "merk": "Dior",
@@ -1424,14 +1433,6 @@
       "beschrijving": "Weelderige witte bloemengeur met tubereuze en jasmijn, ontworpen als een moderne ode aan vrouwelijkheid.",
       "familie_hoofd": "Bloemig",
       "foto": "https://www.iciparisxl.nl/medias/prd-front-908135-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEyMjA2fGltYWdlL2pwZWd8YURRNEwyZzJOQzh4TVRBeU5URTVOekUzTURjeE9DOXdjbVF0Wm5KdmJuUXRPVEE0TVRNMVh6azFOSGd4TVRreUxtcHdad3w0ZjcyYWI0YTMxYTU4ZjNjZjEwY2QzZGZkZjkyYjFlYjRkMWQ3MThhZWExOTM0ZTMwN2Y1ZmFkZWIxNDdiZmQ1"
-    },
-    "narciso-rodriguez-for-her-eau-de-toilette": {
-      "naam": "For Her Eau de Toilette",
-      "merk": "Narciso Rodriguez",
-      "concentratie": "EDT",
-      "beschrijving": "Lichtere, frissere EDT-versie van For Her, geschikt voor overdag en warmere maanden.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-664171-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NzI2NTN8aW1hZ2UvanBlZ3xhR1ExTDJoa055OHhNalV5TmpBMk1qUXpOak00TWk5d2NtUXRabkp2Ym5RdE5qWTBNVGN4WHprMU5IZ3hNVGt5TG1wd1p3fGEzNzYxNGVmMzA2NjkzMDA0OTQ1ODUxYjIzMGM2ZmUxMThjMzE1ZGYxNjRiNTBiYzVjOGI0MmY2MDRiNGE2NmM"
     },
     "rochas-mystere": {
       "naam": "Mystère",

@@ -28,7 +28,7 @@ Vastgelegd door de dirigent, 9 december 2026. Versie 2, bijgesteld na de eerste 
 
 **Foto.** `foto` is de `merchant_image_url` (954×1192). In een echte browser laadt die (55 van 55 getest); scripts en testbrowsers krijgen een 403. De AWIN-proxy (`aw_image_url`, `aw_thumb_url`) geeft alleen een plaatje "No image available" en gebruiken we niet.
 
-**Maten.** Bij een parfum horen alle feedregels met hetzelfde `BP_`-nummer en dezelfde kernnaam. De kernnaam is de productnaam zonder verpakkingswoorden (spray, verstuiver, vapo, navulbaar, hervulbaar, natural, repack), zonder woorden voor wie het is (mannen, vrouwen, dames, heren, damesparfum, herenparfum, pour homme, pour femme, for him, for her, man, men, woman) en zonder herhalingen. Niet als maat tellen: navullingen (navulling, refill), rollers, sets, haarproducten, alles onder 15 ml en alles wat niet in ml is. `vanaf` is de goedkoopste maat die overblijft.
+**Maten.** Bij een parfum horen alle feedregels met hetzelfde `BP_`-nummer en dezelfde kernnaam. De kernnaam is de productnaam zonder verpakkingswoorden (spray, verstuiver, vapo, navulbaar, hervulbaar, natural, repack), zonder woorden voor wie het is (mannen, vrouwen, dames, heren, damesparfum, herenparfum, pour homme, pour femme, for him, for her, man, men, woman), zonder de merknaam en zonder herhalingen. Niet als maat tellen: navullingen (navulling, refill), rollers, sets, haarproducten, alles onder 15 ml en alles wat niet in ml is. `vanaf` is de goedkoopste maat die overblijft.
 
 ## Antwoorden (invoer)
 
@@ -72,7 +72,7 @@ ruw   = 0,35 × J(kern-accords) + 0,35 × J(noten) + 0,20 × J(geurgroepen) + 0,
 score = (ruw − 0,20) / 0,35, begrensd tussen 0 en 1
 ```
 
-J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan over alle paren (twee willekeurige parfums), de bovengrens 0,55 ligt rond het hoogste procent. Het woord erbij volgt uit de score: sterk verwant vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15, anders weinig overlap. Bij twee bekende geuren telt de hoogste.
+J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan over alle paren (twee willekeurige parfums), de bovengrens 0,55 ligt rond het hoogste procent. Het woord erbij volgt uit de score: sterk verwant vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15, anders weinig overlap (in de uitvoer `niveau`: `sterk`, `verwant`, `overlap`, `geen`). Een variant die zeldzame kenmerken zwaarder weegt is getoetst en gaf geen duidelijk betere buren; de eenvoudige formule blijft. Bij twee bekende geuren telt de hoogste.
 
 `lijkt_op` telt niet mee in de score. Dat veld bleek bij controle niet betrouwbaar genoeg (Sauvage zou op een Aventus-kloon lijken). Het wordt alleen gebruikt om kloon-tips te vinden, en daar moet de gemeten overlap het bevestigen.
 
@@ -92,7 +92,9 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 - `binnenBudget`: de pool, dus binnen budget en zonder wat apart gezet is.
 - `teKoop`: de pool voor zover te koop.
 - `goed` en `volledig`: te koop met percentage vanaf 70, en met percentage 100.
-- `apartGezet: { zelfdeGeur, alternatieven }`: hoeveel er om die twee redenen buiten de pool bleven.
+- `apartGezet: { zelfdeGeur, alternatieven }`: hoeveel er om die twee redenen buiten de pool bleven, geteld binnen "voor wie" en los van het budget.
+
+`zelfdeGeur` toont de andere concentraties ook als ze boven het budget liggen; `tips` volgen het budget wel.
 
 `volledig` kan alleen dalen als er antwoorden bijkomen (vanaf het eerste criterium) en mag 0 zijn.
 
@@ -132,13 +134,14 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 4. `trechter.volledig` daalt of blijft gelijk bij elk extra antwoord.
 5. Elk accord in `parfums.jsonl` staat in `accord-map.json`.
 6. Bij een cadeau staat er geen voordelig alternatief in `top` of `zonderPrijs`, en nooit de bekende geur of dezelfde geur in een andere concentratie.
-7. De scenario's uit `tests/fixtures/scenarios-v2.js` met verwachtingen die de dirigent aanlevert.
+7. De scenario's uit `tests/fixtures/scenarios-v2.js` met vaste verwachtingen. Die leggen we vast na fase 3c, tegen een bevroren kopie van het aanbod, zodat een nieuwe feed de tests niet breekt.
 
 ## Feed bijwerken: `scripts/update_feed.py <feed.csv.gz> [--datum JJJJ-MM-DD] [--apply]`
 
-- Alleen rijen met `merchant_product_category_path` gelijk aan `Parfum>Damesgeuren>Geuren` of `Parfum>Herengeuren>Geuren`.
+- Alleen rijen met `merchant_product_category_path` gelijk aan `Parfum>Damesgeuren>Geuren`, `Parfum>Herengeuren>Geuren` of `Parfum>Unisex geuren>Geuren`. Een unisex-product mag bij een dames- en een herenparfum van ons horen (CK One staat er bij ons twee keer in).
 - Koppelen aan onze parfums, in deze volgorde: `goedgekeurd` uit `koppelingen.json` (de EAN wijst het product aan, zonder naamcontrole), dan de EAN's uit het vorige `aanbod.json`, dan op naam (alleen zekere treffers). Zekere kandidaten met hetzelfde BP-nummer en dezelfde kernnaam zijn één product, geen twijfelgeval.
 - Wat in `afgewezen` staat wordt niet gekoppeld en niet opnieuw als twijfelgeval gemeld.
+- Een goedgekeurde EAN die niet meer als maat in de feed staat, laat het parfum niet stil verdwijnen: de andere stappen mogen het nog koppelen, en anders is het een twijfelgeval.
 - Zonder `--apply` alleen een rapport: nieuw gekoppeld, verdwenen, prijs gewijzigd, twijfelgevallen. Met `--apply` wordt `data/aanbod.json` geschreven.
 - Let op: `delivery_cost` gebruikt soms een komma als decimaalteken.
 - Zeven parfums bestaan in twee concentraties met dezelfde naam (bijvoorbeeld Terre d'Hermès EDT en EDP). Het script houdt ze uit elkaar op concentratie; de interface toont de concentratie altijd bij de naam.
@@ -146,6 +149,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 ## Nog open
 
 - De vragenlijst (fase 3c), na onderzoek A. De gewichten kunnen daarna nog verschuiven.
+- "Net boven je budget": in scenario 2 valt de beste match af omdat hij €80,80 kost bij een budget van €80. Een aparte regel voor wat er vlak boven zit is eerlijker dan een harde grens.
 - Een signaal voor "veilige keuze". De feed bevat geen beoordelingen, dus dat moet uit onze eigen data of een aparte bron komen.
 - Slimme vervolgvraag bij gelijke stand of weinig informatie: de engine stelt de ene vraag die de gelijk scorende parfums het best uit elkaar trekt. Tot die er is beslist het alfabet bij gelijke stand, en dat is geen inhoudelijke reden.
 - Controle van de parfumgegevens zelf. Er staat minstens één parfum in dat niet bestaat ("Maison Francis Kurkdjian Gentleman Boisée") en `lijkt_op` bevat fouten.
