@@ -1,10 +1,12 @@
-/* Prototype B: de weging.
-   De eerste acht uit `uitvoer.top` als rijen. Per criterium vullen de vakjes zich
-   met de echte punten (`criteria[].punten` van `gewicht`, dus de vulling is `score`).
-   Na elk criterium staan de rijen op volgorde van de punten tot dan toe; na het
-   laatste criterium is dat precies de volgorde van de engine. De begin-volgorde is
-   alfabetisch, zodat er vooraf niets wordt verklapt. Er staan geen tussenstanden
-   als getal in beeld: alleen de echte criteria en aan het eind het echte percentage. */
+/* Prototype B: de weging (ronde 2).
+   1. De trechter: vier echte aantallen, elk even in beeld, meteen op hun eindwaarde.
+   2. De eerste acht uit `uitvoer.top` als rijen, in alfabetische volgorde zodat er
+      vooraf niets wordt verklapt. De legenda staat er vanaf het eerste frame bij.
+   3. Per criterium vullen de vakjes zich op hun plek met de echte score
+      (`criteria[].punten` van `gewicht`). Criteria waarop alle rijen gelijk scoren
+      komen samen in één stap.
+   4. Eén keer sorteren, aan het eind, naar precies de volgorde van de engine.
+   5. De bovenste rij schuift omhoog naar de kop van de eerste kaart. */
 (function () {
   'use strict';
   PP.start(function (pp) {
@@ -13,52 +15,69 @@
     const rij = u.top.slice(0, 8);
     const n = rij.length;
     const crit = n ? rij[0].criteria : [];
-    const m = crit.length;
 
-    // volgordes per stap
-    const cum = [rij.map(() => 0)];
-    for (let k = 1; k <= m; k++) cum[k] = rij.map((t, r) => cum[k - 1][r] + (t.criteria[k - 1] ? t.criteria[k - 1].punten : 0));
-    const volg = [rij.map((t, r) => r).sort((a, b) => pp.parfum(rij[a].id).naam.localeCompare(pp.parfum(rij[b].id).naam, 'nl'))];
-    for (let k = 1; k <= m; k++) {
-      const vorige = volg[k - 1];
-      if (k === m) { volg[k] = rij.map((t, r) => r); break; }
-      volg[k] = vorige.slice().sort((a, b) => (cum[k][b] - cum[k][a]) || (vorige.indexOf(a) - vorige.indexOf(b)));
-    }
-    if (m === 0) volg[0] = rij.map((t, r) => r);
-    const plek = volg.map(o => { const p = []; o.forEach((r, i) => { p[r] = i; }); return p; });
+    // stappen: criteria die verschil maken elk apart, de rest samen
+    const onderscheidt = i => new Set(rij.map(t => t.criteria[i].score)).size > 1;
+    const groepen = [];
+    const samen = [];
+    crit.forEach((c, i) => { if (onderscheidt(i)) groepen.push([i]); else samen.push(i); });
+    if (samen.length) groepen.push(samen);
+    const G = groepen.length;
+    const groepVan = []; groepen.forEach((g, gi) => g.forEach(i => { groepVan[i] = gi; }));
+
+    // begin alfabetisch, eind = volgorde van de engine
+    const begin = rij.map((t, r) => r).sort((a, b) => pp.parfum(rij[a].id).naam.localeCompare(pp.parfum(rij[b].id).naam, 'nl'));
+    const plekBegin = []; begin.forEach((r, i) => { plekBegin[r] = i; });
 
     // tijdlijn
-    const TR = [0, 170, 340, 510], TR_DUUR = 260;
-    const RIJ_IN = 600, CRIT_START = 1000;
-    const P = m ? Math.min(900, 2300 / m) : 0;
-    const sCrit = i => CRIT_START + i * P;
-    const E = CRIT_START + m * P;
-    const OVERGANG_START = E + 340, DUUR = OVERGANG_START + 560;
+    const TR = [0, 300, 600, 900], TR_DUUR = 260;
+    const RIJ_IN = 1100, CRIT = 1300;
+    const P = G ? Math.min(700, 1400 / G) : 0;
+    const sGroep = g => CRIT + g * P;
+    const SORT = CRIT + G * P + 60, SORT_DUUR = 560;
+    const EIND = SORT + SORT_DUUR;
+    const OVERGANG_START = EIND + 280, DUUR = OVERGANG_START + 500;
 
     let podium, trStappen = [], bijschriften = [], rijEls = [], vulEls = [], vakEls = [], pctEls = [], bgEls = [];
-    let legenda, rijenBox, trBox, bsBox, rijH = 56, doel = null, laatsteT = 0, nuVak = -2;
+    let legenda, rijenBox, rijH = 48, doel = null, laatsteT = 0, nuGroep = -2;
+
+    function criteriumKort(c) { const s = pp.criteriumNaam(c); return s.charAt(0).toLowerCase() + s.slice(1); }
 
     function opbouw(p) {
       podium = p;
       p.textContent = '';
-      const tr = u.trechter;
-      const vw = pp.voorWie();
-      trBox = el('div', 'trechter');
-      trBox.setAttribute('aria-label', 'Van alle parfums naar wat direct te koop is');
+      const trBox = el('div', 'trechter');
       trStappen = [
         ['trechter.totaal', 'alle parfums'],
-        ['trechter.voorWie', vw],
+        ['trechter.voorWie', pp.voorWie()],
         ['trechter.binnenBudget', 'binnen budget'],
         ['trechter.teKoop', 'direct te koop']
       ].map(([pad, lbl]) => { const s = el('div', 'tr-stap', eng(pad, 'int', 'tr-getal'), el('span', 'tr-label', lbl)); trBox.append(s); return s; });
 
-      bsBox = el('div', 'bijschrift');
+      // legenda: wat de rijen zijn en wat de vakjes betekenen
+      legenda = el('p', 'w-legenda');
+      const tk = u.trechter.teKoop;
+      if (n === tk) legenda.append('Alle ', eng('trechter.teKoop'), ' die direct te koop zijn. ');
+      else legenda.append('De ' + pp.woord(n) + ' hoogste scores van de ', eng('trechter.teKoop'), ' die direct te koop zijn. ');
+      legenda.append('Vakjes van links naar rechts: ');
+      crit.forEach((c, i) => {
+        if (i) legenda.append(', ');
+        legenda.append(criteriumKort(c) + ' ', eng('top.0.criteria.' + i + '.gewicht'));
+      });
+      legenda.append(' punten.');
+
+      const bsBox = el('div', 'bijschrift');
       bsBox.setAttribute('aria-hidden', 'true');
-      bijschriften = crit.map((c, i) => el('div', 'bs',
-        el('span', 'bs-naam', pp.criteriumNaam(c)),
-        el('span', 'bs-gewicht', 'telt ', eng('top.0.criteria.' + i + '.gewicht'), ' van de ', eng('maximum'), ' punten')));
-      bijschriften.push(el('div', 'bs',
-        el('span', 'bs-naam', 'Gewogen. De hoogste score staat boven.'),
+      bijschriften = groepen.map(g => {
+        const namen = g.map(i => pp.criteriumNaam(crit[i]));
+        const naam = namen.length === 1 ? namen[0] : namen.slice(0, -1).join(', ') + ' en ' + criteriumKort(crit[g[g.length - 1]]);
+        const sub = el('span', 'bs-gewicht', 'telt ');
+        g.forEach((i, k) => { if (k) sub.append(k === g.length - 1 ? ' en ' : ', '); sub.append(eng('top.0.criteria.' + i + '.gewicht')); });
+        sub.append(' van de ', eng('maximum'), ' punten');
+        if (g.length > 1 || !onderscheidt(g[0])) sub.append(', voor iedereen gelijk');
+        return el('div', 'bs', el('span', 'bs-naam', naam), sub);
+      });
+      bijschriften.push(el('div', 'bs', el('span', 'bs-naam', 'Gesorteerd. De hoogste score staat boven.'),
         el('span', 'bs-gewicht', 'percentage: deel van de ', eng('maximum'), ' punten')));
       bsBox.append(...bijschriften);
 
@@ -67,114 +86,104 @@
       rijEls = []; vulEls = []; vakEls = []; pctEls = []; bgEls = [];
       rij.forEach((t, r) => {
         const pf = pp.parfum(t.id);
-        const vakken = el('div', 'vakken');
+        const seg = el('div', 'seg');
         const vul = [], vak = [];
         t.criteria.forEach(c => {
-          const v = el('span', 'vak');
+          const v = el('span', 'seg-vak');
           v.style.setProperty('--g', c.gewicht);
           const i = el('i');
-          v.append(i); vakken.append(v); vul.push(i); vak.push(v);
+          i.style.transform = 'scaleX(0)';
+          v.append(i); seg.append(v); vul.push(i); vak.push(v);
         });
         const pct = el('span', 'wr-pct', eng('top.' + r + '.percentage', 'pct'));
-        if (t.gelijkMetVorige) pct.append(el('small', '', 'gelijk'));
+        if (t.gelijkeStand) pct.append(el('small', '', 'gelijk'));
         const bg = el('div', 'wr-bg');
-        const naam = el('span', 'wr-naam', eng('parfums.' + t.id + '.naam', 'tekst'), el('small', '', pf.merk));
-        const e = el('div', 'wr', bg, el('div', 'wr-in', naam, vakken, pct));
+        const e = el('div', 'wr', bg, el('div', 'wr-in', el('span', 'wr-naam', eng('parfums.' + t.id + '.naam', 'tekst'), el('small', '', pf.merk)), seg, pct));
         e.setAttribute('role', 'listitem');
         rijenBox.append(e);
         rijEls.push(e); vulEls.push(vul); vakEls.push(vak); pctEls.push(pct); bgEls.push(bg);
       });
-      // Uitleg van de vakjes, in de volgorde waarin ze staan, met het gewicht erbij.
-      legenda = el('p', 'w-legenda', 'De vakjes van links naar rechts: ');
-      crit.forEach((c, i) => {
-        if (i) legenda.append(i === m - 1 ? ' en ' : ', ');
-        const naam = pp.criteriumNaam(c);
-        legenda.append(naam.charAt(0).toLowerCase() + naam.slice(1), ' (', eng('top.0.criteria.' + i + '.gewicht'), ')');
-      });
-      legenda.append('. Hoe voller, hoe beter het past.');
 
-      p.append(el('div', 'weging', trBox, bsBox, rijenBox, legenda));
-      laatsteT = 0; nuVak = -2;
+      p.append(el('div', 'weging', trBox, legenda, bsBox, rijenBox));
+      laatsteT = 0; nuGroep = -2;
       layout();
     }
 
     function layout() {
       if (!rijEls.length) { render(laatsteT); return; }
-      rijEls[0].style.transform = 'none';
       rijH = Math.ceil(rijEls[0].getBoundingClientRect().height) + 2;
       rijenBox.style.height = n * rijH + 'px';
-      const w = document.querySelector('#resultaat .kaart--eerste .kaart-kop');
-      if (w) {
-        const b = w.getBoundingClientRect(), a = rijenBox.getBoundingClientRect();
-        doel = { dx: b.left - a.left, dy: b.top - 16 - a.top };
+      // doel voor de overgang: de naam op de eerste kaart (eindpositie, zonder de 16px aanloop)
+      const h = document.querySelector('#resultaat .kaart--eerste h3');
+      const naam = rijEls[0].querySelector('.wr-naam');
+      if (h && naam) {
+        const b = h.getBoundingClientRect(), box = rijenBox.getBoundingClientRect();
+        const offY = naam.offsetTop;
+        // alleen omhoog of op zijn plek blijven, nooit eerst naar beneden of naar het midden
+        doel = { dx: 0, dy: Math.min(0, b.top - 16 - box.top - offY) };
       }
       render(laatsteT);
-    }
-
-    function yVoor(r, t) {
-      let y = plek[0][r] * rijH;
-      for (let k = 1; k <= m; k++) {
-        const s = sCrit(k - 1);
-        const q = clamp((t - (s + 0.58 * P)) / (0.42 * P));
-        if (q <= 0) break;
-        y = lerp(plek[k - 1][r] * rijH, plek[k][r] * rijH, easeIO(q));
-      }
-      return y;
     }
 
     function render(t) {
       laatsteT = t;
       if (!podium) return;
       const ov = clamp((t - OVERGANG_START) / (DUUR - OVERGANG_START));
+      const weg = 1 - clamp(ov * 3);
 
+      // trechter: elke stap even het middelpunt, daarna rustig wat terug (de laatste blijft vol)
       trStappen.forEach((s, i) => {
         const a = ease(clamp((t - TR[i]) / TR_DUUR));
-        s.style.opacity = String(a * (1 - clamp(ov * 3)));
+        const terug = i < 3 ? clamp((t - TR[i + 1]) / 300) * 0.45 : 0;
+        s.style.opacity = String(a * (1 - terug) * weg);
         s.style.transform = 'translateY(' + ((1 - a) * 6).toFixed(2) + 'px)';
       });
 
-      // bijschrift: het criterium dat nu weegt
+      const rijA = r => ease(clamp((t - RIJ_IN - plekBegin[r] * 30) / 260));
+      legenda.style.opacity = String(ease(clamp((t - RIJ_IN) / 260)) * weg);
+
       bijschriften.forEach((b, i) => {
-        const van = i < m ? sCrit(i) : E;
-        const tot = i < m ? sCrit(i + 1) : Infinity;
+        const van = i < G ? sGroep(i) : SORT;
+        const tot = i < G ? sGroep(i + 1) : Infinity;
         const aIn = clamp((t - van) / 140);
-        const aUit = 1 - clamp((t - (tot - 100)) / 100);
-        const a = Math.min(aIn, aUit) * (1 - clamp(ov * 3));
-        b.style.opacity = String(a);
+        const aUit = i < G ? 1 - clamp((t - (tot - 100)) / 100) : 1;
+        b.style.opacity = String(Math.min(aIn, aUit) * weg);
         b.style.transform = 'translateY(' + ((1 - aIn) * 6).toFixed(2) + 'px)';
       });
 
-      // welk vak is nu aan de beurt
       let nu = -1;
-      for (let i = 0; i < m; i++) if (t >= sCrit(i) && t < sCrit(i + 1)) nu = i;
-      if (nu !== nuVak) {
-        vakEls.forEach(vs => vs.forEach((v, i) => v.classList.toggle('is-nu', i === nu)));
-        nuVak = nu;
+      for (let g = 0; g < G; g++) if (t >= sGroep(g) && t < sGroep(g + 1)) nu = g;
+      if (nu !== nuGroep) {
+        vakEls.forEach(vs => vs.forEach((v, i) => v.classList.toggle('is-nu', nu >= 0 && groepVan[i] === nu)));
+        nuGroep = nu;
       }
 
-      const eind = ease(clamp((t - E) / 300));
+      const q = easeIO(clamp((t - SORT) / SORT_DUUR));
+      const qRuw = clamp((t - SORT) / SORT_DUUR);
+      const eind = ease(clamp((t - EIND) / 260));
       rij.forEach((tt, r) => {
         const e = rijEls[r];
-        const vis = plek[0][r];
-        let a = ease(clamp((t - RIJ_IN - vis * 45) / 280));
-        let y = yVoor(r, t), x = 0;
+        let y = lerp(plekBegin[r] * rijH, r * rijH, q), x = 0;
+        let a = rijA(r);
+        const beweegt = r !== plekBegin[r];
         if (r === 0) {
-          // de winnaar schuift naar de kop van de eerste kaart en gaat daarin op
-          if (ov > 0 && doel) { const q = easeIO(clamp(ov / 0.6)); x = doel.dx * q; y = lerp(y, doel.dy, q); }
+          if (ov > 0 && doel) { const k = easeIO(clamp(ov / 0.6)); x = doel.dx * k; y = lerp(y, doel.dy, k); }
           a *= 1 - clamp((ov - 0.5) / 0.35);
-        } else a *= 1 - clamp(ov * 3);
+        } else a *= weg;
         e.style.opacity = String(a);
         e.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)';
-        // vulling per criterium, getrapt van boven naar beneden op de huidige plek
+        e.style.zIndex = String(beweegt ? 20 - r : 1);
+        // vulling op de plek, per stap
         tt.criteria.forEach((c, i) => {
-          const s = sCrit(i) + plek[i][r] * 16;
-          const q = ease(clamp((t - s) / (0.42 * P)));
-          vulEls[r][i].style.transform = 'scaleX(' + (q * c.score).toFixed(4) + ')';
+          const s = sGroep(groepVan[i]) + plekBegin[r] * 22;
+          const f = ease(clamp((t - s) / (0.6 * P)));
+          vulEls[r][i].style.transform = 'scaleX(' + (f * c.score).toFixed(4) + ')';
         });
         pctEls[r].style.opacity = String(eind);
-        bgEls[r].style.opacity = r === 0 ? String(eind) : '0';
+        // rijen die van plek wisselen krijgen even een kaartje (de betere bovenop), zodat er nooit tekst over tekst schuift
+        const til = beweegt ? clamp(Math.sin(Math.PI * qRuw) * 3) : 0;
+        bgEls[r].style.opacity = String(r === 0 ? Math.max(til, eind) : til);
       });
-      legenda.style.opacity = String(eind * (1 - clamp(ov * 3)));
     }
 
     function statisch() { render(OVERGANG_START - 1); }

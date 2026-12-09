@@ -10,9 +10,9 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const { chromium } = require(path.join(ROOT, 'node_modules', 'playwright-core'));
-const OUT = process.argv[2] || 'C:/Users/Tom/AppData/Local/Temp/claude/s/298095043808/scratchpad/proto';
+const OUT = process.argv[2] || 'C:/Users/Tom/AppData/Local/Temp/claude/s/298095043808/scratchpad/proto2';
 const EXE = process.env.CHROME || 'C:/Users/Tom/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe';
-const PORT = 4174;
+const PORT = Number(process.env.PORT) || 4174;
 const BASE = 'http://127.0.0.1:' + PORT + '/prototypes/';
 const PROTOS = [['a', 'a-zeef'], ['b', 'b-weging']];
 const VPS = {
