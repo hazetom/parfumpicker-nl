@@ -1,1768 +1,3352 @@
 {
-  "scenario": {
-    "id": 10,
-    "naam": "Als 2, zonder budget",
-    "antwoorden": {
-      "voorWie": "heren",
-      "bekendeGeurIds": [
-        "dior-sauvage-edt"
-      ],
-      "richting": null,
-      "karakter": [
-        "sportief",
-        "stoer",
-        "modern"
-      ],
-      "sterkte": "opvallend",
-      "moment": [
-        "dagelijks",
-        "uitgaan"
-      ],
-      "seizoen": [],
-      "budgetMax": null,
-      "cadeau": true
-    }
-  },
-  "uitvoer": {
-    "referenties": [
-      {
-        "id": "dior-sauvage-edt",
-        "naam": "Sauvage",
-        "merk": "Dior"
-      }
-    ],
-    "trechter": {
-      "totaal": 752,
-      "voorWie": 382,
-      "binnenBudget": 341,
-      "teKoop": 96,
-      "volledig": 0,
-      "goed": 1,
-      "apartGezet": {
-        "zelfdeGeur": 2,
-        "alternatieven": 38
-      }
-    },
-    "maximum": 11,
-    "weinigInfo": false,
-    "top": [
-      {
-        "id": "prada-luna-rossa-carbon",
-        "punten": 8.5,
-        "percentage": 77,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.57,
-            "niveau": "sterk",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "aromatisch",
-              "kruidig",
-              "citrus",
-              "bergamot",
-              "lavendel",
-              "ambergrijs",
-              "ceder"
-            ],
-            "tekst": "Sterk verwant aan Sauvage: deelt aromatisch, kruidig en citrus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 80.8,
-          "maat": {
-            "ml": 50,
-            "prijs": 80.8,
-            "url": "https://www.awin1.com/pclick.php?p=33731452761&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "azzaro-wanted",
-        "punten": 6.93956044,
-        "percentage": 63,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.8879120879120878,
-            "punten": 4.43956044,
-            "ruw": 0.5107692307692308,
-            "niveau": "sterk",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "aromatisch",
-              "kruidig",
-              "bergamot",
-              "lavendel",
-              "geranium"
-            ],
-            "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en kruidig"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 78.4,
-          "maat": {
-            "ml": 50,
-            "prijs": 78.4,
-            "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "prada-luna-rossa",
-        "punten": 6.769230769,
-        "percentage": 61,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.6538461538461539,
-            "punten": 3.269230769,
-            "ruw": 0.4288461538461539,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "aromatisch",
-              "citrus",
-              "muskus",
-              "lavendel",
-              "ambergrijs"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt aromatisch, citrus en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 80.8,
-          "maat": {
-            "ml": 50,
-            "prijs": 80.8,
-            "url": "https://www.awin1.com/pclick.php?p=33193216065&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-homme-cologne",
-        "punten": 6.202380952,
-        "percentage": 56,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.7404761904761902,
-            "punten": 3.702380952,
-            "ruw": 0.4591666666666666,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "muskus",
-              "bergamot"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "sportief"
-            ],
-            "mis": [
-              "stoer",
-              "modern"
-            ],
-            "tekst": "Past bij sportief"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 86.96,
-          "maat": {
-            "ml": 75,
-            "prijs": 86.96,
-            "url": "https://www.awin1.com/pclick.php?p=23404451749&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dolce-gabbana-k-edt",
-        "punten": 5.714285714,
-        "percentage": 51,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.6428571428571426,
-            "punten": 3.214285714,
-            "ruw": 0.42499999999999993,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "aromatisch",
-              "bergamot",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en aromatisch"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "sportief"
-            ],
-            "mis": [
-              "stoer",
-              "modern"
-            ],
-            "tekst": "Past bij sportief"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 100.8,
-          "maat": {
-            "ml": 100,
-            "prijs": 100.8,
-            "url": "https://www.awin1.com/pclick.php?p=40303298716&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-homme-sport",
-        "punten": 5.357142857,
-        "percentage": 48,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.5714285714285714,
-            "punten": 2.857142857,
-            "ruw": 0.4,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "amber",
-              "geranium"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en amber"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "sportief"
-            ],
-            "mis": [
-              "stoer",
-              "modern"
-            ],
-            "tekst": "Past bij sportief"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 86.96,
-          "maat": {
-            "ml": 75,
-            "prijs": 86.96,
-            "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "davidoff-cool-water-intense",
-        "punten": 5.041601256,
-        "percentage": 45,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.10832025117739395,
-            "punten": 0.541601256,
-            "ruw": 0.2379120879120879,
-            "niveau": "geen",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "kruidig",
-              "amber",
-              "lavendel",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Weinig overlap met Sauvage"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "stoer",
-              "modern"
-            ],
-            "mis": [
-              "sportief"
-            ],
-            "tekst": "Past bij stoer en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "uitgaan"
-            ],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij uitgaan"
-          }
-        ],
-        "koop": {
-          "vanaf": 75.2,
-          "maat": {
-            "ml": 100,
-            "prijs": 75.2,
-            "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "paco-invictus",
-        "punten": 5.027210884,
-        "percentage": 45,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.005442176870748311,
-            "punten": 0.027210884,
-            "ruw": 0.20190476190476192,
-            "niveau": "geen",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "kruidig",
-              "ambergrijs"
-            ],
-            "tekst": "Weinig overlap met Sauvage"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "stoer"
-            ],
-            "mis": [
-              "modern"
-            ],
-            "tekst": "Past bij sportief en stoer"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": {
-          "vanaf": 53.06,
-          "maat": {
-            "ml": 30,
-            "prijs": 53.06,
-            "url": "https://www.awin1.com/pclick.php?p=45732524102&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dolce-gabbana-k-edp",
-        "punten": 4.928571429,
-        "percentage": 44,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.28571428571428564,
-            "punten": 1.428571429,
-            "ruw": 0.3,
-            "niveau": "overlap",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "amber",
-              "lavendel"
-            ],
-            "tekst": "Enige overlap met Sauvage: deelt citrus, kruidig en amber"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "uitgaan"
-            ],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij uitgaan"
-          }
-        ],
-        "koop": {
-          "vanaf": 81.6,
-          "maat": {
-            "ml": 50,
-            "prijs": 81.6,
-            "url": "https://www.awin1.com/pclick.php?p=27054064543&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "ysl-y-edp-intense",
-        "punten": 4.840659341,
-        "percentage": 44,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.36813186813186805,
-            "punten": 1.840659341,
-            "ruw": 0.32884615384615384,
-            "niveau": "overlap",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "aromatisch",
-              "kruidig",
-              "citrus",
-              "bergamot",
-              "ceder"
-            ],
-            "tekst": "Enige overlap met Sauvage: deelt aromatisch, kruidig en citrus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks en uitgaan)"
-          }
-        ],
-        "koop": {
-          "vanaf": 107.2,
-          "maat": {
-            "ml": 60,
-            "prijs": 107.2,
-            "url": "https://www.awin1.com/pclick.php?p=37007285186&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      }
-    ],
-    "zonderPrijs": [
-      {
-        "id": "chanel-allure-sport",
-        "punten": 7.5,
-        "percentage": 68,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.5650000000000001,
-            "niveau": "sterk",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "aromatisch",
-              "amber",
-              "muskus",
-              "ceder"
-            ],
-            "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en amber"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "sportief"
-            ],
-            "mis": [
-              "stoer",
-              "modern"
-            ],
-            "tekst": "Past bij sportief"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "diesel-only-the-brave-tattoo",
-        "punten": 7.269230769,
-        "percentage": 66,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.6538461538461539,
-            "punten": 3.269230769,
-            "ruw": 0.4288461538461539,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "muskus",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "issey-miyake-fusion-dissey",
-        "punten": 7.25,
-        "percentage": 65,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.7499999999999997,
-            "punten": 3.75,
-            "ruw": 0.4624999999999999,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "aromatisch",
-              "bergamot",
-              "lavendel",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en aromatisch"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "adidas-fresh-impact",
-        "punten": 6.818181818,
-        "percentage": 61,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.8636363636363633,
-            "punten": 4.318181818,
-            "ruw": 0.5022727272727272,
-            "niveau": "sterk",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "aromatisch",
-              "muskus",
-              "bergamot",
-              "lavendel",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0,
-            "punten": 0,
-            "sterkte": "opvallend",
-            "klasse": "subtiel",
-            "tekst": "Heeft een andere sterkte dan je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "police-to-be-or-not-to-be",
-        "punten": 6.75,
-        "percentage": 61,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.7499999999999997,
-            "punten": 3.75,
-            "ruw": 0.4624999999999999,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "muskus",
-              "bergamot",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "chopard-1000-miglia",
-        "punten": 6.368131868,
-        "percentage": 57,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.5736263736263736,
-            "punten": 2.868131868,
-            "ruw": 0.40076923076923077,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "muskus",
-              "bergamot",
-              "lavendel",
-              "geranium"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, muskus en bergamot"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "calvin-klein-eternity-air-for-men",
-        "punten": 6.25,
-        "percentage": 56,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.7499999999999997,
-            "punten": 3.75,
-            "ruw": 0.4624999999999999,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "kruidig",
-              "muskus",
-              "bergamot",
-              "lavendel",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0,
-            "punten": 0,
-            "sterkte": "opvallend",
-            "klasse": "subtiel",
-            "tekst": "Heeft een andere sterkte dan je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "parfums-de-marly-percival",
-        "punten": 6.134508349,
-        "percentage": 55,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.5269016697588126,
-            "punten": 2.634508349,
-            "ruw": 0.38441558441558443,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "aromatisch",
-              "muskus",
-              "bergamot",
-              "lavendel",
-              "geranium",
-              "ambergrijs"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt aromatisch, muskus en bergamot"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€€"
-      },
-      {
-        "id": "paco-rabanne-invictus-platinum",
-        "punten": 5.875,
-        "percentage": 53,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.3749999999999999,
-            "punten": 1.875,
-            "ruw": 0.33125,
-            "niveau": "overlap",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "muskus",
-              "lavendel",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Enige overlap met Sauvage: deelt muskus, lavendel en geranium"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "sportief",
-              "modern"
-            ],
-            "mis": [
-              "stoer"
-            ],
-            "tekst": "Past bij sportief en modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "opvallend",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "paco-rabanne-phantom-legion",
-        "punten": 5.83093692,
-        "percentage": 53,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.36618738404452683,
-            "punten": 1.83093692,
-            "ruw": 0.3281655844155844,
-            "niveau": "overlap",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "kruidig",
-              "lavendel",
-              "bergamot",
-              "geranium",
-              "ceder"
-            ],
-            "tekst": "Enige overlap met Sauvage: deelt kruidig, lavendel en bergamot"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      }
-    ],
-    "tips": [
-      {
-        "id": "lattafa-fakhar",
-        "punten": 7.352272727,
-        "percentage": 66,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.6704545454545451,
-            "punten": 3.352272727,
-            "ruw": 0.43465909090909083,
-            "niveau": "verwant",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "citrus",
-              "bergamot",
-              "peper",
-              "geranium",
-              "lavendel",
-              "ambergrijs",
-              "ceder"
-            ],
-            "tekst": "Verwant aan Sauvage: deelt citrus, bergamot en peper"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "sportief"
-            ],
-            "mis": [
-              "stoer",
-              "modern"
-            ],
-            "tekst": "Past bij sportief"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks",
-              "uitgaan"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks en uitgaan"
-          }
-        ],
-        "koop": null,
-        "alternatiefVoor": "dior-sauvage-edt",
-        "prijsklasse": "€"
-      },
-      {
-        "id": "rasasi-hawas-for-him",
-        "punten": 5.012059369,
-        "percentage": 45,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.3024118738404451,
-            "punten": 1.512059369,
-            "ruw": 0.3058441558441558,
-            "niveau": "overlap",
-            "met": "dior-sauvage-edt",
-            "gedeeld": [
-              "aromatisch",
-              "bergamot",
-              "lavendel",
-              "geranium",
-              "ambergrijs"
-            ],
-            "tekst": "Enige overlap met Sauvage: deelt aromatisch, bergamot en lavendel"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "modern"
-            ],
-            "mis": [
-              "sportief",
-              "stoer"
-            ],
-            "tekst": "Past bij modern"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "opvallend",
-            "klasse": "opvallend",
-            "tekst": "Heeft de sterkte die je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0.5,
-            "punten": 0.5,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [
-              "uitgaan"
-            ],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "alternatiefVoor": "dior-sauvage-edt",
-        "prijsklasse": "€"
-      }
-    ],
-    "zelfdeGeur": [
-      {
-        "id": "dior-sauvage-eau-de-parfum",
-        "naam": "Sauvage Eau de Parfum",
-        "merk": "Dior",
-        "concentratie": "EDP",
-        "koop": {
-          "vanaf": 75.76,
-          "maat": {
-            "ml": 30,
-            "prijs": 75.76,
-            "url": "https://www.awin1.com/pclick.php?p=35890839359&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-sauvage-parfum",
-        "naam": "Sauvage Parfum",
-        "merk": "Dior",
-        "concentratie": "Parfum",
-        "koop": {
-          "vanaf": 90.36,
-          "maat": {
-            "ml": 30,
-            "prijs": 90.36,
-            "url": "https://www.awin1.com/pclick.php?p=35908720207&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      }
-    ]
-  },
-  "parfums": {
-    "dior-sauvage-edt": {
-      "naam": "Sauvage",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh"
-    },
-    "prada-luna-rossa-carbon": {
-      "naam": "Luna Rossa Carbon",
-      "merk": "Prada",
-      "concentratie": "EDT",
-      "beschrijving": "Een schone, moderne sportgerelateerde geur (Prada's zeilteam-erfenis).",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-863958-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA1NTY3fGltYWdlL2pwZWd8YURkbEwyZzBPQzh4TVRZME1qVXdOakk0TURrNU1DOXdjbVF0Wm5KdmJuUXRPRFl6T1RVNFh6azFOSGd4TVRreUxtcHdad3xiZTllZGMzNTQzZDkxYjNjMzI3YjgxYTc1N2E2YjI5YjRlMjJiZDRiNzFkN2U4Zjg2NDNiMmJkNzY1NzE4OWMx"
-    },
-    "azzaro-wanted": {
-      "naam": "Wanted",
-      "merk": "Azzaro",
-      "concentratie": "EDT",
-      "beschrijving": "Een frisse, licht zoete geur met een 'gezocht'-verhaal - goede prijs-kwaliteit.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/zoom-front-811521-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MjE4NTQ5fGltYWdlL2pwZWd8YURZeUwyaGpNQzg1TURneE5EQTRNRGswTWpNNEwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJeFh6azFOSGd4TVRreXw3MDNiOTgyM2EzZDQzZjgyZThhNjRjMTk2YTBkOWQzYzllMjJmNjYzMWRkZDgyYjMzN2ViNjgxZmY0NzcwNmRl"
-    },
-    "prada-luna-rossa": {
-      "naam": "Luna Rossa",
-      "merk": "Prada",
-      "concentratie": "EDT",
-      "beschrijving": "Fris-aromatische geur met lavendel en munt, gebouwd rond een opvallend mineraal accord dat Luna Rossa herkenbaar maakt.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-600422-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTg2NzZ8aW1hZ2UvanBlZ3xhRE13TDJnNE55OHhNVEF6T0RrME56UTBNamN4T0M5d2NtUXRabkp2Ym5RdE5qQXdOREl5WHprMU5IZ3hNVGt5TG1wd1p3fDJmODY4NmIyM2NkY2Q5MDBkMmRlNzM4MzlhMGY2YTQ4MDE3MDIyNTY0OTJmYWJjMzllY2FlMTVkZDQ2NDZjNjk"
-    },
-    "dior-homme-cologne": {
-      "naam": "Dior Homme Cologne",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "Grapefruit en basilicum in hun beste vorm - een van de meest verslavend frisse zomergeuren die er zijn.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-623452-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjY3NjJ8aW1hZ2UvanBlZ3xhR1kwTDJnNU1pOHhNVFV4TXprME5qWTJPVEE0Tmk5d2NtUXRabkp2Ym5RdE5qSXpORFV5WHprMU5IZ3hNVGt5TG1wd1p3fGRhYjU2ZjNkOWFkYTlhMTRhYzY5YWI0MDVlYWMxMDA4NDY2MjVjNTMyNmRkYjViOGY2YzBhYjE3NDVlOGEwNjM"
-    },
-    "dolce-gabbana-k-edt": {
-      "naam": "K",
-      "merk": "Dolce & Gabbana",
-      "concentratie": "EDT",
-      "beschrijving": "Fris en houtig met jeneverbes en ceder, een sportieve en toegankelijke geur voor dagelijks gebruik.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1041982-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NDEwOTUxfGltYWdlL2pwZWd8YUdJMEwyZzJNaTh4TURJMU9URXdNakF3TnpNeU5pOXdjbVF0Wm5KdmJuUXRNVEEwTVRrNE1sODVOVFI0TVRFNU1pNXFjR2N8MzQ0ZmE1MDJiYzU2ZTllNjg3MDAwZTk2YzFmZjhiMjZlZGYyYTYwNThmZjA0MmUzNTA5MGM3NzBjOGU1ZGI1Zg"
-    },
-    "dior-homme-sport": {
-      "naam": "Dior Homme Sport",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "Frisse, licht gekruide sportgeur met een vleugje zeewater - een prima, betaalbaar alternatief voor drukkere zomergeuren.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1150223-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTEzNzl8aW1hZ2UvanBlZ3xhR0kyTDJoak5TOHhNVFV4TkRBd01UZzRNekUyTmk5d2NtUXRabkp2Ym5RdE1URTFNREl5TTE4NU5UUjRNVEU1TWk1cWNHY3xmZWIxYzIwMzdjYzc1N2QzMTBlYjAyMWU5ZjYwOWNiZjU4MDVjZjhkYjA3YzA1OWNlOTJlYmE5NDdlYTU1NTMx"
-    },
-    "davidoff-cool-water-intense": {
-      "naam": "Cool Water Intense",
-      "merk": "Davidoff",
-      "concentratie": "EDP",
-      "beschrijving": "Geconcentreerde versie van Cool Water met munt, lavendel en amberhout, sterker en langduriger.",
-      "familie_hoofd": "Houtachtig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1327479-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMxMzE5fGltYWdlL2pwZWd8YURZd0wyZzNNQzh4TVRFd01qa3lPRFEzTURBME5pOXdjbVF0Wm5KdmJuUXRNVE15TnpRM09WODVOVFI0TVRFNU1pNXFjR2N8N2I0MWFmNWQyNjkzMmNiY2M0ZjBlYjEyOTIxYzE5MTMxOWJhZGExZTY0ZmFhZWExMjMyYWIxMTYwMDcwMmUxMQ"
-    },
-    "paco-invictus": {
-      "naam": "Invictus",
-      "merk": "Paco Rabanne",
-      "concentratie": "EDT",
-      "beschrijving": "Een fris-zilte overwinnaarsgeur, geliefd bij sportieve, competitieve types.",
-      "familie_hoofd": "Fris",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1442314-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTY3NjE0fGltYWdlL2pwZWd8YUdJNEwyZzBOUzh4TWpZeE16WTFNVE0yTlRreE9DOXdjbVF0Wm5KdmJuUXRNVFEwTWpNeE5GODVOVFI0TVRFNU1pNXFjR2N8MTMwNzA1OTk0MzNhODRjOTA1N2ZlYTVhZDU3NGRmODcwM2E1NTkzNWQwYWFiMWU4YjQyNDJhMmZhNzhhMDMwYw"
-    },
-    "dolce-gabbana-k-edp": {
-      "naam": "K",
-      "merk": "Dolce & Gabbana",
-      "concentratie": "EDP",
-      "beschrijving": "Intensere Eau de Parfum-versie van K, met meer vetiver en patchouli voor extra diepte en een langere houdbaarheid.",
-      "familie_hoofd": "Houtachtig",
-      "foto": "https://www.iciparisxl.nl/medias/zoom-front-1086131-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTYwMzgwfGltYWdlL2pwZWd8YURZNUwyaGpOeTg0T1RneU1EZ3pOek14TkRnMkwzcHZiMjB0Wm5KdmJuUXRNVEE0TmpFek1WODVOVFI0TVRFNU1nfDgwMjA2Y2U4NTEwNmZkOTkyMjU4MzFkZGE5ODE0YWIzYzgyMGE5NzAyNmFjZjVmYmVkM2ZlYjNiMjY0NzcwNGI"
-    },
-    "ysl-y-edp-intense": {
-      "naam": "Y Eau de Parfum Intense",
-      "merk": "Yves Saint Laurent",
-      "concentratie": "EDP",
-      "beschrijving": "Donkerdere, geconcentreerdere Y - hetzelfde succesvolle-man-DNA, maar met meer diepgang voor de avonduren.",
-      "familie_hoofd": "Houtachtig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1199057-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzE2NDc5fGltYWdlL2pwZWd8YURZeEwyZzNNeTh4TURFM01EVTRPVFEwTmpFM05DOXdjbVF0Wm5KdmJuUXRNVEU1T1RBMU4xODVOVFI0TVRFNU1pNXFjR2N8ZTYyMDQzYjVkODA4YmZmZDk1NmFkYjc3NDY5YTEwNTE2ZjE2Y2M0ZTBhYzhjNGVlMjM4Y2JlZTcwODk5MTcwMg"
-    },
-    "chanel-allure-sport": {
-      "naam": "Allure Homme Sport",
-      "merk": "Chanel",
-      "concentratie": "EDT",
-      "beschrijving": "Sportieve, schone citrusgeur - ideaal voor de actieve man die overdag graag fris ruikt.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "diesel-only-the-brave-tattoo": {
-      "naam": "Only the Brave Tattoo",
-      "merk": "Diesel",
-      "concentratie": "EDT",
-      "beschrijving": "Fris-kruidige geur met mandarijn en kaneel op een muskusbasis, speels en veelzijdig draagbaar.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "issey-miyake-fusion-dissey": {
-      "naam": "Fusion d'Issey",
-      "merk": "Issey Miyake",
-      "concentratie": "EDT",
-      "beschrijving": "Fris-houtachtige geur met bergamot en salie, sportief en modern voor dagelijks gebruik.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "adidas-fresh-impact": {
-      "naam": "Fresh Impact",
-      "merk": "Adidas",
-      "concentratie": "EDT",
-      "beschrijving": "Frisse aromatische geur met bergamot en lavendel, licht en fris voor overdag.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "police-to-be-or-not-to-be": {
-      "naam": "To Be or Not to Be",
-      "merk": "Police",
-      "concentratie": "EDT",
-      "beschrijving": "Frisse houtachtige geur met bergamot en roze peper, een moderne en toegankelijke dagelijkse keuze.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "chopard-1000-miglia": {
-      "naam": "1000 Miglia",
-      "merk": "Chopard",
-      "concentratie": "EDT",
-      "beschrijving": "Fris-sportieve geur met citrus, lavendel en geranium, geïnspireerd op de gelijknamige autorally, licht en toegankelijk.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "calvin-klein-eternity-air-for-men": {
-      "naam": "Eternity Air for Men",
-      "merk": "Calvin Klein",
-      "concentratie": "EDT",
-      "beschrijving": "Lichte, luchtige fris-kruidige geur met salie en cederhout, ontworpen als alledaagse frisse klassieker.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "parfums-de-marly-percival": {
-      "naam": "Percival",
-      "merk": "Parfums de Marly",
-      "concentratie": "EDP",
-      "beschrijving": "Frisse, licht fruitige aromatische geur met een schone muskusbasis, geschikt voor dagelijks gebruik op kantoor.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "paco-rabanne-invictus-platinum": {
-      "naam": "Invictus Platinum",
-      "merk": "Paco Rabanne",
-      "concentratie": "EDP",
-      "beschrijving": "Fris-aromatische versie van Invictus met mandarijn en munt, geschikt voor dagelijks en sportief gebruik.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "paco-rabanne-phantom-legion": {
-      "naam": "Phantom Legion",
-      "merk": "Paco Rabanne",
-      "concentratie": "EDT",
-      "beschrijving": "Fris-houtachtige Phantom-flanker met lavendel en zeezout, moderne variant op het metallic-futuristische origineel.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "lattafa-fakhar": {
-      "naam": "Fakhar",
-      "merk": "Lattafa",
-      "concentratie": "EDP",
-      "beschrijving": "Frisse, aromatische geur met ambroxan en peper, vaak genoemd als betaalbaar alternatief voor een bekende frisse designer-geur.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "rasasi-hawas-for-him": {
-      "naam": "Hawas For Him",
-      "merk": "Rasasi",
-      "concentratie": "EDP",
-      "beschrijving": "Een zeer geprezen budgetvriendelijke geur uit het Midden-Oosten - opvallend goede kwaliteit voor de prijs.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "dior-sauvage-eau-de-parfum": {
-      "naam": "Sauvage Eau de Parfum",
-      "merk": "Dior",
-      "concentratie": "EDP",
-      "beschrijving": "Een voller en zoeter alternatief op de klassieke Sauvage EDT, met een amberige vanillebasis die de frisheid extra diepte geeft.",
-      "familie_hoofd": "Amber",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1247091-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA4MDUzfGltYWdlL2pwZWd8YURSbUwyaG1aaTh4TVRRek56WTVNVGN6TVRrNU9DOXdjbVF0Wm5KdmJuUXRNVEkwTnpBNU1WODVOVFI0TVRFNU1pNXFjR2N8OTM0NzcxNDZiYjEyMDY4YmYxODIxMGU4MWViNWE1ZmJiOTdlMjdkY2E1NDk5ZDM1YzUwOWFlMDQ1YjY5OTExMQ"
-    },
-    "dior-sauvage-parfum": {
-      "naam": "Sauvage Parfum",
-      "merk": "Dior",
-      "concentratie": "Parfum",
-      "beschrijving": "Zoetere, warmere Sauvage tussen de EDT en de Elixir in - amber en vanille geven meer body voor koudere maanden.",
-      "familie_hoofd": "Amber",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1247098-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTQ0ODV8aW1hZ2UvanBlZ3xhR1F3TDJobU55OHhNVFF6TnpZNU1UazVOREUwTWk5d2NtUXRabkp2Ym5RdE1USTBOekE1T0Y4NU5UUjRNVEU1TWk1cWNHY3w1M2U2M2JmNGM0YTc5NWI4YjQ1NzE5M2I2YWNlNjc3MTA2Yzc2MWE3ZTEzMGI1Y2VkYTE3ZDkzOGE0MzRkMTFk"
-    }
+ "scenario": {
+  "id": 10,
+  "naam": "Als 2, zonder budget",
+  "antwoorden": {
+   "voorWie": "heren",
+   "bekendeGeurIds": [
+    "dior-sauvage-edt"
+   ],
+   "richting": null,
+   "karakter": [
+    "sportief",
+    "stoer",
+    "modern"
+   ],
+   "sterkte": "opvallend",
+   "moment": [
+    "dagelijks",
+    "uitgaan"
+   ],
+   "seizoen": [],
+   "budgetMax": null,
+   "cadeau": true
   }
+ },
+ "uitvoer": {
+  "referenties": [
+   {
+    "id": "dior-sauvage-edt",
+    "naam": "Sauvage",
+    "merk": "Dior"
+   }
+  ],
+  "trechter": {
+   "totaal": 752,
+   "voorWie": 382,
+   "binnenBudget": 341,
+   "teKoop": 96,
+   "volledig": 0,
+   "goed": 1,
+   "apartGezet": {
+    "zelfdeGeur": 2,
+    "alternatieven": 38
+   }
+  },
+  "maximum": 11,
+  "weinigInfo": false,
+  "top": [
+   {
+    "id": "prada-luna-rossa-carbon",
+    "punten": 8.5,
+    "percentage": 77,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.57,
+      "niveau": "sterk",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "aromatisch",
+       "kruidig",
+       "citrus",
+       "bergamot",
+       "lavendel",
+       "ambergrijs",
+       "ceder"
+      ],
+      "tekst": "Sterk verwant aan Sauvage: deelt aromatisch, kruidig en citrus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 80.8,
+     "maat": {
+      "ml": 50,
+      "prijs": 80.8,
+      "url": "https://www.awin1.com/pclick.php?p=33731452761&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "azzaro-wanted",
+    "punten": 6.93956044,
+    "percentage": 63,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.8879120879120878,
+      "punten": 4.43956044,
+      "ruw": 0.5107692307692308,
+      "niveau": "sterk",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "aromatisch",
+       "kruidig",
+       "bergamot",
+       "lavendel",
+       "geranium"
+      ],
+      "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en kruidig"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 78.4,
+     "maat": {
+      "ml": 50,
+      "prijs": 78.4,
+      "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "prada-luna-rossa",
+    "punten": 6.769230769,
+    "percentage": 61,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.6538461538461539,
+      "punten": 3.269230769,
+      "ruw": 0.4288461538461539,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "aromatisch",
+       "citrus",
+       "muskus",
+       "lavendel",
+       "ambergrijs"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt aromatisch, citrus en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 80.8,
+     "maat": {
+      "ml": 50,
+      "prijs": 80.8,
+      "url": "https://www.awin1.com/pclick.php?p=33193216065&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dior-homme-cologne",
+    "punten": 6.202380952,
+    "percentage": 56,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.7404761904761902,
+      "punten": 3.702380952,
+      "ruw": 0.4591666666666666,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "muskus",
+       "bergamot"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "sportief"
+      ],
+      "mis": [
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past bij sportief"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 86.96,
+     "maat": {
+      "ml": 75,
+      "prijs": 86.96,
+      "url": "https://www.awin1.com/pclick.php?p=23404451749&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dolce-gabbana-k-edt",
+    "punten": 5.714285714,
+    "percentage": 51,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.6428571428571426,
+      "punten": 3.214285714,
+      "ruw": 0.42499999999999993,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "aromatisch",
+       "bergamot",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en aromatisch"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "sportief"
+      ],
+      "mis": [
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past bij sportief"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 100.8,
+     "maat": {
+      "ml": 100,
+      "prijs": 100.8,
+      "url": "https://www.awin1.com/pclick.php?p=40303298716&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dior-homme-sport",
+    "punten": 5.357142857,
+    "percentage": 48,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.5714285714285714,
+      "punten": 2.857142857,
+      "ruw": 0.4,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "amber",
+       "geranium"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en amber"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "sportief"
+      ],
+      "mis": [
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past bij sportief"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 86.96,
+     "maat": {
+      "ml": 75,
+      "prijs": 86.96,
+      "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "davidoff-cool-water-intense",
+    "punten": 5.041601256,
+    "percentage": 45,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.10832025117739395,
+      "punten": 0.541601256,
+      "ruw": 0.2379120879120879,
+      "niveau": "geen",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "kruidig",
+       "amber",
+       "lavendel",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Weinig overlap met Sauvage"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "stoer",
+       "modern"
+      ],
+      "mis": [
+       "sportief"
+      ],
+      "tekst": "Past bij stoer en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "uitgaan"
+      ],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij uitgaan"
+     }
+    ],
+    "koop": {
+     "vanaf": 75.2,
+     "maat": {
+      "ml": 100,
+      "prijs": 75.2,
+      "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "paco-invictus",
+    "punten": 5.027210884,
+    "percentage": 45,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.005442176870748311,
+      "punten": 0.027210884,
+      "ruw": 0.20190476190476192,
+      "niveau": "geen",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "kruidig",
+       "ambergrijs"
+      ],
+      "tekst": "Weinig overlap met Sauvage"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "stoer"
+      ],
+      "mis": [
+       "modern"
+      ],
+      "tekst": "Past bij sportief en stoer"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": {
+     "vanaf": 53.06,
+     "maat": {
+      "ml": 30,
+      "prijs": 53.06,
+      "url": "https://www.awin1.com/pclick.php?p=45732524102&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dolce-gabbana-k-edp",
+    "punten": 4.928571429,
+    "percentage": 44,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.28571428571428564,
+      "punten": 1.428571429,
+      "ruw": 0.3,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "amber",
+       "lavendel"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt citrus, kruidig en amber"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "uitgaan"
+      ],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij uitgaan"
+     }
+    ],
+    "koop": {
+     "vanaf": 81.6,
+     "maat": {
+      "ml": 50,
+      "prijs": 81.6,
+      "url": "https://www.awin1.com/pclick.php?p=27054064543&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "ysl-y-edp-intense",
+    "punten": 4.840659341,
+    "percentage": 44,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.36813186813186805,
+      "punten": 1.840659341,
+      "ruw": 0.32884615384615384,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "aromatisch",
+       "kruidig",
+       "citrus",
+       "bergamot",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt aromatisch, kruidig en citrus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks en uitgaan)"
+     }
+    ],
+    "koop": {
+     "vanaf": 107.2,
+     "maat": {
+      "ml": 60,
+      "prijs": 107.2,
+      "url": "https://www.awin1.com/pclick.php?p=37007285186&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
+  "zonderPrijs": [
+   {
+    "id": "chanel-allure-sport",
+    "punten": 7.5,
+    "percentage": 68,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.5650000000000001,
+      "niveau": "sterk",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "aromatisch",
+       "amber",
+       "muskus",
+       "ceder"
+      ],
+      "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en amber"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "sportief"
+      ],
+      "mis": [
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past bij sportief"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "diesel-only-the-brave-tattoo",
+    "punten": 7.269230769,
+    "percentage": 66,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.6538461538461539,
+      "punten": 3.269230769,
+      "ruw": 0.4288461538461539,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "muskus",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "issey-miyake-fusion-dissey",
+    "punten": 7.25,
+    "percentage": 65,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.7499999999999997,
+      "punten": 3.75,
+      "ruw": 0.4624999999999999,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "aromatisch",
+       "bergamot",
+       "lavendel",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en aromatisch"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "adidas-fresh-impact",
+    "punten": 6.818181818,
+    "percentage": 61,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.8636363636363633,
+      "punten": 4.318181818,
+      "ruw": 0.5022727272727272,
+      "niveau": "sterk",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "aromatisch",
+       "muskus",
+       "bergamot",
+       "lavendel",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Sterk verwant aan Sauvage: deelt citrus, aromatisch en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0,
+      "punten": 0,
+      "sterkte": "opvallend",
+      "klasse": "subtiel",
+      "tekst": "Heeft een andere sterkte dan je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "police-to-be-or-not-to-be",
+    "punten": 6.75,
+    "percentage": 61,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.7499999999999997,
+      "punten": 3.75,
+      "ruw": 0.4624999999999999,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "muskus",
+       "bergamot",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "chopard-1000-miglia",
+    "punten": 6.368131868,
+    "percentage": 57,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.5736263736263736,
+      "punten": 2.868131868,
+      "ruw": 0.40076923076923077,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "muskus",
+       "bergamot",
+       "lavendel",
+       "geranium"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, muskus en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "calvin-klein-eternity-air-for-men",
+    "punten": 6.25,
+    "percentage": 56,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.7499999999999997,
+      "punten": 3.75,
+      "ruw": 0.4624999999999999,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "muskus",
+       "bergamot",
+       "lavendel",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0,
+      "punten": 0,
+      "sterkte": "opvallend",
+      "klasse": "subtiel",
+      "tekst": "Heeft een andere sterkte dan je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "parfums-de-marly-percival",
+    "punten": 6.134508349,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.5269016697588126,
+      "punten": 2.634508349,
+      "ruw": 0.38441558441558443,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "aromatisch",
+       "muskus",
+       "bergamot",
+       "lavendel",
+       "geranium",
+       "ambergrijs"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt aromatisch, muskus en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€€"
+   },
+   {
+    "id": "paco-rabanne-invictus-platinum",
+    "punten": 5.875,
+    "percentage": 53,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.3749999999999999,
+      "punten": 1.875,
+      "ruw": 0.33125,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "muskus",
+       "lavendel",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt muskus, lavendel en geranium"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "paco-rabanne-phantom-legion",
+    "punten": 5.83093692,
+    "percentage": 53,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.36618738404452683,
+      "punten": 1.83093692,
+      "ruw": 0.3281655844155844,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "kruidig",
+       "lavendel",
+       "bergamot",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt kruidig, lavendel en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   }
+  ],
+  "tips": [
+   {
+    "id": "lattafa-fakhar",
+    "punten": 7.352272727,
+    "percentage": 66,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.6704545454545451,
+      "punten": 3.352272727,
+      "ruw": 0.43465909090909083,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "bergamot",
+       "peper",
+       "geranium",
+       "lavendel",
+       "ambergrijs",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, bergamot en peper"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "sportief"
+      ],
+      "mis": [
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past bij sportief"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks en uitgaan"
+     }
+    ],
+    "koop": null,
+    "alternatiefVoor": "dior-sauvage-edt",
+    "prijsklasse": "€"
+   },
+   {
+    "id": "rasasi-hawas-for-him",
+    "punten": 5.012059369,
+    "percentage": 45,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.3024118738404451,
+      "punten": 1.512059369,
+      "ruw": 0.3058441558441558,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "aromatisch",
+       "bergamot",
+       "lavendel",
+       "geranium",
+       "ambergrijs"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt aromatisch, bergamot en lavendel"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "alternatiefVoor": "dior-sauvage-edt",
+    "prijsklasse": "€"
+   }
+  ],
+  "zelfdeGeur": [
+   {
+    "id": "dior-sauvage-eau-de-parfum",
+    "naam": "Sauvage Eau de Parfum",
+    "merk": "Dior",
+    "concentratie": "EDP",
+    "koop": {
+     "vanaf": 75.76,
+     "maat": {
+      "ml": 30,
+      "prijs": 75.76,
+      "url": "https://www.awin1.com/pclick.php?p=35890839359&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dior-sauvage-parfum",
+    "naam": "Sauvage Parfum",
+    "merk": "Dior",
+    "concentratie": "Parfum",
+    "koop": {
+     "vanaf": 90.36,
+     "maat": {
+      "ml": 30,
+      "prijs": 90.36,
+      "url": "https://www.awin1.com/pclick.php?p=35908720207&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
+  "trechterLeden": {
+   "voorWie": [
+    "dior-sauvage-edt",
+    "dior-sauvage-elixir",
+    "chanel-bleu-edt",
+    "chanel-bleu-parfum",
+    "chanel-allure-sport",
+    "chanel-egoiste",
+    "chanel-allure-edition-blanche",
+    "chanel-antaeus",
+    "versace-eros-edt",
+    "versace-eros-parfum",
+    "versace-dylan-blue",
+    "versace-man-eau-fraiche",
+    "paco-1million",
+    "paco-invictus",
+    "paco-phantom",
+    "paco-pour-homme",
+    "armani-acqua-di-gio",
+    "armani-adg-profumo",
+    "armani-adg-absolu",
+    "armani-code",
+    "armani-code-absolu",
+    "armani-stronger-with-you",
+    "boss-bottled",
+    "boss-bottled-elixir",
+    "boss-bottled-night",
+    "boss-the-scent",
+    "boss-the-scent-elixir",
+    "ysl-nuit-homme",
+    "ysl-y-edp",
+    "ysl-y-le-parfum",
+    "ysl-kouros",
+    "jpg-le-male",
+    "jpg-le-male-elixir",
+    "jpg-ultra-male",
+    "jpg-le-beau",
+    "ck-eternity",
+    "ck-euphoria-men",
+    "montblanc-legend",
+    "montblanc-legend-night",
+    "montblanc-explorer",
+    "azzaro-wanted",
+    "azzaro-chrome",
+    "burberry-hero",
+    "burberry-brit",
+    "ch-212-vip-men",
+    "ch-bad-boy",
+    "prada-luna-rossa-carbon",
+    "prada-luna-rossa-ocean",
+    "issey-leau-dissey",
+    "guerlain-habit-rouge",
+    "guerlain-lhomme-ideal",
+    "guerlain-vetiver",
+    "lacoste-l1212-blanc",
+    "lacoste-essential",
+    "rl-polo-blue",
+    "rl-polo-red",
+    "rl-polo-red-intense",
+    "joop-homme",
+    "dg-light-blue-homme",
+    "dg-the-one-men",
+    "gucci-guilty-homme",
+    "valentino-uomo-born-in-roma",
+    "dsquared2-wood",
+    "davidoff-cool-water",
+    "davidoff-champion",
+    "nautica-voyage",
+    "bvlgari-man-in-black",
+    "bvlgari-aqva",
+    "mugler-amen",
+    "tomford-noir",
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-aventus",
+    "creed-green-irish-tweed",
+    "creed-silver-mountain-water",
+    "pdm-layton",
+    "pdm-herod",
+    "mfk-grand-soir",
+    "amouage-interlude-man",
+    "amouage-reflection-man",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
+    "montale-black-aoud",
+    "diesel-only-the-brave",
+    "diesel-spirit-of-the-brave",
+    "hermes-terre-dhermes",
+    "hermes-h24",
+    "givenchy-gentleman",
+    "givenchy-pi",
+    "kenzo-homme",
+    "loewe-solo",
+    "rasasi-hawas-for-him",
+    "armaf-club-de-nuit-intense-man",
+    "adidas-team-force",
+    "zara-vibrant-leather",
+    "police-to-be",
+    "armani-emporio-swy-intensely",
+    "ysl-lhomme",
+    "versace-dreamer",
+    "chanel-allure-homme",
+    "chanel-allure-sport-extreme",
+    "chanel-allure-sport-cologne",
+    "chanel-platinum-egoiste",
+    "chanel-pour-monsieur",
+    "dior-eau-sauvage",
+    "dior-fahrenheit",
+    "dior-homme",
+    "dior-homme-intense",
+    "dior-homme-cologne",
+    "dior-sauvage-parfum",
+    "dior-homme-sport",
+    "ysl-y-edt",
+    "ysl-nuit-homme-bleu-electrique",
+    "ysl-myslf",
+    "ysl-y-edp-intense",
+    "ysl-lhomme-ultime",
+    "ysl-nuit-homme-intense",
+    "ysl-m7",
+    "ysl-rive-gauche-homme",
+    "armani-adg-essenza",
+    "armani-adg-profondo",
+    "armani-code-profumo",
+    "armani-emporio-diamonds",
+    "armani-emporio-swy-absolutely",
+    "armani-emporio-pour-homme",
+    "armani-emporio-swy-only",
+    "armani-code-sport",
+    "versace-pour-homme",
+    "versace-eros-flame",
+    "versace-man",
+    "versace-signature",
+    "versace-blue-jeans",
+    "versace-oud-noir",
+    "hugo-man",
+    "boss-orange-man",
+    "boss-in-motion",
+    "boss-bottled-unlimited",
+    "boss-bottled-tonic",
+    "boss-bottled-infinite",
+    "paco-black-xs",
+    "paco-pure-xs",
+    "paco-invictus-victory",
+    "paco-1million-parfum",
+    "paco-xs",
+    "paco-invictus-aqua",
+    "ck-obsession-men",
+    "ck-eternity-intense",
+    "ck-one",
+    "ck-man",
+    "ck-free",
+    "ck-in2u-him",
+    "ch-212-men",
+    "ch-212-sexy-men",
+    "ch-bad-boy-extreme",
+    "ch-men",
+    "ch-herrera-for-men",
+    "dior-sauvage-eau-de-parfum",
+    "dior-eau-sauvage-parfum",
+    "dior-eau-sauvage-cologne",
+    "dior-dior-homme-parfum",
+    "dior-higher",
+    "dior-higher-energy",
+    "dior-eau-sauvage-extreme",
+    "chanel-bleu-de-chanel-eau-de-parfum",
+    "chanel-pour-monsieur-concentree",
+    "chanel-allure-homme-sport-superleggera",
+    "giorgio-armani-eau-pour-homme",
+    "giorgio-armani-mania",
+    "giorgio-armani-code-colonia",
+    "giorgio-armani-acqua-di-gio-parfum",
+    "giorgio-armani-code-eau-de-parfum",
+    "giorgio-armani-acqua-di-gio-eau-de-parfum",
+    "emporio-armani-he",
+    "emporio-armani-stronger-with-you-freeze",
+    "emporio-armani-stronger-with-you-tobacco",
+    "emporio-armani-stronger-with-you-parfum",
+    "emporio-armani-diamonds-black-carat-for-him",
+    "ysl-lhomme-le-parfum",
+    "ysl-lhomme-eau-de-parfum",
+    "ysl-lhomme-cologne-bleue",
+    "ysl-lhomme-sport",
+    "ysl-la-nuit-de-lhomme-le-parfum",
+    "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "ysl-body-kouros",
+    "ysl-kouros-silver",
+    "ysl-opium-pour-homme",
+    "ysl-myslf-le-parfum",
+    "ysl-kouros-eau-de-toilette-tonique",
+    "dolce-gabbana-the-one-for-men-edp",
+    "dolce-gabbana-k-edt",
+    "dolce-gabbana-k-edp",
+    "dolce-gabbana-pour-homme",
+    "dolce-gabbana-pour-homme-intenso",
+    "gucci-guilty-pour-homme-edp",
+    "gucci-guilty-absolute-pour-homme-edp",
+    "gucci-guilty-black-pour-homme",
+    "gucci-made-to-measure",
+    "prada-luna-rossa",
+    "prada-luna-rossa-sport",
+    "prada-luna-rossa-black",
+    "prada-lhomme",
+    "prada-lhomme-intense",
+    "prada-amber-pour-homme",
+    "burberry-hero-parfum",
+    "burberry-weekend-for-men",
+    "burberry-touch-for-men",
+    "burberry-mr-burberry-edt",
+    "burberry-mr-burberry-edp",
+    "burberry-brit-rhythm-for-men",
+    "bvlgari-aqva-pour-homme-marine",
+    "bvlgari-aqva-pour-homme-atlantiqve",
+    "bvlgari-man-wood-essence",
+    "bvlgari-man-extreme",
+    "bvlgari-man-glacial-essence",
+    "valentino-uomo",
+    "valentino-uomo-intense",
+    "valentino-uomo-noir-absolu",
+    "givenchy-gentleman-edp",
+    "givenchy-gentleman-intense",
+    "givenchy-gentleman-boisee",
+    "givenchy-blue-label",
+    "givenchy-pi-neo",
+    "hugo-boss-the-scent-absolute",
+    "hugo-boss-the-scent-le-parfum",
+    "hugo-boss-boss-bottled-parfum",
+    "hugo-boss-hugo-extreme",
+    "calvin-klein-eternity-aqua-for-men",
+    "calvin-klein-eternity-air-for-men",
+    "calvin-klein-obsession-night-for-men",
+    "calvin-klein-encounter-for-him",
+    "lacoste-l1212-bleu",
+    "lacoste-l1212-rouge",
+    "lacoste-l1212-noir",
+    "lacoste-match-point",
+    "davidoff-cool-water-deep",
+    "davidoff-cool-water-intense",
+    "davidoff-champion-energy",
+    "davidoff-adventure",
+    "azzaro-wanted-by-night",
+    "azzaro-the-most-wanted",
+    "azzaro-the-most-wanted-parfum",
+    "azzaro-chrome-legend",
+    "joop-homme-wild",
+    "joop-homme-sport",
+    "joop-homme-le-parfum",
+    "montblanc-legend-intense",
+    "montblanc-legend-spirit",
+    "montblanc-explorer-ultra-blue",
+    "montblanc-starwalker",
+    "ralph-lauren-polo",
+    "ralph-lauren-polo-blue-parfum",
+    "ralph-lauren-polo-red-extreme",
+    "ralph-lauren-polo-black",
+    "diesel-bad",
+    "diesel-bad-intense",
+    "diesel-only-the-brave-tattoo",
+    "dsquared2-he-wood-silver-wind-wood",
+    "paco-rabanne-1-million-elixir",
+    "paco-rabanne-1-million-lucky",
+    "paco-rabanne-invictus-legend",
+    "paco-rabanne-invictus-platinum",
+    "paco-rabanne-phantom-legion",
+    "paco-rabanne-black-xs-l-exces",
+    "paco-rabanne-invictus-victory-elixir",
+    "jean-paul-gaultier-le-male-le-parfum",
+    "jean-paul-gaultier-le-beau-le-parfum",
+    "jean-paul-gaultier-le-male-in-the-navy",
+    "jean-paul-gaultier-ultra-male-le-parfum",
+    "carolina-herrera-bad-boy-parfum",
+    "carolina-herrera-212-nyc-men",
+    "carolina-herrera-212-heroes-for-him",
+    "thierry-mugler-alien-man",
+    "thierry-mugler-aura-homme",
+    "thierry-mugler-a-men-ultra-zest",
+    "kenzo-leau-par-kenzo-pour-homme",
+    "kenzo-homme-boisee",
+    "issey-miyake-leau-dissey-pour-homme-intense",
+    "issey-miyake-nuit-dissey",
+    "issey-miyake-fusion-dissey",
+    "loewe-solo-cedro",
+    "loewe-solo-mercurio",
+    "police-contrast-man",
+    "police-to-be-or-not-to-be",
+    "adidas-ice-dive",
+    "adidas-victory-league",
+    "adidas-dynamic-pulse",
+    "adidas-fresh-impact",
+    "zara-tuscany-leather",
+    "nautica-blue",
+    "nautica-voyage-sport",
+    "nautica-voyage-n83",
+    "nautica-classic",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "tom-ford-grey-vetiver",
+    "creed-viking",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-pegasus",
+    "parfums-de-marly-percival",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "maison-francis-kurkdjian-gentleman-only",
+    "maison-francis-kurkdjian-gentleman-boisee",
+    "amouage-jubilation-xxv-man",
+    "amouage-epic-man",
+    "amouage-portrayal-man",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "guerlain-habit-rouge-dress-code",
+    "guerlain-lhomme-ideal-extreme",
+    "guerlain-homme",
+    "guerlain-vetiver-extreme",
+    "hermes-terre-dhermes-edp",
+    "hermes-bel-ami",
+    "hermes-equipage",
+    "hermes-rocabar",
+    "acqua-di-parma-profumo",
+    "penhaligons-endymion",
+    "penhaligons-sartorial",
+    "penhaligons-blenheim-bouquet",
+    "penhaligons-juniper-sling",
+    "trussardi-uomo",
+    "trussardi-riflesso",
+    "caron-pour-un-homme",
+    "caron-yatagan",
+    "caron-third-man",
+    "rochas-man",
+    "rochas-moustache",
+    "van-cleef-arpels-pour-homme",
+    "chopard-homme",
+    "chopard-1000-miglia",
+    "boucheron-pour-homme",
+    "boucheron-jaipur-homme",
+    "rasasi-hawas-extreme",
+    "rasasi-rijaal",
+    "rasasi-blu-pour-homme",
+    "rasasi-green-tea",
+    "rasasi-al-wisam-evening",
+    "armaf-club-de-nuit-untold",
+    "armaf-club-de-nuit-intense-man-parfum",
+    "armaf-tres-nuit",
+    "armaf-club-de-nuit-urban-elixir",
+    "armaf-derby",
+    "armaf-club-de-nuit-sillage",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "lattafa-asad",
+    "lattafa-fakhar",
+    "lattafa-badee-al-oud-sport",
+    "lattafa-qaed-al-fursan-unlimited",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-laventure",
+    "al-haramain-junoon",
+    "al-haramain-amir-silver",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-wisal-dhahab",
+    "ajmal-amber-wood",
+    "ajmal-evoke",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "afnan-9pm",
+    "afnan-supremacy-silver",
+    "afnan-turathi-blue",
+    "afnan-supremacy-not-only-intense",
+    "swiss-arabian-shaghaf-oud",
+    "swiss-arabian-layali-al-reef",
+    "swiss-arabian-wafi-layali",
+    "swiss-arabian-shaghaf"
+   ],
+   "binnenBudget": [
+    "dior-sauvage-elixir",
+    "chanel-bleu-edt",
+    "chanel-bleu-parfum",
+    "chanel-allure-sport",
+    "chanel-egoiste",
+    "chanel-allure-edition-blanche",
+    "chanel-antaeus",
+    "versace-eros-edt",
+    "versace-eros-parfum",
+    "versace-dylan-blue",
+    "versace-man-eau-fraiche",
+    "paco-1million",
+    "paco-invictus",
+    "paco-phantom",
+    "paco-pour-homme",
+    "armani-acqua-di-gio",
+    "armani-adg-profumo",
+    "armani-adg-absolu",
+    "armani-code",
+    "armani-code-absolu",
+    "armani-stronger-with-you",
+    "boss-bottled",
+    "boss-bottled-elixir",
+    "boss-bottled-night",
+    "boss-the-scent",
+    "boss-the-scent-elixir",
+    "ysl-nuit-homme",
+    "ysl-y-edp",
+    "ysl-y-le-parfum",
+    "ysl-kouros",
+    "jpg-le-male",
+    "jpg-le-male-elixir",
+    "jpg-ultra-male",
+    "jpg-le-beau",
+    "ck-eternity",
+    "ck-euphoria-men",
+    "montblanc-legend",
+    "montblanc-legend-night",
+    "montblanc-explorer",
+    "azzaro-wanted",
+    "azzaro-chrome",
+    "burberry-hero",
+    "burberry-brit",
+    "ch-212-vip-men",
+    "ch-bad-boy",
+    "prada-luna-rossa-carbon",
+    "prada-luna-rossa-ocean",
+    "issey-leau-dissey",
+    "guerlain-habit-rouge",
+    "guerlain-lhomme-ideal",
+    "guerlain-vetiver",
+    "lacoste-l1212-blanc",
+    "lacoste-essential",
+    "rl-polo-blue",
+    "rl-polo-red",
+    "rl-polo-red-intense",
+    "joop-homme",
+    "dg-light-blue-homme",
+    "dg-the-one-men",
+    "gucci-guilty-homme",
+    "valentino-uomo-born-in-roma",
+    "dsquared2-wood",
+    "davidoff-cool-water",
+    "davidoff-champion",
+    "nautica-voyage",
+    "bvlgari-man-in-black",
+    "bvlgari-aqva",
+    "mugler-amen",
+    "tomford-noir",
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-aventus",
+    "creed-green-irish-tweed",
+    "creed-silver-mountain-water",
+    "pdm-layton",
+    "pdm-herod",
+    "mfk-grand-soir",
+    "amouage-interlude-man",
+    "amouage-reflection-man",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
+    "montale-black-aoud",
+    "diesel-only-the-brave",
+    "diesel-spirit-of-the-brave",
+    "hermes-terre-dhermes",
+    "hermes-h24",
+    "givenchy-gentleman",
+    "givenchy-pi",
+    "kenzo-homme",
+    "loewe-solo",
+    "adidas-team-force",
+    "police-to-be",
+    "armani-emporio-swy-intensely",
+    "ysl-lhomme",
+    "versace-dreamer",
+    "chanel-allure-homme",
+    "chanel-allure-sport-extreme",
+    "chanel-allure-sport-cologne",
+    "chanel-platinum-egoiste",
+    "chanel-pour-monsieur",
+    "dior-eau-sauvage",
+    "dior-fahrenheit",
+    "dior-homme",
+    "dior-homme-intense",
+    "dior-homme-cologne",
+    "dior-homme-sport",
+    "ysl-y-edt",
+    "ysl-nuit-homme-bleu-electrique",
+    "ysl-myslf",
+    "ysl-y-edp-intense",
+    "ysl-lhomme-ultime",
+    "ysl-nuit-homme-intense",
+    "ysl-m7",
+    "ysl-rive-gauche-homme",
+    "armani-adg-essenza",
+    "armani-adg-profondo",
+    "armani-code-profumo",
+    "armani-emporio-diamonds",
+    "armani-emporio-swy-absolutely",
+    "armani-emporio-pour-homme",
+    "armani-emporio-swy-only",
+    "armani-code-sport",
+    "versace-pour-homme",
+    "versace-eros-flame",
+    "versace-man",
+    "versace-signature",
+    "versace-blue-jeans",
+    "versace-oud-noir",
+    "hugo-man",
+    "boss-orange-man",
+    "boss-in-motion",
+    "boss-bottled-unlimited",
+    "boss-bottled-tonic",
+    "boss-bottled-infinite",
+    "paco-black-xs",
+    "paco-pure-xs",
+    "paco-invictus-victory",
+    "paco-1million-parfum",
+    "paco-xs",
+    "paco-invictus-aqua",
+    "ck-obsession-men",
+    "ck-eternity-intense",
+    "ck-one",
+    "ck-man",
+    "ck-free",
+    "ck-in2u-him",
+    "ch-212-men",
+    "ch-212-sexy-men",
+    "ch-bad-boy-extreme",
+    "ch-men",
+    "ch-herrera-for-men",
+    "dior-eau-sauvage-parfum",
+    "dior-eau-sauvage-cologne",
+    "dior-dior-homme-parfum",
+    "dior-higher",
+    "dior-higher-energy",
+    "dior-eau-sauvage-extreme",
+    "chanel-bleu-de-chanel-eau-de-parfum",
+    "chanel-pour-monsieur-concentree",
+    "chanel-allure-homme-sport-superleggera",
+    "giorgio-armani-eau-pour-homme",
+    "giorgio-armani-mania",
+    "giorgio-armani-code-colonia",
+    "giorgio-armani-acqua-di-gio-parfum",
+    "giorgio-armani-code-eau-de-parfum",
+    "giorgio-armani-acqua-di-gio-eau-de-parfum",
+    "emporio-armani-he",
+    "emporio-armani-stronger-with-you-freeze",
+    "emporio-armani-stronger-with-you-tobacco",
+    "emporio-armani-stronger-with-you-parfum",
+    "emporio-armani-diamonds-black-carat-for-him",
+    "ysl-lhomme-le-parfum",
+    "ysl-lhomme-eau-de-parfum",
+    "ysl-lhomme-cologne-bleue",
+    "ysl-lhomme-sport",
+    "ysl-la-nuit-de-lhomme-le-parfum",
+    "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "ysl-body-kouros",
+    "ysl-kouros-silver",
+    "ysl-opium-pour-homme",
+    "ysl-myslf-le-parfum",
+    "ysl-kouros-eau-de-toilette-tonique",
+    "dolce-gabbana-the-one-for-men-edp",
+    "dolce-gabbana-k-edt",
+    "dolce-gabbana-k-edp",
+    "dolce-gabbana-pour-homme",
+    "dolce-gabbana-pour-homme-intenso",
+    "gucci-guilty-pour-homme-edp",
+    "gucci-guilty-absolute-pour-homme-edp",
+    "gucci-guilty-black-pour-homme",
+    "gucci-made-to-measure",
+    "prada-luna-rossa",
+    "prada-luna-rossa-sport",
+    "prada-luna-rossa-black",
+    "prada-lhomme",
+    "prada-lhomme-intense",
+    "prada-amber-pour-homme",
+    "burberry-hero-parfum",
+    "burberry-weekend-for-men",
+    "burberry-touch-for-men",
+    "burberry-mr-burberry-edt",
+    "burberry-mr-burberry-edp",
+    "burberry-brit-rhythm-for-men",
+    "bvlgari-aqva-pour-homme-marine",
+    "bvlgari-aqva-pour-homme-atlantiqve",
+    "bvlgari-man-wood-essence",
+    "bvlgari-man-extreme",
+    "bvlgari-man-glacial-essence",
+    "valentino-uomo",
+    "valentino-uomo-intense",
+    "valentino-uomo-noir-absolu",
+    "givenchy-gentleman-edp",
+    "givenchy-gentleman-intense",
+    "givenchy-gentleman-boisee",
+    "givenchy-blue-label",
+    "givenchy-pi-neo",
+    "hugo-boss-the-scent-absolute",
+    "hugo-boss-the-scent-le-parfum",
+    "hugo-boss-boss-bottled-parfum",
+    "hugo-boss-hugo-extreme",
+    "calvin-klein-eternity-aqua-for-men",
+    "calvin-klein-eternity-air-for-men",
+    "calvin-klein-obsession-night-for-men",
+    "calvin-klein-encounter-for-him",
+    "lacoste-l1212-bleu",
+    "lacoste-l1212-rouge",
+    "lacoste-l1212-noir",
+    "lacoste-match-point",
+    "davidoff-cool-water-deep",
+    "davidoff-cool-water-intense",
+    "davidoff-champion-energy",
+    "davidoff-adventure",
+    "azzaro-wanted-by-night",
+    "azzaro-the-most-wanted",
+    "azzaro-the-most-wanted-parfum",
+    "azzaro-chrome-legend",
+    "joop-homme-wild",
+    "joop-homme-sport",
+    "joop-homme-le-parfum",
+    "montblanc-legend-intense",
+    "montblanc-legend-spirit",
+    "montblanc-explorer-ultra-blue",
+    "montblanc-starwalker",
+    "ralph-lauren-polo",
+    "ralph-lauren-polo-blue-parfum",
+    "ralph-lauren-polo-red-extreme",
+    "ralph-lauren-polo-black",
+    "diesel-bad",
+    "diesel-bad-intense",
+    "diesel-only-the-brave-tattoo",
+    "dsquared2-he-wood-silver-wind-wood",
+    "paco-rabanne-1-million-elixir",
+    "paco-rabanne-1-million-lucky",
+    "paco-rabanne-invictus-legend",
+    "paco-rabanne-invictus-platinum",
+    "paco-rabanne-phantom-legion",
+    "paco-rabanne-black-xs-l-exces",
+    "paco-rabanne-invictus-victory-elixir",
+    "jean-paul-gaultier-le-male-le-parfum",
+    "jean-paul-gaultier-le-beau-le-parfum",
+    "jean-paul-gaultier-le-male-in-the-navy",
+    "jean-paul-gaultier-ultra-male-le-parfum",
+    "carolina-herrera-bad-boy-parfum",
+    "carolina-herrera-212-nyc-men",
+    "carolina-herrera-212-heroes-for-him",
+    "thierry-mugler-alien-man",
+    "thierry-mugler-aura-homme",
+    "thierry-mugler-a-men-ultra-zest",
+    "kenzo-leau-par-kenzo-pour-homme",
+    "kenzo-homme-boisee",
+    "issey-miyake-leau-dissey-pour-homme-intense",
+    "issey-miyake-nuit-dissey",
+    "issey-miyake-fusion-dissey",
+    "loewe-solo-cedro",
+    "loewe-solo-mercurio",
+    "police-contrast-man",
+    "police-to-be-or-not-to-be",
+    "adidas-ice-dive",
+    "adidas-victory-league",
+    "adidas-dynamic-pulse",
+    "adidas-fresh-impact",
+    "nautica-blue",
+    "nautica-voyage-sport",
+    "nautica-voyage-n83",
+    "nautica-classic",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "tom-ford-grey-vetiver",
+    "creed-viking",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-pegasus",
+    "parfums-de-marly-percival",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "maison-francis-kurkdjian-gentleman-only",
+    "maison-francis-kurkdjian-gentleman-boisee",
+    "amouage-jubilation-xxv-man",
+    "amouage-epic-man",
+    "amouage-portrayal-man",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "guerlain-habit-rouge-dress-code",
+    "guerlain-lhomme-ideal-extreme",
+    "guerlain-homme",
+    "guerlain-vetiver-extreme",
+    "hermes-terre-dhermes-edp",
+    "hermes-bel-ami",
+    "hermes-equipage",
+    "hermes-rocabar",
+    "acqua-di-parma-profumo",
+    "penhaligons-endymion",
+    "penhaligons-sartorial",
+    "penhaligons-blenheim-bouquet",
+    "penhaligons-juniper-sling",
+    "trussardi-uomo",
+    "trussardi-riflesso",
+    "caron-pour-un-homme",
+    "caron-yatagan",
+    "caron-third-man",
+    "rochas-man",
+    "rochas-moustache",
+    "van-cleef-arpels-pour-homme",
+    "chopard-homme",
+    "chopard-1000-miglia",
+    "boucheron-pour-homme",
+    "boucheron-jaipur-homme"
+   ],
+   "teKoop": [
+    "prada-luna-rossa-carbon",
+    "azzaro-wanted",
+    "prada-luna-rossa",
+    "dior-homme-cologne",
+    "dolce-gabbana-k-edt",
+    "dior-homme-sport",
+    "davidoff-cool-water-intense",
+    "paco-invictus",
+    "dolce-gabbana-k-edp",
+    "ysl-y-edp-intense",
+    "ysl-myslf",
+    "burberry-hero",
+    "valentino-uomo-born-in-roma",
+    "montblanc-legend-spirit",
+    "versace-eros-edt",
+    "dior-eau-sauvage",
+    "ch-212-men",
+    "ysl-y-edt",
+    "versace-dylan-blue",
+    "paco-phantom",
+    "gucci-guilty-homme",
+    "burberry-hero-parfum",
+    "davidoff-cool-water",
+    "ck-one",
+    "ysl-y-edp",
+    "ysl-myslf-le-parfum",
+    "montblanc-explorer",
+    "paco-invictus-victory",
+    "guerlain-lhomme-ideal-extreme",
+    "ck-eternity",
+    "guerlain-habit-rouge",
+    "giorgio-armani-acqua-di-gio-eau-de-parfum",
+    "ysl-lhomme",
+    "versace-eros-flame",
+    "gucci-guilty-absolute-pour-homme-edp",
+    "versace-man-eau-fraiche",
+    "giorgio-armani-code-eau-de-parfum",
+    "ysl-lhomme-le-parfum",
+    "boss-bottled-infinite",
+    "gucci-guilty-pour-homme-edp",
+    "boss-bottled-night",
+    "hugo-man",
+    "prada-luna-rossa-ocean",
+    "prada-luna-rossa-black",
+    "armani-emporio-swy-absolutely",
+    "emporio-armani-stronger-with-you-parfum",
+    "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "jpg-le-male",
+    "paco-1million",
+    "emporio-armani-he",
+    "boss-bottled-unlimited",
+    "armani-stronger-with-you",
+    "givenchy-gentleman-boisee",
+    "jean-paul-gaultier-le-male-le-parfum",
+    "givenchy-gentleman-edp",
+    "paco-rabanne-invictus-victory-elixir",
+    "paco-rabanne-1-million-elixir",
+    "azzaro-the-most-wanted",
+    "dior-dior-homme-parfum",
+    "dior-sauvage-elixir",
+    "joop-homme",
+    "paco-1million-parfum",
+    "hermes-h24",
+    "azzaro-the-most-wanted-parfum",
+    "guerlain-vetiver",
+    "dg-light-blue-homme",
+    "kenzo-homme",
+    "boss-orange-man",
+    "dior-homme-intense",
+    "armani-emporio-swy-intensely",
+    "dior-homme",
+    "boss-the-scent-elixir",
+    "jpg-le-male-elixir",
+    "boss-the-scent",
+    "dior-fahrenheit",
+    "boss-bottled-elixir",
+    "ysl-y-le-parfum",
+    "mugler-amen",
+    "jpg-le-beau",
+    "dolce-gabbana-pour-homme",
+    "issey-leau-dissey",
+    "armani-acqua-di-gio",
+    "boss-bottled-tonic",
+    "montblanc-legend",
+    "ysl-nuit-homme",
+    "hermes-terre-dhermes",
+    "dolce-gabbana-the-one-for-men-edp",
+    "jean-paul-gaultier-le-beau-le-parfum",
+    "boss-bottled",
+    "hugo-boss-boss-bottled-parfum",
+    "armani-code",
+    "prada-lhomme-intense",
+    "dg-the-one-men",
+    "givenchy-pi",
+    "guerlain-lhomme-ideal",
+    "azzaro-chrome"
+   ],
+   "goed": [
+    "prada-luna-rossa-carbon"
+   ]
+  }
+ },
+ "parfums": {
+  "dior-sauvage-edt": {
+   "naam": "Sauvage",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "beschrijving": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh"
+  },
+  "prada-luna-rossa-carbon": {
+   "naam": "Luna Rossa Carbon",
+   "merk": "Prada",
+   "concentratie": "EDT",
+   "beschrijving": "Een schone, moderne sportgerelateerde geur (Prada's zeilteam-erfenis).",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-863958-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA1NTY3fGltYWdlL2pwZWd8YURkbEwyZzBPQzh4TVRZME1qVXdOakk0TURrNU1DOXdjbVF0Wm5KdmJuUXRPRFl6T1RVNFh6azFOSGd4TVRreUxtcHdad3xiZTllZGMzNTQzZDkxYjNjMzI3YjgxYTc1N2E2YjI5YjRlMjJiZDRiNzFkN2U4Zjg2NDNiMmJkNzY1NzE4OWMx"
+  },
+  "azzaro-wanted": {
+   "naam": "Wanted",
+   "merk": "Azzaro",
+   "concentratie": "EDT",
+   "beschrijving": "Een frisse, licht zoete geur met een 'gezocht'-verhaal - goede prijs-kwaliteit.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-811521-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MjE4NTQ5fGltYWdlL2pwZWd8YURZeUwyaGpNQzg1TURneE5EQTRNRGswTWpNNEwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJeFh6azFOSGd4TVRreXw3MDNiOTgyM2EzZDQzZjgyZThhNjRjMTk2YTBkOWQzYzllMjJmNjYzMWRkZDgyYjMzN2ViNjgxZmY0NzcwNmRl"
+  },
+  "prada-luna-rossa": {
+   "naam": "Luna Rossa",
+   "merk": "Prada",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-aromatische geur met lavendel en munt, gebouwd rond een opvallend mineraal accord dat Luna Rossa herkenbaar maakt.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-600422-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTg2NzZ8aW1hZ2UvanBlZ3xhRE13TDJnNE55OHhNVEF6T0RrME56UTBNamN4T0M5d2NtUXRabkp2Ym5RdE5qQXdOREl5WHprMU5IZ3hNVGt5TG1wd1p3fDJmODY4NmIyM2NkY2Q5MDBkMmRlNzM4MzlhMGY2YTQ4MDE3MDIyNTY0OTJmYWJjMzllY2FlMTVkZDQ2NDZjNjk"
+  },
+  "dior-homme-cologne": {
+   "naam": "Dior Homme Cologne",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "beschrijving": "Grapefruit en basilicum in hun beste vorm - een van de meest verslavend frisse zomergeuren die er zijn.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-623452-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjY3NjJ8aW1hZ2UvanBlZ3xhR1kwTDJnNU1pOHhNVFV4TXprME5qWTJPVEE0Tmk5d2NtUXRabkp2Ym5RdE5qSXpORFV5WHprMU5IZ3hNVGt5TG1wd1p3fGRhYjU2ZjNkOWFkYTlhMTRhYzY5YWI0MDVlYWMxMDA4NDY2MjVjNTMyNmRkYjViOGY2YzBhYjE3NDVlOGEwNjM"
+  },
+  "dolce-gabbana-k-edt": {
+   "naam": "K",
+   "merk": "Dolce & Gabbana",
+   "concentratie": "EDT",
+   "beschrijving": "Fris en houtig met jeneverbes en ceder, een sportieve en toegankelijke geur voor dagelijks gebruik.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1041982-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NDEwOTUxfGltYWdlL2pwZWd8YUdJMEwyZzJNaTh4TURJMU9URXdNakF3TnpNeU5pOXdjbVF0Wm5KdmJuUXRNVEEwTVRrNE1sODVOVFI0TVRFNU1pNXFjR2N8MzQ0ZmE1MDJiYzU2ZTllNjg3MDAwZTk2YzFmZjhiMjZlZGYyYTYwNThmZjA0MmUzNTA5MGM3NzBjOGU1ZGI1Zg"
+  },
+  "dior-homme-sport": {
+   "naam": "Dior Homme Sport",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "beschrijving": "Frisse, licht gekruide sportgeur met een vleugje zeewater - een prima, betaalbaar alternatief voor drukkere zomergeuren.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1150223-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTEzNzl8aW1hZ2UvanBlZ3xhR0kyTDJoak5TOHhNVFV4TkRBd01UZzRNekUyTmk5d2NtUXRabkp2Ym5RdE1URTFNREl5TTE4NU5UUjRNVEU1TWk1cWNHY3xmZWIxYzIwMzdjYzc1N2QzMTBlYjAyMWU5ZjYwOWNiZjU4MDVjZjhkYjA3YzA1OWNlOTJlYmE5NDdlYTU1NTMx"
+  },
+  "davidoff-cool-water-intense": {
+   "naam": "Cool Water Intense",
+   "merk": "Davidoff",
+   "concentratie": "EDP",
+   "beschrijving": "Geconcentreerde versie van Cool Water met munt, lavendel en amberhout, sterker en langduriger.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1327479-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMxMzE5fGltYWdlL2pwZWd8YURZd0wyZzNNQzh4TVRFd01qa3lPRFEzTURBME5pOXdjbVF0Wm5KdmJuUXRNVE15TnpRM09WODVOVFI0TVRFNU1pNXFjR2N8N2I0MWFmNWQyNjkzMmNiY2M0ZjBlYjEyOTIxYzE5MTMxOWJhZGExZTY0ZmFhZWExMjMyYWIxMTYwMDcwMmUxMQ"
+  },
+  "paco-invictus": {
+   "naam": "Invictus",
+   "merk": "Paco Rabanne",
+   "concentratie": "EDT",
+   "beschrijving": "Een fris-zilte overwinnaarsgeur, geliefd bij sportieve, competitieve types.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1442314-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTY3NjE0fGltYWdlL2pwZWd8YUdJNEwyZzBOUzh4TWpZeE16WTFNVE0yTlRreE9DOXdjbVF0Wm5KdmJuUXRNVFEwTWpNeE5GODVOVFI0TVRFNU1pNXFjR2N8MTMwNzA1OTk0MzNhODRjOTA1N2ZlYTVhZDU3NGRmODcwM2E1NTkzNWQwYWFiMWU4YjQyNDJhMmZhNzhhMDMwYw"
+  },
+  "dolce-gabbana-k-edp": {
+   "naam": "K",
+   "merk": "Dolce & Gabbana",
+   "concentratie": "EDP",
+   "beschrijving": "Intensere Eau de Parfum-versie van K, met meer vetiver en patchouli voor extra diepte en een langere houdbaarheid.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-1086131-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTYwMzgwfGltYWdlL2pwZWd8YURZNUwyaGpOeTg0T1RneU1EZ3pOek14TkRnMkwzcHZiMjB0Wm5KdmJuUXRNVEE0TmpFek1WODVOVFI0TVRFNU1nfDgwMjA2Y2U4NTEwNmZkOTkyMjU4MzFkZGE5ODE0YWIzYzgyMGE5NzAyNmFjZjVmYmVkM2ZlYjNiMjY0NzcwNGI"
+  },
+  "ysl-y-edp-intense": {
+   "naam": "Y Eau de Parfum Intense",
+   "merk": "Yves Saint Laurent",
+   "concentratie": "EDP",
+   "beschrijving": "Donkerdere, geconcentreerdere Y - hetzelfde succesvolle-man-DNA, maar met meer diepgang voor de avonduren.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1199057-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzE2NDc5fGltYWdlL2pwZWd8YURZeEwyZzNNeTh4TURFM01EVTRPVFEwTmpFM05DOXdjbVF0Wm5KdmJuUXRNVEU1T1RBMU4xODVOVFI0TVRFNU1pNXFjR2N8ZTYyMDQzYjVkODA4YmZmZDk1NmFkYjc3NDY5YTEwNTE2ZjE2Y2M0ZTBhYzhjNGVlMjM4Y2JlZTcwODk5MTcwMg"
+  },
+  "chanel-allure-sport": {
+   "naam": "Allure Homme Sport",
+   "merk": "Chanel",
+   "concentratie": "EDT",
+   "beschrijving": "Sportieve, schone citrusgeur - ideaal voor de actieve man die overdag graag fris ruikt.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "diesel-only-the-brave-tattoo": {
+   "naam": "Only the Brave Tattoo",
+   "merk": "Diesel",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-kruidige geur met mandarijn en kaneel op een muskusbasis, speels en veelzijdig draagbaar.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "issey-miyake-fusion-dissey": {
+   "naam": "Fusion d'Issey",
+   "merk": "Issey Miyake",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-houtachtige geur met bergamot en salie, sportief en modern voor dagelijks gebruik.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "adidas-fresh-impact": {
+   "naam": "Fresh Impact",
+   "merk": "Adidas",
+   "concentratie": "EDT",
+   "beschrijving": "Frisse aromatische geur met bergamot en lavendel, licht en fris voor overdag.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "police-to-be-or-not-to-be": {
+   "naam": "To Be or Not to Be",
+   "merk": "Police",
+   "concentratie": "EDT",
+   "beschrijving": "Frisse houtachtige geur met bergamot en roze peper, een moderne en toegankelijke dagelijkse keuze.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "chopard-1000-miglia": {
+   "naam": "1000 Miglia",
+   "merk": "Chopard",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-sportieve geur met citrus, lavendel en geranium, geïnspireerd op de gelijknamige autorally, licht en toegankelijk.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "calvin-klein-eternity-air-for-men": {
+   "naam": "Eternity Air for Men",
+   "merk": "Calvin Klein",
+   "concentratie": "EDT",
+   "beschrijving": "Lichte, luchtige fris-kruidige geur met salie en cederhout, ontworpen als alledaagse frisse klassieker.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "parfums-de-marly-percival": {
+   "naam": "Percival",
+   "merk": "Parfums de Marly",
+   "concentratie": "EDP",
+   "beschrijving": "Frisse, licht fruitige aromatische geur met een schone muskusbasis, geschikt voor dagelijks gebruik op kantoor.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "paco-rabanne-invictus-platinum": {
+   "naam": "Invictus Platinum",
+   "merk": "Paco Rabanne",
+   "concentratie": "EDP",
+   "beschrijving": "Fris-aromatische versie van Invictus met mandarijn en munt, geschikt voor dagelijks en sportief gebruik.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "paco-rabanne-phantom-legion": {
+   "naam": "Phantom Legion",
+   "merk": "Paco Rabanne",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-houtachtige Phantom-flanker met lavendel en zeezout, moderne variant op het metallic-futuristische origineel.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "lattafa-fakhar": {
+   "naam": "Fakhar",
+   "merk": "Lattafa",
+   "concentratie": "EDP",
+   "beschrijving": "Frisse, aromatische geur met ambroxan en peper, vaak genoemd als betaalbaar alternatief voor een bekende frisse designer-geur.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "rasasi-hawas-for-him": {
+   "naam": "Hawas For Him",
+   "merk": "Rasasi",
+   "concentratie": "EDP",
+   "beschrijving": "Een zeer geprezen budgetvriendelijke geur uit het Midden-Oosten - opvallend goede kwaliteit voor de prijs.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "dior-sauvage-eau-de-parfum": {
+   "naam": "Sauvage Eau de Parfum",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Een voller en zoeter alternatief op de klassieke Sauvage EDT, met een amberige vanillebasis die de frisheid extra diepte geeft.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1247091-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA4MDUzfGltYWdlL2pwZWd8YURSbUwyaG1aaTh4TVRRek56WTVNVGN6TVRrNU9DOXdjbVF0Wm5KdmJuUXRNVEkwTnpBNU1WODVOVFI0TVRFNU1pNXFjR2N8OTM0NzcxNDZiYjEyMDY4YmYxODIxMGU4MWViNWE1ZmJiOTdlMjdkY2E1NDk5ZDM1YzUwOWFlMDQ1YjY5OTExMQ"
+  },
+  "dior-sauvage-parfum": {
+   "naam": "Sauvage Parfum",
+   "merk": "Dior",
+   "concentratie": "Parfum",
+   "beschrijving": "Zoetere, warmere Sauvage tussen de EDT en de Elixir in - amber en vanille geven meer body voor koudere maanden.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1247098-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTQ0ODV8aW1hZ2UvanBlZ3xhR1F3TDJobU55OHhNVFF6TnpZNU1UazVOREUwTWk5d2NtUXRabkp2Ym5RdE1USTBOekE1T0Y4NU5UUjRNVEU1TWk1cWNHY3w1M2U2M2JmNGM0YTc5NWI4YjQ1NzE5M2I2YWNlNjc3MTA2Yzc2MWE3ZTEzMGI1Y2VkYTE3ZDkzOGE0MzRkMTFk"
+  }
+ },
+ "families": {
+  "dior-sauvage-edt": "Fris",
+  "dior-sauvage-elixir": "Amber",
+  "chanel-bleu-edt": "Houtachtig",
+  "chanel-bleu-parfum": "Houtachtig",
+  "chanel-allure-sport": "Fris",
+  "chanel-egoiste": "Houtachtig",
+  "chanel-allure-edition-blanche": "Fris",
+  "chanel-antaeus": "Houtachtig",
+  "versace-eros-edt": "Fris",
+  "versace-eros-parfum": "Amber",
+  "versace-dylan-blue": "Fris",
+  "versace-man-eau-fraiche": "Fris",
+  "paco-1million": "Amber",
+  "paco-invictus": "Fris",
+  "paco-phantom": "Fris",
+  "paco-pour-homme": "Houtachtig",
+  "armani-acqua-di-gio": "Fris",
+  "armani-adg-profumo": "Amber",
+  "armani-adg-absolu": "Houtachtig",
+  "armani-code": "Amber",
+  "armani-code-absolu": "Amber",
+  "armani-stronger-with-you": "Amber",
+  "boss-bottled": "Amber",
+  "boss-bottled-elixir": "Amber",
+  "boss-bottled-night": "Houtachtig",
+  "boss-the-scent": "Amber",
+  "boss-the-scent-elixir": "Amber",
+  "ysl-nuit-homme": "Amber",
+  "ysl-y-edp": "Houtachtig",
+  "ysl-y-le-parfum": "Houtachtig",
+  "ysl-kouros": "Amber",
+  "jpg-le-male": "Amber",
+  "jpg-le-male-elixir": "Amber",
+  "jpg-ultra-male": "Amber",
+  "jpg-le-beau": "Houtachtig",
+  "ck-eternity": "Fris",
+  "ck-euphoria-men": "Houtachtig",
+  "montblanc-legend": "Houtachtig",
+  "montblanc-legend-night": "Amber",
+  "montblanc-explorer": "Houtachtig",
+  "azzaro-wanted": "Fris",
+  "azzaro-chrome": "Fris",
+  "burberry-hero": "Houtachtig",
+  "burberry-brit": "Amber",
+  "ch-212-vip-men": "Amber",
+  "ch-bad-boy": "Amber",
+  "prada-luna-rossa-carbon": "Fris",
+  "prada-luna-rossa-ocean": "Fris",
+  "issey-leau-dissey": "Fris",
+  "guerlain-habit-rouge": "Amber",
+  "guerlain-lhomme-ideal": "Amber",
+  "guerlain-vetiver": "Houtachtig",
+  "lacoste-l1212-blanc": "Fris",
+  "lacoste-essential": "Fris",
+  "rl-polo-blue": "Fris",
+  "rl-polo-red": "Amber",
+  "rl-polo-red-intense": "Amber",
+  "joop-homme": "Amber",
+  "dg-light-blue-homme": "Fris",
+  "dg-the-one-men": "Amber",
+  "gucci-guilty-homme": "Amber",
+  "valentino-uomo-born-in-roma": "Amber",
+  "dsquared2-wood": "Houtachtig",
+  "davidoff-cool-water": "Fris",
+  "davidoff-champion": "Fris",
+  "nautica-voyage": "Fris",
+  "bvlgari-man-in-black": "Amber",
+  "bvlgari-aqva": "Fris",
+  "mugler-amen": "Amber",
+  "tomford-noir": "Amber",
+  "tomford-oud-wood": "Houtachtig",
+  "tomford-tobacco-vanille": "Amber",
+  "creed-aventus": "Fris",
+  "creed-green-irish-tweed": "Fris",
+  "creed-silver-mountain-water": "Fris",
+  "pdm-layton": "Amber",
+  "pdm-herod": "Amber",
+  "mfk-grand-soir": "Amber",
+  "amouage-interlude-man": "Amber",
+  "amouage-reflection-man": "Fris",
+  "xerjoff-naxos": "Amber",
+  "nishane-hacivat": "Fris",
+  "initio-oud-for-greatness": "Houtachtig",
+  "montale-black-aoud": "Houtachtig",
+  "diesel-only-the-brave": "Fris",
+  "diesel-spirit-of-the-brave": "Amber",
+  "hermes-terre-dhermes": "Houtachtig",
+  "hermes-h24": "Houtachtig",
+  "givenchy-gentleman": "Amber",
+  "givenchy-pi": "Amber",
+  "kenzo-homme": "Houtachtig",
+  "loewe-solo": "Fris",
+  "rasasi-hawas-for-him": "Fris",
+  "armaf-club-de-nuit-intense-man": "Fris",
+  "adidas-team-force": "Fris",
+  "zara-vibrant-leather": "Houtachtig",
+  "police-to-be": "Amber",
+  "armani-emporio-swy-intensely": "Amber",
+  "ysl-lhomme": "Houtachtig",
+  "versace-dreamer": "Amber",
+  "chanel-allure-homme": "Fris",
+  "chanel-allure-sport-extreme": "Fris",
+  "chanel-allure-sport-cologne": "Fris",
+  "chanel-platinum-egoiste": "Houtachtig",
+  "chanel-pour-monsieur": "Fris",
+  "dior-eau-sauvage": "Fris",
+  "dior-fahrenheit": "Houtachtig",
+  "dior-homme": "Houtachtig",
+  "dior-homme-intense": "Houtachtig",
+  "dior-homme-cologne": "Fris",
+  "dior-sauvage-parfum": "Amber",
+  "dior-homme-sport": "Fris",
+  "ysl-y-edt": "Fris",
+  "ysl-nuit-homme-bleu-electrique": "Fris",
+  "ysl-myslf": "Fris",
+  "ysl-y-edp-intense": "Houtachtig",
+  "ysl-lhomme-ultime": "Amber",
+  "ysl-nuit-homme-intense": "Houtachtig",
+  "ysl-m7": "Houtachtig",
+  "ysl-rive-gauche-homme": "Fris",
+  "armani-adg-essenza": "Amber",
+  "armani-adg-profondo": "Fris",
+  "armani-code-profumo": "Houtachtig",
+  "armani-emporio-diamonds": "Fris",
+  "armani-emporio-swy-absolutely": "Amber",
+  "armani-emporio-pour-homme": "Fris",
+  "armani-emporio-swy-only": "Houtachtig",
+  "armani-code-sport": "Fris",
+  "versace-pour-homme": "Fris",
+  "versace-eros-flame": "Amber",
+  "versace-man": "Houtachtig",
+  "versace-signature": "Amber",
+  "versace-blue-jeans": "Fris",
+  "versace-oud-noir": "Houtachtig",
+  "hugo-man": "Fris",
+  "boss-orange-man": "Fris",
+  "boss-in-motion": "Amber",
+  "boss-bottled-unlimited": "Fris",
+  "boss-bottled-tonic": "Fris",
+  "boss-bottled-infinite": "Fris",
+  "paco-black-xs": "Amber",
+  "paco-pure-xs": "Amber",
+  "paco-invictus-victory": "Fris",
+  "paco-1million-parfum": "Amber",
+  "paco-xs": "Amber",
+  "paco-invictus-aqua": "Fris",
+  "ck-obsession-men": "Amber",
+  "ck-eternity-intense": "Amber",
+  "ck-one": "Fris",
+  "ck-man": "Houtachtig",
+  "ck-free": "Fris",
+  "ck-in2u-him": "Fris",
+  "ch-212-men": "Fris",
+  "ch-212-sexy-men": "Amber",
+  "ch-bad-boy-extreme": "Amber",
+  "ch-men": "Houtachtig",
+  "ch-herrera-for-men": "Amber",
+  "chanel-no5-edp": "Bloemig",
+  "chanel-no5-edt": "Bloemig",
+  "chanel-no5-parfum": "Bloemig",
+  "chanel-no5-leau": "Bloemig",
+  "chanel-coco-mademoiselle-edp": "Amber",
+  "chanel-coco-mademoiselle-edt": "Amber",
+  "chanel-coco": "Amber",
+  "chanel-coco-noir": "Amber",
+  "chanel-chance-edp": "Bloemig",
+  "chanel-chance-eau-fraiche": "Fris",
+  "chanel-chance-eau-tendre": "Bloemig",
+  "chanel-chance-eau-vive": "Fris",
+  "chanel-gabrielle": "Bloemig",
+  "chanel-no19": "Bloemig",
+  "chanel-allure-edp": "Bloemig",
+  "chanel-allure-sensuelle": "Amber",
+  "chanel-cristalle": "Fris",
+  "dior-jadore-edp": "Bloemig",
+  "dior-jadore-edt": "Bloemig",
+  "dior-jadore-lor": "Bloemig",
+  "dior-miss-dior-edp": "Bloemig",
+  "dior-miss-dior-blooming-bouquet": "Bloemig",
+  "dior-miss-dior-absolutely-blooming": "Bloemig",
+  "dior-miss-dior-cherie": "Bloemig",
+  "dior-poison": "Amber",
+  "dior-hypnotic-poison": "Amber",
+  "dior-pure-poison": "Bloemig",
+  "dior-midnight-poison": "Amber",
+  "dior-addict-edp": "Bloemig",
+  "dior-diorissimo": "Bloemig",
+  "dior-diorella": "Fris",
+  "dior-dolce-vita": "Bloemig",
+  "ysl-black-opium": "Amber",
+  "ysl-black-opium-nuit-blanche": "Amber",
+  "ysl-black-opium-neon": "Amber",
+  "ysl-libre-edp": "Bloemig",
+  "ysl-libre-intense": "Bloemig",
+  "ysl-mon-paris-edp": "Bloemig",
+  "ysl-mon-paris-intense": "Bloemig",
+  "ysl-opium": "Amber",
+  "ysl-paris": "Bloemig",
+  "ysl-cinema": "Bloemig",
+  "ysl-parisienne": "Bloemig",
+  "ysl-elle": "Bloemig",
+  "ysl-yvresse": "Fris",
+  "chloe-chloe": "Bloemig",
+  "chloe-nomade": "Houtachtig",
+  "chloe-love-story": "Bloemig",
+  "chloe-roses-de-chloe": "Bloemig",
+  "chloe-eau-de-parfum-intense": "Bloemig",
+  "boucheron-pour-femme": "Bloemig",
+  "boucheron-jaipur-bracelet": "Amber",
+  "boucheron-place-vendome": "Bloemig",
+  "boucheron-trouble": "Bloemig",
+  "van-cleef-arpels-first": "Bloemig",
+  "van-cleef-arpels-van-cleef": "Bloemig",
+  "van-cleef-arpels-feerie": "Amber",
+  "chopard-casmir": "Amber",
+  "chopard-wish": "Bloemig",
+  "chopard-happy-spirit": "Bloemig",
+  "chopard-enchanted": "Bloemig",
+  "cacharel-anais-anais": "Bloemig",
+  "cacharel-loulou": "Amber",
+  "cacharel-noa": "Fris",
+  "cacharel-eden": "Bloemig",
+  "cacharel-amor-amor": "Bloemig",
+  "azzaro-couture": "Bloemig",
+  "azzaro-wanted-girl": "Amber",
+  "azzaro-pour-elle": "Bloemig",
+  "moschino-toy-2": "Bloemig",
+  "moschino-fresh-couture": "Fris",
+  "moschino-cheap-and-chic": "Bloemig",
+  "moschino-funny": "Fris",
+  "moschino-couture": "Bloemig",
+  "moschino-gold-fresh-couture": "Amber",
+  "juicy-couture-juicy-couture": "Bloemig",
+  "juicy-couture-viva-la-juicy": "Amber",
+  "juicy-couture-viva-la-juicy-noir": "Amber",
+  "juicy-couture-viva-la-juicy-gold-couture": "Amber",
+  "juicy-couture-couture-couture": "Bloemig",
+  "giorgio-armani-si": "Houtachtig",
+  "giorgio-armani-si-intense": "Houtachtig",
+  "giorgio-armani-si-passione": "Bloemig",
+  "giorgio-armani-si-passione-intense": "Bloemig",
+  "giorgio-armani-acqua-di-gioia": "Fris",
+  "giorgio-armani-code-femme": "Bloemig",
+  "giorgio-armani-my-way": "Bloemig",
+  "giorgio-armani-my-way-intense": "Bloemig",
+  "emporio-armani-diamonds": "Bloemig",
+  "emporio-armani-because-its-you": "Bloemig",
+  "emporio-armani-in-love-with-you": "Bloemig",
+  "gucci-bloom": "Bloemig",
+  "gucci-bloom-nettare-di-fiori": "Bloemig",
+  "gucci-bloom-acqua-di-fiori": "Bloemig",
+  "gucci-flora-by-gucci": "Bloemig",
+  "gucci-flora-gorgeous-gardenia": "Bloemig",
+  "gucci-flora-gorgeous-magnolia": "Bloemig",
+  "gucci-guilty-pour-femme": "Bloemig",
+  "gucci-guilty-absolute-pour-femme": "Houtachtig",
+  "gucci-bamboo": "Bloemig",
+  "prada-candy": "Amber",
+  "prada-candy-night": "Amber",
+  "prada-candy-florale": "Bloemig",
+  "prada-paradoxe": "Amber",
+  "prada-paradoxe-intense": "Amber",
+  "prada-la-femme": "Bloemig",
+  "prada-infusion-diris": "Houtachtig",
+  "prada-prada": "Amber",
+  "valentino-donna": "Bloemig",
+  "valentino-donna-born-in-roma": "Bloemig",
+  "valentino-born-in-roma-yellow-dream": "Bloemig",
+  "valentino-voce-viva": "Bloemig",
+  "valentino-voce-viva-intensa": "Amber",
+  "versace-bright-crystal": "Fris",
+  "versace-bright-crystal-absolu": "Amber",
+  "versace-eros-pour-femme": "Bloemig",
+  "versace-eros-pour-femme-intense": "Bloemig",
+  "versace-crystal-noir": "Bloemig",
+  "versace-yellow-diamond": "Fris",
+  "versace-dylan-blue-pour-femme": "Fris",
+  "lancome-tresor": "Bloemig",
+  "lancome-la-vie-est-belle": "Bloemig",
+  "lancome-poeme": "Bloemig",
+  "lancome-hypnose": "Bloemig",
+  "lancome-miracle": "Fris",
+  "lancome-idole": "Bloemig",
+  "lancome-o-de-lancome": "Fris",
+  "guerlain-shalimar": "Amber",
+  "guerlain-mitsouko": "Houtachtig",
+  "guerlain-samsara": "Houtachtig",
+  "guerlain-mon-guerlain": "Amber",
+  "guerlain-linstant-de-guerlain": "Bloemig",
+  "guerlain-la-petite-robe-noire": "Bloemig",
+  "guerlain-insolence": "Bloemig",
+  "guerlain-idylle": "Bloemig",
+  "hermes-caleche": "Bloemig",
+  "hermes-24-faubourg": "Bloemig",
+  "hermes-amazone": "Fris",
+  "hermes-eau-des-merveilles": "Houtachtig",
+  "hermes-twilly-d-hermes": "Bloemig",
+  "hermes-rouge-hermes": "Amber",
+  "hermes-elixir-des-merveilles": "Amber",
+  "nina-ricci-lair-du-temps": "Bloemig",
+  "nina-ricci-nina": "Bloemig",
+  "nina-ricci-ricci-ricci": "Bloemig",
+  "nina-ricci-premier-jour": "Bloemig",
+  "nina-ricci-luna": "Fris",
+  "nina-ricci-lextase": "Bloemig",
+  "rochas-femme": "Bloemig",
+  "rochas-eau-de-rochas": "Fris",
+  "rochas-mystere": "Bloemig",
+  "rochas-byzance": "Bloemig",
+  "rochas-tocade": "Amber",
+  "rochas-madame-rochas": "Bloemig",
+  "nina-ricci-deci-dela": "Fris",
+  "calvin-klein-ck-one": "Fris",
+  "calvin-klein-eternity": "Bloemig",
+  "calvin-klein-obsession": "Amber",
+  "calvin-klein-euphoria": "Bloemig",
+  "calvin-klein-escape": "Fris",
+  "calvin-klein-euphoria-blossom": "Bloemig",
+  "calvin-klein-contradiction": "Bloemig",
+  "hugo-boss-femme": "Bloemig",
+  "hugo-boss-orange-women": "Fris",
+  "hugo-boss-jour-pour-femme": "Bloemig",
+  "hugo-boss-nuit-pour-femme": "Amber",
+  "hugo-boss-ma-vie-pour-femme": "Bloemig",
+  "hugo-boss-the-scent-for-her": "Amber",
+  "davidoff-cool-water-woman": "Fris",
+  "lacoste-pour-femme": "Bloemig",
+  "lacoste-touch-of-pink": "Bloemig",
+  "lacoste-l1212-pour-elle-elegant": "Bloemig",
+  "lacoste-l1212-pour-elle-sparkling": "Fris",
+  "lacoste-l1212-pour-elle-natural": "Fris",
+  "ralph-lauren-romance": "Bloemig",
+  "ralph-lauren-ralph": "Fris",
+  "ralph-lauren-notorious": "Amber",
+  "ralph-lauren-safari": "Bloemig",
+  "ralph-lauren-lauren": "Bloemig",
+  "ralph-lauren-woman": "Bloemig",
+  "ralph-lauren-big-pony-2-pink": "Fris",
+  "carolina-herrera-good-girl": "Amber",
+  "carolina-herrera-ch": "Amber",
+  "carolina-herrera-212": "Fris",
+  "carolina-herrera-212-vip": "Bloemig",
+  "carolina-herrera-212-sexy": "Amber",
+  "carolina-herrera-carolina-herrera": "Bloemig",
+  "carolina-herrera-good-girl-legere": "Bloemig",
+  "paco-rabanne-olympea": "Amber",
+  "paco-rabanne-lady-million": "Bloemig",
+  "paco-rabanne-pure-xs-for-her": "Amber",
+  "paco-rabanne-black-xs-for-her": "Amber",
+  "paco-rabanne-olympea-intense": "Amber",
+  "paco-rabanne-lady-million-lucky": "Bloemig",
+  "paco-rabanne-calandre": "Bloemig",
+  "burberry-her": "Bloemig",
+  "burberry-my-burberry": "Bloemig",
+  "burberry-my-burberry-blush": "Bloemig",
+  "burberry-brit-for-her": "Amber",
+  "burberry-weekend-for-women": "Fris",
+  "burberry-body": "Bloemig",
+  "burberry-touch-for-women": "Bloemig",
+  "bvlgari-omnia": "Amber",
+  "bvlgari-omnia-crystalline": "Fris",
+  "bvlgari-omnia-amethyste": "Fris",
+  "bvlgari-omnia-coral": "Bloemig",
+  "bvlgari-jasmin-noir": "Bloemig",
+  "bvlgari-pour-femme": "Bloemig",
+  "bvlgari-goldea": "Bloemig",
+  "givenchy-linterdit": "Bloemig",
+  "givenchy-linterdit-eau-de-parfum-intense": "Bloemig",
+  "givenchy-very-irresistible": "Bloemig",
+  "givenchy-dahlia-noir": "Bloemig",
+  "givenchy-live-irresistible": "Bloemig",
+  "givenchy-ange-ou-demon": "Bloemig",
+  "givenchy-organza": "Bloemig",
+  "dolce-gabbana-light-blue": "Fris",
+  "dolce-gabbana-light-blue-eau-intense": "Fris",
+  "dolce-gabbana-the-one": "Amber",
+  "dolce-gabbana-the-only-one": "Amber",
+  "dolce-gabbana-dolce": "Bloemig",
+  "dolce-gabbana-3-limperatrice": "Fris",
+  "elie-saab-le-parfum": "Bloemig",
+  "elie-saab-le-parfum-intense": "Bloemig",
+  "elie-saab-le-parfum-rose-couture": "Bloemig",
+  "elie-saab-girl-of-now": "Bloemig",
+  "elie-saab-girl-of-now-forever": "Bloemig",
+  "narciso-rodriguez-for-her": "Bloemig",
+  "narciso-rodriguez-for-her-eau-de-toilette": "Bloemig",
+  "narciso-rodriguez-for-her-musc-noir": "Amber",
+  "narciso-rodriguez-narciso": "Amber",
+  "narciso-rodriguez-narciso-poudree": "Amber",
+  "montblanc-lady-emblem": "Bloemig",
+  "montblanc-signature": "Bloemig",
+  "montblanc-individuelle": "Fris",
+  "jpg-classique": "Bloemig",
+  "jpg-classique-edp": "Bloemig",
+  "jpg-scandal": "Amber",
+  "jpg-scandal-absolu": "Amber",
+  "jpg-scandal-by-night": "Amber",
+  "jpg-divine": "Bloemig",
+  "vr-flowerbomb": "Bloemig",
+  "vr-flowerbomb-extreme": "Bloemig",
+  "vr-flowerbomb-nectar": "Amber",
+  "vr-bonbon": "Amber",
+  "vr-bonbon-intense": "Amber",
+  "vr-good-fortune": "Bloemig",
+  "marc-jacobs-daisy": "Bloemig",
+  "marc-jacobs-daisy-eau-so-fresh": "Fris",
+  "marc-jacobs-daisy-dream": "Bloemig",
+  "marc-jacobs-perfect": "Bloemig",
+  "marc-jacobs-perfect-intense": "Bloemig",
+  "marc-jacobs-decadence": "Amber",
+  "mugler-angel": "Amber",
+  "mugler-alien": "Houtachtig",
+  "mugler-alien-goddess": "Bloemig",
+  "mugler-womanity": "Fris",
+  "mugler-aura": "Bloemig",
+  "mugler-angel-nova": "Amber",
+  "kenzo-flower-by-kenzo": "Bloemig",
+  "kenzo-flower-labsolue": "Bloemig",
+  "kenzo-jungle-lelephant": "Amber",
+  "kenzo-world": "Bloemig",
+  "kenzo-amour": "Bloemig",
+  "kenzo-leau-par-kenzo": "Fris",
+  "issey-miyake-leau-dissey": "Fris",
+  "issey-miyake-leau-dissey-florale": "Bloemig",
+  "issey-miyake-leau-dissey-pure": "Fris",
+  "issey-miyake-a-scent": "Fris",
+  "issey-miyake-a-scent-florale": "Bloemig",
+  "jo-malone-peony-blush-suede": "Bloemig",
+  "jo-malone-english-pear-freesia": "Fris",
+  "jo-malone-red-roses": "Bloemig",
+  "jo-malone-blackberry-bay": "Fris",
+  "jo-malone-nectarine-blossom-honey": "Bloemig",
+  "diptyque-do-son": "Bloemig",
+  "diptyque-eau-rose": "Bloemig",
+  "diptyque-lombre-dans-leau": "Bloemig",
+  "diptyque-philosykos": "Houtachtig",
+  "diptyque-volutes": "Amber",
+  "byredo-gypsy-water": "Houtachtig",
+  "byredo-bal-dafrique": "Houtachtig",
+  "byredo-mojave-ghost": "Bloemig",
+  "byredo-rose-of-no-mans-land": "Bloemig",
+  "byredo-blanche": "Bloemig",
+  "le-labo-santal-33": "Houtachtig",
+  "le-labo-rose-31": "Houtachtig",
+  "le-labo-the-noir-29": "Amber",
+  "le-labo-baie-rose-26": "Fris",
+  "le-labo-another-13": "Amber",
+  "maison-margiela-replica-flower-market": "Bloemig",
+  "maison-margiela-replica-beach-walk": "Fris",
+  "maison-margiela-replica-lazy-sunday-morning": "Bloemig",
+  "maison-margiela-replica-by-the-fireplace": "Houtachtig",
+  "maison-margiela-replica-jazz-club": "Houtachtig",
+  "tom-ford-black-orchid": "Amber",
+  "tom-ford-velvet-orchid": "Bloemig",
+  "tom-ford-cafe-rose": "Amber",
+  "tom-ford-soleil-blanc": "Bloemig",
+  "tom-ford-jasmin-rouge": "Bloemig",
+  "tom-ford-lost-cherry": "Amber",
+  "amouage-interlude-woman": "Amber",
+  "amouage-jubilation-25-woman": "Amber",
+  "amouage-gold-woman": "Bloemig",
+  "amouage-lilac-love": "Bloemig",
+  "amouage-reflection-woman": "Bloemig",
+  "kayali-vanilla-28": "Amber",
+  "kayali-yum-pistachio-gelato-29": "Amber",
+  "kayali-yum-pomegranate-vanilla-28": "Amber",
+  "kayali-fleur-de-cactus-rose-33": "Bloemig",
+  "kayali-citrus-vanille-33": "Fris",
+  "kayali-utopia-vanilla-yuzu-21": "Fris",
+  "ariana-grande-cloud": "Bloemig",
+  "ariana-grande-cloud-pink": "Bloemig",
+  "ariana-grande-thank-u-next": "Bloemig",
+  "ariana-grande-sweet-like-candy": "Bloemig",
+  "ariana-grande-ari": "Bloemig",
+  "ariana-grande-rem": "Bloemig",
+  "ariana-grande-god-is-a-woman": "Bloemig",
+  "ariana-grande-mod-vanilla": "Amber",
+  "ariana-grande-cloud-intense": "Bloemig",
+  "victorias-secret-bombshell": "Bloemig",
+  "victorias-secret-tease": "Amber",
+  "victorias-secret-bombshell-seduction": "Bloemig",
+  "victorias-secret-tease-rebel": "Amber",
+  "victorias-secret-love-spell": "Bloemig",
+  "victorias-secret-pure-seduction": "Bloemig",
+  "victorias-secret-wicked": "Amber",
+  "victorias-secret-bombshell-magic": "Bloemig",
+  "victorias-secret-very-sexy": "Bloemig",
+  "sol-de-janeiro-cheirosa-62": "Bloemig",
+  "sol-de-janeiro-cheirosa-40": "Bloemig",
+  "sol-de-janeiro-cheirosa-68": "Amber",
+  "sol-de-janeiro-cheirosa-71": "Fris",
+  "sol-de-janeiro-cheirosa-59": "Bloemig",
+  "rasasi-hawas-for-her": "Bloemig",
+  "rasasi-hawas-gold-for-her": "Bloemig",
+  "rasasi-la-yuqawam-for-her": "Amber",
+  "rasasi-rare-gold": "Bloemig",
+  "rasasi-illusion-for-her": "Amber",
+  "rasasi-al-reef-rose": "Bloemig",
+  "armaf-club-de-nuit-woman-intense": "Houtachtig",
+  "armaf-tres-nuit-femme": "Fris",
+  "armaf-ladies-night-gold": "Bloemig",
+  "armaf-ladies-night-ruby": "Bloemig",
+  "armaf-ladies-night-silver": "Fris",
+  "armaf-odyssey-mademoiselle": "Bloemig",
+  "armaf-womens-only": "Bloemig",
+  "armaf-niche-rose-amor": "Bloemig",
+  "lattafa-yara": "Bloemig",
+  "lattafa-yara-candy": "Bloemig",
+  "lattafa-yara-moi": "Bloemig",
+  "lattafa-fakhar-women": "Bloemig",
+  "lattafa-fakhar-rose": "Bloemig",
+  "lattafa-eclaire": "Bloemig",
+  "lattafa-ana-abiyedh-dames": "Bloemig",
+  "lattafa-ana-abiyedh-sapphire": "Bloemig",
+  "lattafa-hayaati-gold-edition": "Bloemig",
+  "lattafa-velvet-musk": "Bloemig",
+  "ajmal-sahara": "Amber",
+  "ajmal-wisal-dhahab-for-her": "Bloemig",
+  "ajmal-evoke-for-her": "Bloemig",
+  "ajmal-purple-rose": "Bloemig",
+  "ajmal-sunshine": "Fris",
+  "ajmal-aurum": "Amber",
+  "afnan-9pm-for-her": "Amber",
+  "afnan-supremacy-in-white": "Fris",
+  "afnan-supremacy-pink": "Bloemig",
+  "afnan-highness-purple": "Bloemig",
+  "afnan-highness-silver": "Fris",
+  "dior-sauvage-eau-de-parfum": "Amber",
+  "dior-eau-sauvage-parfum": "Fris",
+  "dior-eau-sauvage-cologne": "Fris",
+  "dior-dior-homme-parfum": "Houtachtig",
+  "dior-higher": "Fris",
+  "dior-higher-energy": "Fris",
+  "dior-eau-sauvage-extreme": "Fris",
+  "chanel-bleu-de-chanel-eau-de-parfum": "Houtachtig",
+  "chanel-pour-monsieur-concentree": "Amber",
+  "chanel-allure-homme-sport-superleggera": "Houtachtig",
+  "giorgio-armani-eau-pour-homme": "Fris",
+  "giorgio-armani-mania": "Houtachtig",
+  "giorgio-armani-code-colonia": "Fris",
+  "giorgio-armani-acqua-di-gio-parfum": "Fris",
+  "giorgio-armani-code-eau-de-parfum": "Amber",
+  "giorgio-armani-acqua-di-gio-eau-de-parfum": "Fris",
+  "emporio-armani-he": "Houtachtig",
+  "emporio-armani-stronger-with-you-freeze": "Fris",
+  "emporio-armani-stronger-with-you-tobacco": "Amber",
+  "emporio-armani-stronger-with-you-parfum": "Amber",
+  "emporio-armani-diamonds-black-carat-for-him": "Houtachtig",
+  "ysl-lhomme-le-parfum": "Houtachtig",
+  "ysl-lhomme-eau-de-parfum": "Houtachtig",
+  "ysl-lhomme-cologne-bleue": "Fris",
+  "ysl-lhomme-sport": "Fris",
+  "ysl-la-nuit-de-lhomme-le-parfum": "Amber",
+  "ysl-la-nuit-de-lhomme-eau-de-parfum": "Houtachtig",
+  "ysl-body-kouros": "Amber",
+  "ysl-kouros-silver": "Fris",
+  "ysl-opium-pour-homme": "Amber",
+  "ysl-myslf-le-parfum": "Bloemig",
+  "ysl-kouros-eau-de-toilette-tonique": "Houtachtig",
+  "dolce-gabbana-the-one-for-men-edp": "Amber",
+  "dolce-gabbana-k-edt": "Fris",
+  "dolce-gabbana-k-edp": "Houtachtig",
+  "dolce-gabbana-pour-homme": "Fris",
+  "dolce-gabbana-pour-homme-intenso": "Houtachtig",
+  "gucci-guilty-pour-homme-edp": "Amber",
+  "gucci-guilty-absolute-pour-homme-edp": "Houtachtig",
+  "gucci-guilty-black-pour-homme": "Fris",
+  "gucci-made-to-measure": "Amber",
+  "prada-luna-rossa": "Fris",
+  "prada-luna-rossa-sport": "Fris",
+  "prada-luna-rossa-black": "Amber",
+  "prada-lhomme": "Fris",
+  "prada-lhomme-intense": "Houtachtig",
+  "prada-amber-pour-homme": "Amber",
+  "burberry-hero-parfum": "Houtachtig",
+  "burberry-weekend-for-men": "Fris",
+  "burberry-touch-for-men": "Houtachtig",
+  "burberry-mr-burberry-edt": "Fris",
+  "burberry-mr-burberry-edp": "Amber",
+  "burberry-brit-rhythm-for-men": "Houtachtig",
+  "bvlgari-aqva-pour-homme-marine": "Fris",
+  "bvlgari-aqva-pour-homme-atlantiqve": "Fris",
+  "bvlgari-man-wood-essence": "Houtachtig",
+  "bvlgari-man-extreme": "Houtachtig",
+  "bvlgari-man-glacial-essence": "Houtachtig",
+  "valentino-uomo": "Amber",
+  "valentino-uomo-intense": "Amber",
+  "valentino-uomo-noir-absolu": "Houtachtig",
+  "givenchy-gentleman-edp": "Amber",
+  "givenchy-gentleman-intense": "Fris",
+  "givenchy-gentleman-boisee": "Houtachtig",
+  "givenchy-blue-label": "Fris",
+  "givenchy-pi-neo": "Amber",
+  "hugo-boss-the-scent-absolute": "Amber",
+  "hugo-boss-the-scent-le-parfum": "Amber",
+  "hugo-boss-boss-bottled-parfum": "Houtachtig",
+  "hugo-boss-hugo-extreme": "Fris",
+  "calvin-klein-eternity-aqua-for-men": "Fris",
+  "calvin-klein-eternity-air-for-men": "Fris",
+  "calvin-klein-obsession-night-for-men": "Houtachtig",
+  "calvin-klein-encounter-for-him": "Fris",
+  "lacoste-l1212-bleu": "Fris",
+  "lacoste-l1212-rouge": "Fris",
+  "lacoste-l1212-noir": "Houtachtig",
+  "lacoste-match-point": "Houtachtig",
+  "davidoff-cool-water-deep": "Fris",
+  "davidoff-cool-water-intense": "Houtachtig",
+  "davidoff-champion-energy": "Fris",
+  "davidoff-adventure": "Houtachtig",
+  "azzaro-wanted-by-night": "Amber",
+  "azzaro-the-most-wanted": "Amber",
+  "azzaro-the-most-wanted-parfum": "Amber",
+  "azzaro-chrome-legend": "Fris",
+  "joop-homme-wild": "Houtachtig",
+  "joop-homme-sport": "Fris",
+  "joop-homme-le-parfum": "Amber",
+  "montblanc-legend-intense": "Houtachtig",
+  "montblanc-legend-spirit": "Fris",
+  "montblanc-explorer-ultra-blue": "Houtachtig",
+  "montblanc-starwalker": "Houtachtig",
+  "ralph-lauren-polo": "Houtachtig",
+  "ralph-lauren-polo-blue-parfum": "Fris",
+  "ralph-lauren-polo-red-extreme": "Houtachtig",
+  "ralph-lauren-polo-black": "Houtachtig",
+  "diesel-bad": "Houtachtig",
+  "diesel-bad-intense": "Amber",
+  "diesel-only-the-brave-tattoo": "Fris",
+  "dsquared2-he-wood-silver-wind-wood": "Houtachtig",
+  "paco-rabanne-1-million-elixir": "Amber",
+  "paco-rabanne-1-million-lucky": "Fris",
+  "paco-rabanne-invictus-legend": "Houtachtig",
+  "paco-rabanne-invictus-platinum": "Fris",
+  "paco-rabanne-phantom-legion": "Fris",
+  "paco-rabanne-black-xs-l-exces": "Amber",
+  "paco-rabanne-invictus-victory-elixir": "Amber",
+  "jean-paul-gaultier-le-male-le-parfum": "Amber",
+  "jean-paul-gaultier-le-beau-le-parfum": "Houtachtig",
+  "jean-paul-gaultier-le-male-in-the-navy": "Fris",
+  "jean-paul-gaultier-ultra-male-le-parfum": "Amber",
+  "carolina-herrera-bad-boy-parfum": "Amber",
+  "carolina-herrera-212-nyc-men": "Fris",
+  "carolina-herrera-212-heroes-for-him": "Fris",
+  "thierry-mugler-alien-man": "Houtachtig",
+  "thierry-mugler-aura-homme": "Amber",
+  "thierry-mugler-a-men-ultra-zest": "Fris",
+  "kenzo-leau-par-kenzo-pour-homme": "Fris",
+  "kenzo-homme-boisee": "Houtachtig",
+  "issey-miyake-leau-dissey-pour-homme-intense": "Fris",
+  "issey-miyake-nuit-dissey": "Houtachtig",
+  "issey-miyake-fusion-dissey": "Fris",
+  "loewe-solo-cedro": "Fris",
+  "loewe-solo-mercurio": "Amber",
+  "police-contrast-man": "Houtachtig",
+  "police-to-be-or-not-to-be": "Fris",
+  "adidas-ice-dive": "Fris",
+  "adidas-victory-league": "Fris",
+  "adidas-dynamic-pulse": "Fris",
+  "adidas-fresh-impact": "Fris",
+  "zara-tuscany-leather": "Houtachtig",
+  "nautica-blue": "Fris",
+  "nautica-voyage-sport": "Fris",
+  "nautica-voyage-n83": "Fris",
+  "nautica-classic": "Fris",
+  "tom-ford-tuscan-leather": "Houtachtig",
+  "tom-ford-neroli-portofino": "Fris",
+  "tom-ford-ombre-leather": "Houtachtig",
+  "tom-ford-grey-vetiver": "Houtachtig",
+  "creed-viking": "Fris",
+  "creed-millesime-imperial": "Fris",
+  "creed-original-santal": "Houtachtig",
+  "creed-royal-oud": "Houtachtig",
+  "parfums-de-marly-pegasus": "Amber",
+  "parfums-de-marly-percival": "Fris",
+  "parfums-de-marly-greenley": "Fris",
+  "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
+  "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
+  "maison-francis-kurkdjian-gentleman-only": "Fris",
+  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
+  "amouage-jubilation-xxv-man": "Amber",
+  "amouage-epic-man": "Amber",
+  "amouage-portrayal-man": "Houtachtig",
+  "xerjoff-erba-pura": "Amber",
+  "xerjoff-alexandria-ii": "Amber",
+  "xerjoff-more-than-words": "Bloemig",
+  "nishane-ani": "Houtachtig",
+  "nishane-hundred-silent-ways": "Bloemig",
+  "nishane-ege": "Fris",
+  "initio-side-effect": "Amber",
+  "initio-musk-therapy": "Bloemig",
+  "initio-rehab": "Houtachtig",
+  "montale-intense-cafe": "Amber",
+  "montale-aoud-lime": "Houtachtig",
+  "montale-blue-amber": "Amber",
+  "guerlain-habit-rouge-dress-code": "Amber",
+  "guerlain-lhomme-ideal-extreme": "Amber",
+  "guerlain-homme": "Houtachtig",
+  "guerlain-vetiver-extreme": "Houtachtig",
+  "hermes-terre-dhermes-edp": "Houtachtig",
+  "hermes-bel-ami": "Houtachtig",
+  "hermes-equipage": "Houtachtig",
+  "hermes-rocabar": "Amber",
+  "acqua-di-parma-profumo": "Houtachtig",
+  "penhaligons-endymion": "Houtachtig",
+  "penhaligons-sartorial": "Houtachtig",
+  "penhaligons-blenheim-bouquet": "Fris",
+  "penhaligons-juniper-sling": "Fris",
+  "trussardi-uomo": "Houtachtig",
+  "trussardi-riflesso": "Fris",
+  "caron-pour-un-homme": "Amber",
+  "caron-yatagan": "Houtachtig",
+  "caron-third-man": "Houtachtig",
+  "rochas-man": "Houtachtig",
+  "rochas-moustache": "Amber",
+  "van-cleef-arpels-pour-homme": "Houtachtig",
+  "chopard-homme": "Amber",
+  "chopard-1000-miglia": "Fris",
+  "boucheron-pour-homme": "Houtachtig",
+  "boucheron-jaipur-homme": "Amber",
+  "rasasi-hawas-extreme": "Amber",
+  "rasasi-rijaal": "Houtachtig",
+  "rasasi-blu-pour-homme": "Fris",
+  "rasasi-green-tea": "Fris",
+  "rasasi-al-wisam-evening": "Amber",
+  "armaf-club-de-nuit-untold": "Houtachtig",
+  "armaf-club-de-nuit-intense-man-parfum": "Fris",
+  "armaf-tres-nuit": "Amber",
+  "armaf-club-de-nuit-urban-elixir": "Amber",
+  "armaf-derby": "Fris",
+  "armaf-club-de-nuit-sillage": "Houtachtig",
+  "lattafa-khamrah": "Amber",
+  "lattafa-raghba": "Amber",
+  "lattafa-asad": "Amber",
+  "lattafa-fakhar": "Fris",
+  "lattafa-badee-al-oud-sport": "Fris",
+  "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
+  "al-haramain-amber-oud-gold-edition": "Amber",
+  "al-haramain-laventure": "Fris",
+  "al-haramain-junoon": "Amber",
+  "al-haramain-amir-silver": "Fris",
+  "al-haramain-amber-oud-black-edition": "Amber",
+  "ajmal-wisal-dhahab": "Amber",
+  "ajmal-amber-wood": "Houtachtig",
+  "ajmal-evoke": "Fris",
+  "ajmal-dahn-al-oudh-mukhallat": "Houtachtig",
+  "afnan-9pm": "Amber",
+  "afnan-supremacy-silver": "Fris",
+  "afnan-turathi-blue": "Fris",
+  "afnan-supremacy-not-only-intense": "Amber",
+  "swiss-arabian-shaghaf-oud": "Houtachtig",
+  "swiss-arabian-layali-al-reef": "Amber",
+  "swiss-arabian-wafi-layali": "Amber",
+  "swiss-arabian-shaghaf": "Houtachtig"
+ }
 }

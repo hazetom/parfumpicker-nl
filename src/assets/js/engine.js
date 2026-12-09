@@ -478,7 +478,8 @@
     });
   }
 
-  function explain(bronnen, antwoorden){
+  // opties.leden: geef ook per trechterstap de id's mee (voor een beeld waarin elk parfum een punt is).
+  function explain(bronnen, antwoorden, opties){
     var a = antwoorden || {};
     var idx = maakIndex(bronnen);
     var parfums = idx.parfums;
@@ -572,7 +573,7 @@
       return nx !== ny ? (nx < ny ? -1 : 1) : (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     });
 
-    return {
+    var uit = {
       referenties: refs.map(function(r){ return {id: r.id, naam: r.naam, merk: r.merk}; }),
       trechter: {
         totaal: parfums.length, voorWie: voorWieLijst.length, binnenBudget: binnenBudget.length, teKoop: top.length,
@@ -586,6 +587,15 @@
       tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; }),
       zelfdeGeur: zelfdeGeur
     };
+    if (opties && opties.leden) {
+      var id = function(p){ return p.id; };
+      uit.trechterLeden = {
+        voorWie: voorWieLijst.map(id), binnenBudget: binnenBudget.map(id),
+        teKoop: top.map(function(x){ return x.p.id; }),
+        goed: top.filter(function(x){ return x.item.percentage != null && x.item.percentage >= GOED_VANAF; }).map(function(x){ return x.p.id; })
+      };
+    }
+    return uit;
   }
 
   function klasseNummer(v){

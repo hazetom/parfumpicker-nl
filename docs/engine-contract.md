@@ -124,6 +124,8 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
   zelfdeGeur: [ { id, naam, merk, concentratie, koop } ] }
 ```
 
+Met `explain(bronnen, antwoorden, { leden: true })` komt er `trechterLeden: { voorWie, binnenBudget, teKoop, goed }` bij: de id's per stap, voor een beeld waarin elk parfum een punt is. De voorbeeldbestanden in `prototypes/voorbeeld/` bevatten die, plus `families` (hoofdfamilie per parfum).
+
 `koop.maat` is de grootste maat die binnen het budget past (zonder budget: de goedkoopste). Teksten in `tekst` zijn Nederlands, zonder em-dashes, en beschrijven alleen wat het getal ernaast zegt.
 
 ## Invarianten (tests)

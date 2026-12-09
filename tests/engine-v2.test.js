@@ -244,3 +244,20 @@ test('richting: hoofdfamilie 1, geurgroep in de accords 0,5, anders 0', () => {
   assert.strictEqual(r('b', 'warm'), 1);
   assert.strictEqual(r('kloon', 'houtig'), 0);
 });
+
+test('trechterLeden: met de optie leden kloppen de lijsten met de aantallen in de trechter', () => {
+  for (const sc of SCENARIOS) {
+    const u = E.explain(bronnen(), sc.a, { leden: true });
+    const t = u.trechter, l = u.trechterLeden;
+    assert.strictEqual(l.voorWie.length, t.voorWie, 'voorWie scenario ' + sc.id);
+    assert.strictEqual(l.binnenBudget.length, t.binnenBudget, 'binnenBudget scenario ' + sc.id);
+    assert.strictEqual(l.teKoop.length, t.teKoop, 'teKoop scenario ' + sc.id);
+    assert.strictEqual(l.goed.length, t.goed, 'goed scenario ' + sc.id);
+    const inVoorWie = new Set(l.voorWie), inBudget = new Set(l.binnenBudget), teKoop = new Set(l.teKoop);
+    assert.ok(l.binnenBudget.every((id) => inVoorWie.has(id)), 'binnenBudget valt binnen voorWie');
+    assert.ok(l.teKoop.every((id) => inBudget.has(id)), 'teKoop valt binnen binnenBudget');
+    assert.ok(l.goed.every((id) => teKoop.has(id)), 'goed valt binnen teKoop');
+    assert.ok(u.top.every((x) => teKoop.has(x.id)), 'top valt binnen teKoop');
+    assert.strictEqual(E.explain(bronnen(), sc.a).trechterLeden, undefined, 'zonder optie geen leden');
+  }
+});

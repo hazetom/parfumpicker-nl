@@ -1,1534 +1,2950 @@
 {
-  "scenario": {
-    "id": 9,
-    "naam": "Dames, kent No 5, klassiek en elegant, subtiel, tot 80",
-    "antwoorden": {
-      "voorWie": "dames",
-      "bekendeGeurIds": [
-        "chanel-no5-edp"
-      ],
-      "richting": null,
-      "karakter": [
-        "klassiek",
-        "elegant",
-        "verfijnd"
-      ],
-      "sterkte": "subtiel",
-      "moment": [
-        "dagelijks"
-      ],
-      "seizoen": [],
-      "budgetMax": 80,
-      "cadeau": true
-    }
-  },
-  "uitvoer": {
-    "referenties": [
-      {
-        "id": "chanel-no5-edp",
-        "naam": "No 5 Eau de Parfum",
-        "merk": "Chanel"
-      }
-    ],
-    "trechter": {
-      "totaal": 752,
-      "voorWie": 370,
-      "binnenBudget": 210,
-      "teKoop": 71,
-      "volledig": 0,
-      "goed": 1,
-      "apartGezet": {
-        "zelfdeGeur": 2,
-        "alternatieven": 35
-      }
-    },
-    "maximum": 11,
-    "weinigInfo": false,
-    "top": [
-      {
-        "id": "dior-pure-poison",
-        "punten": 8.464285714,
-        "percentage": 76,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.8928571428571426,
-            "punten": 4.464285714,
-            "ruw": 0.5125,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "jasmijn",
-              "sandelhout",
-              "vanille"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": {
-          "vanaf": 73.16,
-          "maat": {
-            "ml": 30,
-            "prijs": 73.16,
-            "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-jadore-edp",
-        "punten": 7,
-        "percentage": 63,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.39999999999999986,
-            "punten": 2,
-            "ruw": 0.33999999999999997,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "jasmijn",
-              "lelietje-van-dalen",
-              "muskus",
-              "vanille"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, jasmijn en lelietje-van-dalen"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 73.16,
-          "maat": {
-            "ml": 30,
-            "prijs": 73.16,
-            "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "jpg-classique",
-        "punten": 6.888888889,
-        "percentage": 62,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.37777777777777766,
-            "punten": 1.888888889,
-            "ruw": 0.3322222222222222,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "vanille",
-              "ylang-ylang",
-              "sandelhout",
-              "muskus"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, ylang-ylang en sandelhout"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 78.4,
-          "maat": {
-            "ml": 50,
-            "prijs": 78.4,
-            "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "kenzo-amour",
-        "punten": 6.577380952,
-        "percentage": 59,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.5154761904761903,
-            "punten": 2.577380952,
-            "ruw": 0.3804166666666666,
-            "niveau": "verwant",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "vanille",
-              "jasmijn",
-              "muskus",
-              "sandelhout"
-            ],
-            "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "elegant"
-            ],
-            "mis": [
-              "klassiek",
-              "verfijnd"
-            ],
-            "tekst": "Past bij elegant"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 58.4,
-          "maat": {
-            "ml": 30,
-            "prijs": 58.4,
-            "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "chloe-chloe",
-        "punten": 6.466269841,
-        "percentage": 58,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.2932539682539682,
-            "punten": 1.466269841,
-            "ruw": 0.3026388888888889,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "lelietje-van-dalen",
-              "muskus"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, lelietje-van-dalen en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 62.4,
-          "maat": {
-            "ml": 30,
-            "prijs": 62.4,
-            "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "cacharel-eden",
-        "punten": 6.324175824,
-        "percentage": 57,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.8648351648351646,
-            "punten": 4.324175824,
-            "ruw": 0.5026923076923077,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "jasmijn",
-              "sandelhout",
-              "vanille",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "tekst": "Past bij geen van de gekozen kenmerken (klassiek, elegant en verfijnd)"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 76,
-          "maat": {
-            "ml": 50,
-            "prijs": 76,
-            "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "elie-saab-le-parfum",
-        "punten": 6.142857143,
-        "percentage": 55,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.42857142857142844,
-            "punten": 2.142857143,
-            "ruw": 0.35,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "jasmijn",
-              "muskus"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt jasmijn en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": {
-          "vanaf": 57.6,
-          "maat": {
-            "ml": 30,
-            "prijs": 57.6,
-            "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "giorgio-armani-my-way",
-        "punten": 6.06456044,
-        "percentage": 55,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.4129120879120878,
-            "punten": 2.06456044,
-            "ruw": 0.34451923076923074,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "vanille",
-              "jasmijn",
-              "muskus"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "elegant"
-            ],
-            "mis": [
-              "klassiek",
-              "verfijnd"
-            ],
-            "tekst": "Past bij elegant"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 74.4,
-          "maat": {
-            "ml": 30,
-            "prijs": 74.4,
-            "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-miss-dior-edp",
-        "punten": 5.679945055,
-        "percentage": 51,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.3359890109890108,
-            "punten": 1.679945055,
-            "ruw": 0.3175961538461538,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "roos van mei",
-              "muskus"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, roos van mei en muskus"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [
-              "klassiek"
-            ],
-            "tekst": "Past bij elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 73.2,
-          "maat": {
-            "ml": 30,
-            "prijs": 73.2,
-            "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "gucci-bloom",
-        "punten": 5.483516484,
-        "percentage": 49,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.09670329670329673,
-            "punten": 0.483516484,
-            "ruw": 0.23384615384615387,
-            "niveau": "geen",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "muskus",
-              "sandelhout"
-            ],
-            "tekst": "Weinig overlap met No 5 Eau de Parfum"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": {
-          "vanaf": 64.8,
-          "maat": {
-            "ml": 30,
-            "prijs": 64.8,
-            "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      }
-    ],
-    "zonderPrijs": [
-      {
-        "id": "rochas-mystere",
-        "punten": 9,
-        "percentage": 81,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.6758333333333333,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "aldehyden",
-              "roos",
-              "jasmijn",
-              "sandelhout",
-              "ylang-ylang",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "rochas-madame-rochas",
-        "punten": 9,
-        "percentage": 81,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.6646153846153846,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "aldehyden",
-              "jasmijn",
-              "roos",
-              "sandelhout",
-              "vanille",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, jasmijn en roos"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "hermes-caleche",
-        "punten": 8.681318681,
-        "percentage": 78,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.5362637362637361,
-            "punten": 2.681318681,
-            "ruw": 0.38769230769230767,
-            "niveau": "verwant",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "aldehyden",
-              "roos",
-              "jasmijn",
-              "sandelhout",
-              "muskus"
-            ],
-            "tekst": "Verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "van-cleef-arpels-van-cleef",
-        "punten": 8.583333333,
-        "percentage": 78,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.9166666666666663,
-            "punten": 4.583333333,
-            "ruw": 0.5208333333333333,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "jasmijn",
-              "vanille",
-              "lelietje-van-dalen",
-              "sandelhout",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, jasmijn en vanille"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "klassiek",
-              "elegant"
-            ],
-            "mis": [
-              "verfijnd"
-            ],
-            "tekst": "Past bij klassiek en elegant"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "azzaro-couture",
-        "punten": 8,
-        "percentage": 72,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.5826923076923077,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "jasmijn",
-              "sandelhout",
-              "vanille",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [
-              "klassiek"
-            ],
-            "tekst": "Past bij elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "van-cleef-arpels-first",
-        "punten": 8,
-        "percentage": 72,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 1,
-            "punten": 5,
-            "ruw": 0.55,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "aldehyden",
-              "roos",
-              "jasmijn",
-              "ylang-ylang",
-              "sandelhout",
-              "muskus"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0,
-            "punten": 0,
-            "sterkte": "subtiel",
-            "klasse": "opvallend",
-            "tekst": "Heeft een andere sterkte dan je koos: opvallend"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "ariana-grande-ari",
-        "punten": 7.183441558,
-        "percentage": 65,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.6366883116883116,
-            "punten": 3.183441558,
-            "ruw": 0.4228409090909091,
-            "niveau": "verwant",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "vanille",
-              "jasmijn",
-              "lelietje-van-dalen",
-              "muskus",
-              "sandelhout"
-            ],
-            "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en lelietje-van-dalen"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.3333333333333333,
-            "punten": 1,
-            "raak": [
-              "elegant"
-            ],
-            "mis": [
-              "klassiek",
-              "verfijnd"
-            ],
-            "tekst": "Past bij elegant"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "nina-ricci-premier-jour",
-        "punten": 7.163461538,
-        "percentage": 65,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.43269230769230754,
-            "punten": 2.163461538,
-            "ruw": 0.35144230769230766,
-            "niveau": "overlap",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "lelietje-van-dalen",
-              "jasmijn",
-              "muskus",
-              "sandelhout"
-            ],
-            "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, lelietje-van-dalen en jasmijn"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "klassiek",
-              "elegant"
-            ],
-            "mis": [
-              "verfijnd"
-            ],
-            "tekst": "Past bij klassiek en elegant"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "nina-ricci-lextase",
-        "punten": 6.93956044,
-        "percentage": 63,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.7879120879120877,
-            "punten": 3.93956044,
-            "ruw": 0.4757692307692307,
-            "niveau": "sterk",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "roos",
-              "vanille",
-              "sandelhout",
-              "jasmijn"
-            ],
-            "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, vanille en sandelhout"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 0.6666666666666666,
-            "punten": 2,
-            "raak": [
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [
-              "klassiek"
-            ],
-            "tekst": "Past bij elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 0.5,
-            "punten": 1,
-            "sterkte": "subtiel",
-            "klasse": "gemiddeld",
-            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 0,
-            "punten": 0,
-            "raak": [],
-            "mis": [
-              "dagelijks"
-            ],
-            "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€€"
-      },
-      {
-        "id": "lacoste-l1212-pour-elle-elegant",
-        "punten": 6.642857143,
-        "percentage": 60,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "gelijkenis",
-            "gewicht": 5,
-            "score": 0.1285714285714285,
-            "punten": 0.642857143,
-            "ruw": 0.245,
-            "niveau": "geen",
-            "met": "chanel-no5-edp",
-            "gedeeld": [
-              "muskus"
-            ],
-            "tekst": "Weinig overlap met No 5 Eau de Parfum"
-          },
-          {
-            "sleutel": "karakter",
-            "gewicht": 3,
-            "score": 1,
-            "punten": 3,
-            "raak": [
-              "klassiek",
-              "elegant",
-              "verfijnd"
-            ],
-            "mis": [],
-            "tekst": "Past bij klassiek, elegant en verfijnd"
-          },
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "dagelijks"
-            ],
-            "mis": [],
-            "tekst": "Past bij dagelijks"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      }
-    ],
-    "tips": [],
-    "zelfdeGeur": [
-      {
-        "id": "chanel-no5-edt",
-        "naam": "No 5 Eau de Toilette",
-        "merk": "Chanel",
-        "concentratie": "EDT",
-        "koop": null
-      },
-      {
-        "id": "chanel-no5-parfum",
-        "naam": "No 5 Parfum",
-        "merk": "Chanel",
-        "concentratie": "Parfum",
-        "koop": null
-      }
-    ]
-  },
-  "parfums": {
-    "chanel-no5-edp": {
-      "naam": "No 5 Eau de Parfum",
-      "merk": "Chanel",
-      "concentratie": "EDP",
-      "beschrijving": "De meest iconische damesparfum ooit, aldehydisch bloemig met poederachtige diepte en tijdloze, direct herkenbare uitstraling.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "dior-pure-poison": {
-      "naam": "Pure Poison",
-      "merk": "Dior",
-      "concentratie": "EDP",
-      "beschrijving": "Puur wit bloemenboeket rond jasmijn en tuberoos, minimalistischer dan de andere Poison-varianten.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-34824-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTcwODF8aW1hZ2UvanBlZ3xhR1JrTDJnM1lpOHhNRGcyTnpZNE56TXlOVGN5Tmk5d2NtUXRabkp2Ym5RdE16UTRNalJmT1RVMGVERXhPVEl1YW5CbnwxNGRkYjM4NzU5MTc2ODc4YjAyZTcwMDQ0NDNiYmJhYWQwN2VhOTNkZTgwYWU3ZGI2ZTE5NzE1NzBiYzRhZDFm"
-    },
-    "dior-jadore-edp": {
-      "naam": "J'adore Eau de Parfum",
-      "merk": "Dior",
-      "concentratie": "EDP",
-      "beschrijving": "Luxueus bloemenboeket rond ylang-ylang en roos, dé signatuurgeur van Dior en wereldwijde bestseller.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh"
-    },
-    "jpg-classique": {
-      "naam": "Classique",
-      "merk": "Jean Paul Gaultier",
-      "concentratie": "EDT",
-      "beschrijving": "Iconische corset-fles met een poederachtig bloemig-oriental parfum van roos, iris en warme vanille, sinds 1993 een tijdloze klassieker.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-36464-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEwMjUzfGltYWdlL2pwZWd8YURReEwyZzRNQzh4TVRFd01qZzJNemM0TmpBeE5DOXdjbVF0Wm5KdmJuUXRNelkwTmpSZk9UVTBlREV4T1RJdWFuQm58ZjIyZTEwOTZlNzZlMTI5MGYxNGVjNDY3NzNiN2I1MTI5YmJmYWM0MzQ3MWNmZmIwYjEzYmNkNDg3MTI3NmM5NQ"
-    },
-    "kenzo-amour": {
-      "naam": "Kenzo Amour",
-      "merk": "Kenzo",
-      "concentratie": "EDP",
-      "beschrijving": "Zachte, vanilleachtige bloemengeur met lychee en jasmijn, ontworpen als een liefdesverklaring in geurvorm.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/zoom-front-299366-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTg4Mzl8aW1hZ2UvanBlZ3xhRFF5TDJnM01TODVNRGd4TkRNME1qUXpNVEF5TDNwdmIyMHRabkp2Ym5RdE1qazVNelkyWHprMU5IZ3hNVGt5fDA3YzA1MGFmODY5OTAwZGE4MWIzODM2MDgwMGVlODkxOGI3YjQ2YzlmNGQxNGNmYmU2M2U2YzEwODQzNmU2ZTc"
-    },
-    "chloe-chloe": {
-      "naam": "Chloé",
-      "merk": "Chloé",
-      "concentratie": "EDP",
-      "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-397366-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEzMjQ0fGltYWdlL2pwZWd8YUdVeEwyZzVZaTh4TVRJME5EazVNelkwTWpVeU5pOXdjbVF0Wm5KdmJuUXRNemszTXpZMlh6azFOSGd4TVRreUxtcHdad3xjM2Y1NGQ4ZTI4NzE1YzgxMDhhN2NjZGEyNzA3ZjI4OTI5ZGIwNzMxMjI0NTZiNjg3NWZlMjBlNThhNDYxYmQy"
-    },
-    "cacharel-eden": {
-      "naam": "Eden",
-      "merk": "Cacharel",
-      "concentratie": "EDP",
-      "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/zoom-front-12656-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ"
-    },
-    "elie-saab-le-parfum": {
-      "naam": "Le Parfum",
-      "merk": "Elie Saab",
-      "concentratie": "EDP",
-      "beschrijving": "Een elegante jasmijn-honinggeur met houtige diepte, geïnspireerd op de couture-jurken van de Libanese ontwerper.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/zoom-front-546403-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODY5NDh8aW1hZ2UvanBlZ3xhRFkzTDJoaU1DODRPVGM0TlRreE9UQTNPRGN3TDNwdmIyMHRabkp2Ym5RdE5UUTJOREF6WHprMU5IZ3hNVGt5fDI4NGRhZTkyZDYwYzgxNDk4ODExY2IzYjIwOTlhMGU1YmRkOWJkNGQ5YjI5ZWYyY2ViNTc2NzdlZWE0MjRjNzc"
-    },
-    "giorgio-armani-my-way": {
-      "naam": "My Way",
-      "merk": "Giorgio Armani",
-      "concentratie": "EDP",
-      "beschrijving": "Lichte, bloemige geur met tubereuze en sinaasappelbloesem, ontworpen als een moderne, tijdloze klassieker.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1090394-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMzMjczfGltYWdlL2pwZWd8YURRekwyaGhaaTh4TWpjM016TXdOalE1T1RFd01pOXdjbVF0Wm5KdmJuUXRNVEE1TURNNU5GODVOVFI0TVRFNU1pNXFjR2N8NTc0ZTlkMzU5NWIwMGIzZTk5OGZhMGYxNTU1NjAzZjY3NzAxYmZjNmY4NTViYmIxYjBkM2VkYzk0OGU1OWY4NQ"
-    },
-    "dior-miss-dior-edp": {
-      "naam": "Miss Dior",
-      "merk": "Dior",
-      "concentratie": "EDP",
-      "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
-    },
-    "gucci-bloom": {
-      "naam": "Bloom",
-      "merk": "Gucci",
-      "concentratie": "EDP",
-      "beschrijving": "Weelderige witte bloemengeur met tubereuze en jasmijn, ontworpen als een moderne ode aan vrouwelijkheid.",
-      "familie_hoofd": "Bloemig",
-      "foto": "https://www.iciparisxl.nl/medias/prd-front-908135-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEyMjA2fGltYWdlL2pwZWd8YURRNEwyZzJOQzh4TVRBeU5URTVOekUzTURjeE9DOXdjbVF0Wm5KdmJuUXRPVEE0TVRNMVh6azFOSGd4TVRreUxtcHdad3w0ZjcyYWI0YTMxYTU4ZjNjZjEwY2QzZGZkZjkyYjFlYjRkMWQ3MThhZWExOTM0ZTMwN2Y1ZmFkZWIxNDdiZmQ1"
-    },
-    "rochas-mystere": {
-      "naam": "Mystère",
-      "merk": "Rochas",
-      "concentratie": "EDT",
-      "beschrijving": "Aldehyde-bloemige geur uit 1978 in de traditie van de grote Franse klassiekers, met een zacht sandelhouthart.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "rochas-madame-rochas": {
-      "naam": "Madame Rochas",
-      "merk": "Rochas",
-      "concentratie": "EDT",
-      "beschrijving": "Verfijnde aldehyde-klassieker uit 1960, genoemd naar de vrouw van oprichter Marcel Rochas, met een zachte sandelhoutbasis.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "hermes-caleche": {
-      "naam": "Calèche",
-      "merk": "Hermès",
-      "concentratie": "EDT",
-      "beschrijving": "Verfijnde aldehyde-bloemengeur uit 1961, gebouwd rond iris en eikenmos, kenmerkend voor de stijl van de jaren zestig.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "van-cleef-arpels-van-cleef": {
-      "naam": "Van Cleef",
-      "merk": "Van Cleef & Arpels",
-      "concentratie": "EDP",
-      "beschrijving": "Een verfijnde bloemenboeket van roos en jasmijn, zachter en toegankelijker dan First.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "azzaro-couture": {
-      "naam": "Couture",
-      "merk": "Azzaro",
-      "concentratie": "EDP",
-      "beschrijving": "Een moderne poederige irisgeur op een zachte sandelhout-vanillebasis, geschikt voor kantoor en avond.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "van-cleef-arpels-first": {
-      "naam": "First",
-      "merk": "Van Cleef & Arpels",
-      "concentratie": "EDP",
-      "beschrijving": "Een klassieke aldehydische bloemengeur uit 1976, rijk en verfijnd met roos, jasmijn en zachte hout.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "ariana-grande-ari": {
-      "naam": "Ari",
-      "merk": "Ariana Grande",
-      "concentratie": "EDP",
-      "beschrijving": "Ariana Grande's debuutparfum met een fruitig-bloemige opening en een zachte muskus-vanillebasis.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "nina-ricci-premier-jour": {
-      "naam": "Premier Jour",
-      "merk": "Nina Ricci",
-      "concentratie": "EDP",
-      "beschrijving": "Zachte, muskusachtige bloemengeur die de eerste dag van de liefde moet oproepen, subtiel en elegant van karakter.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "nina-ricci-lextase": {
-      "naam": "L'Extase",
-      "merk": "Nina Ricci",
-      "concentratie": "EDP",
-      "beschrijving": "Warme, abrikoosachtige bloemengeur met een vanilleuze basis, gepositioneerd als sensuele avondgeur.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "lacoste-l1212-pour-elle-elegant": {
-      "naam": "Eau de Lacoste L.12.12 Pour Elle Elegant",
-      "merk": "Lacoste",
-      "concentratie": "EDP",
-      "beschrijving": "Poederig-bloemige variant uit de polo-geïnspireerde L.12.12-lijn, subtiel en professioneel oogend.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "chanel-no5-edt": {
-      "naam": "No 5 Eau de Toilette",
-      "merk": "Chanel",
-      "concentratie": "EDT",
-      "beschrijving": "Lichtere, frissere versie van de legendarische No 5 met dezelfde aldehydische signatuur, geschikt voor overdag.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "chanel-no5-parfum": {
-      "naam": "No 5 Parfum",
-      "merk": "Chanel",
-      "concentratie": "Parfum",
-      "beschrijving": "De puurste, meest geconcentreerde vorm van No 5, dicht op de huid en verrassend langdurig ondanks de lage sillage.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    }
+ "scenario": {
+  "id": 9,
+  "naam": "Dames, kent No 5, klassiek en elegant, subtiel, tot 80",
+  "antwoorden": {
+   "voorWie": "dames",
+   "bekendeGeurIds": [
+    "chanel-no5-edp"
+   ],
+   "richting": null,
+   "karakter": [
+    "klassiek",
+    "elegant",
+    "verfijnd"
+   ],
+   "sterkte": "subtiel",
+   "moment": [
+    "dagelijks"
+   ],
+   "seizoen": [],
+   "budgetMax": 80,
+   "cadeau": true
   }
+ },
+ "uitvoer": {
+  "referenties": [
+   {
+    "id": "chanel-no5-edp",
+    "naam": "No 5 Eau de Parfum",
+    "merk": "Chanel"
+   }
+  ],
+  "trechter": {
+   "totaal": 752,
+   "voorWie": 370,
+   "binnenBudget": 210,
+   "teKoop": 71,
+   "volledig": 0,
+   "goed": 1,
+   "apartGezet": {
+    "zelfdeGeur": 2,
+    "alternatieven": 35
+   }
+  },
+  "maximum": 11,
+  "weinigInfo": false,
+  "top": [
+   {
+    "id": "dior-pure-poison",
+    "punten": 8.464285714,
+    "percentage": 76,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.8928571428571426,
+      "punten": 4.464285714,
+      "ruw": 0.5125,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "jasmijn",
+       "sandelhout",
+       "vanille"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": {
+     "vanaf": 73.16,
+     "maat": {
+      "ml": 30,
+      "prijs": 73.16,
+      "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dior-jadore-edp",
+    "punten": 7,
+    "percentage": 63,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.39999999999999986,
+      "punten": 2,
+      "ruw": 0.33999999999999997,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "jasmijn",
+       "lelietje-van-dalen",
+       "muskus",
+       "vanille"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, jasmijn en lelietje-van-dalen"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 73.16,
+     "maat": {
+      "ml": 30,
+      "prijs": 73.16,
+      "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "jpg-classique",
+    "punten": 6.888888889,
+    "percentage": 62,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.37777777777777766,
+      "punten": 1.888888889,
+      "ruw": 0.3322222222222222,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "vanille",
+       "ylang-ylang",
+       "sandelhout",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, ylang-ylang en sandelhout"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 78.4,
+     "maat": {
+      "ml": 50,
+      "prijs": 78.4,
+      "url": "https://www.awin1.com/pclick.php?p=35675340366&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "kenzo-amour",
+    "punten": 6.577380952,
+    "percentage": 59,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.5154761904761903,
+      "punten": 2.577380952,
+      "ruw": 0.3804166666666666,
+      "niveau": "verwant",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "vanille",
+       "jasmijn",
+       "muskus",
+       "sandelhout"
+      ],
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "tekst": "Past bij elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 58.4,
+     "maat": {
+      "ml": 30,
+      "prijs": 58.4,
+      "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "chloe-chloe",
+    "punten": 6.466269841,
+    "percentage": 58,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.2932539682539682,
+      "punten": 1.466269841,
+      "ruw": 0.3026388888888889,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "lelietje-van-dalen",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, lelietje-van-dalen en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 62.4,
+     "maat": {
+      "ml": 30,
+      "prijs": 62.4,
+      "url": "https://www.awin1.com/pclick.php?p=23404448635&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "cacharel-eden",
+    "punten": 6.324175824,
+    "percentage": 57,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.8648351648351646,
+      "punten": 4.324175824,
+      "ruw": 0.5026923076923077,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "jasmijn",
+       "sandelhout",
+       "vanille",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "tekst": "Past bij geen van de gekozen kenmerken (klassiek, elegant en verfijnd)"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 76,
+     "maat": {
+      "ml": 50,
+      "prijs": 76,
+      "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "elie-saab-le-parfum",
+    "punten": 6.142857143,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.42857142857142844,
+      "punten": 2.142857143,
+      "ruw": 0.35,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "jasmijn",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt jasmijn en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": {
+     "vanaf": 57.6,
+     "maat": {
+      "ml": 30,
+      "prijs": 57.6,
+      "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "giorgio-armani-my-way",
+    "punten": 6.06456044,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.4129120879120878,
+      "punten": 2.06456044,
+      "ruw": 0.34451923076923074,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "vanille",
+       "jasmijn",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt vanille, jasmijn en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "tekst": "Past bij elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 74.4,
+     "maat": {
+      "ml": 30,
+      "prijs": 74.4,
+      "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "dior-miss-dior-edp",
+    "punten": 5.679945055,
+    "percentage": 51,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.3359890109890108,
+      "punten": 1.679945055,
+      "ruw": 0.3175961538461538,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "roos van mei",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, roos van mei en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 73.2,
+     "maat": {
+      "ml": 30,
+      "prijs": 73.2,
+      "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "gucci-bloom",
+    "punten": 5.483516484,
+    "percentage": 49,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.09670329670329673,
+      "punten": 0.483516484,
+      "ruw": 0.23384615384615387,
+      "niveau": "geen",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "muskus",
+       "sandelhout"
+      ],
+      "tekst": "Weinig overlap met No 5 Eau de Parfum"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": {
+     "vanaf": 64.8,
+     "maat": {
+      "ml": 30,
+      "prijs": 64.8,
+      "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+     },
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
+  "zonderPrijs": [
+   {
+    "id": "rochas-mystere",
+    "punten": 9,
+    "percentage": 81,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.6758333333333333,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "aldehyden",
+       "roos",
+       "jasmijn",
+       "sandelhout",
+       "ylang-ylang",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "rochas-madame-rochas",
+    "punten": 9,
+    "percentage": 81,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.6646153846153846,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "aldehyden",
+       "jasmijn",
+       "roos",
+       "sandelhout",
+       "vanille",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, jasmijn en roos"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "hermes-caleche",
+    "punten": 8.681318681,
+    "percentage": 78,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.5362637362637361,
+      "punten": 2.681318681,
+      "ruw": 0.38769230769230767,
+      "niveau": "verwant",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "aldehyden",
+       "roos",
+       "jasmijn",
+       "sandelhout",
+       "muskus"
+      ],
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "van-cleef-arpels-van-cleef",
+    "punten": 8.583333333,
+    "percentage": 78,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.9166666666666663,
+      "punten": 4.583333333,
+      "ruw": 0.5208333333333333,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "jasmijn",
+       "vanille",
+       "lelietje-van-dalen",
+       "sandelhout",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, jasmijn en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "klassiek",
+       "elegant"
+      ],
+      "mis": [
+       "verfijnd"
+      ],
+      "tekst": "Past bij klassiek en elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "azzaro-couture",
+    "punten": 8,
+    "percentage": 72,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.5826923076923077,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "jasmijn",
+       "sandelhout",
+       "vanille",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "van-cleef-arpels-first",
+    "punten": 8,
+    "percentage": 72,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 1,
+      "punten": 5,
+      "ruw": 0.55,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "aldehyden",
+       "roos",
+       "jasmijn",
+       "ylang-ylang",
+       "sandelhout",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0,
+      "punten": 0,
+      "sterkte": "subtiel",
+      "klasse": "opvallend",
+      "tekst": "Heeft een andere sterkte dan je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "ariana-grande-ari",
+    "punten": 7.183441558,
+    "percentage": 65,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.6366883116883116,
+      "punten": 3.183441558,
+      "ruw": 0.4228409090909091,
+      "niveau": "verwant",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "vanille",
+       "jasmijn",
+       "lelietje-van-dalen",
+       "muskus",
+       "sandelhout"
+      ],
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille, jasmijn en lelietje-van-dalen"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "tekst": "Past bij elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   },
+   {
+    "id": "nina-ricci-premier-jour",
+    "punten": 7.163461538,
+    "percentage": 65,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.43269230769230754,
+      "punten": 2.163461538,
+      "ruw": 0.35144230769230766,
+      "niveau": "overlap",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "lelietje-van-dalen",
+       "jasmijn",
+       "muskus",
+       "sandelhout"
+      ],
+      "tekst": "Enige overlap met No 5 Eau de Parfum: deelt roos, lelietje-van-dalen en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "klassiek",
+       "elegant"
+      ],
+      "mis": [
+       "verfijnd"
+      ],
+      "tekst": "Past bij klassiek en elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "nina-ricci-lextase",
+    "punten": 6.93956044,
+    "percentage": 63,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.7879120879120877,
+      "punten": 3.93956044,
+      "ruw": 0.4757692307692307,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "vanille",
+       "sandelhout",
+       "jasmijn"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, vanille en sandelhout"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past bij geen van de gekozen momenten (dagelijks)"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€€"
+   },
+   {
+    "id": "lacoste-l1212-pour-elle-elegant",
+    "punten": 6.642857143,
+    "percentage": 60,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 5,
+      "score": 0.1285714285714285,
+      "punten": 0.642857143,
+      "ruw": 0.245,
+      "niveau": "geen",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "muskus"
+      ],
+      "tekst": "Weinig overlap met No 5 Eau de Parfum"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks"
+     }
+    ],
+    "koop": null,
+    "prijsklasse": "€"
+   }
+  ],
+  "tips": [],
+  "zelfdeGeur": [
+   {
+    "id": "chanel-no5-edt",
+    "naam": "No 5 Eau de Toilette",
+    "merk": "Chanel",
+    "concentratie": "EDT",
+    "koop": null
+   },
+   {
+    "id": "chanel-no5-parfum",
+    "naam": "No 5 Parfum",
+    "merk": "Chanel",
+    "concentratie": "Parfum",
+    "koop": null
+   }
+  ],
+  "trechterLeden": {
+   "voorWie": [
+    "chanel-no5-edp",
+    "chanel-no5-edt",
+    "chanel-no5-parfum",
+    "chanel-no5-leau",
+    "chanel-coco-mademoiselle-edp",
+    "chanel-coco-mademoiselle-edt",
+    "chanel-coco",
+    "chanel-coco-noir",
+    "chanel-chance-edp",
+    "chanel-chance-eau-fraiche",
+    "chanel-chance-eau-tendre",
+    "chanel-chance-eau-vive",
+    "chanel-gabrielle",
+    "chanel-no19",
+    "chanel-allure-edp",
+    "chanel-allure-sensuelle",
+    "chanel-cristalle",
+    "dior-jadore-edp",
+    "dior-jadore-edt",
+    "dior-jadore-lor",
+    "dior-miss-dior-edp",
+    "dior-miss-dior-blooming-bouquet",
+    "dior-miss-dior-absolutely-blooming",
+    "dior-miss-dior-cherie",
+    "dior-poison",
+    "dior-hypnotic-poison",
+    "dior-pure-poison",
+    "dior-midnight-poison",
+    "dior-addict-edp",
+    "dior-diorissimo",
+    "dior-diorella",
+    "dior-dolce-vita",
+    "ysl-black-opium",
+    "ysl-black-opium-nuit-blanche",
+    "ysl-black-opium-neon",
+    "ysl-libre-edp",
+    "ysl-libre-intense",
+    "ysl-mon-paris-edp",
+    "ysl-mon-paris-intense",
+    "ysl-opium",
+    "ysl-paris",
+    "ysl-cinema",
+    "ysl-parisienne",
+    "ysl-elle",
+    "ysl-yvresse",
+    "chloe-chloe",
+    "chloe-nomade",
+    "chloe-love-story",
+    "chloe-roses-de-chloe",
+    "chloe-eau-de-parfum-intense",
+    "boucheron-pour-femme",
+    "boucheron-jaipur-bracelet",
+    "boucheron-place-vendome",
+    "boucheron-trouble",
+    "van-cleef-arpels-first",
+    "van-cleef-arpels-van-cleef",
+    "van-cleef-arpels-feerie",
+    "chopard-casmir",
+    "chopard-wish",
+    "chopard-happy-spirit",
+    "chopard-enchanted",
+    "cacharel-anais-anais",
+    "cacharel-loulou",
+    "cacharel-noa",
+    "cacharel-eden",
+    "cacharel-amor-amor",
+    "azzaro-couture",
+    "azzaro-wanted-girl",
+    "azzaro-pour-elle",
+    "moschino-toy-2",
+    "moschino-fresh-couture",
+    "moschino-cheap-and-chic",
+    "moschino-funny",
+    "moschino-couture",
+    "moschino-gold-fresh-couture",
+    "juicy-couture-juicy-couture",
+    "juicy-couture-viva-la-juicy",
+    "juicy-couture-viva-la-juicy-noir",
+    "juicy-couture-viva-la-juicy-gold-couture",
+    "juicy-couture-couture-couture",
+    "giorgio-armani-si",
+    "giorgio-armani-si-intense",
+    "giorgio-armani-si-passione",
+    "giorgio-armani-si-passione-intense",
+    "giorgio-armani-acqua-di-gioia",
+    "giorgio-armani-code-femme",
+    "giorgio-armani-my-way",
+    "giorgio-armani-my-way-intense",
+    "emporio-armani-diamonds",
+    "emporio-armani-because-its-you",
+    "emporio-armani-in-love-with-you",
+    "gucci-bloom",
+    "gucci-bloom-nettare-di-fiori",
+    "gucci-bloom-acqua-di-fiori",
+    "gucci-flora-by-gucci",
+    "gucci-flora-gorgeous-gardenia",
+    "gucci-flora-gorgeous-magnolia",
+    "gucci-guilty-pour-femme",
+    "gucci-guilty-absolute-pour-femme",
+    "gucci-bamboo",
+    "prada-candy",
+    "prada-candy-night",
+    "prada-candy-florale",
+    "prada-paradoxe",
+    "prada-paradoxe-intense",
+    "prada-la-femme",
+    "prada-infusion-diris",
+    "prada-prada",
+    "valentino-donna",
+    "valentino-donna-born-in-roma",
+    "valentino-born-in-roma-yellow-dream",
+    "valentino-voce-viva",
+    "valentino-voce-viva-intensa",
+    "versace-bright-crystal",
+    "versace-bright-crystal-absolu",
+    "versace-eros-pour-femme",
+    "versace-eros-pour-femme-intense",
+    "versace-crystal-noir",
+    "versace-yellow-diamond",
+    "versace-dylan-blue-pour-femme",
+    "lancome-tresor",
+    "lancome-la-vie-est-belle",
+    "lancome-poeme",
+    "lancome-hypnose",
+    "lancome-miracle",
+    "lancome-idole",
+    "lancome-o-de-lancome",
+    "guerlain-shalimar",
+    "guerlain-mitsouko",
+    "guerlain-samsara",
+    "guerlain-mon-guerlain",
+    "guerlain-linstant-de-guerlain",
+    "guerlain-la-petite-robe-noire",
+    "guerlain-insolence",
+    "guerlain-idylle",
+    "hermes-caleche",
+    "hermes-24-faubourg",
+    "hermes-amazone",
+    "hermes-eau-des-merveilles",
+    "hermes-twilly-d-hermes",
+    "hermes-rouge-hermes",
+    "hermes-elixir-des-merveilles",
+    "nina-ricci-lair-du-temps",
+    "nina-ricci-nina",
+    "nina-ricci-ricci-ricci",
+    "nina-ricci-premier-jour",
+    "nina-ricci-luna",
+    "nina-ricci-lextase",
+    "rochas-femme",
+    "rochas-eau-de-rochas",
+    "rochas-mystere",
+    "rochas-byzance",
+    "rochas-tocade",
+    "rochas-madame-rochas",
+    "nina-ricci-deci-dela",
+    "calvin-klein-ck-one",
+    "calvin-klein-eternity",
+    "calvin-klein-obsession",
+    "calvin-klein-euphoria",
+    "calvin-klein-escape",
+    "calvin-klein-euphoria-blossom",
+    "calvin-klein-contradiction",
+    "hugo-boss-femme",
+    "hugo-boss-orange-women",
+    "hugo-boss-jour-pour-femme",
+    "hugo-boss-nuit-pour-femme",
+    "hugo-boss-ma-vie-pour-femme",
+    "hugo-boss-the-scent-for-her",
+    "davidoff-cool-water-woman",
+    "lacoste-pour-femme",
+    "lacoste-touch-of-pink",
+    "lacoste-l1212-pour-elle-elegant",
+    "lacoste-l1212-pour-elle-sparkling",
+    "lacoste-l1212-pour-elle-natural",
+    "ralph-lauren-romance",
+    "ralph-lauren-ralph",
+    "ralph-lauren-notorious",
+    "ralph-lauren-safari",
+    "ralph-lauren-lauren",
+    "ralph-lauren-woman",
+    "ralph-lauren-big-pony-2-pink",
+    "carolina-herrera-good-girl",
+    "carolina-herrera-ch",
+    "carolina-herrera-212",
+    "carolina-herrera-212-vip",
+    "carolina-herrera-212-sexy",
+    "carolina-herrera-carolina-herrera",
+    "carolina-herrera-good-girl-legere",
+    "paco-rabanne-olympea",
+    "paco-rabanne-lady-million",
+    "paco-rabanne-pure-xs-for-her",
+    "paco-rabanne-black-xs-for-her",
+    "paco-rabanne-olympea-intense",
+    "paco-rabanne-lady-million-lucky",
+    "paco-rabanne-calandre",
+    "burberry-her",
+    "burberry-my-burberry",
+    "burberry-my-burberry-blush",
+    "burberry-brit-for-her",
+    "burberry-weekend-for-women",
+    "burberry-body",
+    "burberry-touch-for-women",
+    "bvlgari-omnia",
+    "bvlgari-omnia-crystalline",
+    "bvlgari-omnia-amethyste",
+    "bvlgari-omnia-coral",
+    "bvlgari-jasmin-noir",
+    "bvlgari-pour-femme",
+    "bvlgari-goldea",
+    "givenchy-linterdit",
+    "givenchy-linterdit-eau-de-parfum-intense",
+    "givenchy-very-irresistible",
+    "givenchy-dahlia-noir",
+    "givenchy-live-irresistible",
+    "givenchy-ange-ou-demon",
+    "givenchy-organza",
+    "dolce-gabbana-light-blue",
+    "dolce-gabbana-light-blue-eau-intense",
+    "dolce-gabbana-the-one",
+    "dolce-gabbana-the-only-one",
+    "dolce-gabbana-dolce",
+    "dolce-gabbana-3-limperatrice",
+    "elie-saab-le-parfum",
+    "elie-saab-le-parfum-intense",
+    "elie-saab-le-parfum-rose-couture",
+    "elie-saab-girl-of-now",
+    "elie-saab-girl-of-now-forever",
+    "narciso-rodriguez-for-her",
+    "narciso-rodriguez-for-her-eau-de-toilette",
+    "narciso-rodriguez-for-her-musc-noir",
+    "narciso-rodriguez-narciso",
+    "narciso-rodriguez-narciso-poudree",
+    "montblanc-lady-emblem",
+    "montblanc-signature",
+    "montblanc-individuelle",
+    "jpg-classique",
+    "jpg-classique-edp",
+    "jpg-scandal",
+    "jpg-scandal-absolu",
+    "jpg-scandal-by-night",
+    "jpg-divine",
+    "vr-flowerbomb",
+    "vr-flowerbomb-extreme",
+    "vr-flowerbomb-nectar",
+    "vr-bonbon",
+    "vr-bonbon-intense",
+    "vr-good-fortune",
+    "marc-jacobs-daisy",
+    "marc-jacobs-daisy-eau-so-fresh",
+    "marc-jacobs-daisy-dream",
+    "marc-jacobs-perfect",
+    "marc-jacobs-perfect-intense",
+    "marc-jacobs-decadence",
+    "mugler-angel",
+    "mugler-alien",
+    "mugler-alien-goddess",
+    "mugler-womanity",
+    "mugler-aura",
+    "mugler-angel-nova",
+    "kenzo-flower-by-kenzo",
+    "kenzo-flower-labsolue",
+    "kenzo-jungle-lelephant",
+    "kenzo-world",
+    "kenzo-amour",
+    "kenzo-leau-par-kenzo",
+    "issey-miyake-leau-dissey",
+    "issey-miyake-leau-dissey-florale",
+    "issey-miyake-leau-dissey-pure",
+    "issey-miyake-a-scent",
+    "issey-miyake-a-scent-florale",
+    "jo-malone-peony-blush-suede",
+    "jo-malone-english-pear-freesia",
+    "jo-malone-red-roses",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-eau-rose",
+    "diptyque-lombre-dans-leau",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "byredo-blanche",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-flower-market",
+    "maison-margiela-replica-beach-walk",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-black-orchid",
+    "tom-ford-velvet-orchid",
+    "tom-ford-cafe-rose",
+    "tom-ford-soleil-blanc",
+    "tom-ford-jasmin-rouge",
+    "tom-ford-lost-cherry",
+    "amouage-interlude-woman",
+    "amouage-jubilation-25-woman",
+    "amouage-gold-woman",
+    "amouage-lilac-love",
+    "amouage-reflection-woman",
+    "kayali-vanilla-28",
+    "kayali-yum-pistachio-gelato-29",
+    "kayali-yum-pomegranate-vanilla-28",
+    "kayali-fleur-de-cactus-rose-33",
+    "kayali-citrus-vanille-33",
+    "kayali-utopia-vanilla-yuzu-21",
+    "ariana-grande-cloud",
+    "ariana-grande-cloud-pink",
+    "ariana-grande-thank-u-next",
+    "ariana-grande-sweet-like-candy",
+    "ariana-grande-ari",
+    "ariana-grande-rem",
+    "ariana-grande-god-is-a-woman",
+    "ariana-grande-mod-vanilla",
+    "ariana-grande-cloud-intense",
+    "victorias-secret-bombshell",
+    "victorias-secret-tease",
+    "victorias-secret-bombshell-seduction",
+    "victorias-secret-tease-rebel",
+    "victorias-secret-love-spell",
+    "victorias-secret-pure-seduction",
+    "victorias-secret-wicked",
+    "victorias-secret-bombshell-magic",
+    "victorias-secret-very-sexy",
+    "sol-de-janeiro-cheirosa-62",
+    "sol-de-janeiro-cheirosa-40",
+    "sol-de-janeiro-cheirosa-68",
+    "sol-de-janeiro-cheirosa-71",
+    "sol-de-janeiro-cheirosa-59",
+    "rasasi-hawas-for-her",
+    "rasasi-hawas-gold-for-her",
+    "rasasi-la-yuqawam-for-her",
+    "rasasi-rare-gold",
+    "rasasi-illusion-for-her",
+    "rasasi-al-reef-rose",
+    "armaf-club-de-nuit-woman-intense",
+    "armaf-tres-nuit-femme",
+    "armaf-ladies-night-gold",
+    "armaf-ladies-night-ruby",
+    "armaf-ladies-night-silver",
+    "armaf-odyssey-mademoiselle",
+    "armaf-womens-only",
+    "armaf-niche-rose-amor",
+    "lattafa-yara",
+    "lattafa-yara-candy",
+    "lattafa-yara-moi",
+    "lattafa-fakhar-women",
+    "lattafa-fakhar-rose",
+    "lattafa-eclaire",
+    "lattafa-ana-abiyedh-dames",
+    "lattafa-ana-abiyedh-sapphire",
+    "lattafa-hayaati-gold-edition",
+    "lattafa-velvet-musk",
+    "ajmal-sahara",
+    "ajmal-wisal-dhahab-for-her",
+    "ajmal-evoke-for-her",
+    "ajmal-purple-rose",
+    "ajmal-sunshine",
+    "ajmal-aurum",
+    "afnan-9pm-for-her",
+    "afnan-supremacy-in-white",
+    "afnan-supremacy-pink",
+    "afnan-highness-purple",
+    "afnan-highness-silver"
+   ],
+   "binnenBudget": [
+    "chanel-coco",
+    "dior-jadore-edp",
+    "dior-miss-dior-edp",
+    "dior-miss-dior-blooming-bouquet",
+    "dior-miss-dior-cherie",
+    "dior-hypnotic-poison",
+    "dior-pure-poison",
+    "dior-midnight-poison",
+    "ysl-black-opium",
+    "ysl-libre-edp",
+    "ysl-paris",
+    "ysl-parisienne",
+    "ysl-elle",
+    "chloe-chloe",
+    "chloe-nomade",
+    "chloe-roses-de-chloe",
+    "chloe-eau-de-parfum-intense",
+    "boucheron-pour-femme",
+    "boucheron-jaipur-bracelet",
+    "boucheron-place-vendome",
+    "boucheron-trouble",
+    "van-cleef-arpels-first",
+    "van-cleef-arpels-van-cleef",
+    "chopard-casmir",
+    "chopard-wish",
+    "chopard-happy-spirit",
+    "chopard-enchanted",
+    "cacharel-anais-anais",
+    "cacharel-loulou",
+    "cacharel-noa",
+    "cacharel-eden",
+    "cacharel-amor-amor",
+    "azzaro-couture",
+    "azzaro-wanted-girl",
+    "azzaro-pour-elle",
+    "moschino-toy-2",
+    "moschino-fresh-couture",
+    "moschino-cheap-and-chic",
+    "moschino-funny",
+    "moschino-couture",
+    "moschino-gold-fresh-couture",
+    "juicy-couture-juicy-couture",
+    "juicy-couture-viva-la-juicy",
+    "juicy-couture-viva-la-juicy-noir",
+    "juicy-couture-viva-la-juicy-gold-couture",
+    "juicy-couture-couture-couture",
+    "giorgio-armani-si",
+    "giorgio-armani-si-passione",
+    "giorgio-armani-code-femme",
+    "giorgio-armani-my-way",
+    "giorgio-armani-my-way-intense",
+    "emporio-armani-diamonds",
+    "emporio-armani-because-its-you",
+    "emporio-armani-in-love-with-you",
+    "gucci-bloom",
+    "gucci-bloom-acqua-di-fiori",
+    "gucci-flora-by-gucci",
+    "gucci-flora-gorgeous-gardenia",
+    "gucci-flora-gorgeous-magnolia",
+    "gucci-guilty-pour-femme",
+    "prada-candy",
+    "prada-candy-night",
+    "prada-candy-florale",
+    "prada-paradoxe",
+    "valentino-donna-born-in-roma",
+    "versace-bright-crystal",
+    "versace-eros-pour-femme",
+    "versace-crystal-noir",
+    "versace-yellow-diamond",
+    "versace-dylan-blue-pour-femme",
+    "lancome-la-vie-est-belle",
+    "lancome-miracle",
+    "lancome-idole",
+    "lancome-o-de-lancome",
+    "guerlain-shalimar",
+    "guerlain-mon-guerlain",
+    "guerlain-la-petite-robe-noire",
+    "hermes-caleche",
+    "hermes-amazone",
+    "hermes-twilly-d-hermes",
+    "nina-ricci-nina",
+    "nina-ricci-ricci-ricci",
+    "nina-ricci-premier-jour",
+    "nina-ricci-luna",
+    "nina-ricci-lextase",
+    "rochas-femme",
+    "rochas-eau-de-rochas",
+    "rochas-mystere",
+    "rochas-tocade",
+    "rochas-madame-rochas",
+    "nina-ricci-deci-dela",
+    "calvin-klein-ck-one",
+    "calvin-klein-eternity",
+    "calvin-klein-obsession",
+    "calvin-klein-euphoria",
+    "calvin-klein-escape",
+    "calvin-klein-euphoria-blossom",
+    "calvin-klein-contradiction",
+    "hugo-boss-orange-women",
+    "hugo-boss-jour-pour-femme",
+    "hugo-boss-nuit-pour-femme",
+    "hugo-boss-ma-vie-pour-femme",
+    "hugo-boss-the-scent-for-her",
+    "davidoff-cool-water-woman",
+    "lacoste-pour-femme",
+    "lacoste-touch-of-pink",
+    "lacoste-l1212-pour-elle-elegant",
+    "lacoste-l1212-pour-elle-sparkling",
+    "lacoste-l1212-pour-elle-natural",
+    "ralph-lauren-ralph",
+    "ralph-lauren-notorious",
+    "ralph-lauren-safari",
+    "ralph-lauren-lauren",
+    "ralph-lauren-woman",
+    "ralph-lauren-big-pony-2-pink",
+    "carolina-herrera-good-girl",
+    "carolina-herrera-ch",
+    "carolina-herrera-212-vip",
+    "carolina-herrera-212-sexy",
+    "carolina-herrera-carolina-herrera",
+    "paco-rabanne-olympea",
+    "paco-rabanne-lady-million",
+    "paco-rabanne-pure-xs-for-her",
+    "paco-rabanne-black-xs-for-her",
+    "paco-rabanne-lady-million-lucky",
+    "paco-rabanne-calandre",
+    "burberry-her",
+    "burberry-brit-for-her",
+    "burberry-weekend-for-women",
+    "burberry-touch-for-women",
+    "bvlgari-omnia",
+    "bvlgari-omnia-crystalline",
+    "bvlgari-omnia-amethyste",
+    "bvlgari-pour-femme",
+    "givenchy-linterdit",
+    "givenchy-very-irresistible",
+    "givenchy-live-irresistible",
+    "dolce-gabbana-light-blue",
+    "dolce-gabbana-the-one",
+    "dolce-gabbana-the-only-one",
+    "dolce-gabbana-dolce",
+    "elie-saab-le-parfum",
+    "elie-saab-le-parfum-rose-couture",
+    "elie-saab-girl-of-now",
+    "elie-saab-girl-of-now-forever",
+    "narciso-rodriguez-for-her",
+    "narciso-rodriguez-for-her-eau-de-toilette",
+    "narciso-rodriguez-narciso-poudree",
+    "montblanc-lady-emblem",
+    "montblanc-signature",
+    "montblanc-individuelle",
+    "jpg-classique",
+    "jpg-classique-edp",
+    "jpg-scandal",
+    "jpg-scandal-by-night",
+    "jpg-divine",
+    "vr-flowerbomb",
+    "vr-flowerbomb-extreme",
+    "marc-jacobs-daisy",
+    "marc-jacobs-daisy-eau-so-fresh",
+    "marc-jacobs-daisy-dream",
+    "marc-jacobs-perfect",
+    "marc-jacobs-decadence",
+    "mugler-alien",
+    "mugler-womanity",
+    "mugler-aura",
+    "mugler-angel-nova",
+    "kenzo-flower-by-kenzo",
+    "kenzo-flower-labsolue",
+    "kenzo-amour",
+    "kenzo-leau-par-kenzo",
+    "issey-miyake-leau-dissey",
+    "issey-miyake-leau-dissey-florale",
+    "issey-miyake-leau-dissey-pure",
+    "issey-miyake-a-scent",
+    "issey-miyake-a-scent-florale",
+    "maison-margiela-replica-flower-market",
+    "maison-margiela-replica-beach-walk",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "kayali-vanilla-28",
+    "kayali-yum-pistachio-gelato-29",
+    "kayali-yum-pomegranate-vanilla-28",
+    "kayali-fleur-de-cactus-rose-33",
+    "kayali-citrus-vanille-33",
+    "kayali-utopia-vanilla-yuzu-21",
+    "ariana-grande-cloud",
+    "ariana-grande-cloud-pink",
+    "ariana-grande-thank-u-next",
+    "ariana-grande-sweet-like-candy",
+    "ariana-grande-ari",
+    "ariana-grande-rem",
+    "ariana-grande-god-is-a-woman",
+    "ariana-grande-mod-vanilla",
+    "ariana-grande-cloud-intense",
+    "victorias-secret-bombshell",
+    "victorias-secret-tease",
+    "victorias-secret-bombshell-seduction",
+    "victorias-secret-tease-rebel",
+    "victorias-secret-love-spell",
+    "victorias-secret-pure-seduction",
+    "victorias-secret-wicked",
+    "victorias-secret-bombshell-magic",
+    "victorias-secret-very-sexy",
+    "sol-de-janeiro-cheirosa-62",
+    "sol-de-janeiro-cheirosa-40",
+    "sol-de-janeiro-cheirosa-68",
+    "sol-de-janeiro-cheirosa-71",
+    "sol-de-janeiro-cheirosa-59"
+   ],
+   "teKoop": [
+    "dior-pure-poison",
+    "dior-jadore-edp",
+    "jpg-classique",
+    "kenzo-amour",
+    "chloe-chloe",
+    "cacharel-eden",
+    "elie-saab-le-parfum",
+    "giorgio-armani-my-way",
+    "dior-miss-dior-edp",
+    "gucci-bloom",
+    "narciso-rodriguez-for-her-eau-de-toilette",
+    "kenzo-flower-by-kenzo",
+    "lancome-la-vie-est-belle",
+    "cacharel-anais-anais",
+    "dior-miss-dior-blooming-bouquet",
+    "jpg-divine",
+    "dolce-gabbana-dolce",
+    "narciso-rodriguez-narciso-poudree",
+    "gucci-flora-gorgeous-gardenia",
+    "calvin-klein-eternity",
+    "elie-saab-girl-of-now-forever",
+    "narciso-rodriguez-for-her",
+    "vr-flowerbomb",
+    "marc-jacobs-daisy",
+    "cacharel-amor-amor",
+    "guerlain-mon-guerlain",
+    "ysl-libre-edp",
+    "giorgio-armani-si",
+    "issey-miyake-leau-dissey",
+    "kenzo-leau-par-kenzo",
+    "burberry-her",
+    "hermes-twilly-d-hermes",
+    "marc-jacobs-perfect",
+    "versace-eros-pour-femme",
+    "lancome-idole",
+    "chloe-eau-de-parfum-intense",
+    "guerlain-la-petite-robe-noire",
+    "elie-saab-girl-of-now",
+    "nina-ricci-nina",
+    "gucci-flora-gorgeous-magnolia",
+    "cacharel-noa",
+    "davidoff-cool-water-woman",
+    "prada-paradoxe",
+    "calvin-klein-ck-one",
+    "moschino-fresh-couture",
+    "marc-jacobs-daisy-eau-so-fresh",
+    "dolce-gabbana-light-blue",
+    "dolce-gabbana-the-one",
+    "versace-yellow-diamond",
+    "versace-bright-crystal",
+    "ralph-lauren-ralph",
+    "versace-crystal-noir",
+    "giorgio-armani-si-passione",
+    "moschino-gold-fresh-couture",
+    "gucci-guilty-pour-femme",
+    "guerlain-shalimar",
+    "chloe-nomade",
+    "dolce-gabbana-the-only-one",
+    "lancome-miracle",
+    "givenchy-linterdit",
+    "dior-hypnotic-poison",
+    "valentino-donna-born-in-roma",
+    "paco-rabanne-lady-million",
+    "vr-flowerbomb-extreme",
+    "paco-rabanne-olympea",
+    "ysl-black-opium",
+    "jpg-scandal",
+    "mugler-angel-nova",
+    "hugo-boss-the-scent-for-her",
+    "mugler-alien",
+    "carolina-herrera-good-girl"
+   ],
+   "goed": [
+    "dior-pure-poison"
+   ]
+  }
+ },
+ "parfums": {
+  "chanel-no5-edp": {
+   "naam": "No 5 Eau de Parfum",
+   "merk": "Chanel",
+   "concentratie": "EDP",
+   "beschrijving": "De meest iconische damesparfum ooit, aldehydisch bloemig met poederachtige diepte en tijdloze, direct herkenbare uitstraling.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "dior-pure-poison": {
+   "naam": "Pure Poison",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Puur wit bloemenboeket rond jasmijn en tuberoos, minimalistischer dan de andere Poison-varianten.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-34824-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTcwODF8aW1hZ2UvanBlZ3xhR1JrTDJnM1lpOHhNRGcyTnpZNE56TXlOVGN5Tmk5d2NtUXRabkp2Ym5RdE16UTRNalJmT1RVMGVERXhPVEl1YW5CbnwxNGRkYjM4NzU5MTc2ODc4YjAyZTcwMDQ0NDNiYmJhYWQwN2VhOTNkZTgwYWU3ZGI2ZTE5NzE1NzBiYzRhZDFm"
+  },
+  "dior-jadore-edp": {
+   "naam": "J'adore Eau de Parfum",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Luxueus bloemenboeket rond ylang-ylang en roos, dé signatuurgeur van Dior en wereldwijde bestseller.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh"
+  },
+  "jpg-classique": {
+   "naam": "Classique",
+   "merk": "Jean Paul Gaultier",
+   "concentratie": "EDT",
+   "beschrijving": "Iconische corset-fles met een poederachtig bloemig-oriental parfum van roos, iris en warme vanille, sinds 1993 een tijdloze klassieker.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-36464-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEwMjUzfGltYWdlL2pwZWd8YURReEwyZzRNQzh4TVRFd01qZzJNemM0TmpBeE5DOXdjbVF0Wm5KdmJuUXRNelkwTmpSZk9UVTBlREV4T1RJdWFuQm58ZjIyZTEwOTZlNzZlMTI5MGYxNGVjNDY3NzNiN2I1MTI5YmJmYWM0MzQ3MWNmZmIwYjEzYmNkNDg3MTI3NmM5NQ"
+  },
+  "kenzo-amour": {
+   "naam": "Kenzo Amour",
+   "merk": "Kenzo",
+   "concentratie": "EDP",
+   "beschrijving": "Zachte, vanilleachtige bloemengeur met lychee en jasmijn, ontworpen als een liefdesverklaring in geurvorm.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-299366-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTg4Mzl8aW1hZ2UvanBlZ3xhRFF5TDJnM01TODVNRGd4TkRNME1qUXpNVEF5TDNwdmIyMHRabkp2Ym5RdE1qazVNelkyWHprMU5IZ3hNVGt5fDA3YzA1MGFmODY5OTAwZGE4MWIzODM2MDgwMGVlODkxOGI3YjQ2YzlmNGQxNGNmYmU2M2U2YzEwODQzNmU2ZTc"
+  },
+  "chloe-chloe": {
+   "naam": "Chloé",
+   "merk": "Chloé",
+   "concentratie": "EDP",
+   "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-397366-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEzMjQ0fGltYWdlL2pwZWd8YUdVeEwyZzVZaTh4TVRJME5EazVNelkwTWpVeU5pOXdjbVF0Wm5KdmJuUXRNemszTXpZMlh6azFOSGd4TVRreUxtcHdad3xjM2Y1NGQ4ZTI4NzE1YzgxMDhhN2NjZGEyNzA3ZjI4OTI5ZGIwNzMxMjI0NTZiNjg3NWZlMjBlNThhNDYxYmQy"
+  },
+  "cacharel-eden": {
+   "naam": "Eden",
+   "merk": "Cacharel",
+   "concentratie": "EDP",
+   "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-12656-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ"
+  },
+  "elie-saab-le-parfum": {
+   "naam": "Le Parfum",
+   "merk": "Elie Saab",
+   "concentratie": "EDP",
+   "beschrijving": "Een elegante jasmijn-honinggeur met houtige diepte, geïnspireerd op de couture-jurken van de Libanese ontwerper.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-546403-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODY5NDh8aW1hZ2UvanBlZ3xhRFkzTDJoaU1DODRPVGM0TlRreE9UQTNPRGN3TDNwdmIyMHRabkp2Ym5RdE5UUTJOREF6WHprMU5IZ3hNVGt5fDI4NGRhZTkyZDYwYzgxNDk4ODExY2IzYjIwOTlhMGU1YmRkOWJkNGQ5YjI5ZWYyY2ViNTc2NzdlZWE0MjRjNzc"
+  },
+  "giorgio-armani-my-way": {
+   "naam": "My Way",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDP",
+   "beschrijving": "Lichte, bloemige geur met tubereuze en sinaasappelbloesem, ontworpen als een moderne, tijdloze klassieker.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1090394-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMzMjczfGltYWdlL2pwZWd8YURRekwyaGhaaTh4TWpjM016TXdOalE1T1RFd01pOXdjbVF0Wm5KdmJuUXRNVEE1TURNNU5GODVOVFI0TVRFNU1pNXFjR2N8NTc0ZTlkMzU5NWIwMGIzZTk5OGZhMGYxNTU1NjAzZjY3NzAxYmZjNmY4NTViYmIxYjBkM2VkYzk0OGU1OWY4NQ"
+  },
+  "dior-miss-dior-edp": {
+   "naam": "Miss Dior",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
+  },
+  "gucci-bloom": {
+   "naam": "Bloom",
+   "merk": "Gucci",
+   "concentratie": "EDP",
+   "beschrijving": "Weelderige witte bloemengeur met tubereuze en jasmijn, ontworpen als een moderne ode aan vrouwelijkheid.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-908135-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEyMjA2fGltYWdlL2pwZWd8YURRNEwyZzJOQzh4TVRBeU5URTVOekUzTURjeE9DOXdjbVF0Wm5KdmJuUXRPVEE0TVRNMVh6azFOSGd4TVRreUxtcHdad3w0ZjcyYWI0YTMxYTU4ZjNjZjEwY2QzZGZkZjkyYjFlYjRkMWQ3MThhZWExOTM0ZTMwN2Y1ZmFkZWIxNDdiZmQ1"
+  },
+  "rochas-mystere": {
+   "naam": "Mystère",
+   "merk": "Rochas",
+   "concentratie": "EDT",
+   "beschrijving": "Aldehyde-bloemige geur uit 1978 in de traditie van de grote Franse klassiekers, met een zacht sandelhouthart.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "rochas-madame-rochas": {
+   "naam": "Madame Rochas",
+   "merk": "Rochas",
+   "concentratie": "EDT",
+   "beschrijving": "Verfijnde aldehyde-klassieker uit 1960, genoemd naar de vrouw van oprichter Marcel Rochas, met een zachte sandelhoutbasis.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "hermes-caleche": {
+   "naam": "Calèche",
+   "merk": "Hermès",
+   "concentratie": "EDT",
+   "beschrijving": "Verfijnde aldehyde-bloemengeur uit 1961, gebouwd rond iris en eikenmos, kenmerkend voor de stijl van de jaren zestig.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "van-cleef-arpels-van-cleef": {
+   "naam": "Van Cleef",
+   "merk": "Van Cleef & Arpels",
+   "concentratie": "EDP",
+   "beschrijving": "Een verfijnde bloemenboeket van roos en jasmijn, zachter en toegankelijker dan First.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "azzaro-couture": {
+   "naam": "Couture",
+   "merk": "Azzaro",
+   "concentratie": "EDP",
+   "beschrijving": "Een moderne poederige irisgeur op een zachte sandelhout-vanillebasis, geschikt voor kantoor en avond.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "van-cleef-arpels-first": {
+   "naam": "First",
+   "merk": "Van Cleef & Arpels",
+   "concentratie": "EDP",
+   "beschrijving": "Een klassieke aldehydische bloemengeur uit 1976, rijk en verfijnd met roos, jasmijn en zachte hout.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "ariana-grande-ari": {
+   "naam": "Ari",
+   "merk": "Ariana Grande",
+   "concentratie": "EDP",
+   "beschrijving": "Ariana Grande's debuutparfum met een fruitig-bloemige opening en een zachte muskus-vanillebasis.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "nina-ricci-premier-jour": {
+   "naam": "Premier Jour",
+   "merk": "Nina Ricci",
+   "concentratie": "EDP",
+   "beschrijving": "Zachte, muskusachtige bloemengeur die de eerste dag van de liefde moet oproepen, subtiel en elegant van karakter.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "nina-ricci-lextase": {
+   "naam": "L'Extase",
+   "merk": "Nina Ricci",
+   "concentratie": "EDP",
+   "beschrijving": "Warme, abrikoosachtige bloemengeur met een vanilleuze basis, gepositioneerd als sensuele avondgeur.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "lacoste-l1212-pour-elle-elegant": {
+   "naam": "Eau de Lacoste L.12.12 Pour Elle Elegant",
+   "merk": "Lacoste",
+   "concentratie": "EDP",
+   "beschrijving": "Poederig-bloemige variant uit de polo-geïnspireerde L.12.12-lijn, subtiel en professioneel oogend.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "chanel-no5-edt": {
+   "naam": "No 5 Eau de Toilette",
+   "merk": "Chanel",
+   "concentratie": "EDT",
+   "beschrijving": "Lichtere, frissere versie van de legendarische No 5 met dezelfde aldehydische signatuur, geschikt voor overdag.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "chanel-no5-parfum": {
+   "naam": "No 5 Parfum",
+   "merk": "Chanel",
+   "concentratie": "Parfum",
+   "beschrijving": "De puurste, meest geconcentreerde vorm van No 5, dicht op de huid en verrassend langdurig ondanks de lage sillage.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  }
+ },
+ "families": {
+  "dior-sauvage-edt": "Fris",
+  "dior-sauvage-elixir": "Amber",
+  "chanel-bleu-edt": "Houtachtig",
+  "chanel-bleu-parfum": "Houtachtig",
+  "chanel-allure-sport": "Fris",
+  "chanel-egoiste": "Houtachtig",
+  "chanel-allure-edition-blanche": "Fris",
+  "chanel-antaeus": "Houtachtig",
+  "versace-eros-edt": "Fris",
+  "versace-eros-parfum": "Amber",
+  "versace-dylan-blue": "Fris",
+  "versace-man-eau-fraiche": "Fris",
+  "paco-1million": "Amber",
+  "paco-invictus": "Fris",
+  "paco-phantom": "Fris",
+  "paco-pour-homme": "Houtachtig",
+  "armani-acqua-di-gio": "Fris",
+  "armani-adg-profumo": "Amber",
+  "armani-adg-absolu": "Houtachtig",
+  "armani-code": "Amber",
+  "armani-code-absolu": "Amber",
+  "armani-stronger-with-you": "Amber",
+  "boss-bottled": "Amber",
+  "boss-bottled-elixir": "Amber",
+  "boss-bottled-night": "Houtachtig",
+  "boss-the-scent": "Amber",
+  "boss-the-scent-elixir": "Amber",
+  "ysl-nuit-homme": "Amber",
+  "ysl-y-edp": "Houtachtig",
+  "ysl-y-le-parfum": "Houtachtig",
+  "ysl-kouros": "Amber",
+  "jpg-le-male": "Amber",
+  "jpg-le-male-elixir": "Amber",
+  "jpg-ultra-male": "Amber",
+  "jpg-le-beau": "Houtachtig",
+  "ck-eternity": "Fris",
+  "ck-euphoria-men": "Houtachtig",
+  "montblanc-legend": "Houtachtig",
+  "montblanc-legend-night": "Amber",
+  "montblanc-explorer": "Houtachtig",
+  "azzaro-wanted": "Fris",
+  "azzaro-chrome": "Fris",
+  "burberry-hero": "Houtachtig",
+  "burberry-brit": "Amber",
+  "ch-212-vip-men": "Amber",
+  "ch-bad-boy": "Amber",
+  "prada-luna-rossa-carbon": "Fris",
+  "prada-luna-rossa-ocean": "Fris",
+  "issey-leau-dissey": "Fris",
+  "guerlain-habit-rouge": "Amber",
+  "guerlain-lhomme-ideal": "Amber",
+  "guerlain-vetiver": "Houtachtig",
+  "lacoste-l1212-blanc": "Fris",
+  "lacoste-essential": "Fris",
+  "rl-polo-blue": "Fris",
+  "rl-polo-red": "Amber",
+  "rl-polo-red-intense": "Amber",
+  "joop-homme": "Amber",
+  "dg-light-blue-homme": "Fris",
+  "dg-the-one-men": "Amber",
+  "gucci-guilty-homme": "Amber",
+  "valentino-uomo-born-in-roma": "Amber",
+  "dsquared2-wood": "Houtachtig",
+  "davidoff-cool-water": "Fris",
+  "davidoff-champion": "Fris",
+  "nautica-voyage": "Fris",
+  "bvlgari-man-in-black": "Amber",
+  "bvlgari-aqva": "Fris",
+  "mugler-amen": "Amber",
+  "tomford-noir": "Amber",
+  "tomford-oud-wood": "Houtachtig",
+  "tomford-tobacco-vanille": "Amber",
+  "creed-aventus": "Fris",
+  "creed-green-irish-tweed": "Fris",
+  "creed-silver-mountain-water": "Fris",
+  "pdm-layton": "Amber",
+  "pdm-herod": "Amber",
+  "mfk-grand-soir": "Amber",
+  "amouage-interlude-man": "Amber",
+  "amouage-reflection-man": "Fris",
+  "xerjoff-naxos": "Amber",
+  "nishane-hacivat": "Fris",
+  "initio-oud-for-greatness": "Houtachtig",
+  "montale-black-aoud": "Houtachtig",
+  "diesel-only-the-brave": "Fris",
+  "diesel-spirit-of-the-brave": "Amber",
+  "hermes-terre-dhermes": "Houtachtig",
+  "hermes-h24": "Houtachtig",
+  "givenchy-gentleman": "Amber",
+  "givenchy-pi": "Amber",
+  "kenzo-homme": "Houtachtig",
+  "loewe-solo": "Fris",
+  "rasasi-hawas-for-him": "Fris",
+  "armaf-club-de-nuit-intense-man": "Fris",
+  "adidas-team-force": "Fris",
+  "zara-vibrant-leather": "Houtachtig",
+  "police-to-be": "Amber",
+  "armani-emporio-swy-intensely": "Amber",
+  "ysl-lhomme": "Houtachtig",
+  "versace-dreamer": "Amber",
+  "chanel-allure-homme": "Fris",
+  "chanel-allure-sport-extreme": "Fris",
+  "chanel-allure-sport-cologne": "Fris",
+  "chanel-platinum-egoiste": "Houtachtig",
+  "chanel-pour-monsieur": "Fris",
+  "dior-eau-sauvage": "Fris",
+  "dior-fahrenheit": "Houtachtig",
+  "dior-homme": "Houtachtig",
+  "dior-homme-intense": "Houtachtig",
+  "dior-homme-cologne": "Fris",
+  "dior-sauvage-parfum": "Amber",
+  "dior-homme-sport": "Fris",
+  "ysl-y-edt": "Fris",
+  "ysl-nuit-homme-bleu-electrique": "Fris",
+  "ysl-myslf": "Fris",
+  "ysl-y-edp-intense": "Houtachtig",
+  "ysl-lhomme-ultime": "Amber",
+  "ysl-nuit-homme-intense": "Houtachtig",
+  "ysl-m7": "Houtachtig",
+  "ysl-rive-gauche-homme": "Fris",
+  "armani-adg-essenza": "Amber",
+  "armani-adg-profondo": "Fris",
+  "armani-code-profumo": "Houtachtig",
+  "armani-emporio-diamonds": "Fris",
+  "armani-emporio-swy-absolutely": "Amber",
+  "armani-emporio-pour-homme": "Fris",
+  "armani-emporio-swy-only": "Houtachtig",
+  "armani-code-sport": "Fris",
+  "versace-pour-homme": "Fris",
+  "versace-eros-flame": "Amber",
+  "versace-man": "Houtachtig",
+  "versace-signature": "Amber",
+  "versace-blue-jeans": "Fris",
+  "versace-oud-noir": "Houtachtig",
+  "hugo-man": "Fris",
+  "boss-orange-man": "Fris",
+  "boss-in-motion": "Amber",
+  "boss-bottled-unlimited": "Fris",
+  "boss-bottled-tonic": "Fris",
+  "boss-bottled-infinite": "Fris",
+  "paco-black-xs": "Amber",
+  "paco-pure-xs": "Amber",
+  "paco-invictus-victory": "Fris",
+  "paco-1million-parfum": "Amber",
+  "paco-xs": "Amber",
+  "paco-invictus-aqua": "Fris",
+  "ck-obsession-men": "Amber",
+  "ck-eternity-intense": "Amber",
+  "ck-one": "Fris",
+  "ck-man": "Houtachtig",
+  "ck-free": "Fris",
+  "ck-in2u-him": "Fris",
+  "ch-212-men": "Fris",
+  "ch-212-sexy-men": "Amber",
+  "ch-bad-boy-extreme": "Amber",
+  "ch-men": "Houtachtig",
+  "ch-herrera-for-men": "Amber",
+  "chanel-no5-edp": "Bloemig",
+  "chanel-no5-edt": "Bloemig",
+  "chanel-no5-parfum": "Bloemig",
+  "chanel-no5-leau": "Bloemig",
+  "chanel-coco-mademoiselle-edp": "Amber",
+  "chanel-coco-mademoiselle-edt": "Amber",
+  "chanel-coco": "Amber",
+  "chanel-coco-noir": "Amber",
+  "chanel-chance-edp": "Bloemig",
+  "chanel-chance-eau-fraiche": "Fris",
+  "chanel-chance-eau-tendre": "Bloemig",
+  "chanel-chance-eau-vive": "Fris",
+  "chanel-gabrielle": "Bloemig",
+  "chanel-no19": "Bloemig",
+  "chanel-allure-edp": "Bloemig",
+  "chanel-allure-sensuelle": "Amber",
+  "chanel-cristalle": "Fris",
+  "dior-jadore-edp": "Bloemig",
+  "dior-jadore-edt": "Bloemig",
+  "dior-jadore-lor": "Bloemig",
+  "dior-miss-dior-edp": "Bloemig",
+  "dior-miss-dior-blooming-bouquet": "Bloemig",
+  "dior-miss-dior-absolutely-blooming": "Bloemig",
+  "dior-miss-dior-cherie": "Bloemig",
+  "dior-poison": "Amber",
+  "dior-hypnotic-poison": "Amber",
+  "dior-pure-poison": "Bloemig",
+  "dior-midnight-poison": "Amber",
+  "dior-addict-edp": "Bloemig",
+  "dior-diorissimo": "Bloemig",
+  "dior-diorella": "Fris",
+  "dior-dolce-vita": "Bloemig",
+  "ysl-black-opium": "Amber",
+  "ysl-black-opium-nuit-blanche": "Amber",
+  "ysl-black-opium-neon": "Amber",
+  "ysl-libre-edp": "Bloemig",
+  "ysl-libre-intense": "Bloemig",
+  "ysl-mon-paris-edp": "Bloemig",
+  "ysl-mon-paris-intense": "Bloemig",
+  "ysl-opium": "Amber",
+  "ysl-paris": "Bloemig",
+  "ysl-cinema": "Bloemig",
+  "ysl-parisienne": "Bloemig",
+  "ysl-elle": "Bloemig",
+  "ysl-yvresse": "Fris",
+  "chloe-chloe": "Bloemig",
+  "chloe-nomade": "Houtachtig",
+  "chloe-love-story": "Bloemig",
+  "chloe-roses-de-chloe": "Bloemig",
+  "chloe-eau-de-parfum-intense": "Bloemig",
+  "boucheron-pour-femme": "Bloemig",
+  "boucheron-jaipur-bracelet": "Amber",
+  "boucheron-place-vendome": "Bloemig",
+  "boucheron-trouble": "Bloemig",
+  "van-cleef-arpels-first": "Bloemig",
+  "van-cleef-arpels-van-cleef": "Bloemig",
+  "van-cleef-arpels-feerie": "Amber",
+  "chopard-casmir": "Amber",
+  "chopard-wish": "Bloemig",
+  "chopard-happy-spirit": "Bloemig",
+  "chopard-enchanted": "Bloemig",
+  "cacharel-anais-anais": "Bloemig",
+  "cacharel-loulou": "Amber",
+  "cacharel-noa": "Fris",
+  "cacharel-eden": "Bloemig",
+  "cacharel-amor-amor": "Bloemig",
+  "azzaro-couture": "Bloemig",
+  "azzaro-wanted-girl": "Amber",
+  "azzaro-pour-elle": "Bloemig",
+  "moschino-toy-2": "Bloemig",
+  "moschino-fresh-couture": "Fris",
+  "moschino-cheap-and-chic": "Bloemig",
+  "moschino-funny": "Fris",
+  "moschino-couture": "Bloemig",
+  "moschino-gold-fresh-couture": "Amber",
+  "juicy-couture-juicy-couture": "Bloemig",
+  "juicy-couture-viva-la-juicy": "Amber",
+  "juicy-couture-viva-la-juicy-noir": "Amber",
+  "juicy-couture-viva-la-juicy-gold-couture": "Amber",
+  "juicy-couture-couture-couture": "Bloemig",
+  "giorgio-armani-si": "Houtachtig",
+  "giorgio-armani-si-intense": "Houtachtig",
+  "giorgio-armani-si-passione": "Bloemig",
+  "giorgio-armani-si-passione-intense": "Bloemig",
+  "giorgio-armani-acqua-di-gioia": "Fris",
+  "giorgio-armani-code-femme": "Bloemig",
+  "giorgio-armani-my-way": "Bloemig",
+  "giorgio-armani-my-way-intense": "Bloemig",
+  "emporio-armani-diamonds": "Bloemig",
+  "emporio-armani-because-its-you": "Bloemig",
+  "emporio-armani-in-love-with-you": "Bloemig",
+  "gucci-bloom": "Bloemig",
+  "gucci-bloom-nettare-di-fiori": "Bloemig",
+  "gucci-bloom-acqua-di-fiori": "Bloemig",
+  "gucci-flora-by-gucci": "Bloemig",
+  "gucci-flora-gorgeous-gardenia": "Bloemig",
+  "gucci-flora-gorgeous-magnolia": "Bloemig",
+  "gucci-guilty-pour-femme": "Bloemig",
+  "gucci-guilty-absolute-pour-femme": "Houtachtig",
+  "gucci-bamboo": "Bloemig",
+  "prada-candy": "Amber",
+  "prada-candy-night": "Amber",
+  "prada-candy-florale": "Bloemig",
+  "prada-paradoxe": "Amber",
+  "prada-paradoxe-intense": "Amber",
+  "prada-la-femme": "Bloemig",
+  "prada-infusion-diris": "Houtachtig",
+  "prada-prada": "Amber",
+  "valentino-donna": "Bloemig",
+  "valentino-donna-born-in-roma": "Bloemig",
+  "valentino-born-in-roma-yellow-dream": "Bloemig",
+  "valentino-voce-viva": "Bloemig",
+  "valentino-voce-viva-intensa": "Amber",
+  "versace-bright-crystal": "Fris",
+  "versace-bright-crystal-absolu": "Amber",
+  "versace-eros-pour-femme": "Bloemig",
+  "versace-eros-pour-femme-intense": "Bloemig",
+  "versace-crystal-noir": "Bloemig",
+  "versace-yellow-diamond": "Fris",
+  "versace-dylan-blue-pour-femme": "Fris",
+  "lancome-tresor": "Bloemig",
+  "lancome-la-vie-est-belle": "Bloemig",
+  "lancome-poeme": "Bloemig",
+  "lancome-hypnose": "Bloemig",
+  "lancome-miracle": "Fris",
+  "lancome-idole": "Bloemig",
+  "lancome-o-de-lancome": "Fris",
+  "guerlain-shalimar": "Amber",
+  "guerlain-mitsouko": "Houtachtig",
+  "guerlain-samsara": "Houtachtig",
+  "guerlain-mon-guerlain": "Amber",
+  "guerlain-linstant-de-guerlain": "Bloemig",
+  "guerlain-la-petite-robe-noire": "Bloemig",
+  "guerlain-insolence": "Bloemig",
+  "guerlain-idylle": "Bloemig",
+  "hermes-caleche": "Bloemig",
+  "hermes-24-faubourg": "Bloemig",
+  "hermes-amazone": "Fris",
+  "hermes-eau-des-merveilles": "Houtachtig",
+  "hermes-twilly-d-hermes": "Bloemig",
+  "hermes-rouge-hermes": "Amber",
+  "hermes-elixir-des-merveilles": "Amber",
+  "nina-ricci-lair-du-temps": "Bloemig",
+  "nina-ricci-nina": "Bloemig",
+  "nina-ricci-ricci-ricci": "Bloemig",
+  "nina-ricci-premier-jour": "Bloemig",
+  "nina-ricci-luna": "Fris",
+  "nina-ricci-lextase": "Bloemig",
+  "rochas-femme": "Bloemig",
+  "rochas-eau-de-rochas": "Fris",
+  "rochas-mystere": "Bloemig",
+  "rochas-byzance": "Bloemig",
+  "rochas-tocade": "Amber",
+  "rochas-madame-rochas": "Bloemig",
+  "nina-ricci-deci-dela": "Fris",
+  "calvin-klein-ck-one": "Fris",
+  "calvin-klein-eternity": "Bloemig",
+  "calvin-klein-obsession": "Amber",
+  "calvin-klein-euphoria": "Bloemig",
+  "calvin-klein-escape": "Fris",
+  "calvin-klein-euphoria-blossom": "Bloemig",
+  "calvin-klein-contradiction": "Bloemig",
+  "hugo-boss-femme": "Bloemig",
+  "hugo-boss-orange-women": "Fris",
+  "hugo-boss-jour-pour-femme": "Bloemig",
+  "hugo-boss-nuit-pour-femme": "Amber",
+  "hugo-boss-ma-vie-pour-femme": "Bloemig",
+  "hugo-boss-the-scent-for-her": "Amber",
+  "davidoff-cool-water-woman": "Fris",
+  "lacoste-pour-femme": "Bloemig",
+  "lacoste-touch-of-pink": "Bloemig",
+  "lacoste-l1212-pour-elle-elegant": "Bloemig",
+  "lacoste-l1212-pour-elle-sparkling": "Fris",
+  "lacoste-l1212-pour-elle-natural": "Fris",
+  "ralph-lauren-romance": "Bloemig",
+  "ralph-lauren-ralph": "Fris",
+  "ralph-lauren-notorious": "Amber",
+  "ralph-lauren-safari": "Bloemig",
+  "ralph-lauren-lauren": "Bloemig",
+  "ralph-lauren-woman": "Bloemig",
+  "ralph-lauren-big-pony-2-pink": "Fris",
+  "carolina-herrera-good-girl": "Amber",
+  "carolina-herrera-ch": "Amber",
+  "carolina-herrera-212": "Fris",
+  "carolina-herrera-212-vip": "Bloemig",
+  "carolina-herrera-212-sexy": "Amber",
+  "carolina-herrera-carolina-herrera": "Bloemig",
+  "carolina-herrera-good-girl-legere": "Bloemig",
+  "paco-rabanne-olympea": "Amber",
+  "paco-rabanne-lady-million": "Bloemig",
+  "paco-rabanne-pure-xs-for-her": "Amber",
+  "paco-rabanne-black-xs-for-her": "Amber",
+  "paco-rabanne-olympea-intense": "Amber",
+  "paco-rabanne-lady-million-lucky": "Bloemig",
+  "paco-rabanne-calandre": "Bloemig",
+  "burberry-her": "Bloemig",
+  "burberry-my-burberry": "Bloemig",
+  "burberry-my-burberry-blush": "Bloemig",
+  "burberry-brit-for-her": "Amber",
+  "burberry-weekend-for-women": "Fris",
+  "burberry-body": "Bloemig",
+  "burberry-touch-for-women": "Bloemig",
+  "bvlgari-omnia": "Amber",
+  "bvlgari-omnia-crystalline": "Fris",
+  "bvlgari-omnia-amethyste": "Fris",
+  "bvlgari-omnia-coral": "Bloemig",
+  "bvlgari-jasmin-noir": "Bloemig",
+  "bvlgari-pour-femme": "Bloemig",
+  "bvlgari-goldea": "Bloemig",
+  "givenchy-linterdit": "Bloemig",
+  "givenchy-linterdit-eau-de-parfum-intense": "Bloemig",
+  "givenchy-very-irresistible": "Bloemig",
+  "givenchy-dahlia-noir": "Bloemig",
+  "givenchy-live-irresistible": "Bloemig",
+  "givenchy-ange-ou-demon": "Bloemig",
+  "givenchy-organza": "Bloemig",
+  "dolce-gabbana-light-blue": "Fris",
+  "dolce-gabbana-light-blue-eau-intense": "Fris",
+  "dolce-gabbana-the-one": "Amber",
+  "dolce-gabbana-the-only-one": "Amber",
+  "dolce-gabbana-dolce": "Bloemig",
+  "dolce-gabbana-3-limperatrice": "Fris",
+  "elie-saab-le-parfum": "Bloemig",
+  "elie-saab-le-parfum-intense": "Bloemig",
+  "elie-saab-le-parfum-rose-couture": "Bloemig",
+  "elie-saab-girl-of-now": "Bloemig",
+  "elie-saab-girl-of-now-forever": "Bloemig",
+  "narciso-rodriguez-for-her": "Bloemig",
+  "narciso-rodriguez-for-her-eau-de-toilette": "Bloemig",
+  "narciso-rodriguez-for-her-musc-noir": "Amber",
+  "narciso-rodriguez-narciso": "Amber",
+  "narciso-rodriguez-narciso-poudree": "Amber",
+  "montblanc-lady-emblem": "Bloemig",
+  "montblanc-signature": "Bloemig",
+  "montblanc-individuelle": "Fris",
+  "jpg-classique": "Bloemig",
+  "jpg-classique-edp": "Bloemig",
+  "jpg-scandal": "Amber",
+  "jpg-scandal-absolu": "Amber",
+  "jpg-scandal-by-night": "Amber",
+  "jpg-divine": "Bloemig",
+  "vr-flowerbomb": "Bloemig",
+  "vr-flowerbomb-extreme": "Bloemig",
+  "vr-flowerbomb-nectar": "Amber",
+  "vr-bonbon": "Amber",
+  "vr-bonbon-intense": "Amber",
+  "vr-good-fortune": "Bloemig",
+  "marc-jacobs-daisy": "Bloemig",
+  "marc-jacobs-daisy-eau-so-fresh": "Fris",
+  "marc-jacobs-daisy-dream": "Bloemig",
+  "marc-jacobs-perfect": "Bloemig",
+  "marc-jacobs-perfect-intense": "Bloemig",
+  "marc-jacobs-decadence": "Amber",
+  "mugler-angel": "Amber",
+  "mugler-alien": "Houtachtig",
+  "mugler-alien-goddess": "Bloemig",
+  "mugler-womanity": "Fris",
+  "mugler-aura": "Bloemig",
+  "mugler-angel-nova": "Amber",
+  "kenzo-flower-by-kenzo": "Bloemig",
+  "kenzo-flower-labsolue": "Bloemig",
+  "kenzo-jungle-lelephant": "Amber",
+  "kenzo-world": "Bloemig",
+  "kenzo-amour": "Bloemig",
+  "kenzo-leau-par-kenzo": "Fris",
+  "issey-miyake-leau-dissey": "Fris",
+  "issey-miyake-leau-dissey-florale": "Bloemig",
+  "issey-miyake-leau-dissey-pure": "Fris",
+  "issey-miyake-a-scent": "Fris",
+  "issey-miyake-a-scent-florale": "Bloemig",
+  "jo-malone-peony-blush-suede": "Bloemig",
+  "jo-malone-english-pear-freesia": "Fris",
+  "jo-malone-red-roses": "Bloemig",
+  "jo-malone-blackberry-bay": "Fris",
+  "jo-malone-nectarine-blossom-honey": "Bloemig",
+  "diptyque-do-son": "Bloemig",
+  "diptyque-eau-rose": "Bloemig",
+  "diptyque-lombre-dans-leau": "Bloemig",
+  "diptyque-philosykos": "Houtachtig",
+  "diptyque-volutes": "Amber",
+  "byredo-gypsy-water": "Houtachtig",
+  "byredo-bal-dafrique": "Houtachtig",
+  "byredo-mojave-ghost": "Bloemig",
+  "byredo-rose-of-no-mans-land": "Bloemig",
+  "byredo-blanche": "Bloemig",
+  "le-labo-santal-33": "Houtachtig",
+  "le-labo-rose-31": "Houtachtig",
+  "le-labo-the-noir-29": "Amber",
+  "le-labo-baie-rose-26": "Fris",
+  "le-labo-another-13": "Amber",
+  "maison-margiela-replica-flower-market": "Bloemig",
+  "maison-margiela-replica-beach-walk": "Fris",
+  "maison-margiela-replica-lazy-sunday-morning": "Bloemig",
+  "maison-margiela-replica-by-the-fireplace": "Houtachtig",
+  "maison-margiela-replica-jazz-club": "Houtachtig",
+  "tom-ford-black-orchid": "Amber",
+  "tom-ford-velvet-orchid": "Bloemig",
+  "tom-ford-cafe-rose": "Amber",
+  "tom-ford-soleil-blanc": "Bloemig",
+  "tom-ford-jasmin-rouge": "Bloemig",
+  "tom-ford-lost-cherry": "Amber",
+  "amouage-interlude-woman": "Amber",
+  "amouage-jubilation-25-woman": "Amber",
+  "amouage-gold-woman": "Bloemig",
+  "amouage-lilac-love": "Bloemig",
+  "amouage-reflection-woman": "Bloemig",
+  "kayali-vanilla-28": "Amber",
+  "kayali-yum-pistachio-gelato-29": "Amber",
+  "kayali-yum-pomegranate-vanilla-28": "Amber",
+  "kayali-fleur-de-cactus-rose-33": "Bloemig",
+  "kayali-citrus-vanille-33": "Fris",
+  "kayali-utopia-vanilla-yuzu-21": "Fris",
+  "ariana-grande-cloud": "Bloemig",
+  "ariana-grande-cloud-pink": "Bloemig",
+  "ariana-grande-thank-u-next": "Bloemig",
+  "ariana-grande-sweet-like-candy": "Bloemig",
+  "ariana-grande-ari": "Bloemig",
+  "ariana-grande-rem": "Bloemig",
+  "ariana-grande-god-is-a-woman": "Bloemig",
+  "ariana-grande-mod-vanilla": "Amber",
+  "ariana-grande-cloud-intense": "Bloemig",
+  "victorias-secret-bombshell": "Bloemig",
+  "victorias-secret-tease": "Amber",
+  "victorias-secret-bombshell-seduction": "Bloemig",
+  "victorias-secret-tease-rebel": "Amber",
+  "victorias-secret-love-spell": "Bloemig",
+  "victorias-secret-pure-seduction": "Bloemig",
+  "victorias-secret-wicked": "Amber",
+  "victorias-secret-bombshell-magic": "Bloemig",
+  "victorias-secret-very-sexy": "Bloemig",
+  "sol-de-janeiro-cheirosa-62": "Bloemig",
+  "sol-de-janeiro-cheirosa-40": "Bloemig",
+  "sol-de-janeiro-cheirosa-68": "Amber",
+  "sol-de-janeiro-cheirosa-71": "Fris",
+  "sol-de-janeiro-cheirosa-59": "Bloemig",
+  "rasasi-hawas-for-her": "Bloemig",
+  "rasasi-hawas-gold-for-her": "Bloemig",
+  "rasasi-la-yuqawam-for-her": "Amber",
+  "rasasi-rare-gold": "Bloemig",
+  "rasasi-illusion-for-her": "Amber",
+  "rasasi-al-reef-rose": "Bloemig",
+  "armaf-club-de-nuit-woman-intense": "Houtachtig",
+  "armaf-tres-nuit-femme": "Fris",
+  "armaf-ladies-night-gold": "Bloemig",
+  "armaf-ladies-night-ruby": "Bloemig",
+  "armaf-ladies-night-silver": "Fris",
+  "armaf-odyssey-mademoiselle": "Bloemig",
+  "armaf-womens-only": "Bloemig",
+  "armaf-niche-rose-amor": "Bloemig",
+  "lattafa-yara": "Bloemig",
+  "lattafa-yara-candy": "Bloemig",
+  "lattafa-yara-moi": "Bloemig",
+  "lattafa-fakhar-women": "Bloemig",
+  "lattafa-fakhar-rose": "Bloemig",
+  "lattafa-eclaire": "Bloemig",
+  "lattafa-ana-abiyedh-dames": "Bloemig",
+  "lattafa-ana-abiyedh-sapphire": "Bloemig",
+  "lattafa-hayaati-gold-edition": "Bloemig",
+  "lattafa-velvet-musk": "Bloemig",
+  "ajmal-sahara": "Amber",
+  "ajmal-wisal-dhahab-for-her": "Bloemig",
+  "ajmal-evoke-for-her": "Bloemig",
+  "ajmal-purple-rose": "Bloemig",
+  "ajmal-sunshine": "Fris",
+  "ajmal-aurum": "Amber",
+  "afnan-9pm-for-her": "Amber",
+  "afnan-supremacy-in-white": "Fris",
+  "afnan-supremacy-pink": "Bloemig",
+  "afnan-highness-purple": "Bloemig",
+  "afnan-highness-silver": "Fris",
+  "dior-sauvage-eau-de-parfum": "Amber",
+  "dior-eau-sauvage-parfum": "Fris",
+  "dior-eau-sauvage-cologne": "Fris",
+  "dior-dior-homme-parfum": "Houtachtig",
+  "dior-higher": "Fris",
+  "dior-higher-energy": "Fris",
+  "dior-eau-sauvage-extreme": "Fris",
+  "chanel-bleu-de-chanel-eau-de-parfum": "Houtachtig",
+  "chanel-pour-monsieur-concentree": "Amber",
+  "chanel-allure-homme-sport-superleggera": "Houtachtig",
+  "giorgio-armani-eau-pour-homme": "Fris",
+  "giorgio-armani-mania": "Houtachtig",
+  "giorgio-armani-code-colonia": "Fris",
+  "giorgio-armani-acqua-di-gio-parfum": "Fris",
+  "giorgio-armani-code-eau-de-parfum": "Amber",
+  "giorgio-armani-acqua-di-gio-eau-de-parfum": "Fris",
+  "emporio-armani-he": "Houtachtig",
+  "emporio-armani-stronger-with-you-freeze": "Fris",
+  "emporio-armani-stronger-with-you-tobacco": "Amber",
+  "emporio-armani-stronger-with-you-parfum": "Amber",
+  "emporio-armani-diamonds-black-carat-for-him": "Houtachtig",
+  "ysl-lhomme-le-parfum": "Houtachtig",
+  "ysl-lhomme-eau-de-parfum": "Houtachtig",
+  "ysl-lhomme-cologne-bleue": "Fris",
+  "ysl-lhomme-sport": "Fris",
+  "ysl-la-nuit-de-lhomme-le-parfum": "Amber",
+  "ysl-la-nuit-de-lhomme-eau-de-parfum": "Houtachtig",
+  "ysl-body-kouros": "Amber",
+  "ysl-kouros-silver": "Fris",
+  "ysl-opium-pour-homme": "Amber",
+  "ysl-myslf-le-parfum": "Bloemig",
+  "ysl-kouros-eau-de-toilette-tonique": "Houtachtig",
+  "dolce-gabbana-the-one-for-men-edp": "Amber",
+  "dolce-gabbana-k-edt": "Fris",
+  "dolce-gabbana-k-edp": "Houtachtig",
+  "dolce-gabbana-pour-homme": "Fris",
+  "dolce-gabbana-pour-homme-intenso": "Houtachtig",
+  "gucci-guilty-pour-homme-edp": "Amber",
+  "gucci-guilty-absolute-pour-homme-edp": "Houtachtig",
+  "gucci-guilty-black-pour-homme": "Fris",
+  "gucci-made-to-measure": "Amber",
+  "prada-luna-rossa": "Fris",
+  "prada-luna-rossa-sport": "Fris",
+  "prada-luna-rossa-black": "Amber",
+  "prada-lhomme": "Fris",
+  "prada-lhomme-intense": "Houtachtig",
+  "prada-amber-pour-homme": "Amber",
+  "burberry-hero-parfum": "Houtachtig",
+  "burberry-weekend-for-men": "Fris",
+  "burberry-touch-for-men": "Houtachtig",
+  "burberry-mr-burberry-edt": "Fris",
+  "burberry-mr-burberry-edp": "Amber",
+  "burberry-brit-rhythm-for-men": "Houtachtig",
+  "bvlgari-aqva-pour-homme-marine": "Fris",
+  "bvlgari-aqva-pour-homme-atlantiqve": "Fris",
+  "bvlgari-man-wood-essence": "Houtachtig",
+  "bvlgari-man-extreme": "Houtachtig",
+  "bvlgari-man-glacial-essence": "Houtachtig",
+  "valentino-uomo": "Amber",
+  "valentino-uomo-intense": "Amber",
+  "valentino-uomo-noir-absolu": "Houtachtig",
+  "givenchy-gentleman-edp": "Amber",
+  "givenchy-gentleman-intense": "Fris",
+  "givenchy-gentleman-boisee": "Houtachtig",
+  "givenchy-blue-label": "Fris",
+  "givenchy-pi-neo": "Amber",
+  "hugo-boss-the-scent-absolute": "Amber",
+  "hugo-boss-the-scent-le-parfum": "Amber",
+  "hugo-boss-boss-bottled-parfum": "Houtachtig",
+  "hugo-boss-hugo-extreme": "Fris",
+  "calvin-klein-eternity-aqua-for-men": "Fris",
+  "calvin-klein-eternity-air-for-men": "Fris",
+  "calvin-klein-obsession-night-for-men": "Houtachtig",
+  "calvin-klein-encounter-for-him": "Fris",
+  "lacoste-l1212-bleu": "Fris",
+  "lacoste-l1212-rouge": "Fris",
+  "lacoste-l1212-noir": "Houtachtig",
+  "lacoste-match-point": "Houtachtig",
+  "davidoff-cool-water-deep": "Fris",
+  "davidoff-cool-water-intense": "Houtachtig",
+  "davidoff-champion-energy": "Fris",
+  "davidoff-adventure": "Houtachtig",
+  "azzaro-wanted-by-night": "Amber",
+  "azzaro-the-most-wanted": "Amber",
+  "azzaro-the-most-wanted-parfum": "Amber",
+  "azzaro-chrome-legend": "Fris",
+  "joop-homme-wild": "Houtachtig",
+  "joop-homme-sport": "Fris",
+  "joop-homme-le-parfum": "Amber",
+  "montblanc-legend-intense": "Houtachtig",
+  "montblanc-legend-spirit": "Fris",
+  "montblanc-explorer-ultra-blue": "Houtachtig",
+  "montblanc-starwalker": "Houtachtig",
+  "ralph-lauren-polo": "Houtachtig",
+  "ralph-lauren-polo-blue-parfum": "Fris",
+  "ralph-lauren-polo-red-extreme": "Houtachtig",
+  "ralph-lauren-polo-black": "Houtachtig",
+  "diesel-bad": "Houtachtig",
+  "diesel-bad-intense": "Amber",
+  "diesel-only-the-brave-tattoo": "Fris",
+  "dsquared2-he-wood-silver-wind-wood": "Houtachtig",
+  "paco-rabanne-1-million-elixir": "Amber",
+  "paco-rabanne-1-million-lucky": "Fris",
+  "paco-rabanne-invictus-legend": "Houtachtig",
+  "paco-rabanne-invictus-platinum": "Fris",
+  "paco-rabanne-phantom-legion": "Fris",
+  "paco-rabanne-black-xs-l-exces": "Amber",
+  "paco-rabanne-invictus-victory-elixir": "Amber",
+  "jean-paul-gaultier-le-male-le-parfum": "Amber",
+  "jean-paul-gaultier-le-beau-le-parfum": "Houtachtig",
+  "jean-paul-gaultier-le-male-in-the-navy": "Fris",
+  "jean-paul-gaultier-ultra-male-le-parfum": "Amber",
+  "carolina-herrera-bad-boy-parfum": "Amber",
+  "carolina-herrera-212-nyc-men": "Fris",
+  "carolina-herrera-212-heroes-for-him": "Fris",
+  "thierry-mugler-alien-man": "Houtachtig",
+  "thierry-mugler-aura-homme": "Amber",
+  "thierry-mugler-a-men-ultra-zest": "Fris",
+  "kenzo-leau-par-kenzo-pour-homme": "Fris",
+  "kenzo-homme-boisee": "Houtachtig",
+  "issey-miyake-leau-dissey-pour-homme-intense": "Fris",
+  "issey-miyake-nuit-dissey": "Houtachtig",
+  "issey-miyake-fusion-dissey": "Fris",
+  "loewe-solo-cedro": "Fris",
+  "loewe-solo-mercurio": "Amber",
+  "police-contrast-man": "Houtachtig",
+  "police-to-be-or-not-to-be": "Fris",
+  "adidas-ice-dive": "Fris",
+  "adidas-victory-league": "Fris",
+  "adidas-dynamic-pulse": "Fris",
+  "adidas-fresh-impact": "Fris",
+  "zara-tuscany-leather": "Houtachtig",
+  "nautica-blue": "Fris",
+  "nautica-voyage-sport": "Fris",
+  "nautica-voyage-n83": "Fris",
+  "nautica-classic": "Fris",
+  "tom-ford-tuscan-leather": "Houtachtig",
+  "tom-ford-neroli-portofino": "Fris",
+  "tom-ford-ombre-leather": "Houtachtig",
+  "tom-ford-grey-vetiver": "Houtachtig",
+  "creed-viking": "Fris",
+  "creed-millesime-imperial": "Fris",
+  "creed-original-santal": "Houtachtig",
+  "creed-royal-oud": "Houtachtig",
+  "parfums-de-marly-pegasus": "Amber",
+  "parfums-de-marly-percival": "Fris",
+  "parfums-de-marly-greenley": "Fris",
+  "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
+  "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
+  "maison-francis-kurkdjian-gentleman-only": "Fris",
+  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
+  "amouage-jubilation-xxv-man": "Amber",
+  "amouage-epic-man": "Amber",
+  "amouage-portrayal-man": "Houtachtig",
+  "xerjoff-erba-pura": "Amber",
+  "xerjoff-alexandria-ii": "Amber",
+  "xerjoff-more-than-words": "Bloemig",
+  "nishane-ani": "Houtachtig",
+  "nishane-hundred-silent-ways": "Bloemig",
+  "nishane-ege": "Fris",
+  "initio-side-effect": "Amber",
+  "initio-musk-therapy": "Bloemig",
+  "initio-rehab": "Houtachtig",
+  "montale-intense-cafe": "Amber",
+  "montale-aoud-lime": "Houtachtig",
+  "montale-blue-amber": "Amber",
+  "guerlain-habit-rouge-dress-code": "Amber",
+  "guerlain-lhomme-ideal-extreme": "Amber",
+  "guerlain-homme": "Houtachtig",
+  "guerlain-vetiver-extreme": "Houtachtig",
+  "hermes-terre-dhermes-edp": "Houtachtig",
+  "hermes-bel-ami": "Houtachtig",
+  "hermes-equipage": "Houtachtig",
+  "hermes-rocabar": "Amber",
+  "acqua-di-parma-profumo": "Houtachtig",
+  "penhaligons-endymion": "Houtachtig",
+  "penhaligons-sartorial": "Houtachtig",
+  "penhaligons-blenheim-bouquet": "Fris",
+  "penhaligons-juniper-sling": "Fris",
+  "trussardi-uomo": "Houtachtig",
+  "trussardi-riflesso": "Fris",
+  "caron-pour-un-homme": "Amber",
+  "caron-yatagan": "Houtachtig",
+  "caron-third-man": "Houtachtig",
+  "rochas-man": "Houtachtig",
+  "rochas-moustache": "Amber",
+  "van-cleef-arpels-pour-homme": "Houtachtig",
+  "chopard-homme": "Amber",
+  "chopard-1000-miglia": "Fris",
+  "boucheron-pour-homme": "Houtachtig",
+  "boucheron-jaipur-homme": "Amber",
+  "rasasi-hawas-extreme": "Amber",
+  "rasasi-rijaal": "Houtachtig",
+  "rasasi-blu-pour-homme": "Fris",
+  "rasasi-green-tea": "Fris",
+  "rasasi-al-wisam-evening": "Amber",
+  "armaf-club-de-nuit-untold": "Houtachtig",
+  "armaf-club-de-nuit-intense-man-parfum": "Fris",
+  "armaf-tres-nuit": "Amber",
+  "armaf-club-de-nuit-urban-elixir": "Amber",
+  "armaf-derby": "Fris",
+  "armaf-club-de-nuit-sillage": "Houtachtig",
+  "lattafa-khamrah": "Amber",
+  "lattafa-raghba": "Amber",
+  "lattafa-asad": "Amber",
+  "lattafa-fakhar": "Fris",
+  "lattafa-badee-al-oud-sport": "Fris",
+  "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
+  "al-haramain-amber-oud-gold-edition": "Amber",
+  "al-haramain-laventure": "Fris",
+  "al-haramain-junoon": "Amber",
+  "al-haramain-amir-silver": "Fris",
+  "al-haramain-amber-oud-black-edition": "Amber",
+  "ajmal-wisal-dhahab": "Amber",
+  "ajmal-amber-wood": "Houtachtig",
+  "ajmal-evoke": "Fris",
+  "ajmal-dahn-al-oudh-mukhallat": "Houtachtig",
+  "afnan-9pm": "Amber",
+  "afnan-supremacy-silver": "Fris",
+  "afnan-turathi-blue": "Fris",
+  "afnan-supremacy-not-only-intense": "Amber",
+  "swiss-arabian-shaghaf-oud": "Houtachtig",
+  "swiss-arabian-layali-al-reef": "Amber",
+  "swiss-arabian-wafi-layali": "Amber",
+  "swiss-arabian-shaghaf": "Houtachtig"
+ }
 }

@@ -17,7 +17,7 @@ const perId = Object.fromEntries(parfums.map(p => [p.id, p]));
 const uitmap = path.join(root, 'prototypes', 'voorbeeld');
 fs.mkdirSync(uitmap, { recursive: true });
 for (const sc of SCENARIOS) {
-  const uitvoer = E.explain(bronnen, sc.a);
+  const uitvoer = E.explain(bronnen, sc.a, { leden: true });
   const ids = new Set(uitvoer.referenties.map(r => r.id));
   for (const lijst of [uitvoer.top, uitvoer.zonderPrijs, uitvoer.tips, uitvoer.zelfdeGeur]) for (const x of lijst) ids.add(x.id);
   const parfumsInfo = {};
@@ -29,6 +29,8 @@ for (const sc of SCENARIOS) {
     };
   }
   const bestand = path.join(uitmap, 'scenario-' + sc.id + '.json');
-  fs.writeFileSync(bestand, JSON.stringify({ scenario: { id: sc.id, naam: sc.naam, antwoorden: sc.a }, uitvoer, parfums: parfumsInfo }, null, 2) + '\n');
+  // families: voor elk parfum de hoofdfamilie, zodat een beeld met 752 punten elk punt echt kan kleuren
+  const families = Object.fromEntries(parfums.map(p => [p.id, p.familie_hoofd]));
+  fs.writeFileSync(bestand, JSON.stringify({ scenario: { id: sc.id, naam: sc.naam, antwoorden: sc.a }, uitvoer, parfums: parfumsInfo, families }, null, 1) + '\n');
 }
 console.log(SCENARIOS.length + ' bestanden geschreven in ' + uitmap);
