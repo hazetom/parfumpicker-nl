@@ -70,8 +70,8 @@ p{margin:0 0 1em}
 }
 .btn:active:not([disabled]){transform:scale(.98)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{background:#0F3533}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
 .btn-outline{background:transparent;border-color:var(--border);color:var(--text)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
 .btn-on-ink{background:#fff;color:var(--ink)}
