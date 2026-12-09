@@ -130,6 +130,26 @@ Na deze laatste ronde is er niet opnieuw gereviewd; dat gebeurt in fase 6 op de 
 - Meer winkels, proefmonsters en kleine flessen als vangnet. Toms besluit 3 staat; dit is de grootste kans voor later.
 - Een live teller in de wizard en beelden van geurbronnen. Gokken, voor 3c of later.
 
+## Fase 5: wizard en uitkomst opnieuw (gestart 9 december 2026)
+
+Tom: "Ga door", met toestemming voor een flinke herziening: professioneel ontwerp, zoals Apple het zou maken. De vormgeving van de prototypes gold als schets; het gedrag is goedgekeurd.
+
+**Besluiten van de dirigent:**
+- De wizard wordt een eigen, gefocuste flow op `/wizard/`. De homepage krijgt een rustige hero met één knop daarheen. De stippenring, de opstartreeks, de zwevende stipjes en de tweekolommer vervallen.
+- Eén signature-moment in de hele flow: het rekenmoment (B). De vragen zelf zijn stil en direct. A blijft bereikbaar via `/wizard/?rekenmoment=zeef`.
+- Geen live teller tijdens de vragen. De zachte criteria filteren niet, dus een teller zou stilstaan of liegen.
+- De gegevens gaan uit de HTML naar één los bestand dat de browser kan bewaren. De wizard praat alleen met `explain()`.
+
+**Vragenlijst (fase 3c, voorstel; Tom keurt hem in de werkende wizard):** zes schermen, elk vanuit de ontvanger gesteld, elke smaakvraag met "Weet ik niet".
+1. Voor wie: cadeau voor haar, cadeau voor hem, of voor mezelf.
+2. Bekende geur (mag leeg, hooguit twee). Zonder bekende geur op hetzelfde scherm: welke kant mag het op (fris, bloemig, warm, houtig).
+3. Karakter, hooguit drie.
+4. Sterkte.
+5. Moment, met het seizoen klein en optioneel eronder.
+6. Budget in echte euro's: tot 40, tot 80, tot 150, of maakt niet uit.
+
+Nog niet erin: een vraag bij gelijke stand, "net boven je budget" als eigen groep, en een signaal voor een veilige keuze. Die vragen eerst iets van de engine.
+
 ## Hoe we testen
 
 1. **Engine-tests** (`node tests/engine.test.js`): de negen scenario's met verwachtingen ("moet in de top 10", "mag niet in de top 3"), plus invarianten: geen percentage boven 100, geen ondergrenzen, zelfde invoer geeft zelfde uitkomst, gelijke stand is expliciet, en de ranking verandert niet als je alle affiliate-velden weghaalt.
