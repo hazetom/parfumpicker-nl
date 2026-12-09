@@ -17,7 +17,7 @@ De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de u
 | 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg. **Gedaan** |
 | 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen. **Gedaan**, op de vaste scenario-verwachtingen na (die volgen na 3c) |
 | 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
-| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest |
+| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest. **Ronde 1 gedaan:** A (zeef) en B (weging) staan er. Reviewer kiest B, maar nog niet goed genoeg voor live; ronde 2 verwerkt zijn punten (zie hieronder). |
 | 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
 | 6 | **Review en poetsen.** Reviewer, punchlist, fix. Maximaal twee rondes. Toegankelijkheid en snelheid. | Reviewer, Vormgever | Tom akkoord, daarna pas merge en deploy |
 
@@ -67,6 +67,16 @@ Voor alle drie geldt: eerste keer ongeveer 3,5 tot 4,5 seconde, tikken slaat ove
 - *Risico:* zo'n vorm is voor leken lastig te lezen, en van persoonlijkheid naar geur is een subjectieve stap.
 
 **Advies vooraf:** B als basis, met de aantallen van A als korte aanloop in tekst. C alleen als schets. De prototypes en de reviewer beslissen.
+
+**Uitkomst ronde 1 (9 december 2026).** A en B zijn gebouwd (`prototypes/a-zeef/`, `prototypes/b-weging/`), met één gedeeld resultaatscherm. De Reviewer, die alleen de beelden zag, kiest B: B laat zien waarom een parfum wint, A alleen dat er gezeefd wordt, en de stippenwolk van A lijkt te veel op de decoratie die PRODUCT.md afwijst. Zo live zetten: nee. Wat ronde 2 oplost:
+- *Rekenmoment B:* rijen botsen en de volgorde springt heen en weer. Balken vullen voortaan op hun plek, er wordt één keer gesorteerd, de legenda staat er vanaf het begin, de trechterstappen krijgen elk even de tijd.
+- *Weinig informatie:* geen groot "100%" op drie punten.
+- *Zwakke matches:* onder de 50% geen zware koopknop; dezelfde geur in een andere concentratie komt direct onder de hoofdkaart.
+- *Geen prijs gevonden:* ingeklapt, met uitleg als er een hoger scoort dan de hoofdkaart.
+- *Prijs:* altijd de flesmaat bij het bedrag.
+- *Waarom deze:* tekst die ook zegt wat niet past, en dezelfde balk als in het rekenmoment.
+
+Niet overgenomen van de Reviewer: de trechter helemaal zonder aflopende teller (het plan stond een teller tussen twee echte getallen toe; in ronde 2 verschijnt elk getal toch meteen op zijn eindwaarde, omdat tussenstanden als "417" lezen als echte aantallen).
 
 ## Hoe we testen
 
