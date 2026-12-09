@@ -38,6 +38,7 @@ npm test
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/audit/gevoeligheid.js data/parfums.jsonl
 node tools/maak-voorbeelden.js
+bekijk-prototypes.bat                                     (dubbelklik: opent prototypes/index.html via een lokale server)
 python -I scripts/update_feed.py <feed.csv.gz>            (rapport)
 python -I scripts/update_feed.py <feed.csv.gz> --apply    (schrijft data/aanbod.json)
 ```

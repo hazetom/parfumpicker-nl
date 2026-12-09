@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Ronde 2: het rekenmoment | ParfumPicker</title>
+<link rel="stylesheet" href="gedeeld/stijl.css">
+<style>
+  /* Overzicht voor Tom: de twee prototypes naast elkaar, per voorbeeld te openen. */
+  .ov{max-width:880px;margin:0 auto;padding:48px var(--pad) 72px}
+  .ov h1{margin-top:14px;font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
+  .ov-intro{margin-top:14px;max-width:60ch;color:var(--text-muted)}
+  .ov-twee{display:grid;gap:16px;margin-top:32px}
+  @media (min-width:720px){.ov-twee{grid-template-columns:1fr 1fr}}
+  .ov-kaart{padding:24px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--schaduw)}
+  .ov-kaart h2{margin-top:10px;font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--ink)}
+  .ov-kaart p{margin-top:8px;font-size:15px;color:var(--text-muted)}
+  .ov-lijst{margin-top:16px;border-top:1px solid var(--border)}
+  .ov-lijst a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--ink);text-decoration:none}
+  .ov-lijst a:hover{color:var(--accent)}
+  .ov-lijst a::after{content:'\2192';font-family:var(--mono);color:var(--text-muted)}
+  .ov-advies{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--accent-light);color:var(--accent-dark);font:500 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+  .ov-blok{margin-top:40px}
+  .ov-blok h2{font-size:17px;font-weight:600;color:var(--ink)}
+  .ov-blok li{margin-top:8px;padding-left:18px;position:relative;font-size:15px;color:var(--text-muted)}
+  .ov-blok li::before{content:'';position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .ov-blok a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="ov">
+  <p class="eyebrow">Ronde 2, prototypes</p>
+  <h1>Het rekenmoment, op twee manieren</h1>
+  <p class="ov-intro">Beide laten zien dat er echt gerekend wordt, met de echte aantallen uit de engine. Het resultaatscherm daarna is bij beide hetzelfde. Kies een voorbeeld en druk op "Bereken de beste match".</p>
+
+  <div class="ov-twee">
+    <section class="ov-kaart" aria-labelledby="a">
+      <p class="eyebrow">Prototype A</p>
+      <h2 id="a">De zeef</h2>
+      <p>Alle parfums als stippen, die stap voor stap uitdunnen tot de beste drie.</p>
+      <nav class="ov-lijst" aria-label="Voorbeelden bij A">
+        <a href="a-zeef/index.html?s=1">Voor haar, kent Coco Mademoiselle</a>
+        <a href="a-zeef/index.html?s=2">Voor hem, kent Sauvage</a>
+        <a href="a-zeef/index.html?s=3">Voor haar, kent La Vie Est Belle</a>
+        <a href="a-zeef/index.html?s=4">Voor haar, geen bekende geur</a>
+      </nav>
+    </section>
+
+    <section class="ov-kaart" aria-labelledby="b">
+      <p class="eyebrow">Prototype B</p>
+      <h2 id="b">De weging <span class="ov-advies">Advies</span></h2>
+      <p>De hoogste kandidaten onder elkaar, waarbij de balken per criterium vollopen.</p>
+      <nav class="ov-lijst" aria-label="Voorbeelden bij B">
+        <a href="b-weging/index.html?s=1">Voor haar, kent Coco Mademoiselle</a>
+        <a href="b-weging/index.html?s=2">Voor hem, kent Sauvage</a>
+        <a href="b-weging/index.html?s=3">Voor haar, kent La Vie Est Belle</a>
+        <a href="b-weging/index.html?s=4">Voor haar, geen bekende geur</a>
+      </nav>
+    </section>
+  </div>
+
+  <section class="ov-blok" aria-labelledby="let-op">
+    <h2 id="let-op">Waar je op kunt letten</h2>
+    <ul>
+      <li>Voel je dat er gerekend wordt, en snap je wat er gebeurt?</li>
+      <li>Duurt het lang genoeg om te vertrouwen, zonder dat het gaat vervelen? "Opnieuw berekenen" toont de korte versie voor herhaling.</li>
+      <li>Geloof je de uitkomst, ook bij het lastige voorbeeld met Sauvage en bij het voorbeeld zonder bekende geur?</li>
+      <li>Bekijk het ook smal, zoals op een telefoon.</li>
+    </ul>
+  </section>
+
+  <section class="ov-blok" aria-labelledby="beelden">
+    <h2 id="beelden">Liever stilstaande beelden</h2>
+    <ul>
+      <li><a href="beelden/b/mobiel-2-rekenmoment-contactvel.png">B, het rekenmoment in frames (mobiel)</a></li>
+      <li><a href="beelden/a/mobiel-2-rekenmoment-contactvel.png">A, het rekenmoment in frames (mobiel)</a></li>
+      <li><a href="beelden/b/desktop-4-resultaat-vol.png">Het resultaat voor La Vie Est Belle (desktop)</a></li>
+      <li><a href="beelden/b/mobiel-5-resultaat-vol-s2.png">Het resultaat voor Sauvage (mobiel)</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
