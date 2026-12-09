@@ -19,7 +19,7 @@ fs.mkdirSync(uitmap, { recursive: true });
 for (const sc of SCENARIOS) {
   const uitvoer = E.explain(bronnen, sc.a);
   const ids = new Set(uitvoer.referenties.map(r => r.id));
-  for (const lijst of [uitvoer.top, uitvoer.zonderPrijs, uitvoer.tips]) for (const x of lijst) ids.add(x.id);
+  for (const lijst of [uitvoer.top, uitvoer.zonderPrijs, uitvoer.tips, uitvoer.zelfdeGeur]) for (const x of lijst) ids.add(x.id);
   const parfumsInfo = {};
   for (const id of ids) {
     const p = perId[id];

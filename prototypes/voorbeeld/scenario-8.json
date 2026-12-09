@@ -19,10 +19,14 @@
     "trechter": {
       "totaal": 752,
       "voorWie": 382,
-      "binnenBudget": 382,
-      "teKoop": 73,
+      "binnenBudget": 344,
+      "teKoop": 98,
       "volledig": 0,
-      "goed": 0
+      "goed": 0,
+      "apartGezet": {
+        "zelfdeGeur": 0,
+        "alternatieven": 38
+      }
     },
     "maximum": 0,
     "weinigInfo": true,
@@ -39,6 +43,42 @@
             "ml": 50,
             "prijs": 68.8,
             "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "azzaro-the-most-wanted",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 94.4,
+          "maat": {
+            "ml": 50,
+            "prijs": 94.4,
+            "url": "https://www.awin1.com/pclick.php?p=35647175120&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "azzaro-the-most-wanted-parfum",
+        "punten": 0,
+        "percentage": null,
+        "gelijkMetVorige": true,
+        "criteria": [],
+        "koop": {
+          "vanaf": 102.4,
+          "maat": {
+            "ml": 50,
+            "prijs": 102.4,
+            "url": "https://www.awin1.com/pclick.php?p=36969030293&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -136,17 +176,17 @@
         }
       },
       {
-        "id": "dior-homme",
+        "id": "davidoff-cool-water",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": {
-          "vanaf": 79.2,
+          "vanaf": 29.99,
           "maat": {
-            "ml": 50,
-            "prijs": 79.2,
-            "url": "https://www.awin1.com/pclick.php?p=25732153487&a=879793&m=16319"
+            "ml": 125,
+            "prijs": 29.99,
+            "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -154,53 +194,17 @@
         }
       },
       {
-        "id": "dior-homme-sport",
+        "id": "davidoff-cool-water-intense",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": {
-          "vanaf": 86.96,
+          "vanaf": 75.2,
           "maat": {
-            "ml": 75,
-            "prijs": 86.96,
-            "url": "https://www.awin1.com/pclick.php?p=35274068711&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-eau-sauvage",
-        "punten": 0,
-        "percentage": null,
-        "gelijkMetVorige": true,
-        "criteria": [],
-        "koop": {
-          "vanaf": 79.2,
-          "maat": {
-            "ml": 50,
-            "prijs": 79.2,
-            "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dior-fahrenheit",
-        "punten": 0,
-        "percentage": null,
-        "gelijkMetVorige": true,
-        "criteria": [],
-        "koop": {
-          "vanaf": 79.2,
-          "maat": {
-            "ml": 50,
-            "prijs": 79.2,
-            "url": "https://www.awin1.com/pclick.php?p=36409929543&a=879793&m=16319"
+            "ml": 100,
+            "prijs": 75.2,
+            "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -264,43 +268,44 @@
         "prijsklasse": "€"
       },
       {
-        "id": "afnan-9pm",
+        "id": "amouage-epic-man",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": null,
-        "prijsklasse": "€"
+        "prijsklasse": "€€€€"
       },
       {
-        "id": "afnan-supremacy-not-only-intense",
+        "id": "amouage-interlude-man",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": null,
-        "prijsklasse": "€"
+        "prijsklasse": "€€€€"
       },
       {
-        "id": "afnan-supremacy-silver",
+        "id": "amouage-jubilation-xxv-man",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": null,
-        "prijsklasse": "€"
+        "prijsklasse": "€€€€"
       },
       {
-        "id": "afnan-turathi-blue",
+        "id": "amouage-portrayal-man",
         "punten": 0,
         "percentage": null,
         "gelijkMetVorige": true,
         "criteria": [],
         "koop": null,
-        "prijsklasse": "€"
+        "prijsklasse": "€€€€"
       }
     ],
-    "tips": []
+    "tips": [],
+    "zelfdeGeur": []
   },
   "parfums": {
     "azzaro-chrome": {
@@ -309,7 +314,23 @@
       "concentratie": "EDT",
       "beschrijving": "Een lichte, betaalbare klassieke frisheid voor dagelijks gebruik.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-13491-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDMzMzA3fGltYWdlL2pwZWd8YURCaUwyZzVaaTg1TlRZek1USXpNREl6T1RBeUwzQnlaQzFtY205dWRDMHhNelE1TVY4NU5UUjRNVEU1TWk1cWNHY3wwYzZlMWMzN2VlNzkwMzMyNzViZWJlMzFlYmU0NzhjMjZmZGE3NWYyNWUwZTUyM2FlYjI2OWU2MWY2MWY1NTlh&feedId=31333&k=52e2bfc1220ea096e87ae092dae0819b4967bf32"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-15625-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzEwMjY4fGltYWdlL2pwZWd8YUdSakwyaGhOUzg1TlRZek1USXpNakl3TlRFd0wzQnlaQzFtY205dWRDMHhOVFl5TlY4NU5UUjRNVEU1TWk1cWNHY3xjMmJiZTRmMjM0NDAyMGZkYzA4MTc3NDc2ZGQ1YTI2OTQxNDM2YmFlZmI4YjgwYzY4Mjc5NGViMTgwMTQ5MTY2"
+    },
+    "azzaro-the-most-wanted": {
+      "naam": "The Most Wanted",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Kruidig-ambergeur met honing, tonkaboon en vanille, gedurfd en geschikt voor uitgaansavonden.",
+      "familie_hoofd": "Amber",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1127942-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTM3MzQ4fGltYWdlL2pwZWd8YURneUwyZzVaUzg1TVRZM01UYzJOVFkwTnpZMkwzQnlaQzFtY205dWRDMHhNVEkzT1RReVh6azFOSGd4TVRreXxjZWRjNTEyMDEyMTYxYzAzNTBlOTRhNGVlNjI1Y2UxYjU2ZmRlNWZjZjBkYzgyOGFjOGU1YmMwYjA3NDc0NTkx"
+    },
+    "azzaro-the-most-wanted-parfum": {
+      "naam": "The Most Wanted Parfum",
+      "merk": "Azzaro",
+      "concentratie": "Parfum",
+      "beschrijving": "Geconcentreerde uitvoering van The Most Wanted met extra vanille en sandelhout voor maximale sillage en houdbaarheid.",
+      "familie_hoofd": "Amber",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1164363-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM2MjcyfGltYWdlL2pwZWd8YUdGbEwyaGpOaTh4TWpneU9ESTJOelEwTmpNd01pOXdjbVF0Wm5KdmJuUXRNVEUyTkRNMk0xODVOVFI0TVRFNU1pNXFjR2N8ZTAyZjQ1NmJkOTgyOGM5NWUyMjBkYmJlNWJmZDZlYmIxMDczNDU2OGIzYzhjZGMyYWNiODI0NjY2NWQzNjg3YQ"
     },
     "azzaro-wanted": {
       "naam": "Wanted",
@@ -317,7 +338,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een frisse, licht zoete geur met een 'gezocht'-verhaal - goede prijs-kwaliteit.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-811528-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjQzMjA3fGltYWdlL2pwZWd8YURjeUwyZ3laaTg0T1RnME56QTJNVFUwTlRJMkwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJNFh6azFOSGd4TVRreXwzNzQzYjNmZDkyMTRjYzY5NDdkODgxMjhiYjJkNjU4NTJkODBhMWU4ZjE3NGZmNTYyMzMyOTNmZTA0N2YxMjlk&feedId=31333&k=c1bd8a73822c5cc6a70c65c4514e178446806cb5"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-811521-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MjE4NTQ5fGltYWdlL2pwZWd8YURZeUwyaGpNQzg1TURneE5EQTRNRGswTWpNNEwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJeFh6azFOSGd4TVRreXw3MDNiOTgyM2EzZDQzZjgyZThhNjRjMTk2YTBkOWQzYzllMjJmNjYzMWRkZDgyYjMzN2ViNjgxZmY0NzcwNmRl"
     },
     "burberry-hero": {
       "naam": "Hero",
@@ -325,7 +346,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
       "familie_hoofd": "Houtachtig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1198231-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjQ0Nzk2fGltYWdlL2pwZWd8YURGaUwyZ3paaTh4TURFd01UVTVPRGMwT0Rjd01pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJek1WODVOVFI0TVRFNU1pNXFjR2N8YWM3NTQwMGZkYmJiMDA2NmUyMDAwZDM1OGE3ZmQwNTJiZTc1Yzg0MWY4Mjc4OTgwOTY2ODY1ODU4MThlNWEzMA&feedId=31333&k=77b957cb40025eb6703f03fec5d9f03b5ecc7559"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1198217-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjI2NjMxfGltYWdlL2pwZWd8YURjeEwyZ3hNaTh4TURFd01UVTVPVEF4TURnME5pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJeE4xODVOVFI0TVRFNU1pNXFjR2N8MWVmOGE3ZmRlYjIyNzQ0OTQyNjYxMGFiMDEwNmExNDhlMGZmZTA5NDAxMWE2ZDkzNDM5ZmVhY2M3Mjg0YThmOA"
     },
     "burberry-hero-parfum": {
       "naam": "Hero",
@@ -333,7 +354,7 @@
       "concentratie": "Parfum",
       "beschrijving": "Geconcentreerde Parfum-versie van Hero, intenser en houtiger dan de Eau de Toilette, met meer diepte en houdbaarheid.",
       "familie_hoofd": "Houtachtig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1299115-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA3NTEzfGltYWdlL2pwZWd8YURFd0wyZ3laaTh4TURnME5qYzBOamcyT1RjNU1DOXdjbVF0Wm5KdmJuUXRNVEk1T1RFeE5WODVOVFI0TVRFNU1pNXFjR2N8ODE3NmEzZWQ2NTkyNDk3Y2I2MmIwMWM5NjdmYThiMDlkYjMwMzViNmNlOTM1MjdiODk1ODZkNWQ0NjRlODY2Zg&feedId=31333&k=5d60a5b0c53c3704d8eaea292b75d0c0712b1873"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1299101-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAyMzAzfGltYWdlL2pwZWd8YUdNNEwyZzVOQzh4TURnMU1UVXdNelEzTWpZM01DOXdjbVF0Wm5KdmJuUXRNVEk1T1RFd01WODVOVFI0TVRFNU1pNXFjR2N8YTFhNDhjZDEwN2YzODlhMGEwYWI1YjljNzc5YzhmNGEzM2E3NjBjOGQyYTRmOTc4Yzk1NzY3OWI5ODk0Y2VhMw"
     },
     "ck-eternity": {
       "naam": "Eternity for Men",
@@ -341,7 +362,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een tijdloze, romantisch bedoelde klassieker - vaak gekozen als 'liefde en trouw'-cadeau.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-13551-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw&feedId=31333&k=4977a5f3238df48adb1cdcbfccbc07dc59ff521c"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-13551-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw"
     },
     "ch-212-men": {
       "naam": "212 Men",
@@ -349,39 +370,23 @@
       "concentratie": "EDT",
       "beschrijving": "De strakke, minimalistische geur achter het iconische witte flesje - fris en tijdloos stadsgevoel.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-39373-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQ5Nzc4fGltYWdlL2pwZWd8YUdZd0wyZ3pZUzh4TVRVMk1UY3dPREUxT1RBd05pOXdjbVF0Wm5KdmJuUXRNemt6TnpOZk9UVTBlREV4T1RJdWFuQm58OGEyMTE4OWNkZTQxY2FkOTY5NWM4OTk2YWQ4ZDEyOWFhNmUyNjY2ZWU4NTI5ODM3OTU4Njc2ZmRjMmQ3OTQ3ZA&feedId=31333&k=a79243003369f896b691fde9c7b06b65718588c4"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-18552-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTc4MjR8aW1hZ2UvanBlZ3xhR0kzTDJnNVpDOHhNVFUyTVRjd056TTNNalUzTkM5d2NtUXRabkp2Ym5RdE1UZzFOVEpmT1RVMGVERXhPVEl1YW5CbnxiMmYxZDI0ZjUxMTZmZTVmNTc4OWU2ZjU4ZTg0MzQzNDNhMGY2NGI1YWI2ZWYyZGExNmI0N2JhNTI3YTVhZThk"
     },
-    "dior-homme": {
-      "naam": "Dior Homme",
-      "merk": "Dior",
+    "davidoff-cool-water": {
+      "naam": "Cool Water",
+      "merk": "Davidoff",
       "concentratie": "EDT",
-      "beschrijving": "De geur die iris tot een herenaccord maakte - poederig, licht cacao-achtig en verrassend elegant.",
-      "familie_hoofd": "Houtachtig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1061750-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA1Mjk4fGltYWdlL2pwZWd8YURNMEwyaG1OaTh4TVRVd016YzFORE0wTmpVeU5pOXdjbVF0Wm5KdmJuUXRNVEEyTVRjMU1GODVOVFI0TVRFNU1pNXFjR2N8NDc2MTliN2E2ZGI1ZjM3OWRiZWU5MjcyZmU3YWFkYWM1YTFiZmJjNTA5MDU4Mzk0NzdjMzIwYTcwOTk0Mjk3Yg&feedId=31333&k=6557f575673f5502dd60790dfebd079bba4ff8a6"
-    },
-    "dior-homme-sport": {
-      "naam": "Dior Homme Sport",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "Frisse, licht gekruide sportgeur met een vleugje zeewater - een prima, betaalbaar alternatief voor drukkere zomergeuren.",
+      "beschrijving": "De klassieker die de hele 'aquatische' herenparfum-categorie lanceerde in 1988 - betaalbaar en tijdloos.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1193275-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8OTcxNTl8aW1hZ2UvanBlZ3xhRFZsTDJnMk1TOHhNVFV4TkRBeU1UYzBNRFUzTkM5d2NtUXRabkp2Ym5RdE1URTVNekkzTlY4NU5UUjRNVEU1TWk1cWNHY3wxY2ZkMDdhMTA0Y2IxYTc1OWI3ZGU4NzIxMmJiNDJjZjJkZjdlZmUwODM5NmU5YjcwZTljNDFhNmVhY2FiOTQ4&feedId=31333&k=6f188268d37f36d9fcce35ecd81f27d59b7bb694"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw"
     },
-    "dior-eau-sauvage": {
-      "naam": "Eau Sauvage",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "Een van de meest invloedrijke herengeuren ooit gemaakt - een frisse citrus-chypre uit 1966 die nog altijd elegant aanvoelt.",
-      "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-109169-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTkzMDkxfGltYWdlL2pwZWd8YURNeUwyaGlOUzh4TURnMk56WXlNREl4TmpnMk1pOXdjbVF0Wm5KdmJuUXRNVEE1TVRZNVh6azFOSGd4TVRreUxtcHdad3w2MWViMTg1OTBmNmU1NWViODVjZWI0MTQwMTIzZmNiZGZiYmRjZDRiMjlkYmViZDc5NmJiNmQzNThiMzUwM2Q1&feedId=31333&k=ea7585b5eb5dac7a865a47a22c655abc2d25eb15"
-    },
-    "dior-fahrenheit": {
-      "naam": "Fahrenheit",
-      "merk": "Dior",
-      "concentratie": "EDT",
-      "beschrijving": "Een controversiële klassieker uit de jaren '80 met een unieke benzine-achtige violettint - je ruikt hem, of je ruikt hem niet, tussenweg bestaat niet.",
+    "davidoff-cool-water-intense": {
+      "naam": "Cool Water Intense",
+      "merk": "Davidoff",
+      "concentratie": "EDP",
+      "beschrijving": "Geconcentreerde versie van Cool Water met munt, lavendel en amberhout, sterker en langduriger.",
       "familie_hoofd": "Houtachtig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-11204-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NjczNTR8aW1hZ2UvanBlZ3xhRFU1TDJnMVlpOHhNRGcyTnpZeE9UUXpNRFF6TUM5d2NtUXRabkp2Ym5RdE1URXlNRFJmT1RVMGVERXhPVEl1YW5CbnxmYTQyNmJlOTA1Y2I2ZWU5NjNhNjdjM2QyZmZmNzk3MjM5NzRkNWEyNTFhMDQ2YmNiMWQxODgyYTFjYjRkMWYw&feedId=31333&k=06cf386082a2772a581b378c5ca42547d8ff2478"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1327479-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMxMzE5fGltYWdlL2pwZWd8YURZd0wyZzNNQzh4TVRFd01qa3lPRFEzTURBME5pOXdjbVF0Wm5KdmJuUXRNVE15TnpRM09WODVOVFI0TVRFNU1pNXFjR2N8N2I0MWFmNWQyNjkzMmNiY2M0ZjBlYjEyOTIxYzE5MTMxOWJhZGExZTY0ZmFhZWExMjMyYWIxMTYwMDcwMmUxMQ"
     },
     "acqua-di-parma-profumo": {
       "naam": "Profumo",
@@ -431,36 +436,36 @@
       "familie_hoofd": "Fris",
       "foto": null
     },
-    "afnan-9pm": {
-      "naam": "9pm",
-      "merk": "Afnan",
+    "amouage-epic-man": {
+      "naam": "Epic Man",
+      "merk": "Amouage",
       "concentratie": "EDP",
-      "beschrijving": "Zoet-oosterse geur met appel, kaneel en vanille, een van Afnans populairste en meest verkochte avondparfums.",
+      "beschrijving": "Kruidige oosterse geur met roos en leer, minder zwaar dan Interlude maar nog altijd uitgesproken.",
       "familie_hoofd": "Amber",
       "foto": null
     },
-    "afnan-supremacy-not-only-intense": {
-      "naam": "Supremacy Not Only Intense",
-      "merk": "Afnan",
-      "concentratie": "Extrait de Parfum",
-      "beschrijving": "Kruidig-zoete extrait met kaneel en vanille, warmer en krachtiger dan de reguliere Supremacy-varianten.",
+    "amouage-interlude-man": {
+      "naam": "Interlude Man",
+      "merk": "Amouage",
+      "concentratie": "EDP",
+      "beschrijving": "Een complexe, rokerig-kruidige nichegeur voor de ontvanger die van iets echt anders houdt.",
       "familie_hoofd": "Amber",
       "foto": null
     },
-    "afnan-supremacy-silver": {
-      "naam": "Supremacy Silver",
-      "merk": "Afnan",
+    "amouage-jubilation-xxv-man": {
+      "naam": "Jubilation XXV Man",
+      "merk": "Amouage",
       "concentratie": "EDP",
-      "beschrijving": "Fruitig-frisse geur met appel en berk, bekend als betaalbaar alternatief voor een beroemde fruitige houtgeur.",
-      "familie_hoofd": "Fris",
+      "beschrijving": "Rijke, kruidige oosterse compositie met wierook en oud, uitgesproken en herkenbaar op langere afstand.",
+      "familie_hoofd": "Amber",
       "foto": null
     },
-    "afnan-turathi-blue": {
-      "naam": "Turathi Blue",
-      "merk": "Afnan",
+    "amouage-portrayal-man": {
+      "naam": "Portrayal Man",
+      "merk": "Amouage",
       "concentratie": "EDP",
-      "beschrijving": "Frisse, aquatische geur met citrus en cederhout, een klassieke en kantoorvriendelijke dagelijkse keuze.",
-      "familie_hoofd": "Fris",
+      "beschrijving": "Verfijnde combinatie van roos en patchouli met een subtiele oud-ondertoon, geschikt voor formele avonden.",
+      "familie_hoofd": "Houtachtig",
       "foto": null
     }
   }

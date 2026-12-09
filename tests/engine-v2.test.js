@@ -1,5 +1,5 @@
-// Tests voor engine v2: de invarianten 1 tot en met 5 uit docs/engine-contract.md.
-// Invariant 6 (scenario-verwachtingen) volgt als de dirigent die aanlevert.
+// Tests voor engine v2: de invarianten 1 tot en met 6 uit docs/engine-contract.md.
+// Invariant 7 (scenario-verwachtingen) volgt als de dirigent die aanlevert.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -112,6 +112,17 @@ test('pool: voorWie, bekende geur en zijn andere concentratie vallen af', () => 
   const ids = alleItems(u).map(x => x.id);
   assert.ok(!ids.includes('a-edp') && !ids.includes('a-edt') && !ids.includes('man'));
   assert.deepStrictEqual(u.referenties, [{ id: 'a-edp', naam: 'Alfa', merk: 'A' }]);
+  assert.deepStrictEqual(u.zelfdeGeur.map(x => [x.id, x.concentratie, x.koop]), [['a-edt', 'EDT', null]]);
+  assert.strictEqual(u.trechter.apartGezet.zelfdeGeur, 1);
+});
+
+test('basisnaam: concentratiewoorden aan het eind vallen weg, flankers blijven', () => {
+  assert.strictEqual(E.basisNaam('Sauvage'), 'sauvage');
+  assert.strictEqual(E.basisNaam('Sauvage Eau de Parfum'), 'sauvage');
+  assert.strictEqual(E.basisNaam('Sauvage Parfum'), 'sauvage');
+  assert.strictEqual(E.basisNaam('Coco Mademoiselle Eau de Toilette'), 'coco mademoiselle');
+  assert.strictEqual(E.basisNaam('Sauvage Elixir'), 'sauvage elixir');
+  assert.notStrictEqual(E.basisNaam('Le Male Le Parfum'), E.basisNaam('Le Male'));
 });
 
 test('groepen: te koop in top, de rest zonder prijs, een kloon bij een cadeau als tip', () => {
@@ -120,6 +131,8 @@ test('groepen: te koop in top, de rest zonder prijs, een kloon bij een cadeau al
   assert.deepStrictEqual(cadeau.top.map(x => x.id), ['b']);
   assert.deepStrictEqual(cadeau.zonderPrijs.map(x => x.id), ['c']);
   assert.deepStrictEqual(cadeau.tips.map(x => [x.id, x.alternatiefVoor]), [['kloon', 'a-edp']]);
+  assert.deepStrictEqual(cadeau.trechter.apartGezet, { zelfdeGeur: 1, alternatieven: 1 });
+  assert.deepStrictEqual(cadeau.zelfdeGeur.map(x => x.id), ['a-edt']);
   const gewoon = E.explain(k, { voorWie: 'dames', bekendeGeurIds: ['a-edp'], cadeau: false });
   assert.deepStrictEqual(gewoon.top.map(x => x.id).sort(), ['b', 'kloon']);
   assert.strictEqual(gewoon.tips.length, 0);
@@ -146,7 +159,7 @@ test('zonder antwoorden: geen percentage, maximum 0, weinigInfo, alfabetisch en 
   assert.strictEqual(u.weinigInfo, true);
   assert.ok(u.top.every(x => x.percentage === null && x.punten === 0));
   assert.deepStrictEqual(u.top.map(x => x.gelijkMetVorige), [false, true]);
-  assert.deepStrictEqual(u.trechter, { totaal: 6, voorWie: 5, binnenBudget: 5, teKoop: 2, volledig: 0, goed: 0 });
+  assert.deepStrictEqual(u.trechter, { totaal: 6, voorWie: 5, binnenBudget: 5, teKoop: 2, volledig: 0, goed: 0, apartGezet: { zelfdeGeur: 0, alternatieven: 0 } });
 });
 
 test('percentage is punten gedeeld door het maximum van de beantwoorde criteria', () => {
@@ -158,15 +171,67 @@ test('percentage is punten gedeeld door het maximum van de beantwoorde criteria'
   assert.strictEqual(u.maximum, 5);
 });
 
-test('gelijkenis: via lijkt_op minstens sterk, en de uitleg noemt wat gedeeld is', () => {
+test('gelijkenis is glijdend: score uit ruw, gewicht 5, lijkt_op telt niet mee', () => {
+  assert.strictEqual(E.gelijkenisScore(0.20), 0);
+  assert.strictEqual(E.gelijkenisScore(0.10), 0);
+  assert.strictEqual(E.gelijkenisScore(0.55), 1);
+  assert.strictEqual(E.gelijkenisScore(0.90), 1);
+  assert.ok(Math.abs(E.gelijkenisScore(0.375) - 0.5) < 1e-12);
+  assert.deepStrictEqual(['sterk', 'verwant', 'overlap', 'geen'], [0.75, 0.45, 0.15, 0.14].map(E.niveauVoorScore));
   const k = klein();
-  k.parfums[2].accords = ['roos']; // b lijkt inhoudelijk al op a
   const u = E.explain(k, { voorWie: 'dames', bekendeGeurIds: ['a-edp'], cadeau: false });
   const kloon = u.top.find(x => x.id === 'kloon').criteria[0];
-  assert.strictEqual(kloon.niveau, 'sterk');
+  assert.strictEqual(kloon.gewicht, 5);
+  assert.ok(Math.abs(kloon.ruw - 0.65) < 1e-9, 'zelfde accords en groep en familie: 0,35 + 0,20 + 0,10');
   assert.strictEqual(kloon.score, 1);
+  assert.strictEqual(kloon.niveau, 'sterk');
   assert.strictEqual(kloon.met, 'a-edp');
-  assert.ok(/^Lijkt sterk op Alfa/.test(kloon.tekst) && kloon.tekst.indexOf(String.fromCharCode(8212)) === -1);
+  assert.deepStrictEqual(kloon.gedeeld, ['roos']);
+  assert.ok(/^Sterk verwant aan Alfa/.test(kloon.tekst) && kloon.tekst.indexOf(String.fromCharCode(8212)) === -1);
+  // een parfum dat in lijkt_op staat maar niets deelt, krijgt geen punten voor gelijkenis
+  const k2 = klein();
+  k2.parfums[2].accords = []; k2.parfums[2].familie_hoofd = 'Fris'; k2.parfums[2].lijkt_op = ['Alfa EDP'];
+  const b = E.explain(k2, { voorWie: 'dames', bekendeGeurIds: ['a-edp'], cadeau: false }).top.find(x => x.id === 'b').criteria[0];
+  assert.strictEqual(b.score, 0);
+  assert.strictEqual(b.niveau, 'geen');
+});
+
+test('tips: alleen met eigen lijkt_op naar de bekende geur en genoeg gemeten gelijkenis', () => {
+  const k = klein();
+  k.parfums[4].accords = []; k.parfums[4].familie_hoofd = 'Fris'; // kloon deelt niets meer met Alfa
+  const u = E.explain(k, { voorWie: 'dames', bekendeGeurIds: ['a-edp'], cadeau: true });
+  assert.deepStrictEqual(u.tips, []);
+  assert.ok(![...u.top, ...u.zonderPrijs].some(x => x.id === 'kloon'), 'een alternatief staat nooit in top of zonderPrijs');
+  assert.strictEqual(u.trechter.apartGezet.alternatieven, 1);
+  // zonder bekende geur: wel apart gezet, geen tips
+  const z = E.explain(klein(), { voorWie: 'dames', cadeau: true });
+  assert.deepStrictEqual(z.tips, []);
+  assert.strictEqual(z.trechter.apartGezet.alternatieven, 1);
+});
+
+test('invariant 6: bij een cadeau geen alternatief in top of zonderPrijs, en nooit de bekende geur of dezelfde geur', () => {
+  const parfumsPerId = Object.fromEntries(PARFUMS.map(p => [p.id, p]));
+  const kloon = new Set(JSONBESTAND('kloonmerken.json').merken);
+  for (const sc of SCENARIOS) {
+    const u = E.explain(bronnen(), sc.a);
+    const bekend = sc.a.bekendeGeurIds.map(id => parfumsPerId[id]);
+    for (const item of [...u.top, ...u.zonderPrijs, ...u.tips]) {
+      const p = parfumsPerId[item.id];
+      assert.ok(!bekend.some(r => r.id === p.id), sc.id + ': bekende geur zelf in de lijst');
+      assert.ok(!bekend.some(r => r.merk === p.merk && E.basisNaam(r.naam) === E.basisNaam(p.naam)), sc.id + ': ' + p.id + ' is dezelfde geur');
+    }
+    for (const item of [...u.top, ...u.zonderPrijs]) {
+      const p = parfumsPerId[item.id];
+      assert.ok(!(kloon.has(p.merk) && p.lijkt_op.length), sc.id + ': ' + p.id + ' is een voordelig alternatief');
+    }
+    for (const t of u.tips) {
+      const p = parfumsPerId[t.id];
+      assert.ok(kloon.has(p.merk) && sc.a.bekendeGeurIds.includes(t.alternatiefVoor));
+      assert.ok(t.criteria.find(c => c.sleutel === 'gelijkenis') && E.gelijkenisScore(E.ruweGelijkenis(E.maakIndex(bronnen()).profielen[p.id], E.maakIndex(bronnen()).profielen[t.alternatiefVoor])) >= E.TIP_MIN_SCORE);
+    }
+    assert.ok(u.tips.length <= 3);
+    assert.strictEqual(u.zelfdeGeur.length, u.trechter.apartGezet.zelfdeGeur);
+  }
 });
 
 test('richting: hoofdfamilie 1, geurgroep in de accords 0,5, anders 0', () => {

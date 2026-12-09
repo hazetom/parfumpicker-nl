@@ -21,10 +21,14 @@
     "trechter": {
       "totaal": 752,
       "voorWie": 370,
-      "binnenBudget": 76,
-      "teKoop": 4,
+      "binnenBudget": 42,
+      "teKoop": 5,
       "volledig": 0,
-      "goed": 0
+      "goed": 0,
+      "apartGezet": {
+        "zelfdeGeur": 0,
+        "alternatieven": 35
+      }
     },
     "maximum": 3,
     "weinigInfo": true,
@@ -184,134 +188,53 @@
           "bijgewerkt": "2026-12-09",
           "levertijd": "1 tot 2 werkdagen"
         }
-      }
-    ],
-    "zonderPrijs": [
+      },
       {
-        "id": "ajmal-sunshine",
-        "punten": 3,
-        "percentage": 100,
+        "id": "vr-flowerbomb",
+        "punten": 0,
+        "percentage": 0,
         "gelijkMetVorige": false,
         "criteria": [
           {
             "sleutel": "sterkte",
             "gewicht": 2,
-            "score": 1,
-            "punten": 2,
+            "score": 0,
+            "punten": 0,
             "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
+            "klasse": "opvallend",
+            "tekst": "Heeft een andere sterkte dan je koos: opvallend"
           },
           {
             "sleutel": "moment",
             "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
               "kantoor"
             ],
-            "mis": [],
-            "tekst": "Past bij kantoor"
+            "tekst": "Past bij geen van de gekozen momenten (kantoor)"
           }
         ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "armaf-ladies-night-silver",
-        "punten": 3,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
+        "koop": {
+          "vanaf": 29.99,
+          "maat": {
+            "ml": 20,
+            "prijs": 29.99,
+            "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
           },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "kantoor"
-            ],
-            "mis": [],
-            "tekst": "Past bij kantoor"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "armaf-tres-nuit-femme",
-        "punten": 3,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "kantoor"
-            ],
-            "mis": [],
-            "tekst": "Past bij kantoor"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "armaf-womens-only",
-        "punten": 3,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "subtiel",
-            "klasse": "subtiel",
-            "tekst": "Heeft de sterkte die je koos: subtiel"
-          },
-          {
-            "sleutel": "moment",
-            "gewicht": 1,
-            "score": 1,
-            "punten": 1,
-            "raak": [
-              "kantoor"
-            ],
-            "mis": [],
-            "tekst": "Past bij kantoor"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      }
+    ],
+    "zonderPrijs": [
       {
         "id": "calvin-klein-ck-one",
         "punten": 3,
         "percentage": 100,
-        "gelijkMetVorige": true,
+        "gelijkMetVorige": false,
         "criteria": [
           {
             "sleutel": "sterkte",
@@ -486,9 +409,130 @@
         ],
         "koop": null,
         "prijsklasse": "€"
+      },
+      {
+        "id": "ariana-grande-ari",
+        "punten": 2,
+        "percentage": 66,
+        "gelijkMetVorige": false,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "kantoor"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "hugo-boss-orange-women",
+        "punten": 2,
+        "percentage": 66,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "kantoor"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lacoste-l1212-pour-elle-sparkling",
+        "punten": 2,
+        "percentage": 66,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "subtiel",
+            "klasse": "subtiel",
+            "tekst": "Heeft de sterkte die je koos: subtiel"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 0,
+            "punten": 0,
+            "raak": [],
+            "mis": [
+              "kantoor"
+            ],
+            "tekst": "Past bij geen van de gekozen momenten (kantoor)"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "lacoste-pour-femme",
+        "punten": 2,
+        "percentage": 66,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 0.5,
+            "punten": 1,
+            "sterkte": "subtiel",
+            "klasse": "gemiddeld",
+            "tekst": "Een klasse naast je keuze: dit parfum is gemiddeld"
+          },
+          {
+            "sleutel": "moment",
+            "gewicht": 1,
+            "score": 1,
+            "punten": 1,
+            "raak": [
+              "kantoor"
+            ],
+            "mis": [],
+            "tekst": "Past bij kantoor"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
       }
     ],
-    "tips": []
+    "tips": [],
+    "zelfdeGeur": []
   },
   "parfums": {
     "cacharel-anais-anais": {
@@ -497,7 +541,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een tijdloze witte bloemengeur uit de jaren 70 met hyacint en lelie, onschuldig en poederig.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-10119-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhR1k0TDJobE55ODRPVGM0TlRRMU9UQXhOVGs0TDNwdmIyMHRabkp2Ym5RdE1UQXhNVGxmT1RVMGVERXhPVEl8MzZjMjQ0NTQ2MDZhN2M0N2YwNmY5MmIyMGNhM2Y5OGU5MTUxNjZiMWY5ODM4ZDRlOWFhYjRiNzU3ZmRjMGExMQ&feedId=31333&k=c53438a210613cbe9cf9413c90f488d36532d73a"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-35879-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhRGd3TDJneU1pODRPVGM0TlRRNE9EVXdOekU0TDNwdmIyMHRabkp2Ym5RdE16VTROemxmT1RVMGVERXhPVEl8ZjQwMWJlMjFkOGNhMjNkNmNkYjZmMmNjNjBiOWUyZDgzMGJlMWZkNWYyMjZkYjA1ZDhiZGRlNDZjMmUyNjJmNA"
     },
     "davidoff-cool-water-woman": {
       "naam": "Cool Water Woman",
@@ -505,7 +549,7 @@
       "concentratie": "EDT",
       "beschrijving": "Frisse, waterige jaren-90-klassieker met meloen en jasmijn, sportief en makkelijk te dragen.",
       "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-14747-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTE2MDY4fGltYWdlL2pwZWd8YUdRM0wyZ3dNQzh4TVRJME5UQXdOalE0TnpVNE1pOXdjbVF0Wm5KdmJuUXRNVFEzTkRkZk9UVTBlREV4T1RJdWFuQm58YTRmNDM4NTA3YmI0M2MyNmFkNjJlYjQyNGQzNDdmNWYwYjMyMmZhYmZkMDBmY2VkY2Y4ZWZiNjQ5ZWEyMWRiOQ&feedId=31333&k=fe1b3c1047649a59d4d57aa826ed7ec882e84bb3"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-13497-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NzM4ODN8aW1hZ2UvanBlZ3xhRGt6TDJnMk9DODRPVGd6TlRRd05UTXhNak13TDNwdmIyMHRabkp2Ym5RdE1UTTBPVGRmT1RVMGVERXhPVEl8M2VhMTEyYjFiZjkwOTQwYTZlOTZlYTc0NmEyZDZjNTNjMTQ4ZGUzMDc0MWI4NzAyYmMwZDk4MTk5NzA3ZTcxNQ"
     },
     "cacharel-amor-amor": {
       "naam": "Amor Amor",
@@ -513,7 +557,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een speelse fruitig-bloemige geur met rood fruit en sinaasappelbloesem, populair bij een jonger publiek.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-31964-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NTQwNTJ8aW1hZ2UvanBlZ3xhR05rTDJoaU5DODRPVGd6TXpNMU1UUXhOREEyTDNwdmIyMHRabkp2Ym5RdE16RTVOalJmT1RVMGVERXhPVEl8NWRiZDhiZjViNWVjNWFmNmZmNTJjZTBmMjEwOTdmNDIxN2JjMzliMTIzNjJiM2U3NDlmMjNlMjgwYjM1YWEwNA&feedId=31333&k=9cd1be252867f368a3987aba201200e7538cff65"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-31644-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTQ0NTV8aW1hZ2UvanBlZ3xhREJqTDJnek9TODRPVGd6TXpJNE5UZzNPREEyTDNwdmIyMHRabkp2Ym5RdE16RTJORFJmT1RVMGVERXhPVEl8MWJmMzI2NTYyMDkzZjFlN2EzYmMzMWY0YzQ0MDY0NGMwYWFmYjRkNWE2NjVmNTQzMjIwZjc5MTI4ZjE5ZDhiOQ"
     },
     "versace-crystal-noir": {
       "naam": "Crystal Noir",
@@ -521,39 +565,15 @@
       "concentratie": "EDT",
       "beschrijving": "Mysterieuze, kruidige gardenia-geur met gember en amber, donker en sensueel van karakter.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-306401-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTY0OTEyfGltYWdlL2pwZWd8YURobUwyaGtOQzh4TURFNU9Ea3dNell4T1RZeE5DOXdjbVF0Wm5KdmJuUXRNekEyTkRBeFh6azFOSGd4TVRreUxtcHdad3w3ZjAwYzJkMDUzZTFlN2Y1OGQ1ZGQ5M2IwMjQyY2JkZjE3NDE4MWZiMmVmNTQ2ODk4ZTMzMGFjMmM3ZDNkNmQ4&feedId=31333&k=52a8d5f25267d8d0260d107ba19188a99fbf7b28"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-306387-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTc3ODQ3fGltYWdlL2pwZWd8YUdZekwyaGpNQzh4TURFNU9Ea3dNekE1TlRNeU5pOXdjbVF0Wm5KdmJuUXRNekEyTXpnM1h6azFOSGd4TVRreUxtcHdad3wxMTRjNWRlNTkyZTEwYzcxN2FmYmRmYTVmYzY1NzRmNmM0MmM4MDYwMzIxNDBkNmJjODYyNWM2Mzk4NTk1YzRj"
     },
-    "ajmal-sunshine": {
-      "naam": "Sunshine",
-      "merk": "Ajmal",
+    "vr-flowerbomb": {
+      "naam": "Flowerbomb",
+      "merk": "Viktor & Rolf",
       "concentratie": "EDP",
-      "beschrijving": "Lichte, zonnige fruit-bloemencombinatie die ideaal is voor warme dagen en dagelijks gebruik.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "armaf-ladies-night-silver": {
-      "naam": "Ladies Night Silver",
-      "merk": "Armaf",
-      "concentratie": "EDT",
-      "beschrijving": "Lichte, frisse fruit-bloemencombinatie die geschikt is voor overdag en warmere seizoenen.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "armaf-tres-nuit-femme": {
-      "naam": "Tres Nuit Femme",
-      "merk": "Armaf",
-      "concentratie": "EDT",
-      "beschrijving": "Frisse, fruitig-bloemige geur die luchtig aanvoelt en zich goed leent voor dagelijks gebruik op kantoor.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "armaf-womens-only": {
-      "naam": "Women's Only",
-      "merk": "Armaf",
-      "concentratie": "EDP",
-      "beschrijving": "Zachte, poederige bloemengeur met een schone muskusbasis, een rustige keuze voor dagelijks gebruik.",
+      "beschrijving": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
       "familie_hoofd": "Bloemig",
-      "foto": null
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE"
     },
     "calvin-klein-ck-one": {
       "naam": "CK One",
@@ -601,6 +621,38 @@
       "concentratie": "EDT",
       "beschrijving": "Lichte, citrusfrisse klassieker uit 1969 in de traditie van de eau de cologne, ideaal voor warme dagen.",
       "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "ariana-grande-ari": {
+      "naam": "Ari",
+      "merk": "Ariana Grande",
+      "concentratie": "EDP",
+      "beschrijving": "Ariana Grande's debuutparfum met een fruitig-bloemige opening en een zachte muskus-vanillebasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "hugo-boss-orange-women": {
+      "naam": "Boss Orange for Women",
+      "merk": "Hugo Boss",
+      "concentratie": "EDT",
+      "beschrijving": "Casual, fruitig-frisse dagparfum met appel en framboos, jong en toegankelijk in prijs.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "lacoste-l1212-pour-elle-sparkling": {
+      "naam": "Eau de Lacoste L.12.12 Pour Elle Sparkling",
+      "merk": "Lacoste",
+      "concentratie": "EDT",
+      "beschrijving": "Sprankelende citrus-bloemige variant binnen de L.12.12-lijn, licht en verfrissend voor overdag.",
+      "familie_hoofd": "Fris",
+      "foto": null
+    },
+    "lacoste-pour-femme": {
+      "naam": "Lacoste Pour Femme",
+      "merk": "Lacoste",
+      "concentratie": "EDP",
+      "beschrijving": "Warme bloemig-fruitige geur met peer en gardenia op een vanilleachtige basis, klassiek Frans elegant.",
+      "familie_hoofd": "Bloemig",
       "foto": null
     }
   }

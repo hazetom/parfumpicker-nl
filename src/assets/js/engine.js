@@ -186,11 +186,14 @@
      ==================================================================================== */
 
   // Gewichten per criterium (staan op "Hoe het werkt").
-  var GEWICHT = {gelijkenis: 4, richting: 3, karakter: 3, sterkte: 2, moment: 1, seizoen: 1};
-  // Score per gelijkenis-niveau.
-  var NIVEAU_SCORE = {sterk: 1, verwant: 0.7, overlap: 0.4, geen: 0};
-  // Drempels voor de ruwe gelijkenis (dirigent stelt ze definitief vast).
-  var DREMPEL_STERK = 0.50, DREMPEL_VERWANT = 0.38, DREMPEL_OVERLAP = 0.25;
+  var GEWICHT = {gelijkenis: 5, richting: 3, karakter: 3, sterkte: 2, moment: 1, seizoen: 1};
+  // Gelijkenis is glijdend: score = (ruw - ONDER) / (BOVEN - ONDER), begrensd tussen 0 en 1.
+  // ONDER is de mediaan van `ruw` over alle paren, BOVEN ligt rond het hoogste procent.
+  var RUW_ONDER = 0.20, RUW_BOVEN = 0.55;
+  // Het woord bij de gelijkenis volgt uit de score: sterk vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15.
+  var NIVEAU_STERK = 0.75, NIVEAU_VERWANT = 0.45, NIVEAU_OVERLAP = 0.15;
+  // Een voordelig alternatief komt alleen als tip als de gelijkenis-score minstens dit is.
+  var TIP_MIN_SCORE = 0.15;
   // Weging van de onderdelen van de ruwe gelijkenis.
   var RUW_GEWICHT_ACCORDS = 0.35, RUW_GEWICHT_NOTEN = 0.35, RUW_GEWICHT_GROEPEN = 0.20, RUW_GEWICHT_FAMILIE = 0.10;
   // Prijsklassen: bovengrens in euro voor parfums zonder prijs.
@@ -265,11 +268,30 @@
       RUW_GEWICHT_FAMILIE * (pa.familie && pa.familie === pb.familie ? 1 : 0);
   }
 
-  function niveauVoorRuw(ruw){
-    if (ruw >= DREMPEL_STERK) return "sterk";
-    if (ruw >= DREMPEL_VERWANT) return "verwant";
-    if (ruw >= DREMPEL_OVERLAP) return "overlap";
+  function gelijkenisScore(ruw){
+    return Math.min(1, Math.max(0, (ruw - RUW_ONDER) / (RUW_BOVEN - RUW_ONDER)));
+  }
+
+  function niveauVoorScore(score){
+    if (score >= NIVEAU_STERK) return "sterk";
+    if (score >= NIVEAU_VERWANT) return "verwant";
+    if (score >= NIVEAU_OVERLAP) return "overlap";
     return "geen";
+  }
+
+  // Basisnaam: de naam zonder concentratiewoorden aan het eind. "Sauvage" en "Sauvage Eau de Parfum"
+  // zijn dezelfde geur, "Sauvage Elixir" niet.
+  var CONC_EIND = ["extrait de parfum", "eau de parfum", "eau de toilette", "extrait", "parfum", "edp", "edt"];
+  function basisNaam(naam){
+    var t = normalize(naam), klaar = false;
+    while (!klaar) {
+      klaar = true;
+      for (var i = 0; i < CONC_EIND.length; i++) {
+        var c = CONC_EIND[i];
+        if (t.length > c.length && t.slice(-(c.length + 1)) === " " + c) { t = t.slice(0, -(c.length + 1)); klaar = false; break; }
+      }
+    }
+    return t;
   }
 
   var CONC_WOORDEN = {
@@ -311,10 +333,6 @@
       uit[p.id] = doelen;
     });
     return uit;
-  }
-
-  function gekoppeldViaLijktOp(index, a, b){
-    return !!((index[a] && index[a][b]) || (index[b] && index[b][a]));
   }
 
   function maatOpVoorraad(maten){
@@ -366,21 +384,19 @@
     var beste = null;
     refs.forEach(function(r){
       var ruw = ruweGelijkenis(idx.profielen[p.id], idx.profielen[r.id]);
-      var niveau = niveauVoorRuw(ruw);
-      var via = gekoppeldViaLijktOp(idx.lijktOp, p.id, r.id);
-      if (via && niveau !== "sterk") niveau = "sterk";
-      var s = NIVEAU_SCORE[niveau];
-      if (!beste || s > beste.s || (s === beste.s && ruw > beste.ruw)) beste = {r: r, ruw: ruw, niveau: niveau, s: s, via: via};
+      var score = gelijkenisScore(ruw);
+      if (!beste || score > beste.score || (score === beste.score && ruw > beste.ruw)) beste = {r: r, ruw: ruw, score: score};
     });
+    var niveau = niveauVoorScore(beste.score);
     var gedeeld = gedeeldeTermen(idx.profielen[p.id], idx.profielen[beste.r.id]);
-    var tekst;
     var deelt = gedeeld.length ? ": deelt " + opsomming(gedeeld.slice(0, 3)) : "";
-    if (beste.niveau === "sterk") tekst = "Lijkt sterk op " + beste.r.naam + deelt;
-    else if (beste.niveau === "verwant") tekst = "Verwant aan " + beste.r.naam + deelt;
-    else if (beste.niveau === "overlap") tekst = "Enige overlap met " + beste.r.naam + deelt;
-    else tekst = "Weinig gemeen met " + beste.r.naam;
-    var c = maakCriterium("gelijkenis", beste.s, {niveau: beste.niveau, met: beste.r.id, ruw: beste.ruw, gedeeld: gedeeld, tekst: tekst});
-    return {criterium: c, ruw: beste.ruw, via: beste.via, met: beste.r.id};
+    var tekst;
+    if (niveau === "sterk") tekst = "Sterk verwant aan " + beste.r.naam + deelt;
+    else if (niveau === "verwant") tekst = "Verwant aan " + beste.r.naam + deelt;
+    else if (niveau === "overlap") tekst = "Enige overlap met " + beste.r.naam + deelt;
+    else tekst = "Weinig overlap met " + beste.r.naam;
+    var c = maakCriterium("gelijkenis", beste.score, {ruw: beste.ruw, niveau: niveau, met: beste.r.id, gedeeld: gedeeld, tekst: tekst});
+    return {criterium: c, ruw: beste.ruw};
   }
 
   function richtingCriterium(idx, p, richting){
@@ -487,28 +503,31 @@
     if (momenten.length) maximum += GEWICHT.moment;
     if (seizoenen.length) maximum += GEWICHT.seizoen;
 
-    // 1. Pool.
+    // 1. Pool. Eerst voor wie, dan wat apart gezet wordt, dan het budget.
     var voorWieLijst = parfums.filter(function(p){ return voorWie === "alle" || p.geslacht === voorWie || p.geslacht === "unisex"; });
-    var binnenBudget = voorWieLijst.filter(function(p){
-      if (refIds[p.id] || refNamen[normalize(p.merk + " " + p.naam)]) return false;
+    var refBasis = {};
+    refs.forEach(function(r){ refBasis[r.merk + "|" + basisNaam(r.naam)] = true; });
+    var zelfdeGeurLijst = [], alternatieven = [], pool = [];
+    voorWieLijst.forEach(function(p){
+      if (refIds[p.id]) return;
+      if (refBasis[p.merk + "|" + basisNaam(p.naam)]) zelfdeGeurLijst.push(p);
+      else if (a.cadeau && idx.kloon[p.merk] && (p.lijkt_op || []).length) alternatieven.push(p);
+      else pool.push(p);
+    });
+    function inBudget(p){
       if (budgetMax == null) return true;
       if (idx.teKoop[p.id]) return idx.teKoop[p.id].some(function(m){ return m.prijs <= budgetMax; });
       return (KLASSE_MAX[p.prijsklasse] == null ? Infinity : KLASSE_MAX[p.prijsklasse]) <= budgetMax;
-    });
+    }
+    var binnenBudget = pool.filter(inBudget);
 
     // 2. Criteria en 4. volgorde.
-    var top = [], zonder = [], tips = [];
-    binnenBudget.forEach(function(p){
-      var criteria = [], ruw = 0, alternatiefVoor = null;
+    function maakRecord(p){
+      var criteria = [], ruw = 0;
       if (refs.length) {
         var g = gelijkenisCriterium(idx, p, refs);
         criteria.push(g.criterium);
         ruw = g.ruw;
-        if (a.cadeau && idx.kloon[p.merk]) {
-          for (var i = 0; i < refs.length; i++) {
-            if (gekoppeldViaLijktOp(idx.lijktOp, p.id, refs[i].id)) { alternatiefVoor = refs[i].id; break; }
-          }
-        }
       }
       if (richting) criteria.push(richtingCriterium(idx, p, richting));
       if (karakter.length) criteria.push(karakterCriterium(p, karakter));
@@ -518,27 +537,54 @@
       var punten = r9(criteria.reduce(function(s, c){ return s + c.punten; }, 0));
       var percentage = maximum > 0 ? Math.floor(punten / maximum * 100 + 1e-9) : null;
       var item = {id: p.id, punten: punten, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null};
-      var rec = {p: p, item: item, pk: Math.round(punten * 1e6), rk: Math.round(ruw * 1e6),
+      return {p: p, item: item, pk: Math.round(punten * 1e6), rk: Math.round(ruw * 1e6),
         enen: criteria.filter(function(c){ return c.score === 1; }).length};
-      if (alternatiefVoor) { item.alternatiefVoor = alternatiefVoor; item.prijsklasse = p.prijsklasse; tips.push(rec); }
-      else if (idx.teKoop[p.id]) top.push(rec);
-      else { item.prijsklasse = p.prijsklasse; zonder.push(rec); }
+    }
+    var top = [], zonder = [], tips = [];
+    binnenBudget.forEach(function(p){
+      var rec = maakRecord(p);
+      if (idx.teKoop[p.id]) top.push(rec);
+      else { rec.item.prijsklasse = p.prijsklasse; zonder.push(rec); }
     });
+    // Tips: een alternatief waarvan de eigen lijkt_op een bekende geur noemt (een richting)
+    // en waarvan de gemeten gelijkenis minstens TIP_MIN_SCORE is.
+    if (a.cadeau && refs.length) {
+      alternatieven.filter(inBudget).forEach(function(p){
+        for (var i = 0; i < refs.length; i++) {
+          if (idx.lijktOp[p.id] && idx.lijktOp[p.id][refs[i].id] &&
+              gelijkenisScore(ruweGelijkenis(idx.profielen[p.id], idx.profielen[refs[i].id])) >= TIP_MIN_SCORE) {
+            var rec = maakRecord(p);
+            rec.item.alternatiefVoor = refs[i].id;
+            rec.item.prijsklasse = p.prijsklasse;
+            tips.push(rec);
+            return;
+          }
+        }
+      });
+    }
     [top, zonder, tips].forEach(function(l){ l.sort(vergelijkVolgorde); markeerGelijk(l); });
     top.forEach(function(x){ x.item.koop = koopInfo(idx, x.p, budgetMax); });
     tips.forEach(function(x){ if (idx.teKoop[x.p.id]) x.item.koop = koopInfo(idx, x.p, budgetMax); });
+    var zelfdeGeur = zelfdeGeurLijst.map(function(p){
+      return {id: p.id, naam: p.naam, merk: p.merk, concentratie: p.concentratie, koop: idx.teKoop[p.id] ? koopInfo(idx, p, budgetMax) : null};
+    }).sort(function(x, y){
+      var nx = normalize(x.naam), ny = normalize(y.naam);
+      return nx !== ny ? (nx < ny ? -1 : 1) : (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+    });
 
     return {
       referenties: refs.map(function(r){ return {id: r.id, naam: r.naam, merk: r.merk}; }),
       trechter: {
         totaal: parfums.length, voorWie: voorWieLijst.length, binnenBudget: binnenBudget.length, teKoop: top.length,
         volledig: top.filter(function(x){ return x.item.percentage === 100; }).length,
-        goed: top.filter(function(x){ return x.item.percentage != null && x.item.percentage >= GOED_VANAF; }).length
+        goed: top.filter(function(x){ return x.item.percentage != null && x.item.percentage >= GOED_VANAF; }).length,
+        apartGezet: {zelfdeGeur: zelfdeGeurLijst.length, alternatieven: alternatieven.length}
       },
       maximum: maximum, weinigInfo: maximum < WEINIG_INFO_MAX,
       top: top.slice(0, TOP_MAX).map(function(x){ return x.item; }),
       zonderPrijs: zonder.slice(0, ZONDER_PRIJS_MAX).map(function(x){ return x.item; }),
-      tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; })
+      tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; }),
+      zelfdeGeur: zelfdeGeur
     };
   }
 
@@ -555,8 +601,8 @@
     rankedList: rankedList, pctFor: pctFor, percentages: percentages, matchChecklist: matchChecklist,
     seizoenOverlapCount: seizoenOverlapCount, sillageBucket: sillageBucket,
     // Engine v2
-    explain: explain, maakIndex: maakIndex, maakProfiel: maakProfiel, ruweGelijkenis: ruweGelijkenis, niveauVoorRuw: niveauVoorRuw,
-    GEWICHT: GEWICHT, NIVEAU_SCORE: NIVEAU_SCORE, DREMPEL_STERK: DREMPEL_STERK, DREMPEL_VERWANT: DREMPEL_VERWANT,
-    DREMPEL_OVERLAP: DREMPEL_OVERLAP, TOP_MAX: TOP_MAX, ZONDER_PRIJS_MAX: ZONDER_PRIJS_MAX, TIPS_MAX: TIPS_MAX
+    explain: explain, maakIndex: maakIndex, maakProfiel: maakProfiel, ruweGelijkenis: ruweGelijkenis, gelijkenisScore: gelijkenisScore, niveauVoorScore: niveauVoorScore, basisNaam: basisNaam,
+    GEWICHT: GEWICHT, RUW_ONDER: RUW_ONDER, RUW_BOVEN: RUW_BOVEN, NIVEAU_STERK: NIVEAU_STERK, NIVEAU_VERWANT: NIVEAU_VERWANT,
+    NIVEAU_OVERLAP: NIVEAU_OVERLAP, TIP_MIN_SCORE: TIP_MIN_SCORE, TOP_MAX: TOP_MAX, ZONDER_PRIJS_MAX: ZONDER_PRIJS_MAX, TIPS_MAX: TIPS_MAX
   };
 });

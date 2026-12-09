@@ -19,10 +19,14 @@
     "trechter": {
       "totaal": 752,
       "voorWie": 370,
-      "binnenBudget": 346,
-      "teKoop": 92,
-      "volledig": 50,
-      "goed": 50
+      "binnenBudget": 312,
+      "teKoop": 107,
+      "volledig": 54,
+      "goed": 54,
+      "apartGezet": {
+        "zelfdeGeur": 0,
+        "alternatieven": 35
+      }
     },
     "maximum": 2,
     "weinigInfo": true,
@@ -186,9 +190,9 @@
         "koop": {
           "vanaf": 62.4,
           "maat": {
-            "ml": 75,
-            "prijs": 104,
-            "url": "https://www.awin1.com/pclick.php?p=23404448637&a=879793&m=16319"
+            "ml": 100,
+            "prijs": 125.6,
+            "url": "https://www.awin1.com/pclick.php?p=34156556085&a=879793&m=16319"
           },
           "winkel": "ICI Paris XL",
           "bijgewerkt": "2026-12-09",
@@ -224,6 +228,62 @@
         }
       },
       {
+        "id": "dior-jadore-edp",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": {
+          "vanaf": 73.16,
+          "maat": {
+            "ml": 100,
+            "prijs": 146.36,
+            "url": "https://www.awin1.com/pclick.php?p=40305930792&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
+        "id": "dior-miss-dior-edp",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": {
+          "vanaf": 73.2,
+          "maat": {
+            "ml": 100,
+            "prijs": 146.4,
+            "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
+          },
+          "winkel": "ICI Paris XL",
+          "bijgewerkt": "2026-12-09",
+          "levertijd": "1 tot 2 werkdagen"
+        }
+      },
+      {
         "id": "dior-pure-poison",
         "punten": 2,
         "percentage": 100,
@@ -250,184 +310,14 @@
           "bijgewerkt": "2026-12-09",
           "levertijd": "1 tot 2 werkdagen"
         }
-      },
-      {
-        "id": "dolce-gabbana-light-blue",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": {
-          "vanaf": 63.2,
-          "maat": {
-            "ml": 100,
-            "prijs": 119.2,
-            "url": "https://www.awin1.com/pclick.php?p=41020521571&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
-      },
-      {
-        "id": "dolce-gabbana-the-one",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": {
-          "vanaf": 69.6,
-          "maat": {
-            "ml": 75,
-            "prijs": 124.8,
-            "url": "https://www.awin1.com/pclick.php?p=37065981737&a=879793&m=16319"
-          },
-          "winkel": "ICI Paris XL",
-          "bijgewerkt": "2026-12-09",
-          "levertijd": "1 tot 2 werkdagen"
-        }
       }
     ],
     "zonderPrijs": [
       {
-        "id": "afnan-highness-silver",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": false,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "afnan-supremacy-in-white",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "afnan-supremacy-pink",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "ajmal-evoke-for-her",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "ajmal-purple-rose",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
-        "id": "ajmal-sahara",
-        "punten": 2,
-        "percentage": 100,
-        "gelijkMetVorige": true,
-        "criteria": [
-          {
-            "sleutel": "sterkte",
-            "gewicht": 2,
-            "score": 1,
-            "punten": 2,
-            "sterkte": "gemiddeld",
-            "klasse": "gemiddeld",
-            "tekst": "Heeft de sterkte die je koos: gemiddeld"
-          }
-        ],
-        "koop": null,
-        "prijsklasse": "€"
-      },
-      {
         "id": "ariana-grande-cloud",
         "punten": 2,
         "percentage": 100,
-        "gelijkMetVorige": true,
+        "gelijkMetVorige": false,
         "criteria": [
           {
             "sleutel": "sterkte",
@@ -498,9 +388,124 @@
         ],
         "koop": null,
         "prijsklasse": "€"
+      },
+      {
+        "id": "ariana-grande-sweet-like-candy",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "ariana-grande-thank-u-next",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "azzaro-couture",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "azzaro-pour-elle",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€"
+      },
+      {
+        "id": "azzaro-wanted-girl",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
+      },
+      {
+        "id": "boucheron-place-vendome",
+        "punten": 2,
+        "percentage": 100,
+        "gelijkMetVorige": true,
+        "criteria": [
+          {
+            "sleutel": "sterkte",
+            "gewicht": 2,
+            "score": 1,
+            "punten": 2,
+            "sterkte": "gemiddeld",
+            "klasse": "gemiddeld",
+            "tekst": "Heeft de sterkte die je koos: gemiddeld"
+          }
+        ],
+        "koop": null,
+        "prijsklasse": "€€"
       }
     ],
-    "tips": []
+    "tips": [],
+    "zelfdeGeur": []
   },
   "parfums": {
     "burberry-her": {
@@ -509,7 +514,7 @@
       "concentratie": "EDP",
       "beschrijving": "Een speelse, fruitige geur met rijpe bessen en een zoete musk-basis, geïnspireerd op Londens nachtleven.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-992366-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NjY4ODF8aW1hZ2UvanBlZ3xhRFl6TDJnd1pTOHhNREl4TVRjek56SXpPVFU0TWk5d2NtUXRabkp2Ym5RdE9Ua3lNelkyWHprMU5IZ3hNVGt5TG1wd1p3fGNjNTllMmJmZTc4OTY3MGFmMTEzZDY2ODNkZTQ3MDIxNTk5YjVlODljYjgwZjAyNjNhNTlmZDMwZjFkNjQ2ZmY&feedId=31333&k=23f557defaf8ffdf24f33913fa54ecd8c250de58"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-992345-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA4MzA2fGltYWdlL2pwZWd8YUdFekwyaGxNeTh4TURJM016ZzFOakk1TURnME5pOXdjbVF0Wm5KdmJuUXRPVGt5TXpRMVh6azFOSGd4TVRreUxtcHdad3xmNGUzMDA2ZmE3MjgzMjc4NzQwNjA4YTJhNjI1YjQzZjBhYTExNjMxZjBlNWRmMjUxYjQyZDRiMmMyNzcxMmQx"
     },
     "cacharel-amor-amor": {
       "naam": "Amor Amor",
@@ -517,7 +522,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een speelse fruitig-bloemige geur met rood fruit en sinaasappelbloesem, populair bij een jonger publiek.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-31964-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NTQwNTJ8aW1hZ2UvanBlZ3xhR05rTDJoaU5DODRPVGd6TXpNMU1UUXhOREEyTDNwdmIyMHRabkp2Ym5RdE16RTVOalJmT1RVMGVERXhPVEl8NWRiZDhiZjViNWVjNWFmNmZmNTJjZTBmMjEwOTdmNDIxN2JjMzliMTIzNjJiM2U3NDlmMjNlMjgwYjM1YWEwNA&feedId=31333&k=9cd1be252867f368a3987aba201200e7538cff65"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-31644-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTQ0NTV8aW1hZ2UvanBlZ3xhREJqTDJnek9TODRPVGd6TXpJNE5UZzNPREEyTDNwdmIyMHRabkp2Ym5RdE16RTJORFJmT1RVMGVERXhPVEl8MWJmMzI2NTYyMDkzZjFlN2EzYmMzMWY0YzQ0MDY0NGMwYWFmYjRkNWE2NjVmNTQzMjIwZjc5MTI4ZjE5ZDhiOQ"
     },
     "cacharel-anais-anais": {
       "naam": "Anaïs Anaïs",
@@ -525,7 +530,7 @@
       "concentratie": "EDT",
       "beschrijving": "Een tijdloze witte bloemengeur uit de jaren 70 met hyacint en lelie, onschuldig en poederig.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-10119-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhR1k0TDJobE55ODRPVGM0TlRRMU9UQXhOVGs0TDNwdmIyMHRabkp2Ym5RdE1UQXhNVGxmT1RVMGVERXhPVEl8MzZjMjQ0NTQ2MDZhN2M0N2YwNmY5MmIyMGNhM2Y5OGU5MTUxNjZiMWY5ODM4ZDRlOWFhYjRiNzU3ZmRjMGExMQ&feedId=31333&k=c53438a210613cbe9cf9413c90f488d36532d73a"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-35879-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhRGd3TDJneU1pODRPVGM0TlRRNE9EVXdOekU0TDNwdmIyMHRabkp2Ym5RdE16VTROemxmT1RVMGVERXhPVEl8ZjQwMWJlMjFkOGNhMjNkNmNkYjZmMmNjNjBiOWUyZDgzMGJlMWZkNWYyMjZkYjA1ZDhiZGRlNDZjMmUyNjJmNA"
     },
     "cacharel-eden": {
       "naam": "Eden",
@@ -533,7 +538,7 @@
       "concentratie": "EDP",
       "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fzoom-front-12656-954x1192%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ&feedId=31333&k=ae9af181bf7db9bd4b46d2be60518e08bc0fe299"
+      "foto": "https://www.iciparisxl.nl/medias/zoom-front-12656-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ"
     },
     "calvin-klein-eternity": {
       "naam": "Eternity",
@@ -541,7 +546,7 @@
       "concentratie": "EDP",
       "beschrijving": "Tijdloze witbloemige klassieker die trouw en toewijding symboliseert, schoon en verfijnd voor dagelijks gebruik.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-12898-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTY5NTU1fGltYWdlL2pwZWd8YURVNEwyZzRZUzh4TURreU1URTVNREV5T1RZNU5DOXdjbVF0Wm5KdmJuUXRNVEk0T1RoZk9UVTBlREV4T1RJdWFuQm58YzZmMzFhOGVjMmU5NDI4ZWQxODVmOWVlZDc3NDAwNDhhODg2MzAzY2VkM2JhMWM1NzU1Mzk5NDFmZjNlZTEyNA&feedId=31333&k=8a433b41aa27d7c49cd8d03b765f0fabc81aa7b4"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-13533-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTczNDAzfGltYWdlL2pwZWd8YUdJeEwyaG1OQzh4TURreU1URTVNVEUzT0RJM01DOXdjbVF0Wm5KdmJuUXRNVE0xTXpOZk9UVTBlREV4T1RJdWFuQm58ZGY3NjVjYjk5ZmFiMDU0NGM2N2I2YTI4ZDY1MWMwYWNmYmU4NWU5M2U1OWQ5MzNjOWI2ZjAwYTI4Y2I0OTc5ZA"
     },
     "chloe-chloe": {
       "naam": "Chloé",
@@ -549,7 +554,7 @@
       "concentratie": "EDP",
       "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-380986-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTQ2NjQ2fGltYWdlL2pwZWd8YUdKaUwyZ3lOeTh4TVRJME5EazVNak16TVRnd05pOXdjbVF0Wm5KdmJuUXRNemd3T1RnMlh6azFOSGd4TVRreUxtcHdad3xjYTI4Y2QzOTA5ODFkNjIyNzRkOTI3YWY1N2NiNDVmNGQ4YjM0NWE2ZjcyNjVmODc2NmM0OWJlODlmZWZiYmUz&feedId=31333&k=188529e88130cf6d29cc83c20f0c9c1c634240a7"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-397366-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEzMjQ0fGltYWdlL2pwZWd8YUdVeEwyZzVZaTh4TVRJME5EazVNelkwTWpVeU5pOXdjbVF0Wm5KdmJuUXRNemszTXpZMlh6azFOSGd4TVRreUxtcHdad3xjM2Y1NGQ4ZTI4NzE1YzgxMDhhN2NjZGEyNzA3ZjI4OTI5ZGIwNzMxMjI0NTZiNjg3NWZlMjBlNThhNDYxYmQy"
     },
     "dior-addict-edp": {
       "naam": "Dior Addict",
@@ -557,7 +562,23 @@
       "concentratie": "EDP",
       "beschrijving": "Glanzende, vanille-getinte bloemengeur die verslavend en glamoureus aanvoelt, klassieke Dior-sensualiteit.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-690589-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTA5NTk0fGltYWdlL2pwZWd8YURoa0wyZzJaQzh4TWpJeU16VTFNVGsyTXpFMk5pOXdjbVF0Wm5KdmJuUXROamt3TlRnNVh6azFOSGd4TVRreUxtcHdad3w4Mjk0Mzk4NTRkOWU3ZDU2OWRhZmEzMDU5ZTU3ZWUxZDFkMDZkOWI3OGE2ODhjOTQwZTdjZmE1NjY4MjU5N2I0&feedId=31333&k=a05c66ee068aeac3e34764979ddf4c604ef4fcc7"
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-690582-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEwMTk5fGltYWdlL2pwZWd8YURCaUwyZzNOUzh4TWpJeU16VTFNVGN3TVRBeU1pOXdjbVF0Wm5KdmJuUXROamt3TlRneVh6azFOSGd4TVRreUxtcHdad3w2MDIzMzk5NmM5YTc5YzFiMDQwOTMyMThkMzNiYjgwN2ViZmE1Y2MxYmMxYzdmMTVhZGZlMjVhNTdhNjU4ZGJk"
+    },
+    "dior-jadore-edp": {
+      "naam": "J'adore Eau de Parfum",
+      "merk": "Dior",
+      "concentratie": "EDP",
+      "beschrijving": "Luxueus bloemenboeket rond ylang-ylang en roos, dé signatuurgeur van Dior en wereldwijde bestseller.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh"
+    },
+    "dior-miss-dior-edp": {
+      "naam": "Miss Dior",
+      "merk": "Dior",
+      "concentratie": "EDP",
+      "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
+      "familie_hoofd": "Bloemig",
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
     },
     "dior-pure-poison": {
       "naam": "Pure Poison",
@@ -565,71 +586,7 @@
       "concentratie": "EDP",
       "beschrijving": "Puur wit bloemenboeket rond jasmijn en tuberoos, minimalistischer dan de andere Poison-varianten.",
       "familie_hoofd": "Bloemig",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-33836-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8OTI0NDd8aW1hZ2UvanBlZ3xhREJtTDJnM01pOHhNRGcyTnpZNE56QTJNelU0TWk5d2NtUXRabkp2Ym5RdE16TTRNelpmT1RVMGVERXhPVEl1YW5CbnxiODcwMmU3NjBhYWJhODkwMjI1NjFiMjBmYWU4ODM5YWJiYjFhMTExY2RlZjY4ZjA5OWJjMzgxNDZlYjRmYTE4&feedId=31333&k=a7a01f6d13bbdf80085b68f0465c29b2b06602fd"
-    },
-    "dolce-gabbana-light-blue": {
-      "naam": "Light Blue",
-      "merk": "Dolce & Gabbana",
-      "concentratie": "EDT",
-      "beschrijving": "De archetypische Siciliaanse zomergeur met sappige citroen en appel, sinds 2001 een bestseller.",
-      "familie_hoofd": "Fris",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-1363515-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8NTkzMDB8aW1hZ2UvanBlZ3xhREpoTDJobVpTOHhNVGN6T1RNeU5EQTRPRE0xTUM5d2NtUXRabkp2Ym5RdE1UTTJNelV4TlY4NU5UUjRNVEU1TWk1cWNHY3wwMWMxMWQ0YWQzODViZGI5NTc0NTZlOGQzYzk5ZGI3ZDU3ZmI4YWYzYzliMGU4OGZkMjIzNGEzMmFjY2M0MDdk&feedId=31333&k=13ce1aeac66e32f2e81043d7fb860fc378efceeb"
-    },
-    "dolce-gabbana-the-one": {
-      "naam": "The One",
-      "merk": "Dolce & Gabbana",
-      "concentratie": "EDP",
-      "beschrijving": "Een warme, amberachtige bloemengeur met perzik en vanille, geïnspireerd door klassieke Hollywood-glamour.",
-      "familie_hoofd": "Amber",
-      "foto": "https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Awww.iciparisxl.nl%2Fmedias%2Fprd-front-307416-954x1192.jpg%3Fcontext%3DbWFzdGVyfHByZC1pbWFnZXN8MTMzOTQxfGltYWdlL2pwZWd8YURVM0wyZzBOQzh4TWpJeU5UTTRNelEyTkRrNU1DOXdjbVF0Wm5KdmJuUXRNekEzTkRFMlh6azFOSGd4TVRreUxtcHdad3w3ZWUxMDE5NDkxY2IxYjQ4YjZlMzdmYjQ0NGFlM2I1NzU1MmY4NjcyYzZkMTEwYzliYzliNmIyNjY1ZjM5NDUx&feedId=31333&k=c893b68b5c9ed4d86f8397675e97c14312281468"
-    },
-    "afnan-highness-silver": {
-      "naam": "Highness Silver",
-      "merk": "Afnan",
-      "concentratie": "EDP",
-      "beschrijving": "Frisse, fruitig-bloemige variant binnen de Highness-lijn, geschikt voor dagelijks en zakelijk gebruik.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "afnan-supremacy-in-white": {
-      "naam": "Supremacy in White",
-      "merk": "Afnan",
-      "concentratie": "EDP",
-      "beschrijving": "Frisse, witte bloemengeur met fruitige accenten, een luchtige keuze voor overdag.",
-      "familie_hoofd": "Fris",
-      "foto": null
-    },
-    "afnan-supremacy-pink": {
-      "naam": "Supremacy Pink",
-      "merk": "Afnan",
-      "concentratie": "EDP",
-      "beschrijving": "Zoete, fruitig-bloemige geur met een vleugje roze peper, veelzijdig inzetbaar van dag tot avond.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "ajmal-evoke-for-her": {
-      "naam": "Evoke for Her",
-      "merk": "Ajmal",
-      "concentratie": "EDP",
-      "beschrijving": "Zoete, fruitig-bloemige geur met een romige vanillebasis, de vrouwelijke tegenhanger van Evoke for Him.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "ajmal-purple-rose": {
-      "naam": "Purple Rose",
-      "merk": "Ajmal",
-      "concentratie": "EDP",
-      "beschrijving": "Rijke rozengeur met een kruidig-amberachtige ondertoon, geschikt voor koelere avonden.",
-      "familie_hoofd": "Bloemig",
-      "foto": null
-    },
-    "ajmal-sahara": {
-      "naam": "Sahara",
-      "merk": "Ajmal",
-      "concentratie": "EDP",
-      "beschrijving": "Warme, fruitig-oosterse geur met een amberrijke basis, een van de populairste damesgeuren van Ajmal.",
-      "familie_hoofd": "Amber",
-      "foto": null
+      "foto": "https://www.iciparisxl.nl/medias/prd-front-34824-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTcwODF8aW1hZ2UvanBlZ3xhR1JrTDJnM1lpOHhNRGcyTnpZNE56TXlOVGN5Tmk5d2NtUXRabkp2Ym5RdE16UTRNalJmT1RVMGVERXhPVEl1YW5CbnwxNGRkYjM4NzU5MTc2ODc4YjAyZTcwMDQ0NDNiYmJhYWQwN2VhOTNkZTgwYWU3ZGI2ZTE5NzE1NzBiYzRhZDFm"
     },
     "ariana-grande-cloud": {
       "naam": "Cloud",
@@ -660,6 +617,54 @@
       "merk": "Ariana Grande",
       "concentratie": "EDP",
       "beschrijving": "Dromerige geur met lavendel en kokos, geïnspireerd op de droomtoestand REM-slaap en iets mysterieuzer dan Cloud.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "ariana-grande-sweet-like-candy": {
+      "naam": "Sweet Like Candy",
+      "merk": "Ariana Grande",
+      "concentratie": "EDP",
+      "beschrijving": "Zoete, fruitig-bloemige geur met framboos en karamel, een van Ariana Grande's eerste populaire parfums.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "ariana-grande-thank-u-next": {
+      "naam": "Thank U, Next",
+      "merk": "Ariana Grande",
+      "concentratie": "EDP",
+      "beschrijving": "Speelse gourmandgeur geïnspireerd op appeltaart, met kaneel, munt en een romige basis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "azzaro-couture": {
+      "naam": "Couture",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Een moderne poederige irisgeur op een zachte sandelhout-vanillebasis, geschikt voor kantoor en avond.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "azzaro-pour-elle": {
+      "naam": "Pour Elle",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Een fruitig-chypre geur met zwarte bes en roos op een warme patchoelibasis.",
+      "familie_hoofd": "Bloemig",
+      "foto": null
+    },
+    "azzaro-wanted-girl": {
+      "naam": "Wanted Girl",
+      "merk": "Azzaro",
+      "concentratie": "EDP",
+      "beschrijving": "Een zoete gourmand-bloemengeur met sappige peer en praline, de vrouwelijke tegenhanger van Azzaro Wanted.",
+      "familie_hoofd": "Amber",
+      "foto": null
+    },
+    "boucheron-place-vendome": {
+      "naam": "Place Vendôme",
+      "merk": "Boucheron",
+      "concentratie": "EDP",
+      "beschrijving": "Een groen-bloemige jasmijngeur met een vetiverbasis, genoemd naar het beroemde Parijse plein.",
       "familie_hoofd": "Bloemig",
       "foto": null
     }
