@@ -1,7 +1,7 @@
 /* ParfumEngine: de matching-logica van ParfumPicker. Pure functies, geen DOM,
    geen globale state. Data en antwoorden gaan als parameters naar binnen.
    `a` (antwoorden) heeft de vorm van de wizard-state: geslacht, bekendeGeur,
-   persoonlijkheid[], sillage, moment[], seizoen[], budget.
+   persoonlijkheid[], sillage, moment[], seizoen[], budget, bekendeGeurId.
    Browser: window.ParfumEngine. Node: require("./engine.js"). */
 (function(root, factory){
   var api = factory();
@@ -50,19 +50,52 @@
     return data.filter(function(p){ return p.geslacht === a.geslacht || p.geslacht === "unisex"; });
   }
 
+  // Zoektermen en namen vergelijkbaar maken: kleine letters, accenten weg, apostrofs,
+  // streepjes en punten als spatie, "n°", "nr" en "no." als "no", dubbele spaties samen.
+  function normalize(str){
+    var t = String(str == null ? "" : str).toLowerCase();
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    t = t.replace(/\bn\s*[\u00b0\u00ba]\s*/g, "no ");
+    t = t.replace(/\bnr\.?\s*(?=\d)/g, "no ");
+    t = t.replace(/['\u2019\u2018\u02bc`\u00b4\u2032\u2010-\u2015\-._\u00b7]/g, " ");
+    t = t.replace(/[\u00b0\u00ba]/g, " ");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  function matchesQuery(q, qNoSpace, p){
+    var naam = normalize(p.naam), vol = normalize(p.merk + " " + p.naam);
+    return naam.indexOf(q) > -1 || vol.indexOf(q) > -1 ||
+      naam.replace(/ /g, "").indexOf(qNoSpace) > -1 || vol.replace(/ /g, "").indexOf(qNoSpace) > -1;
+  }
+
   function findMatches(query, limit, pool){
-    var q = (query||"").trim().toLowerCase();
+    var q = normalize(query);
     if (!q) return [];
+    var qNoSpace = q.replace(/ /g, "");
     var out = [];
     for (var i = 0; i < pool.length && out.length < limit; i++) {
-      var p = pool[i];
-      if (p.naam.toLowerCase().indexOf(q) > -1 || (p.merk+" "+p.naam).toLowerCase().indexOf(q) > -1) out.push(p);
+      if (matchesQuery(q, qNoSpace, pool[i])) out.push(pool[i]);
     }
     return out;
   }
 
+  // Exacte (genormaliseerde) match op naam, of merk plus naam, binnen de autocomplete-pool.
+  function exactMatch(data, a, query){
+    var q = normalize(query);
+    if (!q) return null;
+    var pool = autocompletePool(data, a);
+    for (var i = 0; i < pool.length; i++) {
+      if (normalize(pool[i].naam) === q || normalize(pool[i].merk + " " + pool[i].naam) === q) return pool[i];
+    }
+    return null;
+  }
+
+  // De referentiegeur is alleen wat de bezoeker expliciet koos (a.bekendeGeurId); er wordt niet geraden.
   function findRef(data, a){
-    return findMatches(a.bekendeGeur, 1, autocompletePool(data, a))[0] || null;
+    if (!a.bekendeGeurId) return null;
+    var pool = autocompletePool(data, a);
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === a.bekendeGeurId) return pool[i];
+    return null;
   }
 
   function scoreItem(a, item, ref){
@@ -146,7 +179,7 @@
   return {
     PRICE_RANK: PRICE_RANK, SILLAGE_OPTIONS: SILLAGE_OPTIONS, SEIZOEN_OPTIONS: SEIZOEN_OPTIONS,
     COUNTER_FLOOR: COUNTER_FLOOR, PCT_FLOOR: PCT_FLOOR, PCT_CEIL: PCT_CEIL, PCT_NO_TOP: PCT_NO_TOP,
-    genderPool: genderPool, autocompletePool: autocompletePool, findMatches: findMatches, findRef: findRef,
+    genderPool: genderPool, autocompletePool: autocompletePool, normalize: normalize, findMatches: findMatches, exactMatch: exactMatch, findRef: findRef,
     scoreItem: scoreItem, itemMatchesCriteria: itemMatchesCriteria, liveMatchCount: liveMatchCount,
     rankedList: rankedList, pctFor: pctFor, percentages: percentages, matchChecklist: matchChecklist,
     seizoenOverlapCount: seizoenOverlapCount, sillageBucket: sillageBucket

@@ -678,59 +678,59 @@
   ]
  },
  "7": {
-  "ref": "chanel-no5-edp",
+  "ref": null,
   "teller": 159,
   "poolGrootte": 346,
   "top10": [
    {
-    "id": "rochas-mystere",
-    "score": 6.8,
+    "id": "chanel-no5-edp",
+    "score": 2,
     "pct": 100
    },
    {
-    "id": "rochas-madame-rochas",
-    "score": 6.8,
+    "id": "chanel-coco-mademoiselle-edt",
+    "score": 2,
     "pct": 100
    },
    {
-    "id": "dior-pure-poison",
-    "score": 5.6,
-    "pct": 82
+    "id": "chanel-coco-noir",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "dior-addict-edp",
-    "score": 5.6,
-    "pct": 82
+    "id": "chanel-chance-edp",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "van-cleef-arpels-van-cleef",
-    "score": 5.6,
-    "pct": 82
+    "id": "chanel-no19",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "cacharel-eden",
-    "score": 5.6,
-    "pct": 82
+    "id": "chanel-allure-edp",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "azzaro-couture",
-    "score": 5.6,
-    "pct": 82
+    "id": "chanel-allure-sensuelle",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "lancome-tresor",
-    "score": 5.6,
-    "pct": 82
+    "id": "dior-jadore-edp",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "guerlain-mon-guerlain",
-    "score": 5.6,
-    "pct": 82
+    "id": "dior-miss-dior-edp",
+    "score": 2,
+    "pct": 100
    },
    {
-    "id": "nina-ricci-lextase",
-    "score": 5.6,
-    "pct": 82
+    "id": "dior-miss-dior-absolutely-blooming",
+    "score": 2,
+    "pct": 100
    }
   ],
   "checklistTop3": [
@@ -904,59 +904,59 @@
   ]
  },
  "9": {
-  "ref": null,
+  "ref": "chanel-no5-edp",
   "teller": 42,
   "poolGrootte": 242,
   "top10": [
    {
     "id": "hermes-caleche",
-    "score": 9,
+    "score": 11.4,
     "pct": 100
+   },
+   {
+    "id": "rochas-mystere",
+    "score": 10.8,
+    "pct": 95
+   },
+   {
+    "id": "rochas-madame-rochas",
+    "score": 10.8,
+    "pct": 95
+   },
+   {
+    "id": "dior-pure-poison",
+    "score": 9.6,
+    "pct": 84
+   },
+   {
+    "id": "dior-dolce-vita",
+    "score": 9.4,
+    "pct": 82
    },
    {
     "id": "lacoste-l1212-pour-elle-elegant",
     "score": 9,
-    "pct": 100
+    "pct": 79
    },
    {
     "id": "burberry-touch-for-women",
     "score": 9,
-    "pct": 100
+    "pct": 79
    },
    {
     "id": "lattafa-ana-abiyedh-dames",
     "score": 9,
-    "pct": 100
+    "pct": 79
    },
    {
-    "id": "dior-jadore-edt",
-    "score": 7,
-    "pct": 78
+    "id": "van-cleef-arpels-van-cleef",
+    "score": 8.6,
+    "pct": 75
    },
    {
-    "id": "dior-dolce-vita",
-    "score": 7,
-    "pct": 78
-   },
-   {
-    "id": "ysl-paris",
-    "score": 7,
-    "pct": 78
-   },
-   {
-    "id": "gucci-flora-by-gucci",
-    "score": 7,
-    "pct": 78
-   },
-   {
-    "id": "prada-candy-florale",
-    "score": 7,
-    "pct": 78
-   },
-   {
-    "id": "nina-ricci-premier-jour",
-    "score": 7,
-    "pct": 78
+    "id": "lancome-tresor",
+    "score": 8.6,
+    "pct": 75
    }
   ],
   "checklistTop3": [
@@ -985,11 +985,11 @@
     },
     {
      "label": "heeft de sterkte die je zocht",
-     "on": true
+     "on": false
     },
     {
      "label": "past bij hoe je 'm wil dragen",
-     "on": true
+     "on": false
     },
     {
      "label": "past bij het seizoen dat je koos",
@@ -1003,11 +1003,11 @@
     },
     {
      "label": "heeft de sterkte die je zocht",
-     "on": true
+     "on": false
     },
     {
      "label": "past bij hoe je 'm wil dragen",
-     "on": true
+     "on": false
     },
     {
      "label": "past bij het seizoen dat je koos",
