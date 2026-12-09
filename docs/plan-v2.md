@@ -1,0 +1,117 @@
+# Plan ronde 2: wow-factor en vertrouwen
+
+Versie 3, 9 december 2026. Status: fase 1 klaar, Toms besluiten verwerkt (zie onderaan), fase 2 loopt. Achtergrond: `docs/audit-v2.md`.
+
+## Doel
+
+De bezoeker ziet en voelt dat er echt gerekend wordt, en vertrouwt daardoor de uitkomst. Apple-achtig: rustig, precies, vloeiend. Elk getal komt uit de engine.
+
+**Volgorde die daaruit volgt:** eerst de engine eerlijk maken, dan pas het rekenmoment bouwen. De huidige "100% match" is geen meting; een mooi rekenmoment eromheen zou de belofte uit PRODUCT.md breken.
+
+## Fases
+
+| Fase | Wat | Wie | Klaar als |
+|---|---|---|---|
+| 1 | Audit, onderzoeksprompts, plan | Dirigent | Gedaan |
+| 2 | **Fundament.** Bronbestanden uit `dist/` naar `src/`, `build.py` kopieert ze, `dist/` uit git (CI bouwt al). Engine als losse module zonder DOM, gedrag ongewijzigd. Capture-script en scenario-test in de repo. | Bouwer, alleen | Zelfde uitkomsten als nu, alle checks groen |
+| 3a | **Snelle reparaties** die niet van ontwerpkeuzes afhangen: accentloos zoeken, onjuiste claims, lege advertentievakken, concepttekst over affiliate voor Over ons, scroll en focus, fallback bij dode foto. | Bouwer | Audit-punten 5, 6, 7, 9, 11 weg |
+| 3b | **Engine v2.** Top 3 komt uit wat direct te koop is; parfums zonder kooplink volgen in een aparte groep eronder; bekende geur zoekt in alle 752. Accords opschonen, één model voor teller en ranking, eerlijk percentage, gelijke stand, klonen apart, echte prijzen en voorraad uit verse feed. Levert `explain()`: per parfum de punten per criterium. | Bouwer, woordenlijst door Dirigent | Scenario-tests en invarianten groen |
+| 3c | **Vragenlijst herzien** (cadeau-context erbij, zwakke vragen eruit). Na onderzoek A en Toms keuze. | Dirigent ontwerpt, Bouwer bouwt | Tom akkoord op de vragen |
+| 4 | **Prototypes signature-moment.** Twee of drie losse pagina's in `prototypes/`, gevoed met vaste, echte engine-uitvoer. Loopt parallel aan 3b. | Vormgever | Reviewer-oordeel per prototype, Tom kiest |
+| 5 | **Integratie.** Gekozen richting in de wizard, nieuwe resultaatkaart (prijs met datum, voorraad, winkel), mobiel eerst. | Vormgever, daarna Bouwer voor koppeling | Getal-herleidbaarheidstest groen |
+| 6 | **Review en poetsen.** Reviewer, punchlist, fix. Maximaal twee rondes. Toegankelijkheid en snelheid. | Reviewer, Vormgever | Tom akkoord, daarna pas merge en deploy |
+
+Onderzoek A tot en met D (`docs/research/prompts.md`) loopt bij Tom parallel aan fase 2 en 3a. A stuurt 3c en 4, B stuurt de resultaatkaart in 5, C stuurt 4, D kan het gereedschap in 6 aanvullen.
+
+## Agent-team
+
+Zo klein mogelijk: drie subagents plus de dirigent.
+
+| Rol | Model | Waarom | Schrijft in |
+|---|---|---|---|
+| **Dirigent** | Fable (hoofdsessie) | Plan, opdrachten, beslissingen, samenvoegen, gesprek met Tom. Schrijft zelf de dingen waar parfumkennis en oordeel in zitten: de accord-woordenlijst, de vragenlijst, de teksten. | `docs/`, `build.py`, `data/` |
+| **Bouwer** | Sonnet | Werk met een scherpe specificatie en tests: herstructureren, engine, koppeling. Hier telt nauwkeurig uitvoeren, niet smaak. | `src/assets/js/engine.js`, `tests/`, `scripts/`, `tools/` |
+| **Vormgever** | Opus | Motion en interface vragen oordeel over timing en hiërarchie. Hier loont het zwaarste model. | `prototypes/`, `src/assets/js/wizard.js`, `src/assets/css/` |
+| **Reviewer** | Opus, elke keer verse context | Onafhankelijk UI/UX-oordeel. Krijgt alleen screenshots, contactvellen met frames, PRODUCT.md en `docs/scenarios.md`. Geen code, geen opdrachten, geen bouwverslag. Alleen-lezen. | niets |
+
+Geen Haiku-rol: het mechanische werk (screenshots maken, links controleren, valideren) zit in scripts, niet in agents. Dat is goedkoper en herhaalbaar.
+
+**Reviewer-protocol.** Vaste map `review/<ronde>/` met beelden van desktop en mobiel, inclusief reduced-motion. Vaste vragen: begrijp ik wat er gerekend wordt, geloof ik de uitkomst, zou ik doorklikken, wat stoort, wat is het zwakste scherm. Antwoord: maximaal tien punten, op ernst. Waar het kan krijgt de reviewer voor en na zonder te weten welke welke is.
+
+**Elkaar niet in de weg zitten.**
+- Fase 2 doet één agent alleen. Pas daarna bestaat er een structuur waarin twee agents naast elkaar kunnen werken.
+- Elke map heeft één eigenaar (zie tabel). `build.py` en `data/` wijzigt alleen de dirigent.
+- Engine en interface praten via één afgesproken vorm: de uitvoer van `explain()`, vastgelegd in `docs/engine-contract.md` voordat 3b en 4 starten. De vormgever werkt tegen een bevroren voorbeeldbestand.
+- Elke agent werkt in een eigen git-worktree en branch. De dirigent voegt samen in `ronde-2-wow`, één voor één.
+- Opdrachten zijn kort en afgebakend; een agent levert een samenvatting van hooguit tien regels terug.
+
+Agents worden pas vastgelegd in `.claude/agents/` na akkoord.
+
+## Signature-moment: drie richtingen
+
+Voor alle drie geldt: eerste keer ongeveer 3,5 tot 4,5 seconde, tikken slaat over, bij "meer alternatieven" of opnieuw onder de seconde, reduced-motion krijgt dezelfde inhoud als stilstaande lijst.
+
+**A. De zeef.** Een rustig veld van 752 puntjes, één per parfum, getint naar geurfamilie. Bij elke echte stap doven de afvallers en staat het echte aantal in mono: 752, dan 370 voor haar, dan 242 binnen budget, dan de sterke kandidaten. De laatste drie puntjes stijgen op en worden de drie kaarten.
+- *Eerlijk omdat* elk puntje een echt parfum is en elke stap een echt filter met het echte aantal.
+- *Kost:* middel. Canvas voor het veld, overgang naar kaarten. Vraagt dat teller en ranking één model zijn (engine v2).
+- *Risico:* mooi maar zegt weinig over waarom deze drie.
+
+**B. De weging.** De beste acht kandidaten staan als rijen. Per criterium (karakter, sterkte, lijkt op haar eigen geur, budget) vullen balkjes zich met de echte punten, en de rijen wisselen live van plek. De winnaar schuift naar boven en klapt open tot de resultaatkaart. De balkjes blijven staan als de uitleg "waarom deze".
+- *Eerlijk omdat* het letterlijk de scoretabel van de engine is, in beeld gebracht.
+- *Kost:* laag tot middel. DOM, FLIP en Web Animations API. Werkt van nature goed op een smal scherm.
+- *Risico:* kan druk worden als een dashboard. Vraagt terughoudendheid: één ding tegelijk laten bewegen.
+
+**C. Het geurprofiel.** Tijdens de wizard groeit uit de antwoorden een profiel: een rustige vorm met een handvol assen (fris, bloemig, warm, houtig, sterkte). Bij de onthulling schuift het profiel van elke kandidaat eroverheen; de overlap kleurt in en is de match.
+- *Eerlijk alleen als* de engine de match ook echt zo berekent: gelijkenis tussen twee profielen over opgeschoonde geurfamilies.
+- *Kost:* hoog. Vraagt een ander rekenmodel en een datapass over alle 752 parfums.
+- *Risico:* zo'n vorm is voor leken lastig te lezen, en van persoonlijkheid naar geur is een subjectieve stap.
+
+**Advies vooraf:** B als basis, met de aantallen van A als korte aanloop in tekst. C alleen als schets. De prototypes en de reviewer beslissen.
+
+## Hoe we testen
+
+1. **Engine-tests** (`node tests/engine.test.js`): de negen scenario's met verwachtingen ("moet in de top 10", "mag niet in de top 3"), plus invarianten: geen percentage boven 100, geen ondergrenzen, zelfde invoer geeft zelfde uitkomst, gelijke stand is expliciet, en de ranking verandert niet als je alle affiliate-velden weghaalt.
+2. **Getal-herleidbaarheid:** elk getal in beeld krijgt een `data-engine`-attribuut; Playwright leest ze uit en vergelijkt met `explain()`. Faalt de test, dan gaat het niet live.
+3. **Beeld:** capture-script op 390×844 en 1440×900, met contactvellen van frames per overgang, ook met reduced-motion aan.
+4. **Bestaande checks:** `validate_parfums.py`, `check_html.py`, `check_links.py`.
+5. **Snelheid en toegankelijkheid:** alleen `transform` en `opacity` animeren, getest met vertraagde CPU; toetsenbord, focus, contrast, `aria-live` voor de teller.
+
+## Zelf besloten (zeg het als je het anders wilt)
+
+- Engine v2 hoort bij deze ronde en komt vóór het rekenmoment.
+- Bronbestanden verhuizen uit `dist/`; `dist/` gaat uit git.
+- Geen framework. CSS, Web Animations API en waar het helpt View Transitions; een kleine library alleen als een prototype aantoont dat het nodig is.
+- De lege advertentievakken gaan weg tot er echte advertenties zijn.
+- "Unisex / geen voorkeur" wordt "Maakt niet uit" (er staan geen unisex-parfums in de data).
+- De teller stuitert niet meer en de radar-puls en het stippelraster verdwijnen (DESIGN.md).
+- Productfoto's blijven voorlopig van de winkel laden, met nette fallback. Onderzoek B moet uitwijzen wat mag.
+
+## Besluiten van Tom (9 december 2026, bijgewerkt)
+
+1. **Vragenlijst mag veranderen.** Cadeau-context erbij, zwakke vragen eruit of samengevoegd.
+2. **Kooplink heeft voorrang, maar is geen eis.** De top 3 komt uit wat direct te koop is. Parfums zonder kooplink komen daarna, in een eigen groep met het label "geen prijs gevonden", zodat de bezoeker er zelf naar kan zoeken.
+3. **Affiliate:** voorlopig alleen wat er al is (ICI Paris XL via AWIN). Later komen er meer bij.
+4. **Affiliate-uitleg staat op Over ons**, niet bij de uitslag. Tom zet hem daar zelf netjes neer; de dirigent levert een concepttekst.
+5. **Klonen bij cadeaus:** niet in de top 3, wel als aparte tip eronder.
+6. **Feed bijhouden:** Tom downloadt maandelijks een verse feed en laat de site bijwerken.
+7. **Budget tot €40:** rekenen met echte prijzen en de goedkoopste verkrijgbare flesmaat.
+8. **Meten:** cookieloze statistiek mag.
+9. **Team en modellen:** akkoord. Vastgelegd in `.claude/agents/`.
+
+### Hoe we dit eerlijk uitwerken
+
+- **Twee groepen, één maatstaf.** Beide groepen tonen dezelfde, echte matchscore. De kop boven de top 3 zegt wat hij is: "Beste matches die je direct kunt kopen". Scoort een parfum zonder kooplink hoger dan nummer 1, dan is dat in de tweede groep gewoon te zien.
+- **Beide getallen zijn echt:** 752 parfums doorzocht, waarvan 336 nu te koop (171 dames, 165 heren).
+- **Echte prijzen.** De feed heeft per flesinhoud een prijs, voorraad en verzendkosten. De kaart toont "vanaf" met de datum van de feed. Parfums die uit de feed verdwijnen of niet op voorraad zijn, schuiven vanzelf naar de groep zonder prijs.
+- **Maandelijks bijwerken** gaat via `scripts/update_feed.py` (fase 3b): feed inlezen, prijs, voorraad, link en foto bijwerken, en een kort rapport van wat veranderde of verdween. Het script kan later ongewijzigd in een geplande GitHub Action draaien als maandelijks te traag blijkt.
+- **Kleine foto's van AWIN** (200×200) in plaats van 954×1192 van de winkel.
+
+### Openstaand punt: affiliate-melding
+
+Onderzoek B (vraag 7 en 8) moet uitwijzen of een uitleg op Over ons genoeg is. De Reclamecode en de ACM vragen in de regel dat reclame herkenbaar is op de plek waar je haar tegenkomt, en de site noemt zich "onafhankelijk". Blijkt een melding bij de knop nodig, dan leggen we Tom een algemene regel voor die niet aan één winkel vastzit en dus ook klopt als er meer partners bijkomen.
+
+### Nog nodig van Tom
+
+- Een verse download van de AWIN-feed (Toolbox, Links & Tools, Create-a-Feed; zelfde kolommen als `datafeed_879793.csv.gz`), in `C:\ParfumIdee`.
+- De vier onderzoeken uit `docs/research/prompts.md`. A en C zijn het eerst nodig.
+- Later, in fase 3a: een account bij de gekozen statistiekdienst. Voorstel volgt na onderzoek B.
