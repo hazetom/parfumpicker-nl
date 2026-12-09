@@ -182,16 +182,14 @@
   W.naarAntwoorden = naarAntwoorden;
   const geldig = {
     1: s => !!s.voor && (s.voor !== 'zelf' || !!s.wie),
-    2: s => s.geuren.length > 0 || (s.geurWeetNiet && !!s.richting),
-    3: s => !!s.karakter && s.karakter.length > 0,
+    2: s => s.geuren.length > 0 || s.geurWeetNiet,
+    3: s => !!s.karakter,
     4: s => !!s.sterkte,
-    5: s => (!!s.moment && s.moment.length > 0) || s.seizoen.length > 0,
+    5: s => !!s.moment || s.seizoen.length > 0,
     6: s => s.budget !== undefined
   };
-  // Beantwoord: geldig, of bewust overgeslagen met "Weet ik niet".
-  const beantwoord = {
-    1: geldig[1], 2: geldig[2], 3: s => !!s.karakter, 4: geldig[4], 5: s => !!s.moment || s.seizoen.length > 0, 6: geldig[6]
-  };
+  // Beantwoord: een keuze, of bewust "Weet ik niet" (dat telt als antwoord).
+  const beantwoord = geldig;
   const eersteOpen = s => { for (let i = 1; i <= AANTAL; i++) if (!beantwoord[i](s)) return i; return null; };
 
   /* Voornaamwoorden: vanuit de ontvanger. */
@@ -243,12 +241,22 @@
     if (hint) kopBlok.append(el('p', 'wz-hint', hint));
     return kopBlok;
   }
-  function stilKnop(tekst, opKlik) {
-    const b = el('button', 'stil', tekst);
+  /* "Weet ik niet": op elke smaakvraag dezelfde vorm en plek, direct onder de keuzes.
+     Een schakelaar (aria-pressed): aan wist de keuzes, een keuze zet hem weer uit.
+     Hij gaat niet zelf door; de knop onderaan doet dat, zoals op elk scherm. */
+  function weetNietKnop(aan, opWissel) {
+    const b = el('button', 'weetniet', el('span', 'weetniet-teken', SVG(VINK, 12)), el('span', 'weetniet-tekst', 'Weet ik niet'));
     b.type = 'button';
-    b.addEventListener('click', opKlik);
-    return b;
+    b.setAttribute('aria-pressed', String(!!aan));
+    b.addEventListener('click', () => {
+      const nu = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(nu));
+      opWissel(nu);
+    });
+    b.zet = v => b.setAttribute('aria-pressed', String(!!v));
+    return el('div', 'wz-uitweg', b);
   }
+  const zetUit = sc => sc.querySelectorAll('input:checked').forEach(i => { i.checked = false; });
 
   /* ---------- De zes vragen ---------- */
   const VRAAG = {};
@@ -306,21 +314,23 @@
     zoekBlok.append(el('span', 'zoek-icoon', SVG('<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4.6-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 20)), inp);
     const max = el('p', 'zoek-max', 'Twee is genoeg om op te vergelijken. Haal er een weg om te wisselen.');
 
-    const weetNiet = stilKnop('Weet ik niet', () => {
-      S.geurWeetNiet = true; S.geuren = [];
+    // Zonder bekende geur verdwijnt het zoekveld en komt de richting ervoor in de plaats; de focus
+    // blijft op de schakelaar, zodat de kop op zijn plek blijft.
+    const uitweg = weetNietKnop(S.geurWeetNiet, aan => {
+      S.geurWeetNiet = aan; S.geuren = [];
+      if (!aan) S.richting = undefined;
+      inp.value = ''; sluitLijst(); status.textContent = '';
       bewaar(); teken();
-      const h = sc.querySelector('#wz-sub-richting');
-      if (h) h.focus({ preventScroll: false });
     });
-    weetNiet.classList.add('stil--weetniet');
+    const weetNiet = uitweg.firstChild;
 
     const richting = el('div', 'wz-erbij');
     const h2 = el('h2', 'wz-subkop', 'Welke kant mag het op?');
     h2.id = 'wz-sub-richting';
-    h2.tabIndex = -1;
-    richting.append(h2, radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]).concat([['weetniet', 'Weet ik niet']]), S.richting, w => { S.richting = w; bewaar(); }));
+    richting.append(el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')),
+      radioGroep('wz-sub-richting', 'richting', RICHTINGEN.map(r => [r[0], r[1]]), S.richting, w => { S.richting = w; bewaar(); }));
 
-    sc.append(gekozen, zoekBlok, lijst, status, gemeld, max, el('div', 'wz-uitweg', weetNiet), richting);
+    sc.append(gekozen, zoekBlok, lijst, status, gemeld, max, uitweg, richting);
 
     let treffers = [], actief = -1;
     function teken() {
@@ -342,10 +352,10 @@
       });
       gekozen.hidden = !S.geuren.length;
       const vol = S.geuren.length >= 2;
-      zoekBlok.hidden = vol;
+      zoekBlok.hidden = vol || S.geurWeetNiet;
       max.hidden = !vol;
-      weetNiet.parentNode.hidden = S.geuren.length > 0;
-      weetNiet.setAttribute('aria-pressed', String(!!S.geurWeetNiet));
+      uitweg.hidden = S.geuren.length > 0;
+      weetNiet.zet(S.geurWeetNiet);
       richting.hidden = !(S.geurWeetNiet && !S.geuren.length);
       if (vol) sluitLijst();
     }
@@ -392,7 +402,7 @@
       lijst.hidden = !treffers.length;
       inp.setAttribute('aria-expanded', String(treffers.length > 0));
       actief = -1;
-      status.textContent = treffers.length ? '' : 'Niets gevonden. Probeer alleen de naam, of kies Weet ik niet.';
+      status.textContent = treffers.length ? '' : 'Niets gevonden. Probeer alleen de naam, of kies Weet ik niet hieronder.';
     }
     inp.addEventListener('input', zoek);
     inp.addEventListener('keydown', e => {
@@ -443,9 +453,15 @@
     const noot = el('p', 'chips-noot', 'Dat zijn er drie. Haal er een weg om te wisselen.');
     noot.setAttribute('aria-live', 'polite');
     const sel = new Set(S.karakter || []);
+    const uitweg = weetNietKnop(!!S.karakter && !S.karakter.length, aan => {
+      sel.clear(); zetUit(fs);
+      S.karakter = aan ? [] : undefined;
+      bewaar(); grens();
+    });
     KARAKTERS.forEach(k => fs.append(chip('karakter', k, k.charAt(0).toUpperCase() + k.slice(1), sel.has(k), (w, aan) => {
       if (aan) sel.add(w); else sel.delete(w);
-      S.karakter = [...sel];   // in de volgorde waarin ze gekozen zijn
+      S.karakter = sel.size ? [...sel] : undefined;   // in de volgorde waarin ze gekozen zijn
+      uitweg.firstChild.zet(false);
       bewaar(); grens();
     })));
     function grens() {
@@ -454,7 +470,7 @@
       noot.hidden = !vol;
     }
     grens();
-    sc.append(fs, noot, el('div', 'wz-uitweg', stilKnop('Weet ik niet', () => { S.karakter = []; bewaar(); verder(); })));
+    sc.append(fs, noot, uitweg);
     return sc;
   };
 
@@ -466,9 +482,14 @@
     sc.append(radioGroep('wz-kop', 'sterkte', [
       ['subtiel', 'Subtiel', zelf ? 'Dichtbij, alleen wie naast je staat ruikt het' : 'Dichtbij, alleen wie naast ' + v.obj + ' staat ruikt het'],
       ['gemiddeld', 'Gemiddeld', 'Merkbaar in een kamer, zonder te overheersen'],
-      ['opvallend', 'Opvallend', zelf ? 'Blijft even hangen als je voorbijloopt' : 'Blijft even hangen als ' + v.zij + ' voorbijloopt'],
-      ['weetniet', 'Weet ik niet']
-    ], S.sterkte, w => { S.sterkte = w; bewaar(); }));
+      ['opvallend', 'Opvallend', zelf ? 'Blijft even hangen als je voorbijloopt' : 'Blijft even hangen als ' + v.zij + ' voorbijloopt']
+    ], S.sterkte, w => { S.sterkte = w; uitweg.firstChild.zet(false); bewaar(); }));
+    const uitweg = weetNietKnop(S.sterkte === 'weetniet', aan => {
+      zetUit(sc);
+      S.sterkte = aan ? 'weetniet' : undefined;
+      bewaar();
+    });
+    sc.append(uitweg);
     return sc;
   };
 
@@ -479,9 +500,16 @@
     const fs = el('fieldset', 'chips');
     fs.setAttribute('aria-labelledby', 'wz-kop');
     const mSel = new Set(S.moment || []);
+    const uitweg = weetNietKnop(!!S.moment && !S.moment.length && !S.seizoen.length, aan => {
+      mSel.clear(); zSel.clear(); zetUit(sc);
+      S.moment = aan ? [] : undefined;
+      S.seizoen = [];
+      bewaar();
+    });
     MOMENTEN.forEach(([w, t]) => fs.append(chip('moment', w, t, mSel.has(w), (x, aan) => {
       if (aan) mSel.add(x); else mSel.delete(x);
-      S.moment = [...mSel];
+      S.moment = mSel.size ? [...mSel] : undefined;
+      uitweg.firstChild.zet(false);
       bewaar();
     })));
     const h2 = el('h2', 'wz-subkop wz-subkop--klein', 'Seizoen');
@@ -492,10 +520,11 @@
     SEIZOENEN.forEach(([w, t]) => fs2.append(chip('seizoen', w, t, zSel.has(w), (x, aan) => {
       if (aan) zSel.add(x); else zSel.delete(x);
       S.seizoen = [...zSel];
+      if (S.moment && !S.moment.length) S.moment = undefined;
+      uitweg.firstChild.zet(false);
       bewaar();
     })));
-    sc.append(fs, el('div', 'wz-seizoen', el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Mag leeg')), fs2),
-      el('div', 'wz-uitweg', stilKnop('Weet ik niet', () => { S.moment = []; bewaar(); verder(); })));
+    sc.append(fs, el('div', 'wz-seizoen', el('div', 'wz-subkop-rij', h2, el('span', 'wz-optioneel', 'Hoeft niet')), fs2), uitweg);
     return sc;
   };
 

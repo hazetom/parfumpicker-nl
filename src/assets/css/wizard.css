@@ -53,11 +53,19 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .wz-subkop--klein{font-size:17px;letter-spacing:-.01em;margin:0}
 .wz-subkop-rij{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
 .wz-optioneel{font-size:14px;color:var(--text-muted)}
-.wz-erbij{margin-top:48px}
+.wz-erbij{margin-top:32px}
 .wz-erbij:not([hidden]){animation:wz-erbij var(--dur-wissel) var(--ease-uit)}
 @keyframes wz-erbij{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
 .wz-seizoen{margin-top:44px}
-.wz-uitweg{margin-top:24px}
+.wz-uitweg{margin-top:20px}
+/* "Weet ik niet": overal dezelfde vorm en plek, direct onder de keuzes. Een schakelaar, geen doorgang. */
+.weetniet{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 10px 0 4px;margin-left:-4px;background:none;border:0;border-radius:999px;cursor:pointer;font-size:16.5px;color:var(--text-muted);transition:color var(--dur-klein) var(--ease-uit)}
+.weetniet-teken{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--haar-sterk);display:flex;align-items:center;justify-content:center;color:#fff;transition:background-color var(--dur-klein) var(--ease-uit),box-shadow var(--dur-klein) var(--ease-uit)}
+.weetniet-teken svg{opacity:0;transform:scale(.6);transition:opacity var(--dur-klein) var(--ease-uit),transform var(--dur-klein) var(--ease-uit)}
+.weetniet:hover{color:var(--ink)}
+.weetniet[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.weetniet[aria-pressed="true"] .weetniet-teken{background:var(--ink);box-shadow:none}
+.weetniet[aria-pressed="true"] .weetniet-teken svg{opacity:1;transform:none}
 
 /* ---------- Keuzes (echte radioknoppen) ---------- */
 .keuzes{border-top:1px solid var(--haar)}
@@ -156,21 +164,23 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .trechter:has(.tr-stap:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .tr-stap{min-width:0}
 .tr-getal{display:block;font:400 22px/1 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.tr-label{display:block;margin-top:6px;font-size:12px;line-height:1.3;color:var(--text-muted);min-height:2.6em}
+.tr-label{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:var(--text-muted);min-height:2.6em}
 .tr-balk{display:block;height:3px;margin-top:8px;border-radius:2px;background:var(--track);overflow:hidden}
 .tr-balk i{display:block;height:100%;min-width:3px;border-radius:2px;background:#AFC0BE;transform-origin:left center}
 .tr-stap:last-child .tr-getal{color:var(--accent)}
 .tr-stap:last-child .tr-balk i{background:var(--accent)}
-.bijschrift{position:relative;height:48px;margin:14px 0 4px}
-.bs{position:absolute;inset:0;display:flex;align-items:center;font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bijschrift{position:relative;height:52px;margin:14px 0 8px}
+.bs{position:absolute;inset:0;display:flex;align-items:flex-end;font-size:20px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.weging .seg-legenda{margin:0 0 10px}
 .rijen-w{position:relative}
 .wr{position:absolute;left:0;right:0;top:0;will-change:transform,opacity}
 .wr-bg{position:absolute;inset:-2px -12px;border-radius:14px;background:var(--bg-soft);opacity:0}
-.wr-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:14px;align-items:center;padding:8px 0}
-.wr-naam{font-size:15.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em}
-.wr-naam small{font-weight:400;color:var(--text-muted);font-size:13px;margin-left:7px;letter-spacing:0}
-.wr-pct{grid-row:1/3;grid-column:2;font:400 16px/1 var(--font-mono);color:var(--ink);text-align:right;letter-spacing:-.02em}
-.wr-pct small{display:block;margin-top:6px;font:400 10.5px/1.2 var(--font-mono);color:var(--text-muted);white-space:nowrap;letter-spacing:0}
+.wr-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:9px;column-gap:14px;align-items:center;padding:9px 0}
+.wr-naam{font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em}
+.wr-naam small{font-weight:400;color:var(--text-muted);font-size:14px;margin-left:7px;letter-spacing:0}
+.wr-pct{grid-row:1/3;grid-column:2;font-size:20px;line-height:1;color:var(--ink);text-align:right;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wr-pct .pnt{display:block;margin-top:6px;font-size:11.5px;line-height:1.2}
+.wr-pct--pnt .pnt{margin-top:0;font-size:13px}
 .wr .seg{grid-column:1;grid-row:2}
 
 /* A: de zeef */
@@ -188,67 +198,86 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .stap-getal{grid-row:1;grid-column:3;font:400 17px/1 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;min-width:3ch}
 
 /* ---------- Uitkomst ---------- */
+/* Volgorde op mobiel: één regel antwoorden, dan meteen de hoofdkaart. Naam, score, de belangrijkste
+   reden, prijs en knop passen samen op het eerste scherm (390 x 844). */
+.wz-main:has(.uitkomst){padding-top:8px}
 .uitkomst{display:block;padding-bottom:40px}
-.uk-antwoorden{margin-bottom:32px}
-.uk-regel-rij{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.uk-regel{padding-top:12px;font-size:14.5px;line-height:1.5;color:var(--text-muted);text-wrap:pretty}
+.uk-antwoorden{margin-bottom:8px}
+.uk-regel-rij{display:flex;align-items:center;gap:12px}
+.uk-regel{flex:1;min-width:0;font-size:14px;line-height:1.4;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uk-regel [data-engine]{color:var(--ink)}
 .uk-punt{color:#A3A9B1}
-.uk-wijzig{flex:none;font-size:14.5px;color:var(--ink)}
-.uk-lijst{margin-top:8px;border-top:1px solid var(--haar)}
+.uk-wijzig{flex:none;font-size:14px;color:var(--ink)}
+.uk-lijst{margin:4px 0 16px;border-top:1px solid var(--haar)}
 .uk-rij{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;min-height:60px;padding:8px 0;border-bottom:1px solid var(--haar)}
 .uk-rij-lbl{grid-column:1;font-size:13px;color:var(--text-muted)}
 .uk-rij-waarde{grid-column:1;font-size:16px;color:var(--ink);line-height:1.35}
 .uk-rij-knop{grid-column:2;grid-row:1/3;font-size:15px}
-.uk-kop{margin-bottom:8px}
-.uk-titel{font-size:clamp(30px,calc(1.1rem + 3.4vw),52px);font-weight:600;line-height:1.06;letter-spacing:-.034em;color:var(--ink);text-wrap:balance;max-width:17ch;outline:none}
-.res-samen{margin-top:16px;font-size:16px;line-height:1.55;color:var(--text-muted);max-width:60ch;text-wrap:pretty}
-.res-samen .mono{color:var(--ink)}
-.melding{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--bg-soft);color:var(--text);font-size:15px;line-height:1.5;max-width:60ch}
-.melding [data-engine]{font-family:var(--font-mono)}
-.verdien-noot{margin:28px 0 18px;font-size:13.5px;line-height:1.55;color:var(--text-muted);max-width:64ch}
+.uk-titel{font-size:clamp(30px,calc(1.1rem + 3.4vw),52px);font-weight:600;line-height:1.06;letter-spacing:-.034em;color:var(--ink);text-wrap:balance;max-width:17ch;outline:none;margin:24px 0 0}
+.melding{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg-soft);color:var(--text);font-size:15px;line-height:1.5;max-width:60ch}
 .tekstlink{color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .tekstlink:hover{color:var(--accent-dark)}
+/* Getallen in zinnen en prijzen: Geist met vaste cijferbreedte. Mono alleen voor de trechter,
+   "x van y punten" en binnen "Zo is dit gewogen". */
+.uitkomst [data-engine]{font-variant-numeric:tabular-nums}
 
-.kaarten{display:grid;gap:12px}
+/* De hoofdkaart */
 .kaart{min-width:0}
-.kaart--eerste{background:#fff;border:1px solid var(--haar);border-radius:24px;padding:20px 20px 24px;box-shadow:0 1px 2px rgba(6,32,31,.04),0 24px 60px -34px rgba(2,95,97,.24)}
-.kaart--rest{padding:28px 0 8px;border-top:1px solid var(--haar)}
-.kaart--eerste+.kaart--rest,.kaart--zelfde+.kaart--rest{border-top:0;margin-top:20px}
-.kaart-kop{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-items:start}
-.kaart--rest .kaart-kop{grid-template-columns:72px minmax(0,1fr)}
+.kaart--eerste{background:#fff;border:1px solid var(--haar);border-radius:24px;padding:14px 14px 22px;box-shadow:0 1px 2px rgba(6,32,31,.04),0 24px 60px -34px rgba(2,95,97,.24)}
+.kaart-beeld{margin-bottom:16px}
 .kaart-foto{position:relative;aspect-ratio:4/5;width:100%;border-radius:14px;background:var(--foto-bg);overflow:hidden}
 .kaart-foto img{display:block;width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:multiply}
+/* Het podium: de staande packshot (wit, 4:5) rustig in het midden van een licht vlak. */
+.kaart-foto--groot{aspect-ratio:auto;height:clamp(170px,calc(100svh - 640px),300px);border-radius:16px}
+.kaart-foto--groot img{padding:14px 0 12px}
 /* De algemene fles is niet dit product: kleiner, met eronder dat er geen foto is. */
 .kaart-foto--algemeen img{padding:10% 18% 24%}
+.kaart-foto--groot.kaart-foto--algemeen img{padding:14px 0 34px}
 .foto-noot{position:absolute;left:2px;right:2px;bottom:5%;text-align:center;font-size:11px;line-height:1.2;color:var(--text-muted);white-space:nowrap}
+.kaart-foto--groot .foto-noot{bottom:12px;font-size:12px}
 .foto-noot .lang{display:none}
+.kaart-foto--groot .foto-noot .lang{display:inline}
+.kaart-foto--groot .foto-noot .kort{display:none}
+.kaart--eerste .kaart-inhoud{padding:0 6px}
 .kaart-kern{min-width:0}
-.kaart-naam{font-size:24px;font-weight:600;line-height:1.12;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
-.kaart--rest .kaart-naam{font-size:20px}
-.merk{margin-top:4px;font-size:14.5px;color:var(--text-muted)}
+.kaart-naam{font-size:24px;font-weight:600;line-height:1.12;letter-spacing:-.025em;color:var(--ink);text-wrap:balance;outline:none}
+.kaart--eerste .kaart-naam{font-size:30px;line-height:1.08;letter-spacing:-.032em}
+.merk{margin-top:3px;font-size:14.5px;color:var(--text-muted)}
 .kaart-label{font-size:13.5px;line-height:1.35;color:var(--text-muted)}
-.kaart-label--boven{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;font-weight:500;color:var(--gold-dark)}
-.kaart-label--boven::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.kaart-label--boven{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:500;color:var(--gold-dark)}
+.kaart-label--boven::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .kaart-label--gelijk{display:block;margin-bottom:6px}
 .kaart-label--gelijk [data-engine],.tag--gelijk [data-engine]{font-weight:600;color:var(--ink)}
 .kaart-label--stil{display:block;margin-bottom:8px}
-.score{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin-top:14px}
-.score .pct{font:400 32px/1 var(--font-mono);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
-.score--groot .pct{font-size:40px}
-.score .pnt{font:400 12.5px/1.3 var(--font-mono);color:var(--text-muted);white-space:nowrap}
+.geur-zin{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--text);max-width:54ch;text-wrap:pretty}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin-top:12px}
+.score .pct{font-size:32px;font-weight:400;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.score--groot .pct{font-size:42px}
+.pnt{font:400 12.5px/1.3 var(--font-mono);color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
 .score-zin{margin-top:12px;font-size:15px;line-height:1.45;color:var(--text)}
-.score-zin [data-engine]{font-family:var(--font-mono);font-size:14px}
-.deels{margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--bg-soft);font-size:14.5px;color:var(--text-muted)}
-.waarom-blok{margin-top:24px}
-.waarom-kop{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
-.redenen{margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.reden{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--text)}
-.reden::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.score-zin .pnt{display:block;margin-top:4px}
+.deels{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--bg-soft);font-size:14.5px;color:var(--text-muted)}
+.redenen{display:flex;flex-direction:column;gap:6px}
+.redenen--hoofd{margin-top:14px}
+.reden{position:relative;padding-left:18px;font-size:15.5px;line-height:1.42;color:var(--text)}
+.reden::before{content:"";position:absolute;left:1px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .reden--voorbehoud{color:var(--text-muted)}
 .reden--voorbehoud::before{background:transparent;box-shadow:inset 0 0 0 1.5px #9AA1AB}
-.reden-pnt{display:block;margin-top:2px;font:400 12.5px/1.4 var(--font-mono);color:var(--text-muted)}
-.weging-uit{margin-top:10px}
+.reden-vgl{display:block;margin-top:1px;font-size:13px;color:var(--text-muted)}
+.koop{margin-top:16px;display:grid;gap:10px;align-content:start}
+.maten{display:flex;flex-wrap:wrap;gap:2px 20px}
+.maten li{font-size:17px;line-height:1.4;font-weight:600;color:var(--ink);white-space:nowrap}
+.maten .maat-ml{font-weight:400;color:var(--text-muted)}
+.koop-knop{width:100%;min-height:52px}
+.koop-onder{display:grid;gap:3px;font-size:13px;line-height:1.5;color:var(--text-muted)}
+.maten-boven,.maten-noot,.koop-detail{font-size:13px;line-height:1.5;color:var(--text-muted)}
+.verdien-noot{margin-top:5px;font-size:13px;line-height:1.5;color:var(--text-muted);max-width:60ch}
+.nowrap{white-space:nowrap}
+.waarom-blok{margin-top:24px;padding-top:20px;border-top:1px solid var(--haar)}
+.waarom-kop{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
+.seg-legenda{margin-top:8px;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.waarom-blok .seg-legenda+.redenen{margin-top:14px}
+.weging-uit{margin-top:8px}
 .weging-uit summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:15px;font-weight:500;color:var(--accent)}
 .weging-uit summary::-webkit-details-marker{display:none}
 .sum-pijl{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--dur-klein) var(--ease-uit)}
@@ -260,25 +289,34 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .w-pnt b{font-weight:400;color:var(--ink)}
 .seg-vak--los{display:block;height:5px;margin:6px 0 5px}
 .wl-tekst{display:block;font-size:14px;color:var(--text-muted);line-height:1.45}
-.koop{margin-top:22px;padding-top:18px;border-top:1px solid var(--haar);display:grid;gap:8px;align-content:start}
-.prijzen{display:grid;gap:4px}
-.maten{display:flex;flex-wrap:wrap;gap:4px 20px}
-.maten li{font:400 16px/1.5 var(--font-mono);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.maten .maat-ml{color:var(--text-muted)}
-.maten-boven{font-size:13px;line-height:1.5;color:var(--text-muted)}
-.maten-boven [data-engine]{font-family:var(--font-mono)}
-.maten-noot{font-size:13px;color:var(--text-muted)}
-.nowrap{white-space:nowrap}
-.koop-detail{font-size:13px;line-height:1.5;color:var(--text-muted)}
-.koop-knop{margin-top:10px;width:100%;min-height:54px}
-.geur{margin-top:20px;font-size:15px;line-height:1.55;color:var(--text-muted);max-width:62ch}
-.geur-lbl{color:var(--ink);font-weight:500}
+
+/* De trechter onder de hoofdkaart: dezelfde rij als in het rekenmoment */
+.uk-trechter{margin-top:36px}
+.trechter--uk{padding:18px 0 0;border-bottom:0;border-top:1px solid var(--haar)}
+.trechter-zin{margin-top:14px;font-size:14px;line-height:1.5;color:var(--text-muted);max-width:60ch}
+.trechter-zin [data-engine]{color:var(--ink)}
+
+/* Kaart 2 en 3 */
+.ook{margin-top:44px}
+.ook .sub-kop{margin-bottom:4px}
+.kaarten{display:grid}
+.kaart--rest{padding:22px 0 18px;border-top:1px solid var(--haar)}
+.ook .sub-kop+.kaarten .kaart--rest:first-child{border-top:0}
+.kaart-kop{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;align-items:start}
+.kaart--rest .kaart-naam{font-size:20px}
+.kaart--rest .score{margin-top:8px}
+.kaart--rest .geur-zin{margin-top:14px;color:var(--text-muted);font-size:14.5px}
+.kaart--rest .waarom-blok{margin-top:16px;padding-top:0;border-top:0}
+.kaart--rest .waarom-kop{font-size:15px;margin-bottom:8px}
+.kaart--rest .reden{font-size:15px}
+.kaart--rest .koop{margin-top:12px}
+.kaart--rest .maten li{font-size:16px}
 
 /* dezelfde geur in een andere concentratie */
-.kaart--zelfde{background:var(--bg-soft);border-radius:20px;padding:20px}
+.kaart--zelfde{margin-top:16px;background:var(--bg-soft);border-radius:20px;padding:20px}
 .kaart--zelfde .kaart-naam{font-size:20px}
 .zelfde-zin{margin-top:8px;font-size:15px;color:var(--text-muted)}
-.kaart--zelfde .koop{border-top-color:#E4E2DD}
+.kaart--zelfde .koop{margin-top:16px}
 
 /* minder sterke matches, geen prijs, tips */
 .sub-kop{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
@@ -291,10 +329,10 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .zwak .redenen{margin-top:0;gap:6px}
 .zwak .reden{font-size:14.5px}
 .zwak-koop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
-.zwak-koop .maten li{font-size:14px}
+.zwak-koop .maten li{font-size:15px}
 .zwak-koop .tekstlink,.rij-maten .tekstlink{display:inline-flex;align-items:center;min-height:48px;font-size:15px}
 .weging-noot{margin-top:28px;font-size:13.5px;line-height:1.6;color:var(--text-muted);max-width:64ch}
-.weging-noot [data-engine]{font-family:var(--font-mono);color:var(--ink)}
+.weging-noot [data-engine]{color:var(--ink)}
 .tag{display:inline-block;font-size:12.5px;margin-left:6px;color:var(--text-muted)}
 .groep{margin-top:48px}
 .hoger-zin{font-size:15.5px;line-height:1.5;color:var(--text);margin-bottom:14px;max-width:64ch}
@@ -302,7 +340,7 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .inklap{border-top:1px solid var(--haar);border-bottom:1px solid var(--haar)}
 .inklap summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .inklap summary::-webkit-details-marker{display:none}
-.inklap summary [data-engine]{font-family:var(--font-mono);font-weight:400}
+.inklap summary [data-engine]{font-weight:400;color:var(--text-muted)}
 .inklap summary .sum-pijl{margin-right:6px;color:var(--text-muted)}
 .inklap[open]>:not(summary){animation:wz-erbij var(--dur-wissel) var(--ease-uit)}
 .inklap .rijen{margin-bottom:8px}
@@ -312,12 +350,12 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .rij-naam{font-weight:600;color:var(--ink);font-size:16px;letter-spacing:-.01em}
 .rij-sub{grid-column:1;font-size:14px;color:var(--text-muted)}
 .rij-sub--reden{color:var(--text)}
-.rij-pct{grid-row:1/3;grid-column:2;align-self:center;font:400 16px/1 var(--font-mono);color:var(--ink);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rij-pct small{display:block;margin-top:5px;font:400 11px/1.2 var(--font-mono);color:var(--text-muted)}
+.rij-pct{grid-row:1/3;grid-column:2;align-self:center;font-size:17px;line-height:1;color:var(--ink);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rij-pct .pnt{display:block;margin-top:5px;font-size:11px}
 .zwak-kop .rij-pct{align-self:start}
-.rij-pct--pnt{font-size:13.5px;color:var(--text-muted)}
+.rij-pct--pnt .pnt{margin-top:0;font-size:12.5px}
 .rij-maten{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:6px}
-.rij-maten .maten li{font-size:14px}
+.rij-maten .maten li{font-size:15px}
 .extra{margin-top:48px;display:grid;gap:36px}
 .acties{margin-top:56px;padding-top:28px;border-top:1px solid var(--haar);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .deel-knop{font-size:15px}
@@ -347,48 +385,47 @@ body.met-dok .wz-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .tr-balk{height:4px;margin-top:14px}
   .tr-getal{font-size:38px;letter-spacing:-.04em}
   .bijschrift{height:60px;margin:24px 0 10px}
-  .bs{font-size:26px;letter-spacing:-.025em}
+  .bs{font-size:26px;letter-spacing:-.025em;align-items:center;white-space:nowrap}
   .wr-in{grid-template-columns:300px minmax(0,1fr) 150px;row-gap:0;column-gap:28px;padding:12px 0}
   .wr-naam{font-size:18px}
   .wr-naam small{font-size:14px}
   .wr .seg{grid-column:2;grid-row:1}
   .wr .seg-vak{height:12px;border-radius:6px}
-  .wr-pct{grid-row:1;grid-column:3;font-size:20px}
-  .wr-pct small{font-size:11.5px}
+  .wr-pct{grid-row:1;grid-column:3;font-size:24px}
+  .wr-pct .pnt{font-size:12px}
   .zeef{flex-direction:row;align-items:center;justify-content:center;gap:72px}
   .veld{width:min(520px,calc(100svh - 160px))}
   .zeef-kant{width:380px}
   .legenda{justify-content:flex-start;margin:0 0 24px}
   .stap{padding:14px 0}
 
+  .wz-main:has(.uitkomst){padding-top:28px}
   .uitkomst{padding-bottom:96px}
-  .uk-antwoorden{margin-bottom:44px}
+  .uk-antwoorden{margin-bottom:20px}
   .uk-regel-rij{justify-content:flex-start;gap:20px}
-  .uk-regel{font-size:15px}
-  .kaart-foto--groot .foto-noot{font-size:12.5px}
-  .kaart-foto--groot .foto-noot .lang{display:inline}
-  .kaart-foto--groot .foto-noot .kort{display:none}
-  .res-samen{font-size:17px}
-  .kaarten{grid-template-columns:1fr 1fr;column-gap:48px;row-gap:16px}
-  .kaart--eerste,.kaart--zelfde{grid-column:1/-1}
-  .kaart--eerste{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;column-gap:44px;padding:36px 40px 40px;border-radius:28px}
-  .kaart--eerste .kaart-kop{display:contents}
-  .kaart--eerste .kaart-label--boven{grid-column:2/4;grid-row:1}
-  .kaart--eerste .kaart-foto{grid-column:1;grid-row:1/7;align-self:start}
-  .kaart--eerste .kaart-kern{grid-column:2;grid-row:2}
-  .kaart--eerste .deels{grid-column:2;grid-row:3}
-  .kaart--eerste .waarom-blok{grid-column:2;grid-row:4}
-  .kaart--eerste .geur{grid-column:2;grid-row:5}
-  .kaart--eerste .koop{grid-column:3;grid-row:2/7;margin-top:0;padding:0 0 0 32px;border-top:0;box-shadow:inset 1px 0 0 var(--haar);align-self:start}
-  .kaart--eerste .kaart-naam{font-size:38px;letter-spacing:-.03em}
+  .uk-regel{flex:0 1 auto;font-size:15px}
+  /* De hoofdkaart als één compositie: het podium links (blijft staan tijdens het lezen), alles rechts. */
+  .kaart--eerste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:56px;align-items:start;padding:40px 48px 40px 40px;border-radius:28px}
+  .kaart-beeld{margin:0;position:sticky;top:96px}
+  .kaart-foto--groot{height:auto;aspect-ratio:4/5;border-radius:20px}
+  .kaart-foto--groot img{padding:8%}
+  .kaart-foto--groot.kaart-foto--algemeen img{padding:10% 16% 16%}
+  .kaart--eerste .kaart-inhoud{padding:8px 0 0}
+  .kaart--eerste .kaart-naam{font-size:46px;letter-spacing:-.035em}
   .kaart--eerste .merk{font-size:16px}
-  .kaart--eerste .score--groot .pct{font-size:56px}
-  .kaart--eerste .score .pnt{font-size:13px}
+  .geur-zin{font-size:16px}
+  .score--groot .pct{font-size:60px}
+  .kaart--eerste .score{margin-top:18px}
   .kaart--eerste .reden{font-size:16.5px}
-  .kaart--rest{margin-top:20px}
-  .kaart--eerste+.kaart--rest+.kaart--rest,.kaart--zelfde+.kaart--rest+.kaart--rest{border-top:0;margin-top:20px}
-  .kaart--zelfde{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:44px;padding:28px 40px}
-  .kaart--zelfde .koop{margin-top:0;padding:0 0 0 32px;border-top:0;box-shadow:inset 1px 0 0 #E4E2DD}
+  .kaart--eerste .koop{margin-top:22px;max-width:400px}
+  .kaart--eerste .maten li{font-size:18px}
+  .kaart--eerste .waarom-blok{margin-top:28px}
+  .uk-trechter{margin-top:48px}
+  .ook{margin-top:56px}
+  .ook .kaarten{grid-template-columns:1fr 1fr;column-gap:48px}
+  .ook .sub-kop+.kaarten .kaart--rest:nth-child(2){border-top:0}
+  .kaart--zelfde{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;padding:28px 40px}
+  .kaart--zelfde .koop{margin-top:0;padding-left:32px;box-shadow:inset 1px 0 0 #E4E2DD}
   .zwakken{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .groep .rijen{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .extra{grid-template-columns:1fr 1fr;gap:48px}

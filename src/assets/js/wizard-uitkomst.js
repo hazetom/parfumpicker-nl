@@ -53,7 +53,7 @@
   W.foto = foto;
 
   /* De gesegmenteerde balk: één vak per criterium, breedte = gewicht, vulling = score.
-     Dezelfde balk als in het rekenmoment. */
+     Dezelfde balk als in het rekenmoment, met dezelfde regel eronder die zegt welk vak wat is. */
   function segBalk(t, cls) {
     const s = el('div', 'seg' + (cls ? ' ' + cls : ''));
     s.setAttribute('aria-hidden', 'true');
@@ -68,21 +68,38 @@
     return s;
   }
   W.segBalk = segBalk;
+  /* "De balk, van links naar rechts: lijkt op Sauvage, karakter, sterkte en moment." */
+  W.balkLegenda = function (criteria) {
+    const p = el('p', 'seg-legenda', 'De balk, van links naar rechts: ');
+    criteria.forEach((c, i) => {
+      if (i) p.append(i === criteria.length - 1 ? ' en ' : ', ');
+      if (c.sleutel === 'gelijkenis') {
+        const ri = Math.max(0, u().referenties.findIndex(x => x.id === c.met));
+        p.append('lijkt op ', u().referenties[ri] ? eng('referenties.' + ri + '.naam', 'tekst') : 'de bekende geur');
+      } else {
+        const n = W.criteriumNaam(c);
+        p.append(n.charAt(0).toLowerCase() + n.slice(1));
+      }
+    });
+    p.append('.');
+    return p;
+  };
 
   /* Score: het percentage staat nooit los van "x van y punten". Bij weinig informatie geen
      groot percentage, maar in gewone tekst hoeveel van de punten het parfum haalt. */
+  function pntSpan(pad) {
+    return el('span', 'pnt', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten');
+  }
   function scoreBlok(t, pad, groot) {
-    const pnt = [eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten'];
     if (u().weinigInfo) {
       const zin = t.percentage === 100 ? 'Past bij alles wat we weten' : t.percentage > 0 ? 'Past bij een deel van wat we weten' : 'Past niet bij wat we weten';
-      return el('p', 'score-zin', zin + ' (', ...pnt, ')');
+      return el('p', 'score-zin', zin + ' ', pntSpan(pad));
     }
-    return el('div', 'score' + (groot ? ' score--groot' : ''), eng(pad + '.percentage', 'pct', 'pct'), el('span', 'pnt', ...pnt));
+    return el('div', 'score' + (groot ? ' score--groot' : ''), eng(pad + '.percentage', 'pct', 'pct'), pntSpan(pad));
   }
   function kortScore(pad) {
-    if (u().weinigInfo) return el('span', 'rij-pct rij-pct--pnt', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten');
-    return el('span', 'rij-pct', eng(pad + '.percentage', 'pct'),
-      el('small', '', eng(pad + '.punten', 'punten'), ' van ', eng('maximum', 'int'), ' punten'));
+    if (u().weinigInfo) return el('span', 'rij-pct rij-pct--pnt', pntSpan(pad));
+    return el('span', 'rij-pct', eng(pad + '.percentage', 'pct'), pntSpan(pad));
   }
 
   /* Gelijke stand: het label staat alleen op het parfum dat gelijk staat met zijn voorganger. */
@@ -93,33 +110,42 @@
       groot ? 'Zelfde score als ' : 'zelfde score als ', eng('parfums.' + lijst[i - 1].id + '.naam', 'tekst'));
   }
 
-  /* Prijzen: elke prijs met zijn maat. Maten boven het budget samen op één rustige regel. */
-  function maten(k, pad) {
+  /* Prijzen: elke prijs met zijn maat. Wat binnen het budget valt staat groot boven de knop;
+     maten boven het budget komen op één rustige regel onder de knop (prijsNoot). */
+  function verdeelMaten(k) {
     const budget = a().budgetMax;
     const lijstje = k.maten.map((m, i) => ({ m, i })).sort((x, y) => x.m.ml - y.m.ml);
-    const binnen = lijstje.filter(o => budget == null || o.m.prijs <= budget);
-    const boven = lijstje.filter(o => budget != null && o.m.prijs > budget);
-    const maat = o => { const mp = pad + '.koop.maten.' + o.i; return [eng(mp + '.ml', 'ml', 'maat-ml'), ' ', eng(mp + '.prijs', 'euro', 'maat-prijs')]; };
-    const box = el('div', 'prijzen');
-    if (binnen.length) {
-      const ul = el('ul', 'maten');
-      binnen.forEach(o => ul.append(el('li', '', ...maat(o))));
-      box.append(ul);
-    }
+    return {
+      lijstje,
+      binnen: lijstje.filter(o => budget == null || o.m.prijs <= budget),
+      boven: lijstje.filter(o => budget != null && o.m.prijs > budget)
+    };
+  }
+  const maatDelen = (pad, o) => { const mp = pad + '.koop.maten.' + o.i; return [eng(mp + '.ml', 'ml', 'maat-ml'), ' ', eng(mp + '.prijs', 'euro', 'maat-prijs')]; };
+  function prijsLijst(k, pad) {
+    const { binnen } = verdeelMaten(k);
+    if (!binnen.length) return null;
+    const ul = el('ul', 'maten');
+    binnen.forEach(o => ul.append(el('li', '', ...maatDelen(pad, o))));
+    return ul;
+  }
+  function prijsNoten(k, pad) {
+    const { lijstje, boven } = verdeelMaten(k);
+    const uit = [];
     if (boven.length) {
       const p = el('p', 'maten-boven', 'Boven je budget: ');
-      boven.forEach((o, n) => { if (n) p.append(' · '); p.append(el('span', 'nowrap', ...maat(o))); });
-      box.append(p);
+      boven.forEach((o, n) => { if (n) p.append(' · '); p.append(el('span', 'nowrap', ...maatDelen(pad, o))); });
+      uit.push(p);
     }
-    // Een grotere fles die minder kost dan een kleinere leest als een fout; zeg dat het klopt.
+    // Een grotere fles die minder kost dan een kleinere leest als een fout; zeg dat het zo is.
     if (lijstje.some((x, n) => lijstje.slice(n + 1).some(y => y.m.prijs < x.m.prijs))) {
-      box.append(el('p', 'maten-noot', 'Klopt: de grotere fles is nu goedkoper.'));
+      uit.push(el('p', 'maten-noot', 'De grotere fles is op dit moment goedkoper.'));
     }
-    return box;
+    return uit;
   }
   function koopMeta(pad) {
     return el('p', 'koop-detail', eng(pad + '.koop.winkel', 'tekst'), ', levertijd ', eng(pad + '.koop.levertijd', 'tekst'),
-      ', prijs van ', eng(pad + '.koop.bijgewerkt', 'datum'));
+      ', prijs van ', eng(pad + '.koop.bijgewerkt', 'datum'), '.');
   }
   function koopLink(k, cls, tekst) {
     const l = el('a', cls, tekst || 'Bekijk bij ' + k.winkel);
@@ -128,11 +154,29 @@
     l.rel = 'sponsored nofollow noopener';
     return l;
   }
+  /* De regel over commissie: één keer, direct onder de eerste koopknop. */
+  function verdienNoot() {
+    const link = el('a', 'tekstlink', 'Hoe wij rekenen en verdienen');
+    link.href = W.cfg.hoeHetWerkt || '../hoe-het-werkt/index.html';
+    return el('p', 'verdien-noot', 'Via deze knop krijgen wij een kleine commissie van de winkel. ' +
+      'Jij betaalt niets extra, en de commissie telt niet mee in de volgorde. ', link);
+  }
+  function koopBlok(k, pad, eerste) {
+    const box = el('div', 'koop');
+    const lijst = prijsLijst(k, pad);
+    if (lijst) box.append(lijst);
+    box.append(koopLink(k, eerste ? 'knop koop-knop' : 'knop knop--stil koop-knop'));
+    const onder = el('div', 'koop-onder', ...prijsNoten(k, pad), koopMeta(pad));
+    if (eerste) onder.append(verdienNoot());
+    box.append(onder);
+    return box;
+  }
 
   /* Waarom deze (hoofdkaart): hooguit drie redenen en één voorbehoud, met de tekst uit de engine.
      Redenen: de criteria met de meeste punten die grotendeels passen (score vanaf 0,75).
-     Voorbehoud: het criterium met het grootste verlies, alleen als er verlies is. */
-  function redenen(t, pad) {
+     Voorbehoud: het criterium met het grootste verlies, alleen als er verlies is.
+     De belangrijkste reden en het voorbehoud staan bovenaan de kaart, de rest onder de knop. */
+  function redenLijsten(t, pad) {
     const crit = t.criteria.map((c, j) => ({ c, j }));
     let vb = null;
     crit.forEach(o => { const v = o.c.gewicht - o.c.punten; if (v > 1e-9 && (!vb || v > vb.c.gewicht - vb.c.punten)) vb = o; });
@@ -140,29 +184,31 @@
     const opPunten = (x, y) => y.c.punten - x.c.punten || x.j - y.j;
     let top = crit.filter(o => o !== vb && o.c.punten > 0 && vol(o)).sort(opPunten).slice(0, 3);
     if (!top.length) top = crit.filter(o => o !== vb && o.c.punten > 0).sort(opPunten).slice(0, 1);
-    const ul = el('ul', 'redenen');
-    top.forEach(o => ul.append(el('li', 'reden' + (vol(o) ? '' : ' reden--voorbehoud'), eng(pad + '.criteria.' + o.j + '.tekst', 'tekst'))));
-    if (vb) ul.append(el('li', 'reden reden--voorbehoud', eng(pad + '.criteria.' + vb.j + '.tekst', 'tekst')));
-    return ul;
+    const li = o => el('li', 'reden' + (vol(o) && o !== vb ? '' : ' reden--voorbehoud'), eng(pad + '.criteria.' + o.j + '.tekst', 'tekst'));
+    const hoofd = el('ul', 'redenen redenen--hoofd');
+    if (top[0]) hoofd.append(li(top[0]));
+    if (vb) hoofd.append(li(vb));
+    const rest = el('ul', 'redenen');
+    top.slice(1).forEach(o => rest.append(li(o)));
+    return { hoofd, rest: rest.children.length ? rest : null };
   }
-  /* Kaart 2 en 3: alleen de criteria waar de punten afwijken van nummer 1. */
+  /* Kaart 2 en 3: alleen de criteria waar de punten afwijken van nummer 1, in woorden.
+     Of het meer of minder is volgt uit de punten van de engine; de cijfers staan in "Zo is dit gewogen". */
   function verschillen(t, pad) {
     const eerste = u().top[0];
     const ul = el('ul', 'redenen');
     t.criteria.forEach((c, j) => {
-      const r = eerste.criteria.findIndex(x => x.sleutel === c.sleutel);
-      const ref = eerste.criteria[r];
+      const ref = eerste.criteria.find(x => x.sleutel === c.sleutel);
       if (ref && Math.abs(ref.punten - c.punten) < 1e-9) return;
-      const cp = pad + '.criteria.' + j;
       const minder = ref && c.punten < ref.punten;
-      const pnt = el('span', 'reden-pnt', eng(cp + '.punten', 'punten'), ' van ', eng(cp + '.gewicht', 'int'), ' punten');
-      if (ref) pnt.append(', ', eng('parfums.' + eerste.id + '.naam', 'tekst'), ' ', eng('top.0.criteria.' + r + '.punten', 'punten'));
-      ul.append(el('li', 'reden' + (minder ? ' reden--voorbehoud' : ''), eng(cp + '.tekst', 'tekst'), ' ', pnt));
+      const li = el('li', 'reden' + (minder ? ' reden--voorbehoud' : ''), eng(pad + '.criteria.' + j + '.tekst', 'tekst'));
+      if (ref) li.append(el('span', 'reden-vgl', (minder ? 'Minder' : 'Meer') + ' punten dan ', eng('parfums.' + eerste.id + '.naam', 'tekst')));
+      ul.append(li);
     });
     if (!ul.children.length) ul.append(el('li', 'reden', 'Op elk criterium dezelfde punten.'));
     return ul;
   }
-  /* De volledige weging, uitklapbaar. */
+  /* De volledige weging, uitklapbaar: elk criterium een eigen regel met zijn punten. */
   function weging(t, pad) {
     const d = el('details', 'weging-uit');
     const ul = el('ul', 'weging-lijst');
@@ -173,31 +219,54 @@
       i.style.transform = 'scaleX(' + c.score + ')';
       spoor.append(i);
       ul.append(el('li', '',
-        el('div', 'wl-kop', el('span', 'wl-naam', W.criteriumNaam(c)), el('span', 'w-pnt', el('b', '', eng(cp + '.punten', 'punten')), ' / ', eng(cp + '.gewicht', 'int'))),
+        el('div', 'wl-kop', el('span', 'wl-naam', W.criteriumNaam(c)), el('span', 'w-pnt', el('b', '', eng(cp + '.punten', 'punten')), ' van ', eng(cp + '.gewicht', 'int'))),
         spoor, eng(cp + '.tekst', 'tekst', 'wl-tekst')));
     });
     d.append(el('summary', '', el('span', '', 'Zo is dit gewogen'), el('span', 'sum-pijl')), ul);
     return d;
   }
 
+  /* De hoofdkaart. Op mobiel van boven naar beneden: foto, naam (de kop van de pagina), merk,
+     hoe het ruikt, score, de belangrijkste reden met het voorbehoud, prijs, knop, commissie;
+     daarna de overige redenen en de weging. Op desktop staat de foto links en de rest rechts. */
+  function hoofdKaart(t) {
+    const p = parfum(t.id);
+    const pad = 'top.0';
+    const art = el('article', 'kaart kaart--eerste');
+    art.dataset.id = t.id;
+    const h1 = eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h1');
+    h1.id = 'kop-top';
+    h1.tabIndex = -1;
+    const kern = el('div', 'kaart-kern', el('p', 'kaart-label kaart-label--boven', 'Hoogste score, direct te koop'), h1, el('p', 'merk', merkConc(p)));
+    if (p.beschrijving) kern.append(eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p'));
+    kern.append(scoreBlok(t, pad, true));
+    const r = redenLijsten(t, pad);
+    const inhoud = el('div', 'kaart-inhoud', kern);
+    if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) inhoud.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
+    inhoud.append(r.hoofd);
+    if (t.koop) inhoud.append(koopBlok(t.koop, pad, true));
+    const waarom = el('div', 'waarom-blok', el('h2', 'waarom-kop', 'Waarom deze'), segBalk(t, 'seg--kaart'), W.balkLegenda(t.criteria));
+    if (r.rest) waarom.append(r.rest);
+    waarom.append(weging(t, pad));
+    inhoud.append(waarom);
+    art.append(el('div', 'kaart-beeld', foto(t.id, true)), inhoud);
+    return art;
+  }
+  /* Kaart 2 en 3: kleiner, met wat er anders is dan nummer 1. */
   function kaart(t, i) {
     const p = parfum(t.id);
     const pad = 'top.' + i;
-    const eerste = i === 0;
-    const art = el('article', 'kaart ' + (eerste ? 'kaart--eerste' : 'kaart--rest'));
+    const art = el('article', 'kaart kaart--rest');
     art.dataset.id = t.id;
-    const gl = gelijkMet(u().top, i, true);
-    // Het label van kaart 1 staat boven de kop over de volle breedte, zodat het nooit tegen de score botst.
-    if (eerste && !gl) art.append(el('p', 'kaart-label kaart-label--boven', 'Hoogste score, direct te koop'));
     const kern = el('div', 'kaart-kern');
+    const gl = gelijkMet(u().top, i, true);
     if (gl) kern.append(gl);
-    kern.append(eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h2'), el('p', 'merk', merkConc(p)), scoreBlok(t, pad, eerste));
-    art.append(el('div', 'kaart-kop', foto(t.id, eerste), kern));
+    kern.append(eng('parfums.' + t.id + '.naam', 'tekst', 'kaart-naam', 'h3'), el('p', 'merk', merkConc(p)), scoreBlok(t, pad, false));
+    art.append(el('div', 'kaart-kop', foto(t.id, false), kern));
+    if (p.beschrijving) art.append(eng('parfums.' + t.id + '.beschrijving', 'tekst', 'geur-zin', 'p'));
     if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) art.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
-    const waaromKop = eerste ? el('h3', 'waarom-kop', 'Waarom deze') : el('h3', 'waarom-kop', 'Anders dan ', eng('parfums.' + u().top[0].id + '.naam', 'tekst'));
-    art.append(el('div', 'waarom-blok', waaromKop, segBalk(t, 'seg--kaart'), eerste ? redenen(t, pad) : verschillen(t, pad), weging(t, pad)));
-    if (t.koop) art.append(el('div', 'koop', maten(t.koop, pad), koopMeta(pad), koopLink(t.koop, eerste ? 'knop koop-knop' : 'knop knop--stil koop-knop')));
-    if (p.beschrijving) art.append(el('p', 'geur', el('span', 'geur-lbl', 'Hoe het ruikt. '), eng('parfums.' + t.id + '.beschrijving', 'tekst')));
+    art.append(el('div', 'waarom-blok', el('p', 'waarom-kop', 'Anders dan ', eng('parfums.' + u().top[0].id + '.naam', 'tekst')), verschillen(t, pad), weging(t, pad)));
+    if (t.koop) art.append(koopBlok(t.koop, pad, false));
     return art;
   }
 
@@ -210,9 +279,8 @@
       el('div', 'zwak-kop',
         el('div', '', eng('parfums.' + t.id + '.naam', 'tekst', 'rij-naam'), el('span', 'rij-sub', merkConc(p)), gelijkMet(u().top, i)),
         kortScore(pad)),
-      segBalk(t, 'seg--klein'),
       verschillen(t, pad));
-    if (t.koop) li.append(el('div', 'zwak-koop', maten(t.koop, pad), koopLink(t.koop, 'tekstlink')));
+    if (t.koop) li.append(el('div', 'zwak-koop', prijsLijst(t.koop, pad) || '', koopLink(t.koop, 'tekstlink')));
     return li;
   }
   function compacteRij(t, pad, lijst, i) {
@@ -245,10 +313,10 @@
     return el('article', 'kaart kaart--zelfde',
       el('div', 'zelfde-tekst',
         el('p', 'kaart-label kaart-label--stil', 'Dezelfde geur, andere concentratie'),
-        eng(pad + '.naam', 'tekst', 'kaart-naam', 'h2'),
+        eng(pad + '.naam', 'tekst', 'kaart-naam', 'h3'),
         el('p', 'merk', z.merk + ', ' + z.concentratie),
         el('p', 'zelfde-zin', 'De geur die ' + hijZij() + ' al kent, in een andere concentratie. Deze staat buiten de score.')),
-      el('div', 'koop', maten(z.koop, pad), koopMeta(pad), koopLink(z.koop, 'knop knop--stil koop-knop')));
+      koopBlok(z.koop, pad, false));
   }
 
   /* ---------- De antwoorden, bovenaan, met Wijzig ---------- */
@@ -311,9 +379,32 @@
     return el('div', 'uk-antwoorden', el('div', 'uk-regel-rij', regel, knop), lijst);
   }
 
+  /* De trechter onder de hoofdkaart: dezelfde rij als in het rekenmoment, met één zin over wat apart staat. */
+  function trechterBlok() {
+    const uu = u(), tr = uu.trechter;
+    const ol = el('ol', 'trechter trechter--uk');
+    ol.setAttribute('aria-label', 'Van alle parfums naar wat direct te koop is');
+    W.trechterReeks().forEach(([pad, lbl]) => {
+      const balk = el('span', 'tr-balk', el('i'));
+      balk.firstChild.style.transform = 'scaleX(' + Math.max(0.004, W.waarde(pad) / tr.totaal).toFixed(4) + ')';
+      ol.append(el('li', 'tr-stap', eng(pad, 'int', 'tr-getal'), el('span', 'tr-label', lbl), balk));
+    });
+    const box = el('div', 'uk-trechter', ol);
+    const apart = [];
+    if (uu.referenties.length) apart.push([(uu.referenties.length > 1 ? 'de geuren die ' : 'de geur die ') + hijZij() + ' al kent']);
+    if (tr.apartGezet.zelfdeGeur) apart.push([eng('trechter.apartGezet.zelfdeGeur', 'int'), tr.apartGezet.zelfdeGeur === 1 ? ' andere concentratie daarvan' : ' andere concentraties daarvan']);
+    if (tr.apartGezet.alternatieven) apart.push([eng('trechter.apartGezet.alternatieven', 'int'), tr.apartGezet.alternatieven === 1 ? ' voordelig alternatief' : ' voordelige alternatieven']);
+    if (apart.length) {
+      const zin = el('p', 'trechter-zin', 'Apart gezet: ');
+      apart.forEach((x, i) => { if (i) zin.append(i === apart.length - 1 ? ' en ' : ', '); zin.append(...x); });
+      zin.append('.');
+      box.append(zin);
+    }
+    return box;
+  }
+
   function render() {
     const uu = u();
-    const tr = uu.trechter;
     const res = el('section', 'uitkomst');
     res.id = 'resultaat';
     const wrap = el('div', 'uk-wrap');
@@ -325,48 +416,28 @@
     if (sterk === 0 && top3.length) sterk = 1;
     // een gelijke stand niet over twee vormen verdelen
     while (sterk < top3.length && top3[sterk].gelijkeStand && top3[sterk - 1].gelijkeStand && top3[sterk].percentage === top3[sterk - 1].percentage) sterk++;
-    const h1 = el('h1', 'uk-titel', !top3.length ? 'We vonden niets dat direct te koop is' : sterk === 1 ? 'Beste match die je direct kunt kopen' : 'Beste matches die je direct kunt kopen');
-    h1.id = 'kop-top';
-    h1.tabIndex = -1;
 
-    // De trechter in één zin; dezelfde vier aantallen als in het rekenmoment.
-    const samen = el('p', 'res-samen', 'Van de ', eng('trechter.totaal', 'int', 'mono'), ' parfums wegen we er ', eng('trechter.kandidaten', 'int', 'mono'), ' ', W.voorWie());
-    const apart = [];
-    if (uu.referenties.length) apart.push([(uu.referenties.length > 1 ? 'de geuren die ' : 'de geur die ') + hijZij() + ' al kent']);
-    if (tr.apartGezet.zelfdeGeur) apart.push([eng('trechter.apartGezet.zelfdeGeur', 'int', 'mono'), tr.apartGezet.zelfdeGeur === 1 ? ' andere concentratie daarvan' : ' andere concentraties daarvan']);
-    if (tr.apartGezet.alternatieven) apart.push([eng('trechter.apartGezet.alternatieven', 'int', 'mono'), ' voordelige alternatieven']);
-    if (apart.length) {
-      samen.append(', zonder ');
-      apart.forEach((x, i) => { if (i) samen.append(i === apart.length - 1 ? ' en ' : ', '); samen.append(...x); });
-    }
-    samen.append('. ');
-    if (a().budgetMax != null) {
-      samen.append(eng('trechter.binnenBudget', 'int', 'mono'), tr.binnenBudget === 1 ? ' past in je budget en ' : ' passen in je budget en ', eng('trechter.teKoop', 'int', 'mono'),
-        tr.teKoop === 1 ? ' is direct te koop.' : ' zijn direct te koop.');
+    const secTop = el('section', 'top');
+    secTop.setAttribute('aria-labelledby', 'kop-top');
+    if (!top3.length) {
+      const h1 = el('h1', 'uk-titel', 'We vonden niets dat direct te koop is');
+      h1.id = 'kop-top';
+      h1.tabIndex = -1;
+      secTop.append(h1, el('p', 'melding', 'Binnen deze antwoorden is niets direct te koop. Een ruimer budget of een andere keuze bij voor wie helpt meestal.'));
     } else {
-      samen.append(eng('trechter.teKoop', 'int', 'mono'), tr.teKoop === 1 ? ' daarvan is direct te koop.' : ' daarvan zijn direct te koop.');
+      secTop.append(hoofdKaart(top3[0]));
+      uu.zelfdeGeur.forEach((z, j) => { if (zelfdeAlsKaart(z)) secTop.append(zelfdeKaart(z, j)); });
     }
-    const kop = el('header', 'uk-kop', h1, samen);
     if (uu.weinigInfo) {
-      kop.append(el('p', 'melding', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
+      secTop.append(el('p', 'melding', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
         ' punten in totaal), dus de keuze is nog breed. Een geur die ' + hijZij() + ' al kent of een karakter maakt de uitkomst scherper.'));
     }
-    if (!top3.length) kop.append(el('p', 'melding', 'Binnen deze antwoorden is niets direct te koop. Een ruimer budget of een andere keuze bij voor wie helpt meestal.'));
-    wrap.append(kop);
+    secTop.append(trechterBlok());
 
-    const kaarten = el('div', 'kaarten');
-    top3.slice(0, sterk).forEach((t, i) => {
-      kaarten.append(kaart(t, i));
-      if (i === 0) uu.zelfdeGeur.forEach((z, j) => { if (zelfdeAlsKaart(z)) kaarten.append(zelfdeKaart(z, j)); });
-    });
-    const secTop = el('section', 'top', kaarten);
-    secTop.setAttribute('aria-labelledby', 'kop-top');
-    // De regel over commissie: één keer, voor de eerste koopknop, alleen als er een kooplink staat.
-    if (kaarten.querySelector('a[rel~="sponsored"]')) {
-      const link = el('a', 'tekstlink', 'Hoe wij rekenen en verdienen');
-      link.href = W.cfg.hoeHetWerkt || '../hoe-het-werkt/index.html';
-      secTop.insertBefore(el('p', 'verdien-noot', 'Via een koopknop krijgen wij een kleine commissie van de winkel. ' +
-        'Jij betaalt niets extra, en de commissie telt niet mee in de volgorde. ', link), kaarten);
+    if (sterk > 1) {
+      const kaarten = el('div', 'kaarten');
+      top3.slice(1, sterk).forEach((t, k) => kaarten.append(kaart(t, k + 1)));
+      secTop.append(el('div', 'ook', el('h2', 'sub-kop', 'Ook direct te koop'), kaarten));
     }
     if (sterk < top3.length) {
       const ul = el('ul', 'zwakken');
@@ -424,7 +495,7 @@
         const pad = 'zelfdeGeur.' + i;
         const li = el('li', 'rij rij--zelfde', eng(pad + '.naam', 'tekst', 'rij-naam'),
           el('span', 'rij-sub', z.merk + ', ' + z.concentratie + (z.koop ? '' : ', geen prijs gevonden')));
-        if (z.koop) li.append(el('div', 'rij-maten', maten(z.koop, pad), koopLink(z.koop, 'tekstlink')));
+        if (z.koop) li.append(el('div', 'rij-maten', prijsLijst(z.koop, pad) || el('div', '', ...prijsNoten(z.koop, pad)), koopLink(z.koop, 'tekstlink')));
         ul.append(li);
       });
       extra.append(el('section', '', el('h2', 'sub-kop', 'Dezelfde geur, andere concentratie'),

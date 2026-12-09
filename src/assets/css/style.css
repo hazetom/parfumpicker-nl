@@ -126,7 +126,7 @@ p{margin:0 0 1em}
 .hero-actie{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .hero-actie .btn{min-height:56px;padding:0 30px;font-size:16px}
 .hero-feit{margin:0;font-size:14px;line-height:1.5;color:var(--text-muted);max-width:40ch}
-.hero-feit b{font-family:var(--font-mono);font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-feit b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:520px){.hero-actie .btn{width:100%;justify-content:center}}
 
 /* Trust row */

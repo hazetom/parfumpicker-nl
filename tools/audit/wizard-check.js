@@ -10,6 +10,8 @@
 // - uitvoer: window.__pp.uitvoer vergeleken met explain() in Node op de volledige data;
 // - engine: elk data-engine-element vergeleken met window.__pp (eigen opmaak, los van de wizard);
 // - los: cijfers in zichtbare tekst die niet uit de engine komen;
+// - mono: Geist Mono buiten de trechter, "x van y punten" en "Zo is dit gewogen";
+// - vouw (mobiel): naam, score, reden, prijs en koopknop van de hoofdkaart op het eerste scherm;
 // - console, overloop (ook op 360 breed), cls, terugknop, stilstand bij reduced motion en de duren.
 'use strict';
 const fs = require('fs');
@@ -78,7 +80,14 @@ async function verzamel(page) {
     }
     const links = [...document.querySelectorAll('.uitkomst a[href^="http"]')].map(a => ({ t: a.target, rel: a.rel, txt: a.textContent }));
     const fotos = [...document.querySelectorAll('.uitkomst .kaart-foto img')].map(i => ({ rp: i.referrerPolicy, w: i.getAttribute('width'), h: i.getAttribute('height') }));
-    return { engine, los, links, fotos, pp: window.__pp ? { antwoorden: window.__pp.antwoorden, opties: window.__pp.opties, uitvoer: window.__pp.uitvoer, parfums: window.__pp.parfums } : null };
+    // Geist Mono alleen voor de trechter, "x van y punten" en binnen "Zo is dit gewogen".
+    const mono = [...document.querySelectorAll('.uitkomst *')].filter(e => zichtbaar(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())
+      && /mono/i.test(getComputedStyle(e).fontFamily) && !e.closest('.tr-getal,.pnt,.weging-uit')).map(e => e.textContent.trim().slice(0, 40));
+    // Boven de vouw: naam, score, de belangrijkste reden, prijs en koopknop van de hoofdkaart.
+    const onder = s => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().bottom + window.scrollY) : null; };
+    const vouw = { naam: onder('.kaart--eerste .kaart-naam'), score: onder('.kaart--eerste .score, .kaart--eerste .score-zin'), reden: onder('.redenen--hoofd .reden'),
+      prijs: onder('.kaart--eerste .maten'), knop: onder('.kaart--eerste .koop-knop'), hoogte: window.innerHeight };
+    return { engine, los, links, fotos, mono, vouw, pp: window.__pp ? { antwoorden: window.__pp.antwoorden, opties: window.__pp.opties, uitvoer: window.__pp.uitvoer, parfums: window.__pp.parfums } : null };
   });
 }
 function controleer(v) {
@@ -130,27 +139,30 @@ async function doorloop(page, a, opVraag) {
       await page.click(`#wz-optie-${i}`);
     }
   } else {
-    await page.click('.stil--weetniet');
-    await page.check(`input[name="richting"][value="${a.richting || 'weetniet'}"]`);
+    await page.click('.wz-uitweg .weetniet');
+    if (a.richting) await page.check(`input[name="richting"][value="${a.richting}"]`);
   }
   await opVraag(2);
   await page.click('.dok-verder');
   // 3. Karakter
   await page.waitForSelector('.wz-scherm[data-stap="3"]');
   for (const k of a.karakter) await page.check(`input[name="karakter"][value="${k}"]`);
+  if (!a.karakter.length) await page.click('.wz-uitweg .weetniet');
   await opVraag(3);
-  if (a.karakter.length) await page.click('.dok-verder'); else await page.click('.wz-uitweg .stil');
+  await page.click('.dok-verder');
   // 4. Sterkte
   await page.waitForSelector('.wz-scherm[data-stap="4"]');
-  await page.check(`input[name="sterkte"][value="${a.sterkte || 'weetniet'}"]`);
+  if (a.sterkte) await page.check(`input[name="sterkte"][value="${a.sterkte}"]`);
+  else await page.click('.wz-uitweg .weetniet');
   await opVraag(4);
   await page.click('.dok-verder');
   // 5. Moment en seizoen
   await page.waitForSelector('.wz-scherm[data-stap="5"]');
   for (const m of a.moment) await page.check(`input[name="moment"][value="${m}"]`);
   for (const s of a.seizoen) await page.check(`input[name="seizoen"][value="${s}"]`);
+  if (!a.moment.length && !a.seizoen.length) await page.click('.wz-uitweg .weetniet');
   await opVraag(5);
-  if (a.moment.length || a.seizoen.length) await page.click('.dok-verder'); else await page.click('.wz-uitweg .stil');
+  await page.click('.dok-verder');
   // 6. Budget
   await page.waitForSelector('.wz-scherm[data-stap="6"]');
   await page.check(`input[name="budget"][value="${a.budgetMax == null ? 'geen' : a.budgetMax}"]`);
@@ -180,7 +192,7 @@ const clsScript = () => {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
-  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {} };
   const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
   try {
     for (const [vpNaam, vp] of Object.entries(VPS)) {
@@ -219,6 +231,9 @@ const clsScript = () => {
         rapport.engine[sl] = { elementen: v.engine.length, fouten: controleer(v) };
         rapport.fouten += rapport.engine[sl].fouten.length;
         if (v.los.length) fout('los', `${sl}/uitkomst`, v.los.join(' | '));
+        if (v.mono.length) fout('mono', sl, v.mono.join(' | '));
+        rapport.vouw[sl] = v.vouw;
+        if (mob) for (const [k, y] of Object.entries(v.vouw)) if (k !== 'hoogte' && y != null && y > v.vouw.hoogte) fout('vouw', sl, `${k} eindigt op ${y}px, onder de vouw (${v.vouw.hoogte}px)`);
         await page.screenshot({ path: f('uitkomst-boven') });
         await page.screenshot({ path: f('uitkomst-vol'), fullPage: true });
         const o = await overloop(page);
@@ -256,7 +271,7 @@ const clsScript = () => {
           q.set('voor', a.cadeau ? (a.voorWie === 'heren' ? 'hem' : 'haar') : 'zelf');
           if (!a.cadeau) q.set('wie', a.voorWie);
           q.set('geur', a.bekendeGeurIds.length ? a.bekendeGeurIds.join(',') : 'weetniet');
-          if (!a.bekendeGeurIds.length) q.set('richting', a.richting || 'weetniet');
+          if (!a.bekendeGeurIds.length && a.richting) q.set('richting', a.richting);
           q.set('karakter', a.karakter.length ? a.karakter.join(',') : 'weetniet');
           q.set('sterkte', a.sterkte || 'weetniet');
           q.set('moment', a.moment.length ? a.moment.join(',') : 'weetniet');
@@ -276,6 +291,12 @@ const clsScript = () => {
           await fp.evaluate(tt => { window.PPW.seek(tt); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
           frames.push({ t, b: await fp.screenshot({ type: 'jpeg', quality: 80 }) });
         }
+        // De rijen staan van boven naar beneden op eindscore (niets wordt gesorteerd, dus dit moet vanaf het begin kloppen).
+        await fp.evaluate(tt => { window.PPW.seek(tt); }, Math.round(duur * 0.6));
+        const rijen = await fp.evaluate(() => [...document.querySelectorAll('.reken .wr')].map(e => ({ y: e.getBoundingClientRect().top,
+          p: Number(e.querySelector('.wr-pct [data-engine]').dataset.engine.split('.')[1]) })).sort((x, y) => x.y - y.y).map(r => r.p));
+        rapport.volgorde[sl] = rijen.join(',');
+        if (rijen.some((r, i) => i && r < rijen[i - 1])) fout('volgorde', sl, 'rijen niet in de volgorde van de eindscore: ' + rijen.join(','));
         await contactvel(fctx, frames, f('rekenmoment-contactvel'), mob);
         await fctx.close();
 

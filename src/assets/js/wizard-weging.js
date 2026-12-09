@@ -1,10 +1,11 @@
 /* Rekenmoment B: de weging (zoals prototypes/b-weging na ronde 3b).
    1. De trechter: dezelfde vier aantallen als op de uitkomst, in één keer (binnen 0,4 s).
-   2. De eerste acht uit `uitvoer.top` als rijen, alfabetisch zodat er vooraf niets wordt verklapt.
+   2. De eerste acht uit `uitvoer.top` als rijen (zes op een laag scherm), meteen in de volgorde van de
+      eindscore, hoogste boven. Er wordt niet gesorteerd: wat je ziet vullen, is de echte volgorde.
+      Eén regel eronder zegt welk vak van de balk wat is, net als op de kaart.
    3. Twee weegfases van 0,8 s: eerst de gelijkenis met de bekende geur, dan de rest samen.
       Zonder bekende geur: eerst het zwaarste criterium, dan de rest. Per fase één korte regel.
-   4. Niet sorteren: de percentages verschijnen op hun plek, de hoogste rij licht op en de andere
-      vervagen.
+   4. De percentages verschijnen op hun plek, de bovenste rij licht op en de andere vervagen.
    5. Die rij loopt door in de hoofdkaart: via View Transitions waar dat kan (voorVT), anders schuift
       hij naar de kaart terwijl de uitkomst al opkomt.
    Dit bestand start ook de wizard (het laatste kleine script in de rij). */
@@ -21,7 +22,7 @@
     const LICHT_DUUR = 300;
 
     let podium, trStappen = [], trBalken = [], regels = [], rijEls = [], vulEls = [], pctEls = [], bgEls = [];
-    let rijenBox, rijH = 48, doelY = null, laatsteT = 0;
+    let rijenBox, legendaEl, rijH = 48, doelY = null, laatsteT = 0;
 
     const kort = c => { const s = W.criteriumNaam(c); return s.charAt(0).toLowerCase() + s.slice(1); };
     const groepNaam = g => (g.length === 1 ? W.criteriumNaam(crit[g[0]])
@@ -29,7 +30,7 @@
 
     function plan() {
       u = pp.pp.uitvoer;
-      rij = u.top.slice(0, 8);
+      rij = u.top.slice(0, window.innerHeight < 760 ? 6 : 8);
       n = rij.length;
       crit = n ? rij[0].criteria : [];
       groepen = [];
@@ -42,8 +43,7 @@
       }
       G = groepen.length;
       groepVan = []; groepen.forEach((g, gi) => g.forEach(i => { groepVan[i] = gi; }));
-      const begin = rij.map((t, r) => r).sort((x, y) => pp.pp.parfums[rij[x].id].naam.localeCompare(pp.pp.parfums[rij[y].id].naam, 'nl'));
-      plek = []; begin.forEach((r, i) => { plek[r] = i; });
+      plek = rij.map((t, r) => r);   // de volgorde van de engine
       sGroep = g => FASE + g * P;
       PCT = FASE + G * P;                         // percentages op hun plek
       LICHT = PCT + 200;                          // hoogste rij licht op, de rest vervaagt
@@ -71,6 +71,7 @@
       regels = groepen.map(g => el('p', 'bs', groepNaam(g)));
       regels.push(el('p', 'bs', 'Hoogste score, direct te koop'));
       bsBox.append(...regels);
+      legendaEl = n ? W.balkLegenda(crit) : el('p');
 
       rijenBox = el('div', 'rijen-w');
       rijenBox.setAttribute('role', 'list');
@@ -87,8 +88,8 @@
           v.append(i); seg.append(v); vul.push(i);
         });
         const pct = u.weinigInfo
-          ? el('span', 'wr-pct wr-pct--pnt', eng('top.' + r + '.punten', 'punten'), el('small', '', 'van ', eng('maximum'), ' punten'))
-          : el('span', 'wr-pct', eng('top.' + r + '.percentage', 'pct'), el('small', '', eng('top.' + r + '.punten', 'punten'), ' van ', eng('maximum'), ' punten'));
+          ? el('span', 'wr-pct wr-pct--pnt', el('span', 'pnt', eng('top.' + r + '.punten', 'punten'), ' van ', eng('maximum'), ' punten'))
+          : el('span', 'wr-pct', eng('top.' + r + '.percentage', 'pct'), el('span', 'pnt', eng('top.' + r + '.punten', 'punten'), ' van ', eng('maximum'), ' punten'));
         const bg = el('div', 'wr-bg');
         const e = el('div', 'wr', bg, el('div', 'wr-in',
           el('span', 'wr-naam', eng('parfums.' + t.id + '.naam', 'tekst'), el('small', '', pf.merk)), seg, pct));
@@ -97,7 +98,7 @@
         rijEls.push(e); vulEls.push(vul); pctEls.push(pct); bgEls.push(bg);
       });
 
-      p.append(el('div', 'weging', trBox, bsBox, rijenBox));
+      p.append(el('div', 'weging', trBox, bsBox, legendaEl, rijenBox));
       laatsteT = 0;
       layout();
     }
@@ -128,6 +129,7 @@
         trBalken[i].style.transform = 'scaleX(' + a.toFixed(4) + ')';
       });
 
+      if (legendaEl) legendaEl.style.opacity = String(ease(clamp((t - RIJ_IN) / 200)) * weg);
       regels.forEach((b, i) => {
         const van = i < G ? sGroep(i) : PCT;
         const tot = i < G ? sGroep(i + 1) : Infinity;
