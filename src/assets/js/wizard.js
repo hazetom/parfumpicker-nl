@@ -23,12 +23,12 @@
   var state = {
     geslacht: null,
     bekendeGeur: "",
+    bekendeGeurId: null,
     persoonlijkheid: [],
     sillage: null,
     moment: [],
     seizoen: [],
     budget: null,
-    bekendheid: { uniek: false, bekend: false },
     step: 0,
     shown: []
   };
@@ -121,9 +121,9 @@
       '</div>';
   }
 
-  function easeOutBack(t){
-    var c1 = 1.15, c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  // Ease-out zonder overshoot: de teller loopt nooit voorbij de eindwaarde.
+  function easeOutCubic(t){
+    return 1 - Math.pow(1 - t, 3);
   }
 
   function fillRingDots(pct){
@@ -178,7 +178,7 @@
     function step(ts){
       if (!beginTs) beginTs = ts;
       var t = Math.min(1, (ts - beginTs) / dur);
-      var eased = easeOutBack(t);
+      var eased = easeOutCubic(t);
       var v = Math.round(start + (target - start) * eased);
       countEl.textContent = Math.max(1, v);
       fillRingDots(matchRingPct(Math.max(1, v)));
@@ -248,7 +248,7 @@
       '<div class="wizard-topbar">' +
       '<div class="wizard-topbar-left">' +
       (canBack ? '<button type="button" class="wizard-back" id="wizardBack"><span class="wizard-back-chevron">&#8249;</span>Vorige</button>' : '') +
-      '<span class="wizard-steplabel">STAP ' + pad2(state.step+1) + ' / ' + pad2(STEPS.length) + ' &mdash; ' + STEP_LABELS[stepKey] + '</span>' +
+      '<span class="wizard-steplabel">STAP ' + pad2(state.step+1) + ' / ' + pad2(STEPS.length) + ' &middot; ' + STEP_LABELS[stepKey] + '</span>' +
       '</div>' +
       '<div class="wizard-progress"><div class="wizard-progress-fill" style="width:' + progressPct + '%"></div></div>' +
       '</div>' +
@@ -270,6 +270,42 @@
   }
 
   function goNext(){ state.step++; render(); }
+
+  // ---- Scrollen en focus ----
+  function prefersReducedMotion(){
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  // Ruimte bovenaan die de vaste header inneemt, plus een beetje lucht.
+  function headerOffset(){
+    var h = document.querySelector(".site-header");
+    return (h ? h.getBoundingClientRect().height : 0) + 12;
+  }
+  // Scrolt zo dat de bovenkant van el net onder de vaste header staat.
+  function scrollTopTo(el){
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+  function focusEl(el){
+    if (!el) return;
+    el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+  // Na een stapwissel: staat de bovenkant van het paneel buiten beeld, scrol er dan naartoe.
+  // Focus gaat naar de vraagkop.
+  function afterStepChange(){
+    var panel = document.querySelector(".wizard-panel");
+    if (panel) {
+      var top = panel.getBoundingClientRect().top;
+      if (top < headerOffset() - 1 || top > window.innerHeight) scrollTopTo(panel);
+    }
+    focusEl(document.querySelector(".wizard-question"));
+  }
+  // Na de scan: titel van de uitslag onder de header, focus op die titel.
+  function showResultsAfterScan(){
+    showResults();
+    var title = root.querySelector(".results-title");
+    if (title) { scrollTopTo(title); focusEl(title); }
+  }
 
   function navForward(canNext, nextLabel, onNext, skip){
     var bar = document.createElement("div");
@@ -359,18 +395,24 @@
     window.addEventListener("pointerup", up);
   }
 
+  // Kleine miniaturen: zelfde fallbackfoto als bij de kaarten (zie main.js), maar zonder label (te klein om te lezen).
+  function thumbFallbackAttrs(p){
+    var fb = FALLBACK_PHOTO[p.geslacht];
+    return fb ? ' data-fallback="' + CFG.assetBase + fb + '" data-fallback-nolabel="1"' : "";
+  }
+
   function genderIconHtml(key){
     if (key === "unisex") return UNISEX_ICON;
     var wantId = key === "heren" ? "dior-sauvage-edt" : "chanel-coco-mademoiselle-edp";
     var p = DATA.filter(function(x){ return x.id === wantId; })[0];
-    if (p && p.afbeelding_url) return '<img src="' + p.afbeelding_url + '" alt="" loading="lazy">';
+    if (p && p.afbeelding_url) return '<img src="' + p.afbeelding_url + '" alt="" loading="lazy"' + thumbFallbackAttrs(p) + '>';
     return UNISEX_ICON;
   }
 
   function renderStepGeslacht(){
     renderShell('<span class="wizard-question">Voor wie zoek je een parfum?</span><p class="wizard-hint">Dit bepaalt meteen welke geuren we je laten zien.</p><div class="option-row-list" id="opts"></div>');
     var opts = document.getElementById("opts");
-    [["dames","Voor een vrouw"],["heren","Voor een man"],["unisex","Unisex / geen voorkeur"]].forEach(function(o){
+    [["dames","Voor een vrouw"],["heren","Voor een man"],["unisex","Maakt niet uit"]].forEach(function(o){
       var card = optionRow(genderIconHtml(o[0]), o[1], state.geslacht===o[0], function(){
         Array.prototype.forEach.call(opts.children, function(el){ el.classList.remove("selected"); });
         state.geslacht = o[0];
@@ -441,7 +483,7 @@
           '<span data-b="opvallend">' + SILLAGE_TICK_ICONS.opvallend + 'Opvallend</span>' +
         '</div>' +
       '</div>' +
-      '<div style="margin-top:22px"><button type="button" class="skip-link' + (skipped ? " active" : "") + '" id="sillageSkip">Maakt me niet uit &mdash; sla deze vraag over</button></div>'
+      '<div style="margin-top:22px"><button type="button" class="skip-link' + (skipped ? " active" : "") + '" id="sillageSkip">Maakt me niet uit, sla deze vraag over</button></div>'
     );
 
     var track = document.getElementById("sillageTrack");
@@ -543,11 +585,11 @@
 
     function showFeedback(){
       var q = state.bekendeGeur.trim();
-      var exact = q && autocompletePool().find(function(p){ return p.naam.toLowerCase() === q.toLowerCase(); });
-      if (exact) {
-        feedback.innerHTML = '<span class="feedback-ok">&#10003; Herkend: ' + exact.naam + ', we wegen dit mee in je advies.</span>';
+      var ref = state.bekendeGeurId ? findRef() : null;
+      if (ref) {
+        feedback.innerHTML = '<span class="feedback-ok">&#10003; Herkend: ' + ref.naam + '. We wegen deze geur mee in je advies.</span>';
       } else if (q.length > 1) {
-        feedback.innerHTML = '<span class="feedback-neutral">Niet in onze database gevonden, geen probleem: we gebruiken dan gewoon je andere antwoorden.</span>';
+        feedback.innerHTML = '<span class="feedback-neutral">Kies een geur uit de lijst, dan wegen we hem mee. Lukt dat niet, dan gebruiken we je andere antwoorden.</span>';
       } else {
         feedback.innerHTML = "";
       }
@@ -557,6 +599,7 @@
 
     function selectMatch(p){
       state.bekendeGeur = p.naam;
+      state.bekendeGeurId = p.id;
       input.value = p.naam;
       closeList();
       showFeedback();
@@ -573,7 +616,7 @@
         // never the labelled fallback-photo used elsewhere, since "Geen productfoto
         // gevonden" is illegible at this size and would misrepresent as a real caption.
         var thumb = p.afbeelding_url
-          ? '<img src="' + p.afbeelding_url + '" alt="" loading="lazy">'
+          ? '<img src="' + p.afbeelding_url + '" alt="" loading="lazy"' + thumbFallbackAttrs(p) + '>'
           : bottleSvg(p.familie_hoofd, p.id, 60, 76);
         return '<button type="button" class="autocomplete-item" data-id="' + p.id + '">' +
           '<span class="autocomplete-item-thumb">' + thumb + '</span>' +
@@ -590,12 +633,18 @@
       showFeedback();
     }
 
-    input.oninput = function(e){ state.bekendeGeur = e.target.value; renderSuggestions(); };
+    input.oninput = function(e){
+      state.bekendeGeur = e.target.value;
+      // Een exacte (genormaliseerde) match op naam, of merk plus naam, telt als gekozen.
+      var exact = Engine.exactMatch(DATA, state, state.bekendeGeur);
+      state.bekendeGeurId = exact ? exact.id : null;
+      renderSuggestions();
+    };
     input.onfocus = renderSuggestions;
     input.onblur = function(){ setTimeout(closeList, 150); };
     showFeedback();
 
-    navForward(true, "Volgende", goNext, function(){ state.bekendeGeur=""; goNext(); });
+    navForward(true, "Volgende", goNext, function(){ state.bekendeGeur=""; state.bekendeGeurId=null; goNext(); });
   }
 
   function renderStepPersoonlijkheid(){
@@ -653,9 +702,7 @@
       '<p class="wizard-hint">Optioneel, voor extra verfijning. Mag meerdere per groep.</p>' +
       '<div class="option-pill-grid" id="optsMoment"></div>' +
       '<p class="wizard-subhead">In welk seizoen?</p>' +
-      '<div class="option-pill-grid" id="optsSeizoen"></div>' +
-      '<p class="wizard-microlabel">Nog een voorkeur? (optioneel)</p>' +
-      '<div class="bk-switch-row" id="optsBekendheid"></div>'
+      '<div class="option-pill-grid" id="optsSeizoen"></div>'
     );
     var optsMoment = document.getElementById("optsMoment");
     MOMENT_OPTIONS.forEach(function(o){
@@ -681,27 +728,7 @@
       optsSeizoen.appendChild(card);
     });
     staggerGrid(optsSeizoen);
-    var optsBekendheid = document.getElementById("optsBekendheid");
-    var bkItemUniek, bkItemBekend;
-    function bkSwitchItem(label, key, other){
-      var item = document.createElement("div");
-      item.className = "bk-switch-item";
-      item.innerHTML = '<span class="bk-switch' + (state.bekendheid[key] ? " on" : "") + '"><i></i></span><span class="lbl">' + label + '</span>';
-      item.onclick = function(){
-        state.bekendheid[key] = !state.bekendheid[key];
-        item.querySelector(".bk-switch").classList.toggle("on", state.bekendheid[key]);
-        if (state.bekendheid[key] && state.bekendheid[other]) {
-          state.bekendheid[other] = false;
-          (key === "uniek" ? bkItemBekend : bkItemUniek).querySelector(".bk-switch").classList.remove("on");
-        }
-      };
-      return item;
-    }
-    bkItemUniek = bkSwitchItem("Liever iets unieks, niet de bekendste keuze", "uniek", "bekend");
-    bkItemBekend = bkSwitchItem("Liever een bekende, veilige keuze", "bekend", "uniek");
-    optsBekendheid.appendChild(bkItemUniek);
-    optsBekendheid.appendChild(bkItemBekend);
-    navForward(true, "Bekijk mijn advies", function(){ runMatchScan(showResults); }, function(){ state.moment=[]; state.seizoen=[]; state.bekendheid={uniek:false,bekend:false}; runMatchScan(showResults); });
+    navForward(true, "Bekijk mijn advies", function(){ runMatchScan(showResultsAfterScan); }, function(){ state.moment=[]; state.seizoen=[]; runMatchScan(showResultsAfterScan); });
   }
 
   // De matching-logica zit in engine.js (window.ParfumEngine); hier alleen dunne aanroepen met de wizard-state.
@@ -762,7 +789,9 @@
 
   function bottleVisualHtml(p, w, h){
     if (p.afbeelding_url) {
-      return '<img class="bottle-photo" src="' + p.afbeelding_url + '" alt="' + p.naam + '" loading="lazy">';
+      var fb = FALLBACK_PHOTO[p.geslacht];
+      return '<img class="bottle-photo" src="' + p.afbeelding_url + '" alt="' + p.naam + '" loading="lazy"' +
+        (fb ? ' data-fallback="' + CFG.assetBase + fb + '"' : '') + '>';
     }
     var fallback = FALLBACK_PHOTO[p.geslacht];
     if (fallback) {
@@ -946,7 +975,7 @@
     if (state.moment.length) sp.set("m", state.moment.join(","));
     if (state.seizoen.length) sp.set("z", state.seizoen.join(","));
     if (state.budget) sp.set("b", state.budget);
-    if (state.bekendeGeur) sp.set("r", state.bekendeGeur);
+    if (state.bekendeGeurId) sp.set("r", state.bekendeGeurId);
     sp.set("n", state.shown.length);
     return sp;
   }
@@ -966,7 +995,14 @@
     state.moment = sp.get("m") ? sp.get("m").split(",").filter(Boolean) : [];
     state.seizoen = sp.get("z") ? sp.get("z").split(",").filter(Boolean) : [];
     state.budget = sp.get("b") || null;
-    state.bekendeGeur = sp.get("r") || "";
+    // r draagt het id van de gekozen geur. Oude links hadden een naam: exacte match proberen, anders geen referentie.
+    var r = sp.get("r") || "";
+    var refItem = null;
+    if (r) {
+      refItem = DATA.filter(function(p){ return p.id === r; })[0] || Engine.exactMatch(DATA, state, r);
+    }
+    state.bekendeGeurId = refItem ? refItem.id : null;
+    state.bekendeGeur = refItem ? refItem.naam : "";
     var n = parseInt(sp.get("n"), 10);
     return (n && n > 0) ? Math.min(n, MAX_SHOWN) : RESULTS_PER_PAGE;
   }
@@ -976,7 +1012,7 @@
   }
 
   function shareText(){
-    return "Ik heb via ParfumPicker.nl parfums gevonden die bij me passen, kijk maar:";
+    return "Ik heb via ParfumPicker.nl een paar parfums gevonden, kijk maar:";
   }
 
   var SHARE_ICONS = {
@@ -1069,9 +1105,6 @@
       '<div class="hero-rows-wrap">' + heroHtml + '</div>' +
       moreSectionHtml +
       '</div>' +
-      '<div class="container" style="max-width:920px;margin:30px auto;display:flex;justify-content:center">' +
-      '<div class="ad-unit ad-unit-leaderboard" aria-hidden="true"><span>Advertentie</span><span class="ad-unit-size">728&times;90</span></div>' +
-      '</div>' +
       '<div class="container" style="max-width:920px;margin:20px auto 0">' + renderShareBar() + '</div>' +
       '<div style="text-align:center;margin:28px 0 30px"><button type="button" class="btn btn-outline" id="opnieuwLink">Opnieuw beginnen</button></div>';
 
@@ -1126,21 +1159,25 @@
     voorkeur: renderStepVoorkeur
   };
 
+  var renderedStep = null;
   function render(){
     var key = STEPS[state.step];
     var fn = STEP_RENDERERS[key];
     if (fn) fn();
+    var changed = renderedStep !== null && renderedStep !== state.step;
+    renderedStep = state.step;
+    if (changed) afterStepChange();
   }
 
   function resetWizard(){
     state.geslacht = null;
     state.bekendeGeur = "";
+    state.bekendeGeurId = null;
     state.persoonlijkheid = [];
     state.sillage = null;
     state.moment = [];
     state.seizoen = [];
     state.budget = null;
-    state.bekendheid = { uniek: false, bekend: false };
     state.step = 0;
     state.shown = [];
     lastShownCount = null;
@@ -1161,6 +1198,19 @@
       showResults(sharedCount);
     } else {
       render();
+    }
+    // Op de homepage klapt het paneel open als de bezoeker op start drukt (klasse "show" op de host):
+    // dan scrollt het paneel in beeld, bovenkant net onder de vaste header.
+    var host = document.getElementById("wizardHost");
+    if (host && window.MutationObserver && !host.classList.contains("show")) {
+      var mo = new MutationObserver(function(){
+        if (!host.classList.contains("show")) return;
+        mo.disconnect();
+        var panel = host.querySelector(".wizard-panel") || host;
+        scrollTopTo(panel);
+        focusEl(document.querySelector(".wizard-question"));
+      });
+      mo.observe(host, { attributes: true, attributeFilter: ["class"] });
     }
   }).catch(function(err){
     root.innerHTML = '<div class="wizard-panel" style="max-width:640px;margin:32px auto;text-align:center">' +

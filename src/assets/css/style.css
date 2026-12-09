@@ -138,20 +138,10 @@ p{margin:0 0 1em}
 .wizard-slot{display:grid;min-width:0}
 .wizard-slot>.proof-row,.wizard-slot>.wizard-host{grid-area:1/1}
 
-/* hero-wizard-row: puts the wizard left-aligned (see #wizard .wizard-panel
-   below) with a sticky ad rail claiming the freed-up right-hand space.
-   The rail only fits once the container is at its full 1180px width with
-   room to spare, so it's desktop-only; nothing here changes the wizard's
-   own size, only where the leftover space goes. */
+/* hero-wizard-row: puts the wizard left-aligned (see #wizard .wizard-panel below). */
 .hero-wizard-row{display:flex;align-items:flex-start;gap:40px;margin-bottom:88px}
 .hero-wizard-row .wizard-slot{flex:1}
-#wizard .wizard-panel{margin-left:0;margin-right:auto}
-.ad-unit-skyscraper{display:none;flex:none;width:160px;height:600px;position:sticky;top:32px}
-/* Only once expanded: the compact entry card (.card, fixed 700px + steps-col)
-   is sized for the full-width row and doesn't shrink, so showing the rail
-   earlier would overlap it. The wizard-panel that replaces it is flexible
-   (max-width:900px, no fixed width) and fits the narrower space fine. */
-@media(min-width:1440px){.hero-wizard-row:has(.wizard-host.show) .ad-unit-skyscraper{display:flex}}
+#wizard .wizard-panel{margin-left:auto;margin-right:auto}
 
 .proof-row{display:flex;gap:24px;align-items:stretch;position:relative;z-index:2;transition:opacity 1.05s cubic-bezier(.22,.61,.36,1),transform 1.05s cubic-bezier(.22,.61,.36,1)}
 .proof-row.leaving{opacity:0;transform:scale(.985);pointer-events:none}
@@ -194,9 +184,9 @@ p{margin:0 0 1em}
 .wizard-host.revealing{animation:wizardReveal 1.2s cubic-bezier(.22,.61,.36,1) both}
 @media(prefers-reduced-motion:reduce){.wizard-host.revealing{animation:none}}
 
-.steps-col{display:flex;flex-direction:column;justify-content:center;gap:0;padding-left:8px;overflow:hidden;flex-shrink:0;transition:opacity .4s ease,width .5s ease,margin .5s ease}
+.steps-col{display:flex;flex-direction:column;justify-content:center;gap:0;padding-left:8px;overflow:hidden;flex-shrink:1;min-width:0;transition:opacity .4s ease,width .5s ease,margin .5s ease}
 .steps-col.hidden{opacity:0;width:0;margin-left:0;pointer-events:none}
-.step-line{display:flex;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px solid var(--border);white-space:nowrap}
+.step-line{display:flex;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px solid var(--border)}
 .step-line:first-child{padding-top:0}
 .step-line .num{font-family:var(--font-mono);font-size:12px;color:var(--border);flex-shrink:0;width:18px}
 .step-line .txt{font-size:22px;font-weight:500;color:var(--border);letter-spacing:-.01em;transition:color .3s ease}
@@ -538,8 +528,6 @@ h1.results-title{font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-
 .show-more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:1.5px dashed var(--border);border-radius:var(--radius);background:none;color:var(--text-muted);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease}
 .show-more-tile:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-light)}
 .show-more-plus{font-size:26px;font-weight:400;line-height:.6;color:var(--accent)}
-.ad-unit-leaderboard{width:728px;height:90px}
-@media(max-width:480px){.ad-unit-leaderboard{width:320px;height:100px}}
 
 .share-section{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center}
 .share-heading{font-family:var(--font-display);font-weight:700;font-size:19px;margin:0 0 6px;color:var(--text)}

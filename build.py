@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-09-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -153,7 +153,9 @@ def bottle_visual_html(p, w=140, h=180, base=""):
     for heren/dames, or the illustration for unisex."""
     url = p.get("afbeelding_url")
     if url:
-        return f'<img class="bottle-photo" src="{esc(url)}" alt="{esc(p["naam"])}" loading="lazy" width="{w}" height="{h}">'
+        fb = FALLBACK_PHOTO.get(p.get("geslacht"))
+        fb_attr = f' data-fallback="{rel(fb, base)}"' if fb else ""
+        return f'<img class="bottle-photo" src="{esc(url)}" alt="{esc(p["naam"])}" loading="lazy" width="{w}" height="{h}"{fb_attr}>'
     fallback = FALLBACK_PHOTO.get(p.get("geslacht"))
     if fallback:
         return (f'<img class="bottle-photo bottle-photo-fallback" src="{rel(fallback, base)}" alt="{esc(p["naam"])}" loading="lazy" width="{w}" height="{h}">'
@@ -287,7 +289,7 @@ with open(os.path.join(ROOT, "data", "top10.json"), encoding="utf-8") as f:
 # ---------- componenten ----------
 TRUST_ROW = [
     ("tag", "Gratis", "Helemaal gratis, zonder verborgen kosten."),
-    ("search", "Slim algoritme, 100+ geuren", "We vergelijken tientallen geuren in seconden."),
+    ("search", f"Slim algoritme, {len(PERFUMES)} geuren", "We vergelijken ze allemaal, in een paar seconden."),
     ("tap", "Klaar in enkele klikken", "Snel, simpel en toegankelijk."),
     ("user", "Geen account nodig", "Geen registratie, geen gedoe."),
     ("card", "Geen abonnement", "Geen onverwachte kosten, ooit."),
@@ -368,20 +370,19 @@ def hero_card_html(total):
     <div class="card-text">
       <div class="card-eyebrow"><span class="dot"></span>ParfumPicker Tool</div>
       <h2>Geef een geur die &eacute;cht past, in <span class="accent">6 vragen</span>.</h2>
-      <p>Gratis, geen account &mdash; binnen 1 minuut een persoonlijk advies.</p>
+      <p>Gratis en zonder account. Binnen een minuut een persoonlijk advies.</p>
       <button type="button" class="card-cta" id="engineCtaBtn">Start nu {icon('arrow')}</button>
     </div>
     <div class="card-viz"><svg id="molSvg" viewBox="0 0 260 300"></svg></div>
   </div>
   <div class="steps-col" id="stepsCol">
     <div class="step-line" data-step="1"><span class="num mono">01</span><span class="txt">Beantwoord 6 gerichte vragen</span></div>
-    <div class="step-line" data-step="2"><span class="num mono">02</span><span class="txt">Wij wegen top-, hart- en basisnoten</span></div>
+    <div class="step-line" data-step="2"><span class="num mono">02</span><span class="txt">Wij vergelijken stijl, sterkte en geurkarakter</span></div>
     <div class="step-line" data-step="3"><span class="num mono">03</span><span class="txt">Ontvang je persoonlijke top 3</span></div>
   </div>
   </div>
   <div class="wizard-host" id="wizardHost"><div id="wizardApp"></div></div>
   </div>
-  <div class="ad-unit ad-unit-skyscraper" aria-hidden="true"><span>Advertentie</span><span class="ad-unit-size">160&times;600</span></div>
 </div>
 <script>
 (function(){{
@@ -531,7 +532,7 @@ def build_homepage():
   <div class="container">
     <h1>Zes vragen.<br>E&eacute;n <span class="fade">precieze</span> match.</h1>
     <div class="hero-sub">
-      <p class="lead">Geen giswerk. Ons algoritme weegt stijl, sillage en geurnoten tegen {total} parfums &mdash; jij krijgt een onderbouwd advies, geen toevalstreffer.</p>
+      <p class="lead">Geen giswerk. We vergelijken stijl, sterkte en geurkarakter van {total} parfums. Jij krijgt een onderbouwd advies, geen toevalstreffer.</p>
     </div>
     {hero_card_html(total)}
   </div>
@@ -547,7 +548,7 @@ def build_homepage():
   <div class="container">
     <div class="section-head reveal">
       <h2>Top 10 populaire geuren</h2>
-      <p class="sub">Populair bij velen, geliefd om een reden, wekelijks bijgewerkt.</p>
+      <p class="sub">Populair bij velen, geliefd om een reden.</p>
     </div>
     <div class="perfume-scroll-wrap">
       <div class="perfume-scroll" id="top10Scroll">{cards}</div>

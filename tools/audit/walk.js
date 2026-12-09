@@ -69,7 +69,13 @@ const BASE = 'http://127.0.0.1:4173/';
 
   // Wizard openklappen
   await frames('expand', 1600, async () => { await page.click('#engineCtaBtn'); });
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1200);
+  // Staat de bovenkant van het wizardpaneel in beeld, onder de vaste header?
+  log.paneelNaOpenen = await page.evaluate(() => {
+    const p = document.querySelector('.wizard-panel').getBoundingClientRect();
+    const h = document.querySelector('.site-header').getBoundingClientRect();
+    return { paneelTop: Math.round(p.top), headerBottom: Math.round(h.bottom), inBeeld: p.top >= h.bottom - 1 && p.top < window.innerHeight, focus: document.activeElement && document.activeElement.className };
+  });
   await shot('02-stap1');
   await overflow('stap1');
 
@@ -89,6 +95,7 @@ const BASE = 'http://127.0.0.1:4173/';
   const item = await page.$('.autocomplete-item:has-text("Coco Mademoiselle")');
   if (item) await item.click(); else { log.notes.push('geen Coco Mademoiselle suggestie'); await page.click('.wizard-nav .btn-primary'); }
   await page.waitForTimeout(900);
+  log.feedbackBekend = null;
 
   // Stap 3: persoonlijkheid
   await page.click('.option-pill:has-text("Elegant")');
@@ -120,7 +127,17 @@ const BASE = 'http://127.0.0.1:4173/';
 
   // Scan + onthulling
   await frames('scan', 3000, async () => { await page.click('.wizard-nav .btn-primary'); });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1500);
+  // Staat de titel van de uitslag in beeld, onder de vaste header, met focus?
+  log.titelNaScan = await page.evaluate(() => {
+    const t = document.querySelector('.results-title').getBoundingClientRect();
+    const h = document.querySelector('.site-header').getBoundingClientRect();
+    return { titelTop: Math.round(t.top), headerBottom: Math.round(h.bottom), inBeeld: t.top >= h.bottom - 1 && t.bottom <= window.innerHeight, focusOpTitel: document.activeElement === document.querySelector('.results-title') };
+  });
+  log.fotos = await page.evaluate(() => {
+    const imgs = Array.from(document.querySelectorAll('.hero-list img.bottle-photo, .hero-list .bottle-photo'));
+    return { totaal: imgs.length, fallbackGebruikt: imgs.filter(i => i.classList.contains('bottle-photo-fallback')).length, kapot: imgs.filter(i => i.complete && i.naturalWidth === 0).length, adVakken: document.querySelectorAll('.ad-unit').length };
+  });
   await shot('10-resultaat');
   await overflow('resultaat');
   await shot('11-resultaat-full', true);
