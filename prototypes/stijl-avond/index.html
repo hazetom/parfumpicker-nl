@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3B3C">
+<link rel="icon" href="data:,">
+<title>ParfumPicker | Vind een parfum dat past</title>
+<link rel="preload" href="/src/assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="avond.css">
+<script src="avond.js" defer></script>
+</head>
+<body data-toestand="hero">
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+
+<!-- Gedeelde verlopen voor de flesjes op de keuzes. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-glas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9FFFB" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#7FD9CD" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2FA79C" stop-opacity=".30"/>
+    </linearGradient>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D9A0" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#C58A35" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BEADF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1D8E86" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="g-champ" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBEBD3" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#D7A98A" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="g-goud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E1AE"/>
+      <stop offset=".5" stop-color="#C9963B"/>
+      <stop offset="1" stop-color="#8A6218"/>
+    </linearGradient>
+    <linearGradient id="g-metaal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2B3B3B"/>
+      <stop offset=".45" stop-color="#5E7372"/>
+      <stop offset="1" stop-color="#1A2726"/>
+    </linearGradient>
+    <linearGradient id="g-merk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FB8AD"/>
+      <stop offset="1" stop-color="#025F61"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="podium" id="podium">
+  <div class="podium-bg" aria-hidden="true">
+    <i class="bundel bundel--1"></i>
+    <i class="bundel bundel--2"></i>
+    <i class="bundel bundel--3"></i>
+    <i class="vloer"></i>
+    <i class="korrel"></i>
+  </div>
+
+  <header class="kop">
+    <a class="merk" href="./" aria-label="ParfumPicker, naar het begin">
+      <svg class="merk-teken" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#g-merk)"/>
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".28"/>
+        <rect x="13" y="7" width="6" height="4.5" rx="1.2" fill="#F6E1AE"/>
+        <rect x="9.5" y="12.5" width="13" height="13" rx="3.6" fill="#FDFCFB" fill-opacity=".95"/>
+        <rect x="11.6" y="15" width="1.6" height="7.5" rx=".8" fill="#025F61" fill-opacity=".35"/>
+      </svg>
+      <span class="merk-naam">ParfumPicker</span>
+    </a>
+    <nav class="kop-nav" aria-label="Hoofdmenu">
+      <a href="#zo-werkt-het">Zo werkt het</a>
+    </nav>
+  </header>
+
+  <main id="inhoud" class="inhoud" tabindex="-1"></main>
+</div>
+
+<section class="home" id="zo-werkt-het" aria-labelledby="home-kop">
+  <div class="home-wrap">
+    <p class="boventitel boventitel--licht">Zo kiezen wij</p>
+    <h2 id="home-kop">Geen gok, maar een weging die je kunt nalezen.</h2>
+    <p class="home-lead">Je beantwoordt zes korte vragen. Daarna wegen we elk parfum op dezelfde punten en laten we zien waarom de bovenste bovenaan staat. Wat minder goed past, zeggen we er eerlijk bij.</p>
+    <ol class="stappen">
+      <li class="stap-kaart">
+        <span class="stap-nr" aria-hidden="true">1</span>
+        <h3>Zes vragen, een minuut</h3>
+        <p>Voor wie het is, welke geur ze al mooi vindt, haar karakter, wanneer ze het draagt en je budget.</p>
+      </li>
+      <li class="stap-kaart">
+        <span class="stap-nr" aria-hidden="true">2</span>
+        <h3>Alles gewogen</h3>
+        <p>We leggen <span class="js-totaal">alle</span> parfums uit onze database naast je antwoorden. Wat niet past, valt af.</p>
+      </li>
+      <li class="stap-kaart">
+        <span class="stap-nr" aria-hidden="true">3</span>
+        <h3>Eerlijk advies</h3>
+        <p>Bovenaan staat wat het best past, niet wat ons het meest oplevert. Onze commissie telt niet mee in de volgorde.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<footer class="voet">
+  <p id="voet-tekst">Stijlproef Avondlicht.</p>
+</footer>
+
+<p class="sr-only" id="omroep" aria-live="polite"></p>
+</body>
+</html>

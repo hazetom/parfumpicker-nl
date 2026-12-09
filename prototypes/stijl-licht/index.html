@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParfumPicker.nl · Vind het parfum dat past</title>
+<meta name="description" content="Zes korte vragen, daarna zie je welk parfum het best past en waarom. Gratis, zonder account.">
+<meta name="theme-color" content="#F8F6F2">
+<link rel="preload" href="/src/assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+<script src="app.js" defer></script>
+</head>
+<body data-toestand="hero">
+<a class="skip" href="#podium">Naar de keuzehulp</a>
+
+<header class="kop">
+  <div class="kop-binnen">
+    <a class="merk" href="./" aria-label="ParfumPicker, naar het begin">
+      <img src="/src/assets/img/logo.svg" alt="" width="30" height="30">
+      <span>ParfumPicker</span>
+    </a>
+    <nav class="kop-nav" aria-label="Hoofdmenu">
+      <a href="#kleur">Hoe we wegen</a>
+      <a class="alleen-breed" href="#kleur">Geurfamilies</a>
+      <a class="alleen-breed" href="#kleur">Over ons</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="podium" id="podium" aria-label="Keuzehulp" tabindex="-1">
+    <div class="podium-licht" aria-hidden="true">
+      <i class="licht-prisma"></i>
+      <i class="licht-straal"></i>
+      <i class="licht-fam"></i>
+    </div>
+
+    <!-- 1. Hero = vraag 1 -->
+    <div class="paneel paneel-hero" data-paneel="hero">
+      <p class="eyebrow"><span class="eyebrow-stip" aria-hidden="true"></span>Gratis keuzehulp, zonder account</p>
+      <h1 id="h-voorwie" class="hero-titel">Voor wie zoek je een parfum?</h1>
+      <p class="lead">Zes korte vragen, ongeveer een minuut. Daarna zie je welk parfum het best past, en waarom.</p>
+
+      <div class="keuzes" role="group" aria-labelledby="h-voorwie">
+        <button class="keuze" type="button" data-voorwie="haar">
+          <span class="keuze-lens" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M6 13.5h20v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M4.5 9.5h23v4h-23z"/><path d="M16 9.5v19"/><path d="M16 9.5c-1.6-3.8-6.6-5.6-7.4-2.6-.6 2.3 3.8 2.6 7.4 2.6zM16 9.5c1.6-3.8 6.6-5.6 7.4-2.6.6 2.3-3.8 2.6-7.4 2.6z"/></svg>
+          </span>
+          <span class="keuze-tekst"><b>Een cadeau voor haar</b><small>Ook als je haar smaak half kent</small></span>
+          <span class="keuze-pijl" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span>
+        </button>
+        <button class="keuze" type="button" data-voorwie="hem">
+          <span class="keuze-lens" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M6 13.5h20v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M4.5 9.5h23v4h-23z"/><path d="M16 9.5v19"/><path d="M16 9.5c-1.6-3.8-6.6-5.6-7.4-2.6-.6 2.3 3.8 2.6 7.4 2.6zM16 9.5c1.6-3.8 6.6-5.6 7.4-2.6.6 2.3-3.8 2.6-7.4 2.6z"/></svg>
+          </span>
+          <span class="keuze-tekst"><b>Een cadeau voor hem</b><small>Ook als je zijn smaak half kent</small></span>
+          <span class="keuze-pijl" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span>
+        </button>
+        <button class="keuze" type="button" data-voorwie="mezelf">
+          <span class="keuze-lens" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M12.5 4.5h7v4h-7z"/><path d="M14 8.5v3M18 8.5v3"/><path d="M9.5 11.5h13a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-12a2 2 0 0 1 2-2z"/><path d="M11 19.5c3-1.6 7-1.6 10 0"/></svg>
+          </span>
+          <span class="keuze-tekst"><b>Voor mezelf</b><small>Je eigen smaak, of iets nieuws</small></span>
+          <span class="keuze-pijl" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span>
+        </button>
+      </div>
+
+      <p class="feit">
+        <span class="feit-stip" aria-hidden="true"></span>
+        <span><b class="num" data-engine="trechter.totaal">752</b> parfums gewogen, <b class="num" data-bron="data/aanbod.json">209</b> direct te koop</span>
+      </p>
+    </div>
+
+    <!-- 2. Vraag 3 van 6 -->
+    <div class="paneel paneel-vraag" data-paneel="vraag" hidden>
+      <div class="vraag-balk">
+        <button class="terug" type="button" id="terug">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          <span>Terug</span>
+        </button>
+        <div class="voortgang">
+          <span class="voortgang-tekst">Vraag <b class="num">3</b> van <b class="num">6</b></span>
+          <span class="voortgang-buis" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3"><i></i></span>
+        </div>
+      </div>
+
+      <div class="vraag-lijf">
+        <p class="gekozen" id="gekozen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5"/></svg><span id="gekozen-tekst">Een cadeau voor haar</span></p>
+        <fieldset class="vraag-veld" aria-describedby="vraag-hint">
+          <legend><span class="vraag-titel" id="h-karakter">Hoe zou je haar omschrijven?</span></legend>
+          <p class="vraag-hint" id="vraag-hint">Kies er hooguit drie. <span class="teller" id="teller" aria-live="polite"></span></p>
+          <div class="pillen" id="pillen"></div>
+        </fieldset>
+      </div>
+
+      <div class="vraag-actie">
+        <button class="knop knop-primair knop-groot" type="button" id="bereken">
+          <span>Bereken de beste match</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5 15.5 10l-5 5"/></svg>
+        </button>
+        <p class="proefnoot">In deze proef vullen we de andere vragen in met een voorbeeld.</p>
+      </div>
+    </div>
+
+    <!-- 3. Rekenmoment -->
+    <div class="paneel paneel-rekenen" data-paneel="rekenen" hidden>
+      <div class="reken-kop">
+        <div class="reken-boven">
+          <p class="eyebrow eyebrow-klein">Even rekenen</p>
+          <button class="knop knop-glas knop-klein" type="button" id="overslaan">Overslaan</button>
+        </div>
+        <h2 class="reken-titel" id="h-rekenen" tabindex="-1">We wegen <span id="reken-aantal"></span> parfums op wat je koos</h2>
+      </div>
+      <ol class="trechter" id="trechter" aria-label="Van alle parfums naar wat direct te koop is"></ol>
+      <div class="kandidaten-kop">
+        <span>Beste vijf</span>
+        <span class="nu" id="nu" aria-live="polite"></span>
+      </div>
+      <ol class="kandidaten" id="kandidaten"></ol>
+      <ol class="sleutel" id="sleutel" aria-label="Criteria, van links naar rechts in de buis"></ol>
+    </div>
+
+    <!-- 4. Uitkomst -->
+    <div class="paneel paneel-uitkomst" data-paneel="uitkomst" hidden>
+      <div class="uitkomst-kop">
+        <p class="eyebrow eyebrow-klein" id="uitkomst-eyebrow">Jouw beste match</p>
+        <button class="tekstknop" type="button" id="opnieuw">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4"/><path d="M4.5 3.5v3h3"/></svg>
+          <span>Opnieuw<span class="niet-smal"> beginnen</span></span>
+        </button>
+      </div>
+      <article class="hoofdkaart" id="hoofdkaart" aria-labelledby="h-winnaar"></article>
+      <div class="ook">
+        <h3 class="ook-titel">Ook sterk</h3>
+        <div class="bijkaarten" id="bijkaarten"></div>
+      </div>
+      <p class="trechter-mini" id="trechter-mini"></p>
+    </div>
+  </section>
+
+  <!-- Rest van de homepage: één rustige sectie als aanzet -->
+  <section class="vervolg" id="kleur" aria-labelledby="h-kleur">
+    <div class="vervolg-binnen">
+      <div class="vervolg-tekst">
+        <p class="eyebrow eyebrow-klein">Hoe we wegen</p>
+        <h2 id="h-kleur" class="vervolg-titel">Elke geur heeft een kleur.</h2>
+        <p>We delen alle parfums in vier families in. Die kleur zie je terug in de uitslag: in het licht achter de fles en in het buisje dat zich per criterium vult. Zo zie je meteen welke kant een parfum op gaat.</p>
+        <p class="vervolg-klein">Elk parfum krijgt punten per criterium. Je ziet altijd hoeveel, en ook wat minder goed past.</p>
+      </div>
+      <ul class="flesjes" id="flesjes" aria-label="Aantal parfums per geurfamilie"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="voet">
+  <div class="voet-binnen">
+    <span>ParfumPicker.nl</span>
+    <span>Gratis en zonder account. Commissie telt nooit mee in de volgorde.</span>
+  </div>
+</footer>
+</body>
+</html>
