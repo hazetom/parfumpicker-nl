@@ -47,6 +47,8 @@ components:
     shape: "pill (999px)"
 ---
 
+> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`; dit bestand wordt in ronde 3 herschreven.
+
 ## Overview
 
 ParfumPicker.nl matches visitors to a real perfume out of 752 in the database, through a 6-question wizard. The brand personality is confident, precise, and calm — a knowledgeable friend who already ran the analysis, never a salesperson. Every number on screen (match count, percentages, criteria pills) is real and traces back to the actual matching engine; nothing is illustrative or decorative. The visual language should read as premium and unmistakably deliberate — closer to Apple/Linear-grade minimalism than to a typical "gift shop" landing page. Heavy saturated color blocks, dot-texture backgrounds, and generic decorative motion are explicitly rejected (see PRODUCT.md anti-references).

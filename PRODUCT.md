@@ -1,3 +1,5 @@
+> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`; dit bestand wordt in ronde 3 herschreven.
+
 # Product
 
 ## Register

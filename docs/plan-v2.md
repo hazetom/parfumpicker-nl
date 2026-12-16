@@ -1,3 +1,5 @@
+> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`; dit bestand wordt in ronde 3 herschreven.
+
 # Plan ronde 2: wow-factor en vertrouwen
 
 Versie 3, 9 december 2026. Status: fase 1 klaar, Toms besluiten verwerkt (zie onderaan), fase 2 loopt. Achtergrond: `docs/audit-v2.md`.
