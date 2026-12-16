@@ -582,14 +582,28 @@
       return [k.dataset.waarde, r];
     });
     const tel = () => {
-      regels.forEach(([w, r]) => {
+      const aantal = {};
+      regels.forEach(([w]) => {
         const ant = naarAntwoorden(Object.assign({}, S, { budget: w === 'geen' ? null : Number(w) }));
         ant.bekendeGeurIds = ant.bekendeGeurIds.filter(id => W.perId[id]);
-        let n;
-        try { n = E().explain(W.bronnen, ant).trechter.teKoop; } catch (e) { return; }
+        try { aantal[w] = E().explain(W.bronnen, ant).trechter.teKoop; } catch (e) { /* */ }
+      });
+      const hoogste = String(BUDGETTEN[BUDGETTEN.length - 1]);
+      regels.forEach(([w, r]) => {
+        const n = aantal[w];
+        if (n == null) return;
+        r.textContent = '';
+        // Is er boven de hoogste grens niets te koop, dan zou hier hetzelfde getal staan als bij die grens.
+        // Dat leest als een rekenfout; zeg dan liever wat het betekent.
+        if (w === 'geen' && aantal[hoogste] === n) {
+          const zin = el('span', '', 'niets boven € ' + hoogste + ' te koop');
+          zin.dataset.telling = w;
+          zin.dataset.gelijk = hoogste;
+          r.append(zin);
+          return;
+        }
         const getal = el('span', '', String(n));
         getal.dataset.telling = w;
-        r.textContent = '';
         r.append(getal, n === 1 ? ' parfum te koop' : ' parfums te koop');
       });
     };
@@ -647,9 +661,62 @@
   }
   W.famKlasse = fam => 'fam-' + (fam && FAMS.includes(String(fam).toLowerCase()) ? String(fam).toLowerCase() : 'overig');
   /* Elke wijziging komt in het adres, zodat herladen of delen hetzelfde laat zien. */
+  /* ---------- Paneel naast de vraag (alleen desktop): waar we op wegen ----------
+     Het glazen buisje met een vak per gegeven antwoord (breedte = gewicht), de namen met hun punten
+     en hoeveel parfums meedoen. Alles uit explain() met de antwoorden tot nu toe; geen scores,
+     geen winnaar. Op mobiel staat het paneel er niet (display:none). */
+  let paneelEl = null;
+  const KRIT_NAAM = { richting: 'Geurrichting', karakter: 'Karakter', sterkte: 'Sterkte', moment: 'Moment', seizoen: 'Seizoen' };
+  function maakPaneel() {
+    paneelEl = el('aside', 'wz-paneel');
+    paneelEl.setAttribute('aria-label', 'Waar we op wegen');
+    werkPaneelBij();
+    return paneelEl;
+  }
+  function werkPaneelBij() {
+    if (!paneelEl) return;
+    const p = paneelEl;
+    const kop = el('p', 'wz-paneel-kop', 'Waar we op wegen');
+    if (!W.bronnen || !E()) {
+      p.replaceChildren(kop, el('p', 'wz-paneel-zin', 'Even laden.'));
+      W.wachtOpBronnen().then(werkPaneelBij, () => {});
+      return;
+    }
+    const ant = naarAntwoorden(S);
+    ant.bekendeGeurIds = ant.bekendeGeurIds.filter(id => W.perId[id]);
+    let u;
+    try { u = E().explain(W.bronnen, ant); } catch (e) { return; }
+    const item = u.top[0] || u.zonderPrijs[0] || u.tips[0];
+    const crit = item ? item.criteria.map(c => ({ sleutel: c.sleutel, gewicht: c.gewicht, met: c.met })) : [];
+    W.paneel = { antwoorden: ant, criteria: crit.map(c => [c.sleutel, c.gewicht]), kandidaten: u.trechter.kandidaten, binnenBudget: ant.budgetMax != null ? u.trechter.binnenBudget : null, maximum: u.maximum };
+    const naam = c => {
+      if (c.sleutel !== 'gelijkenis') return KRIT_NAAM[c.sleutel] || c.sleutel;
+      const r = u.referenties.find(x => x.id === c.met) || u.referenties[0];
+      return 'Lijkt op ' + (r ? r.naam : 'de bekende geur');
+    };
+    const getal = (pad, v) => { const b = el('b', '', String(v)); b.dataset.paneel = pad; return b; };
+    const delen = [kop];
+    if (crit.length) {
+      const buis = el('div', 'buis buis--paneel');
+      buis.setAttribute('aria-hidden', 'true');
+      buis.style.gridTemplateColumns = crit.map(c => c.gewicht + 'fr').join(' ');
+      crit.forEach(() => buis.append(el('span', 'buis-vak', el('i'))));
+      const ul = el('ul', 'wz-paneel-lijst');
+      crit.forEach((c, j) => ul.append(el('li', '', el('span', 'wz-paneel-naam', naam(c)), el('span', 'wz-paneel-gew', getal('criteria.' + j, c.gewicht), c.gewicht === 1 ? ' punt' : ' punten'))));
+      delen.push(buis, ul, el('p', 'wz-paneel-zin', 'Elk antwoord krijgt een vak in het buisje. Hoe breder het vak, hoe zwaarder het weegt.'));
+    } else {
+      delen.push(el('div', 'buis buis--paneel buis--leeg'), el('p', 'wz-paneel-zin', 'Nog niets om op te wegen. Elk antwoord op een smaakvraag krijgt straks een vak in dit buisje.'));
+    }
+    const tal = el('div', 'wz-paneel-tal', el('p', '', getal('kandidaten', u.trechter.kandidaten), u.trechter.kandidaten === 1 ? ' parfum doet mee' : ' parfums doen mee'));
+    if (ant.budgetMax != null) tal.append(el('p', '', getal('binnenBudget', u.trechter.binnenBudget), ' binnen je budget'));
+    delen.push(tal);
+    p.replaceChildren(...delen);
+  }
+
   function bewaar() {
     history.replaceState(Object.assign({}, history.state, { wz: 1, wijzig: wijzigModus }), '', naarAdres(S, stap));
     werkDokBij();
+    werkPaneelBij();
   }
 
   /* Schermwissel: korte fade met 10 px in de looprichting. Onderbreekbaar: een nieuwe wissel
@@ -675,6 +742,8 @@
     const sc = el('section', 'wz-scherm');
     sc.dataset.stap = String(stap);
     sc.append(VRAAG[stap]());
+    // Vanaf vraag 2 staat er op desktop een paneel naast: waar we tot nu toe op wegen.
+    if (stap >= 2) { sc.classList.add('wz-scherm--paneel'); sc.append(maakPaneel()); } else paneelEl = null;
     toonScherm(sc, richting);
     werkVoortgangBij();
     werkDokBij();

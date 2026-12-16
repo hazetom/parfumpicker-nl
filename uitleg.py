@@ -39,7 +39,10 @@ def criteria_html():
       <span class="uitleg-balk" aria-hidden="true"><i></i></span>
       <span class="uitleg-zin">{zin}</span>
     </li>''' for s, naam, zin in CRITERIA)
-    return f'<ul class="uitleg-criteria" aria-label="Waar we op wegen, met het hoogste aantal punten">\n{rijen}\n</ul>'
+    g = U["gewicht"]
+    hooguit = sum(g.values()) - min(g["gelijkenis"], g["richting"])
+    return (f'<ul class="uitleg-criteria" aria-label="Waar we op wegen, met het hoogste aantal punten">\n{rijen}\n</ul>\n'
+            f'<p class="uitleg-maximum">Gelijkenis en geurrichting wisselen elkaar af: je krijgt het een of het ander. Samen zijn er dus hooguit {hooguit} punten te halen. Sla je een vraag over, dan zijn het er minder.</p>')
 
 def vergelijking_html():
     """Twee echte geuren naast elkaar, met dezelfde som die de engine maakt."""
@@ -89,6 +92,6 @@ def meer_html():
 def kop_html():
     a = U["aantallen"]
     return f'''<p class="eyebrow eyebrow--klein">Zo werkt het</p>
-      <h2 id="kleur-kop" class="sectie-titel">Elke geur heeft een kleur. En nog veel meer.</h2>
+      <h2 id="kleur-kop" class="sectie-titel">Elke geur heeft een kleur.<br>En nog veel meer.</h2>
       <p>De vier families zijn het begin. Van elk parfum kennen we ook de noten, het karakter, de sterkte en wanneer het goed tot zijn recht komt. Samen zijn dat {_g(a["kenmerken"])} geurkenmerken van {_g(a["parfums"])} parfums. Daar zitten {a["noten"]} verschillende noten in, en we delen ze in {a["groepen"]} geurgroepen in.</p>
       <p class="zacht">Jouw zes antwoorden leggen we daarnaast. Elk parfum krijgt punten, en je ziet altijd waar die vandaan komen.</p>'''

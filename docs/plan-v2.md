@@ -168,6 +168,10 @@ Tom keurde de sobere versie van fase 5 af: "lelijk en basic", koopknop zonder kl
 - Stand (9 december 2026): doorgevoerd. Wizard in Home, alle zes vragen, rekenmoment en uitkomst, parfumpagina's (met prijs, koopknop en commissieregel als het parfum te koop is) en de inhoudspagina's. Eén Reviewer-ronde op schoonheid gedaan en verwerkt (oordeel daarvoor: "net, met mooie onderdelen"); na die verwerking heeft geen Reviewer meer gekeken. Checker nul fouten, 34 tests, geen gebroken links.
 - Engine: `puntenTonen` (punten op één decimaal, naar beneden) en het percentage volgt daaruit, zodat het na te rekenen is.
 - "Hoe het werkt" beschrijft nu het echte rekenmodel en hoe we verdienen (concepttekst; Tom past aan naar eigen stem). Het antwoord in de veelgestelde vragen over gratis klopt weer.
+- Feedback Tom (16 december 2026): richting goed. Wizard moet in het vak blijven met de site eromheen; minder kleurwaas; rustigere knoppen op desktop; uitleg moet laten zien dat er meer achter zit dan vier kleuren; drie tot vijf artikelen met één uitgelicht, plus lijstjes. Alles doorgevoerd.
+- Nieuw: `uitleg.py` (uitlegblok, getallen uit `data/uitleg.json` via `tools/maak-uitleg.js`, bewaakt door een test), `artikelen.py` (vijf artikelen; tien zwakke korte gidsen verwijderd), `lijstjes.py` (vier lijstjes op regels, volgorde op prijs, opnieuw gemaakt bij elke bouw), `/privacy/` en `404.html`.
+- "Top 10" is "Bekende geuren" geworden met een rij voor haar en voor hem: we hebben geen cijfers voor een rangorde. Tom mag dit terugdraaien.
+- Voor livegang: domein koppelen (parfumpicker.nl toont nog de standaardpagina van de host), verse feed, Tom test koopknoppen en mail, akkoord op teksten.
 - Nog te doen: Tom keurt stijl en vragenlijst; v1-functies opruimen; schermlezertest; "onafhankelijk" (wacht op Tom); variant A (zeef) is niet in de nieuwe stijl gezet.
 - Les voor de dirigent: "Apple" is bij Tom rijk en verzorgd, niet kaal. Reviewers oordelen voortaan ook op schoonheid.
 

@@ -88,8 +88,9 @@
         ring.setAttribute('aria-hidden', 'true');
         const rang = el('span', 'wr-rang', String(r + 1));
         rang.dataset.vast = 'rang';
-        const tekst = el('span', 'wr-tekst', eng('parfums.' + t.id + '.naam', 'tekst', 'wr-naam'), eng('parfums.' + t.id + '.merk', 'tekst', 'wr-merk'));
-        const li = el('li', 'wr ' + W.famKlasse(pf.familie_hoofd) + (r === 0 ? ' wr--eerste' : ''), ring, rang, miniFoto(t.id), tekst, pct, b);
+        // De score staat in het tekstblok: op mobiel naast het merk, zodat de naam de hele breedte heeft.
+        const tekst = el('span', 'wr-tekst', eng('parfums.' + t.id + '.naam', 'tekst', 'wr-naam'), eng('parfums.' + t.id + '.merk', 'tekst', 'wr-merk'), pct);
+        const li = el('li', 'wr ' + W.famKlasse(pf.familie_hoofd) + (r === 0 ? ' wr--eerste' : ''), ring, rang, miniFoto(t.id), tekst, b);
         ol.append(li);
         rijEls.push(li); vulEls.push(vul); pctEls.push(pct); ringEls.push(ring);
       });
@@ -102,9 +103,10 @@
         return li;
       });
 
+      // De onderdelen met hun punten staan boven de lijst, in de volgorde van de vakken in elk buisje.
       wegingEl = el('div', 'weging',
-        el('div', 'weging-links', kop, trBox, sl),
-        el('div', 'weging-rechts', lijstKop, ol));
+        el('div', 'weging-links', kop, trBox),
+        el('div', 'weging-rechts', lijstKop, sl, ol));
       p.append(gloedEl, wegingEl);
       laatsteT = 0;
       render(0);
@@ -116,7 +118,14 @@
       if (i === nuIndex) return;
       nuIndex = i;
       sleutels.forEach((s, j) => { s.classList.toggle('actief', j === i); s.classList.toggle('gedaan', i === -1 || j < i); });
-      nuEl.textContent = i === -1 ? 'Alle criteria gewogen' : i >= 0 && crit[i] ? 'Nu: ' + W.criteriumNaam(crit[i]).replace(/^\S/, x => x.toLowerCase()) : '';
+      // Het vak dat nu weegt, licht in elk buisje op.
+      podium.querySelectorAll('.wr .buis').forEach(b => [...b.children].forEach((v, j) => v.classList.toggle('vak-nu', j === i)));
+      nuEl.textContent = '';
+      if (i === -1) nuEl.textContent = 'Alle onderdelen gewogen';
+      else if (i >= 0 && crit[i]) {
+        const g = crit[i].gewicht;
+        nuEl.append('Nu weegt: ' + W.criteriumNaam(crit[i]).replace(/^\S/, x => x.toLowerCase()) + ' (', eng('top.0.criteria.' + i + '.gewicht', 'int'), g === 1 ? ' punt)' : ' punten)');
+      }
     }
 
     function render(t) {

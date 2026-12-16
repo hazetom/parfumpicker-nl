@@ -234,6 +234,8 @@
     art.classList.add(fam(t.id));
     const label = el('p', 'label-goud', W.svg(STER, 14), 'Hoogste score, direct te koop');
     const kern = el('div', 'kaart-kern', h1, el('p', 'merk', merkConc(p)), scoreBlok(t, pad, true));
+    // Een kleine, neutrale regel bij de score in plaats van een melding bovenaan.
+    if (!u().weinigInfo && t.percentage < 70) kern.append(el('p', 'score-noot', 'Geen van de parfums past op alles. Deze komt het dichtst bij.'));
     const r = redenLijsten(t, pad);
     const inhoud = el('div', 'kaart-inhoud');
     if (t.percentage != null && t.percentage < 50 && !u().weinigInfo) inhoud.append(el('p', 'deels', 'Haalt minder dan de helft van de punten.'));
@@ -403,6 +405,8 @@
     });
     void tr;
     const box = el('div', 'uk-trechter', ol);
+    // Binnen budget telt ook parfums zonder winkelprijs mee; die schatten we op de prijsklasse.
+    if (a().budgetMax != null) box.append(el('p', 'trechter-zin', 'Zonder winkelprijs schatten we het budget op de prijsklasse.'));
     const apart = [];
     if (uu.referenties.length) apart.push([(uu.referenties.length > 1 ? 'de geuren die ' : 'de geur die ') + hijZij() + ' al kent']);
     if (tr.apartGezet.zelfdeGeur) apart.push([eng('trechter.apartGezet.zelfdeGeur', 'int'), tr.apartGezet.zelfdeGeur === 1 ? ' andere concentratie daarvan' : ' andere concentraties daarvan']);
@@ -467,8 +471,6 @@
       vulAan.addEventListener('click', () => W.openWijzig());
       wrap.append(el('p', 'melding melding--boven', 'We hadden nog weinig om op te wegen (', eng('maximum', 'int'),
         ' punten in totaal), dus de keuze is nog breed. Een geur die ' + hijZij() + ' al kent of een karakter maakt de uitkomst scherper: ', vulAan, '.'));
-    } else if (top3[0] && top3[0].percentage < 70) {
-      wrap.append(el('p', 'melding melding--boven', 'Geen van de parfums past op alles. Deze komt het dichtst bij.'));
     }
     // De winnaar eerst, daaronder nummer 2 en 3; de rest staat ingeklapt.
     const secTop = el('section', 'top');

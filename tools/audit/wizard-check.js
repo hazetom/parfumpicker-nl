@@ -81,7 +81,7 @@ async function verzamel(page) {
       while ((n = w.nextNode())) {
         if (!/\d/.test(n.nodeValue)) continue;
         const p = n.parentElement;
-        if (!p || p.closest('[data-engine],[data-vast],[data-bron],[data-telling],.sr-only,script,style,noscript,[hidden]')) continue;
+        if (!p || p.closest('[data-engine],[data-vast],[data-bron],[data-telling],[data-paneel],.sr-only,script,style,noscript,[hidden]')) continue;
         los.push(n.nodeValue.trim().slice(0, 60));
       }
     }
@@ -255,7 +255,7 @@ const clsScript = () => {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
-  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {}, vak: {}, vakFout: {}, toetsenbord: '', leeg: {}, doorverwijzing: '' };
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {}, vak: {}, vakFout: {}, paneel: {}, paneelInfo: {}, toetsenbord: '', leeg: {}, doorverwijzing: '' };
   const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
   try {
     for (const [vpNaam, vp] of Object.entries(VPS)) {
@@ -298,7 +298,39 @@ const clsScript = () => {
             if (tellingen.length !== 4) fout('engine', `${sl}/vraag6`, `verwacht 4 budgettellingen, zag ${tellingen.length}`);
             for (const [w, tekst] of tellingen) {
               const n = E.explain(bronnen, { ...sc.a, budgetMax: w === 'geen' ? null : Number(w) }).trechter.teKoop;
-              if (String(n) !== tekst) fout('engine', `${sl}/vraag6`, `budget ${w}: toont ${tekst}, explain() geeft ${n}`);
+              // Is het aantal zonder grens gelijk aan dat bij de hoogste grens, dan staat er een zin in plaats van het getal.
+              const m = /^niets boven € (\d+) te koop$/.exec(tekst);
+              if (m) {
+                const n2 = E.explain(bronnen, { ...sc.a, budgetMax: Number(m[1]) }).trechter.teKoop;
+                if (w !== 'geen' || n2 !== n) fout('engine', `${sl}/vraag6`, `budget ${w}: "${tekst}", maar explain() geeft ${n} tegen ${n2}`);
+              } else if (String(n) !== tekst) fout('engine', `${sl}/vraag6`, `budget ${w}: toont ${tekst}, explain() geeft ${n}`);
+            }
+          }
+          // Paneel "Waar we op wegen" (vraag 2 tot en met 6): gewichten en aantallen gelijk aan explain() in Node
+          // met dezelfde antwoorden; op mobiel staat het er niet.
+          if (k >= 2) {
+            const pn = await page.evaluate(() => {
+              const el = document.querySelector('.wz-paneel');
+              if (!el) return null;
+              const W = window.PPW;
+              return { zicht: getComputedStyle(el).display !== 'none', ant: W.paneel && W.paneel.antwoorden,
+                getallen: [...el.querySelectorAll('[data-paneel]')].map(e => [e.dataset.paneel, e.textContent]),
+                vakken: el.querySelectorAll('.buis-vak').length };
+            });
+            if (!pn) fout('paneel', `${sl}/vraag${k}`, 'geen paneel');
+            else {
+              if (pn.zicht !== !mob) fout('paneel', `${sl}/vraag${k}`, pn.zicht ? 'paneel zichtbaar op mobiel' : 'paneel niet zichtbaar op desktop');
+              const u = E.explain(bronnen, pn.ant);
+              const it = u.top[0] || u.zonderPrijs[0] || u.tips[0];
+              const crit = it ? it.criteria : [];
+              const verwacht = { kandidaten: u.trechter.kandidaten };
+              if (pn.ant.budgetMax != null) verwacht.binnenBudget = u.trechter.binnenBudget;
+              crit.forEach((c, j) => { verwacht['criteria.' + j] = c.gewicht; });
+              const gezien = Object.fromEntries(pn.getallen);
+              for (const [kk, vv] of Object.entries(verwacht)) if (gezien[kk] !== String(vv)) fout('paneel', `${sl}/vraag${k}`, `${kk}: toont ${gezien[kk]}, explain() geeft ${vv}`);
+              if (Object.keys(gezien).length !== Object.keys(verwacht).length) fout('paneel', `${sl}/vraag${k}`, 'onverwachte getallen: ' + JSON.stringify(gezien));
+              if (crit.length && pn.vakken !== crit.length) fout('paneel', `${sl}/vraag${k}`, `buisje heeft ${pn.vakken} vakken, explain() ${crit.length} criteria`);
+              rapport.paneelInfo[sl] = (rapport.paneelInfo[sl] || '') + ` v${k}:${crit.map(c => c.sleutel[0] + c.gewicht).join('')}/${u.trechter.kandidaten}`;
             }
           }
         });

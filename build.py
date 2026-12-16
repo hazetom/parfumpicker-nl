@@ -11,7 +11,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-16-vak1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-17-vak2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -242,7 +242,7 @@ def footer_html(base):
       <div><h4>Ontdekken</h4><ul>
         <li><a href="{rel("/", base)}">Start ParfumPicker</a></li>
         <li><a href="{rel("/cadeau-inspiratie/", base)}">Cadeau-inspiratie</a></li>
-        <li><a href="{rel("/#top10", base)}">Top 10 populaire geuren</a></li>
+        <li><a href="{rel("/#top10", base)}">Bekende geuren</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a></li>
@@ -311,7 +311,9 @@ def write_page(rel_path, html_str):
 print("layout-functies geladen")
 
 with open(os.path.join(ROOT, "data", "top10.json"), encoding="utf-8") as f:
-    TOP10_IDS = json.load(f)["ids"]
+    _top10 = json.load(f)
+    TOP10_IDS = _top10["ids"]                    # heren
+    TOP10_DAMES = _top10.get("ids_dames", [])   # dames
 
 # ---------- componenten ----------
 TRUST_ROW = [
@@ -346,7 +348,7 @@ def explainer_html(base):
       <h2>Liever meteen een populaire aanrader?</h2>
       <p class="explainer-prose">Geen zin in vragen en gewoon een topper scoren? We hebben ook kant-en-klare lijstjes: van de tien meest gedragen geuren tot verrassende toppers die niet iedereen draagt.</p>
       <div class="explainer-cta-row">
-        <a href="{rel("/#top10", base)}" class="btn btn-outline">Top 10 geuren</a>
+        <a href="{rel("/#top10", base)}" class="btn btn-outline">Bekende geuren</a>
         <a href="{rel("/cadeau-inspiratie/", base)}" class="btn btn-outline">Alle toplijstjes</a>
       </div>
     </div>
@@ -515,6 +517,15 @@ def artikel_beeld_html(a, i=0, groot=False):
     klasse = f'artikel-beeld fam-{fam if fam != "alle" else "fris"}' + (" artikel-beeld--groot" if groot else "")
     return f'<div class="{klasse}" aria-hidden="true"><span class="ab-woord">{esc(woord)}</span><span class="ab-flesjes">{flesjes}</span></div>'
 
+def kop_flesjes_html(a, i=0):
+    """Alleen de getekende flesjes van een artikel, voor rechts in de paginakop (het woord staat al in de titel)."""
+    fam = ARTIKEL_BEELD.get(a["slug"], (_FAM_RIJ[i % 4], ""))[0]
+    fams = _FAM_RIJ if fam == "alle" else (fam, fam, fam)
+    flesjes = "".join(
+        f'<span class="flesje fam-{f}" style="--h:{(0.62, 0.86, 0.5, 0.74)[(n + i) % 4]}"><span class="flesje-sap"></span><span class="flesje-glans"></span></span>'
+        for n, f in enumerate(fams))
+    return f'<div class="kop-flesjes" aria-hidden="true">{flesjes}</div>'
+
 def artikel_kaart_html(a, base, i=0, uitgelicht=False):
     href = rel("/cadeau-inspiratie/" + a["slug"] + "/", base)
     kop = "h3"
@@ -566,8 +577,18 @@ def build_homepage():
     path = "/"
     base = depth_base(path)
     v = ASSET_VERSION
-    top10 = [BY_ID[i] for i in TOP10_IDS if i in BY_ID]
-    cards = "\n".join(perfume_card_html(p, base, rank=idx+1) for idx, p in enumerate(top10))
+    # Bekende geuren: twee rijen zonder rangnummers (we hebben geen cijfers voor een volgorde).
+    # Zonder js staan beide rijen onder elkaar; main.js maakt er tabbladen van.
+    def bekend_rij(sleutel, label, ids):
+        kaarten = "\n".join(perfume_card_html(BY_ID[i], base) for i in ids if i in BY_ID)
+        return f'''<div class="bekend-rij" id="rij-{sleutel}" data-tab-paneel aria-labelledby="tab-{sleutel}">
+      <h3 class="bekend-rij-kop">{label}</h3>
+      <div class="perfume-scroll-wrap">
+        <div class="perfume-scroll" id="scroll-{sleutel}" tabindex="0" aria-label="{label}">{kaarten}</div>
+        <button type="button" class="scroll-next" aria-label="Meer geuren {label.lower()}" aria-controls="scroll-{sleutel}">{icon('arrow')}</button>
+      </div>
+    </div>'''
+    bekend = bekend_rij("haar", "Voor haar", TOP10_DAMES) + "\n    " + bekend_rij("hem", "Voor hem", TOP10_IDS)
     # De wizard laadt pas bij de eerste interactie of op een rustig moment (main.js); zie PP_CONFIG.laad.
     cfg = json.dumps({
         "home": rel("/", base),
@@ -587,17 +608,20 @@ window.PP_CONFIG = {cfg};
     content = f'''
 {kleur_sectie_html(base)}
 
-<section class="home-sectie" id="top10" aria-labelledby="top10-kop">
+<section class="home-sectie bekend" id="top10" aria-labelledby="top10-kop" data-tabs>
   <div class="container">
-    <div class="sectie-kop">
-      <p class="eyebrow eyebrow--klein">Populair</p>
-      <h2 id="top10-kop" class="sectie-titel">Top 10 populaire geuren</h2>
-      <p class="zacht">Veel gedragen, en niet zonder reden.</p>
+    <div class="sectie-kop bekend-kop">
+      <div>
+        <p class="eyebrow eyebrow--klein">Ter inspiratie</p>
+        <h2 id="top10-kop" class="sectie-titel">Bekende geuren</h2>
+        <p class="zacht">Namen die je vast weleens bent tegengekomen.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Bekende geuren" hidden>
+        <button type="button" role="tab" class="tab" id="tab-haar" aria-controls="rij-haar" aria-selected="true">Voor haar</button>
+        <button type="button" role="tab" class="tab" id="tab-hem" aria-controls="rij-hem" aria-selected="false" tabindex="-1">Voor hem</button>
+      </div>
     </div>
-    <div class="perfume-scroll-wrap">
-      <div class="perfume-scroll" id="top10Scroll">{cards}</div>
-      <button type="button" class="scroll-next" aria-label="Meer geuren tonen" onclick="document.getElementById('top10Scroll').scrollBy({{left:260, behavior:'smooth'}})">{icon('arrow')}</button>
-    </div>
+    {bekend}
   </div>
 </section>
 
@@ -785,9 +809,17 @@ build_wizard_page()
 print("doorverwijzing /wizard/ geschreven (gegevens in assets/data/bronnen.js)")
 
 # ---------- subpagina's ----------
-def pagina_kop(titel, lead="", boven=""):
-    """De kop van een inhoudspagina: hetzelfde podium van licht als de homepage, kleiner."""
+def pagina_kop(titel, lead="", boven="", beeld=""):
+    """De kop van een inhoudspagina: hetzelfde podium van licht als de homepage, kleiner.
+    Met beeld (de getekende flesjes van een artikel) staat dat rechts in de kop."""
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    if beeld:
+        return f'''<section class="pagina-kop">
+  <div class="pagina-podium">
+    <div class="podium-licht" aria-hidden="true"><i class="licht-prisma"></i></div>
+    <div class="pagina-kop-binnen pagina-kop-binnen--beeld"><div class="pagina-kop-tekst">{boven}<h1>{titel}</h1>{lead_html}</div>{beeld}</div>
+  </div>
+</section>'''
     return f'''<section class="pagina-kop">
   <div class="pagina-podium">
     <div class="podium-licht" aria-hidden="true"><i class="licht-prisma"></i></div>
@@ -810,9 +842,7 @@ def build_hoe_het_werkt():
     content = f'''
 {pagina_kop("Hoe ParfumPicker werkt", "Geen account, geen abonnement, geen verborgen addertjes. Gewoon een eerlijk advies, in een paar minuten.")}
 {steps_html()}
-<section class="section container prose">
-  <h2>Waarom vragen we dit niet gewoon: &ldquo;welke geur vind jij lekker?&rdquo;</h2>
-  <p>Omdat je waarschijnlijk niet voor jezelf shopt. De meeste bezoekers van ParfumPicker zoeken een cadeau voor iemand anders, een partner, ouder, vriend(in) of collega, en kennen diens neus niet uit het hoofd. Daarom vragen we vooral naar dingen die jij wél weet: hoe je die persoon zou omschrijven, hoe opvallend de geur mag zijn, en je budget.</p>
+<section class="section container prose uitleg-pagina">
   <h2 id="zo-rekenen-we">Zo rekenen we</h2>
   <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
   {uitleg.criteria_html()}
@@ -822,6 +852,8 @@ def build_hoe_het_werkt():
   <h2 id="wat-bovenaan-staat">Wat je bovenaan ziet</h2>
   <p>Bovenaan staan de parfums die je direct kunt kopen en die binnen je budget passen, op volgorde van hun punten. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
   <p>Parfums waar we geen prijs voor vonden staan in een eigen groep, met dezelfde punten. Scoort zo'n parfum hoger dan onze eerste keuze, dan zeggen we dat erbij. Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
+  <h2>Waarom vragen we dit niet gewoon: &ldquo;welke geur vind jij lekker?&rdquo;</h2>
+  <p>Omdat je waarschijnlijk niet voor jezelf shopt. De meeste bezoekers van ParfumPicker zoeken een cadeau voor iemand anders, een partner, ouder, vriend(in) of collega, en kennen diens neus niet uit het hoofd. Daarom vragen we vooral naar dingen die jij wél weet: hoe je die persoon zou omschrijven, hoe opvallend de geur mag zijn, en je budget.</p>
   <h2 id="zo-verdienen-we">Zo verdienen we</h2>
   <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar een winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
   <ul>
@@ -987,8 +1019,7 @@ def build_cadeau_inspiratie():
         apath = f'/cadeau-inspiratie/{a["slug"]}/'
         abase = depth_base(apath)
         acontent = f'''
-{pagina_kop(esc(a["title"]), "", f'<a class="terug-link" href="{rel("/cadeau-inspiratie/", abase)}">&larr; Cadeau-inspiratie</a>')}
-<section class="container pagina-beeld">{artikel_beeld_html(a, i)}</section>
+{pagina_kop(esc(a["title"]), "", f'<a class="terug-link" href="{rel("/cadeau-inspiratie/", abase)}">&larr; Cadeau-inspiratie</a>', kop_flesjes_html(a, i))}
 <section class="container prose artikel">{artikel_body(a, abase)}</section>
 {slot_html(abase, "Zelf proberen?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''

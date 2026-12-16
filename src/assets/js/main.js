@@ -133,6 +133,14 @@
   "use strict";
   var hero = document.getElementById("hero");
   if (!hero) return;
+  // Zolang het vak in beeld staat, is "Start ParfumPicker" in de kop overbodig. De CSS verbergt hem
+  // dan (zonder verspringen) als de wizard bezig is.
+  var vak = document.getElementById("wizard");
+  if (vak && "IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){
+      document.documentElement.classList.toggle("vak-in-beeld", es[0].isIntersecting);
+    }, { rootMargin: "-80px 0px -35% 0px" }).observe(vak);
+  }
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a[data-start]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -146,5 +154,59 @@
     if (document.documentElement.classList.contains("wz-aan")) return;
     var eerste = hero.querySelector("button[data-voor]");
     if (eerste) eerste.focus({ preventScroll: true });
+  });
+})();
+/* Bekende geuren: tabbladen Voor haar en Voor hem (pijltjes, Home en End), en per rij een pijlknop
+   die een stuk verder schuift. Zonder js staan beide rijen gewoon onder elkaar. */
+(function(){
+  "use strict";
+  document.querySelectorAll("[data-tabs]").forEach(function(sec){
+    var lijst = sec.querySelector("[role=tablist]");
+    if (!lijst) return;
+    var tabs = [].slice.call(lijst.querySelectorAll("[role=tab]"));
+    var panelen = tabs.map(function(t){ return document.getElementById(t.getAttribute("aria-controls")); });
+    panelen.forEach(function(p){ p.setAttribute("role", "tabpanel"); });
+    function kies(i, focus){
+      tabs.forEach(function(t, j){
+        var aan = j === i;
+        t.setAttribute("aria-selected", aan ? "true" : "false");
+        t.tabIndex = aan ? 0 : -1;
+        panelen[j].hidden = !aan;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener("click", function(){ kies(i, false); });
+      t.addEventListener("keydown", function(e){
+        var n = tabs.length, j = null;
+        if (e.key === "ArrowRight") j = (i + 1) % n;
+        else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        kies(j, true);
+      });
+    });
+    lijst.hidden = false;
+    sec.classList.add("tabs-aan");
+    kies(0, false);
+  });
+  document.querySelectorAll(".scroll-next").forEach(function(b){
+    var rij = document.getElementById(b.getAttribute("aria-controls"));
+    if (!rij) return;
+    var wrap = b.parentElement;
+    function stand(){
+      var eind = rij.scrollLeft + rij.clientWidth >= rij.scrollWidth - 4;
+      wrap.classList.toggle("aan-eind", eind);
+      b.disabled = eind;
+    }
+    b.addEventListener("click", function(){
+      var stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      rij.scrollBy({ left: Math.max(240, rij.clientWidth * 0.8), behavior: stil ? "auto" : "smooth" });
+    });
+    rij.addEventListener("scroll", stand, { passive: true });
+    window.addEventListener("resize", stand);
+    stand();
   });
 })();

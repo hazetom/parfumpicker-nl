@@ -116,7 +116,7 @@ p{margin:0 0 1em}
 .btn:hover svg{transform:translateX(2px)}
 .btn:active:not([disabled]){transform:translateY(0) scale(.98);transition-duration:.08s}
 .btn:focus-visible{outline:3px solid var(--teal-licht);outline-offset:3px}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn[disabled]{cursor:not-allowed;transform:none}
 .btn-groot{min-height:52px;padding:0 28px;font-size:16.5px}
 .btn-block{width:100%}
 
@@ -158,6 +158,9 @@ p{margin:0 0 1em}
 }
 .btn-on-ink{background:#fff;color:var(--inkt)}
 .btn-outline-on-ink{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-border);color:var(--ink-text)}
+/* Uitgeschakeld: neutraal lichtgrijs met donkergrijze tekst, goed leesbaar (ook bij hover). */
+.btn[disabled],.btn[disabled]:hover{background:#ECEDEC;color:#4A5452;box-shadow:inset 0 0 0 1px rgba(10,31,30,.08)}
+.btn[disabled]::after{display:none}
 .icon{flex:none;width:20px;height:20px}
 
 .tekstlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(2,95,97,.35)}
@@ -316,9 +319,31 @@ p{margin:0 0 1em}
 .slot-binnen .zacht{margin:6px 0 18px;font-size:17px}
 
 /* ---------- Parfumkaarten en carrousel ---------- */
-.perfume-scroll-wrap{position:relative}
-.scroll-next{position:absolute;top:calc(50% - 9px);right:6px;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;color:var(--teal);
-  background:linear-gradient(180deg,#fff,rgba(255,255,255,.85));box-shadow:var(--glas-rand),var(--schaduw-2)}
+/* De rij loopt rechts zacht uit; de pijlknop staat ernaast, nooit over de tekst. Op een telefoon veeg je. */
+.perfume-scroll-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.perfume-scroll-wrap .perfume-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.perfume-scroll-wrap.aan-eind .perfume-scroll{-webkit-mask-image:none;mask-image:none}
+.scroll-next{display:none;width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;align-items:center;justify-content:center;color:var(--teal);
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.85));box-shadow:var(--glas-rand),var(--schaduw-1);transition:opacity .2s}
+.scroll-next:focus-visible{outline:3px solid var(--teal-licht);outline-offset:3px}
+.scroll-next[disabled]{opacity:.35;cursor:default}
+.perfume-scroll:focus-visible{outline:3px solid var(--teal-licht);outline-offset:2px;border-radius:24px}
+@media(min-width:700px) and (hover:hover){
+  .perfume-scroll-wrap{grid-template-columns:minmax(0,1fr) 48px;column-gap:14px}
+  .scroll-next{display:flex;margin-bottom:16px}
+}
+/* Bekende geuren: tabbladen rechts naast de kop; zonder js beide rijen met een eigen kopje. */
+.bekend-kop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.bekend-rij + .bekend-rij{margin-top:20px}
+.bekend-rij-kop{margin:0 4px 10px;font-size:18px;letter-spacing:-.02em}
+.tabs-aan .bekend-rij-kop{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabs-aan .bekend-rij + .bekend-rij{margin-top:0}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,31,30,.05);box-shadow:inset 0 0 0 1px rgba(10,31,30,.05)}
+.tabs[hidden]{display:none}
+.tab{min-height:48px;padding:0 20px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 15px/1 var(--font-body);color:var(--stil);transition:color .2s,background .2s}
+.tab:hover{color:var(--inkt)}
+.tab[aria-selected="true"]{background:#fff;color:var(--teal-diep);box-shadow:0 1px 2px rgba(10,31,30,.08),inset 0 0 0 1px rgba(10,31,30,.06)}
+.tab:focus-visible{outline:3px solid var(--teal-licht);outline-offset:2px}
 .perfume-scroll{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .perfume-card{scroll-snap-align:start;flex:none;width:232px;position:relative;padding:12px 12px 16px;border-radius:24px;
   background:var(--glas);box-shadow:var(--glas-rand),var(--schaduw-1);transition:transform .35s var(--ease-uit)}
@@ -535,6 +560,12 @@ a.perfume-card:focus-visible{outline:3px solid var(--teal-licht);outline-offset:
 .uitleg-som{margin:14px 0 0!important;font-size:15.5px;color:var(--tekst)}
 .uitleg-som b{font-weight:600;color:var(--inkt);font-variant-numeric:tabular-nums}
 .prose .uitleg-criteria,.prose .uitleg-meer{margin:18px 0 22px}
+/* De slotzin onder de criteria: hoeveel punten er samen te halen zijn. */
+.uitleg-maximum{margin:0;padding:2px 0 2px 14px;border-left:2px solid rgba(2,95,97,.28);font-size:14.5px;line-height:1.5;color:var(--stil);max-width:62ch;text-wrap:pretty}
+.prose .uitleg-criteria + .uitleg-maximum{margin:-6px 0 22px}
+@media(min-width:700px){.prose .uitleg-criteria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Hoe het werkt: "Zo werkt het" en "Zo rekenen we" dicht bij elkaar. */
+.steps + .uitleg-pagina{padding-top:36px}
 .prose .uitleg-meer-binnen h3{font-size:19px}
 
 /* ---------- Lezen: getekende koppen per artikel, kaarten en lijstjes ---------- */
@@ -568,6 +599,38 @@ a.perfume-card:focus-visible{outline:3px solid var(--teal-licht);outline-offset:
 .lijstkaart-kort{font-size:14.5px;line-height:1.45;color:var(--stil)}
 .lijstkaart-meta{margin-top:6px;font-size:13px;color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums}
 .lezen-meer{margin:22px 0 0}
+/* Op een telefoon: de vier gewone artikelen en de lijstjes als veegrij, zodat de homepage kort blijft. */
+@media(max-width:699px){
+  .home-sectie{padding:48px 0}
+  .lezen .artikel-grid--vier,.lezen .lijstkaarten{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;
+    margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lezen .artikel-grid--vier::-webkit-scrollbar,.lezen .lijstkaarten::-webkit-scrollbar{display:none}
+  .lezen .artikel-grid--vier > *{flex:none;width:min(78%,300px);scroll-snap-align:start}
+  .lezen .lijstkaarten > *{flex:none;width:min(68%,260px);scroll-snap-align:start}
+  .lezen .artikel-grid--vier .artikel-beeld{height:112px}
+  .lezen .artikel-grid--vier .ab-woord{font-size:28px;right:46%}
+  .lezen .artikel-grid--vier .ab-flesjes{transform:scale(.78);transform-origin:right bottom}
+  .lezen .artikel-grid--vier .article-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
+/* Artikel: de getekende flesjes rechts in de paginakop (op een telefoon klein onder de titel). */
+.pagina-kop-binnen--beeld{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.kop-flesjes{display:flex;align-items:flex-end;gap:10px;height:96px}
+.kop-flesjes .flesje{width:30px;height:78px;margin:0;border-radius:9px 9px 16px 16px}
+.kop-flesjes .flesje:nth-child(2){height:96px}
+.kop-flesjes .flesje:nth-child(3){height:66px}
+.kop-flesjes .flesje:nth-child(4){height:86px}
+.kop-flesjes .flesje-sap{left:2px;right:2px;bottom:2px;height:calc(100% - 4px);border-radius:7px 7px 14px 14px}
+.kop-flesjes .flesje-glans{top:6px;bottom:10px;left:6px;width:3px}
+@media(min-width:900px){
+  .pagina-kop-binnen--beeld{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:56px}
+  .kop-flesjes{height:190px;gap:16px;padding-right:12px}
+  .kop-flesjes .flesje{width:52px;height:150px;border-radius:13px 13px 26px 26px}
+  .kop-flesjes .flesje:nth-child(2){height:190px}
+  .kop-flesjes .flesje:nth-child(3){height:128px}
+  .kop-flesjes .flesje:nth-child(4){height:170px}
+  .kop-flesjes .flesje-sap{left:3px;right:3px;bottom:3px;height:calc(100% - 6px);border-radius:10px 10px 23px 23px}
+  .kop-flesjes .flesje-glans{top:10px;bottom:16px;left:10px;width:5px}
+}
 .pagina-beeld{max-width:960px;margin:20px auto 0}
 .pagina-beeld .artikel-beeld{height:clamp(180px,32vw,260px);border-radius:var(--radius-lg);box-shadow:0 0 0 1px rgba(10,31,30,.06)}
 .pagina-beeld .ab-woord{font-size:clamp(44px,9vw,84px);left:28px;top:22px}
@@ -632,24 +695,24 @@ a.perfume-card:focus-visible{outline:3px solid var(--teal-licht);outline-offset:
 @media(min-width:900px){
   #home{padding:8px 20px 0}
   .podium{border-radius:40px}
-  .hero{align-items:center;text-align:center;padding:48px 56px 52px}
-  .hero-titel{margin-top:22px;max-width:11em}
-  .hero .lead{font-size:21px;margin-top:18px}
-  .hero-keuzes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1040px;margin-top:40px}
-  .hero .hkeuze{grid-template-columns:1fr auto;grid-template-areas:"lens pijl" "tekst tekst";align-items:start;gap:30px 12px;min-height:184px;padding:22px 22px 24px;border-radius:28px;text-align:left}
+  .hero{align-items:center;text-align:center;padding:36px 56px 36px}
+  .hero-titel{margin-top:16px;max-width:13em;font-size:clamp(52px,5vw,74px)}
+  .hero .lead{font-size:20px;margin-top:14px}
+  .hero-keuzes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1000px;margin-top:30px}
+  .hero .hkeuze{grid-template-columns:1fr auto;grid-template-areas:"lens pijl" "tekst tekst";align-items:start;gap:22px 12px;min-height:158px;padding:20px 22px 22px;border-radius:28px;text-align:left}
   .hero .lens{grid-area:lens;width:60px;height:60px;border-radius:18px}
   .hero .lens svg{width:32px;height:32px}
   .hero .hkeuze-pijl{grid-area:pijl;width:40px;height:40px;border-radius:50%;background:rgba(227,240,238,.8);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(2,95,97,.08)}
   .hero .hkeuze-tekst{grid-area:tekst;align-self:end}
   .hero .hkeuze-tekst b{font-size:22px;letter-spacing:-.025em}
   .hero .hkeuze-tekst small{font-size:15px}
-  .feit{margin-top:28px;font-size:15.5px}
+  .feit{margin-top:22px;font-size:15.5px}
   .licht-prisma{background:
     radial-gradient(30% 40% at 90% 6%,rgba(236,146,174,.16),transparent 72%),
     radial-gradient(22% 30% at 102% 46%,rgba(238,168,72,.11),transparent 72%),
     radial-gradient(30% 44% at 0% 96%,rgba(100,198,176,.13),transparent 72%),
     radial-gradient(22% 30% at 6% 4%,rgba(186,120,72,.07),transparent 72%)}
-  .home-sectie{padding:96px 0}
+  .home-sectie{padding:64px 0}
   .home-sectie .container{padding:0 28px}
   .kleur-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
   .flesjes{padding:40px 32px 32px;border-radius:36px}
@@ -672,6 +735,9 @@ a.perfume-card:focus-visible{outline:3px solid var(--teal-licht);outline-offset:
 :root{--kop-h:60px;--vak-h:max(600px,calc(100svh - var(--kop-h) - 14px))}
 html.wz-aan #hero{display:none}
 html.wz-aan .podium-licht{opacity:0}
+/* Tijdens de vragen en het rekenmoment, met het vak in beeld: geen startknop in de kop (ruimte blijft staan). */
+.header-actions [data-start]{transition:opacity .25s var(--ease-uit),visibility 0s}
+html.wz-aan.vak-in-beeld:not(:has(.uitkomst)) .header-actions [data-start]{opacity:0;visibility:hidden;transition:opacity .25s var(--ease-uit),visibility 0s .25s}
 html.wz-aan .wz-balk[hidden]{display:flex!important}
 .podium.vak-vast{height:var(--vak-h)}
 .wz-balk{position:relative;z-index:5;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding:0 6px 0 18px}
@@ -685,7 +751,8 @@ html.wz-aan .wz-balk[hidden]{display:flex!important}
 .wz-sluit:hover{color:var(--inkt);background:rgba(10,31,30,.05)}
 .wz-fout{padding:24px 20px;color:var(--stil)}
 @media(min-width:900px){
-  :root{--kop-h:68px;--vak-h:clamp(680px,calc(100svh - var(--kop-h) - 22px),820px)}
+  /* Lager dan het scherm: onder het vak loopt de site zichtbaar door. Op 1440x900 is dat 660px. */
+  :root{--kop-h:68px;--vak-h:clamp(620px,calc(100svh - var(--kop-h) - 172px),680px)}
   .wz-balk{height:72px;padding:0 18px 0 32px}
   .wz-buis{width:112px}
 }
