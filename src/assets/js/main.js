@@ -91,13 +91,11 @@
       if (vt) document.startViewTransition(start); else start();
       return;
     }
-    // Nog niet geladen: het podium schuift meteen open (binnen de tik), de vraag volgt zodra de code er is.
+    // Nog niet geladen: het vak wisselt meteen (binnen de tik), de vraag volgt zodra de code er is.
+    // De sitekop en de rest van de pagina blijven staan.
     html.classList.add("wz-aan", "wz-laadt");
     hero.hidden = true;
-    var rest = document.getElementById("home-rest"); if (rest) rest.hidden = true;
-    var kop = document.querySelector(".site-header"); if (kop) kop.hidden = true;
     var balk = document.getElementById("wz-balk"); if (balk) balk.hidden = false;
-    window.scrollTo(0, 0);
     laadCode().then(start, function(){
       html.classList.remove("wz-laadt");
       var wz = document.getElementById("wz");
@@ -105,9 +103,10 @@
     });
   }
 
-  hero.addEventListener("change", function(e){
-    var t = e.target;
-    if (t && t.name === "voor" && t.checked) open(t.value);
+  // Vraag 1 bestaat uit gewone knoppen: klik, tik, Enter en spatie kiezen; pijltjes kiezen niets.
+  hero.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button[data-voor]");
+    if (b) open(b.getAttribute("data-voor"));
   });
   // Eerste teken van interesse: alvast laden, zodat de tik direct reageert.
   ["pointerdown", "pointerover", "focusin", "touchstart"].forEach(function(ev){
@@ -137,14 +136,15 @@
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a[data-start]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (document.documentElement.classList.contains("wz-aan")) return;
     e.preventDefault();
     var nav = document.getElementById("mobileNav");
     if (nav) nav.classList.remove("open");
     var stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var podium = document.getElementById("wizard") || hero;
     podium.scrollIntoView({ behavior: stil ? "auto" : "smooth", block: "start" });
-    var eerste = hero.querySelector('input[name="voor"]');
+    // Staat de wizard al open, dan alleen terug naar het vak; de antwoorden blijven staan.
+    if (document.documentElement.classList.contains("wz-aan")) return;
+    var eerste = hero.querySelector("button[data-voor]");
     if (eerste) eerste.focus({ preventScroll: true });
   });
 })();

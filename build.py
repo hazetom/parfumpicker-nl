@@ -4,13 +4,14 @@
 Alle interne links zijn RELATIEF (met index.html-suffix) zodat de site zowel op een
 echte server als lokaal via dubbelklikken (file://) werkt."""
 import json, os, re, html, shutil
+import artikelen, lijstjes, uitleg
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-09-glas4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-16-vak1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
@@ -214,8 +215,8 @@ def header_html(base, active=""):
 
 FOOTER_TRUST = [
     ("shield", "Eerlijk & onafhankelijk", "We sturen op match, niet op populariteit of prijs."),
-    ("lock", "Jouw privacy is veilig", "We slaan niets op en delen geen gegevens."),
-    ("gift", "Perfect als cadeau", "Zo kies je altijd iets dat écht bij iemand past."),
+    ("lock", "Geen account, geen cookies", "We slaan je antwoorden niet op."),
+    ("gift", "Perfect als cadeau", "Je ziet waarom een geur bij iemand past."),
     ("chat", "Vragen?", "We staan klaar om je te helpen."),
 ]
 
@@ -236,6 +237,7 @@ def footer_html(base):
         <li><a href="{rel("/hoe-het-werkt/", base)}">Hoe het werkt</a></li>
         <li><a href="{rel("/over-ons/", base)}">Over ons</a></li>
         <li><a href="{rel("/faq/", base)}">FAQ</a></li>
+        <li><a href="{rel("/privacy/", base)}">Privacy</a></li>
       </ul></div>
       <div><h4>Ontdekken</h4><ul>
         <li><a href="{rel("/", base)}">Start ParfumPicker</a></li>
@@ -429,7 +431,7 @@ def hero_html(base):
     totaal = len(PERFUMES)
     koop, winkel, datum = te_koop_aantal()
     keuzes = "\n".join(
-        f'''      <label class="hkeuze" data-voor="{w}"><input type="radio" name="voor" value="{w}"><span class="lens" aria-hidden="true">{LENS[ic]}</span><span class="hkeuze-tekst"><b>{esc(t)}</b><small>{esc(sub)}</small></span><span class="hkeuze-pijl" aria-hidden="true">{CHEVRON}</span></label>'''
+        f'''      <li><button type="button" class="hkeuze" data-voor="{w}"><span class="lens" aria-hidden="true">{LENS[ic]}</span><span class="hkeuze-tekst"><b>{esc(t)}</b><small>{esc(sub)}</small></span><span class="hkeuze-pijl" aria-hidden="true">{CHEVRON}</span></button></li>'''
         for w, t, sub, ic in HERO_KEUZES)
     return f'''<section class="podium" id="wizard" aria-labelledby="hero-kop">
   <div class="podium-licht" aria-hidden="true"><i class="licht-prisma"></i><i class="licht-straal"></i><i class="licht-fam"></i></div>
@@ -437,14 +439,13 @@ def hero_html(base):
     <p class="eyebrow"><span class="eyebrow-stip" aria-hidden="true"></span>Gratis keuzehulp, zonder account</p>
     <h1 id="hero-kop" class="hero-titel" tabindex="-1">Voor wie zoek je een parfum?</h1>
     <p class="lead">Zes korte vragen, ongeveer een minuut. Daarna zie je welk parfum het best past, en waarom.</p>
-    <fieldset class="hero-keuzes" aria-labelledby="hero-kop">
+    <ul class="hero-keuzes" aria-labelledby="hero-kop">
 {keuzes}
-    </fieldset>
+    </ul>
     <p class="feit"><span class="feit-stip" aria-hidden="true"></span><span><b data-bron="parfums.jsonl">{totaal}</b> parfums in de weging, <b data-bron="aanbod.json">{koop}</b> direct te koop bij {esc(winkel)} (prijzen van <span data-bron="aanbod.json">{datum_nl(datum)}</span>)</span></p>
     <noscript><p class="feit">De vragen en de berekening draaien in je browser. Zet JavaScript aan om te beginnen.</p></noscript>
   </div>
   <div class="wz-balk" id="wz-balk" hidden>
-    <a href="{rel("/", base)}" class="logo wz-logo"><img src="{rel("/assets/img/logo.svg", base)}" alt="" width="30" height="30"><span class="wz-logo-tekst">ParfumPicker</span></a>
     <div class="wz-voortgang"><p class="wz-stap" id="wz-stap"></p><span class="wz-buis" aria-hidden="true"><i id="wz-lijn"></i></span></div>
     <a class="wz-sluit" id="wz-sluit" href="{rel("/", base)}" aria-label="Sluiten en terug naar het begin">{SLUIT}</a>
   </div>
@@ -454,8 +455,16 @@ def hero_html(base):
 
 FAMILIE_KLEUR = [("Bloemig", "roz&eacute;"), ("Amber", "amber"), ("Fris", "zeegroen"), ("Houtachtig", "cognac")]
 
-def kleur_sectie_html():
-    """Elke geur heeft een kleur: de vier families met het echte aantal parfums per familie."""
+def euro(v):
+    return "€ " + f"{v:.2f}".replace(".", ",")
+
+FAMILIES = ("Bloemig", "Amber", "Fris", "Houtachtig")
+def fam_klasse(f):
+    return "fam-" + (f.lower() if f in FAMILIES else "overig")
+
+def kleur_sectie_html(base):
+    """Zo werkt het: de vier families als buisjes met het echte aantal parfums, daaronder de zes
+    criteria met hun gewicht en, ingeklapt, een rekenvoorbeeld met twee echte geuren (uitleg.py)."""
     tel = {}
     for p in PERFUMES:
         tel[p.get("familie_hoofd")] = tel.get(p.get("familie_hoofd"), 0) + 1
@@ -463,36 +472,92 @@ def kleur_sectie_html():
     flesjes = "\n".join(
         f'''      <li class="flesje-item"><span class="flesje fam-{f.lower()}" style="--h:{tel.get(f, 0) / hoogste * 0.86:.3f}" aria-hidden="true"><span class="flesje-sap"></span><span class="flesje-glans"></span></span><span class="flesje-naam">{f}</span><span class="flesje-aantal"><b data-bron="parfums.jsonl">{tel.get(f, 0)}</b> parfums</span><span class="flesje-kleur">{k}</span></li>'''
         for f, k in FAMILIE_KLEUR)
-    return f'''<section class="home-sectie kleur" id="geurfamilies" aria-labelledby="kleur-kop">
-  <div class="container kleur-grid">
-    <div class="kleur-tekst">
-      <p class="eyebrow eyebrow--klein">Hoe we wegen</p>
-      <h2 id="kleur-kop" class="sectie-titel">Elke geur heeft een kleur.</h2>
-      <p>We delen alle parfums in vier families in. Die kleur zie je terug in de uitkomst: in het licht achter de fles en in het buisje dat zich per criterium vult. Zo zie je meteen welke kant een parfum op gaat.</p>
-      <p class="zacht">Elk parfum krijgt punten per criterium. Je ziet altijd hoeveel, en ook wat minder goed past.</p>
-    </div>
-    <ul class="flesjes" aria-label="Aantal parfums per geurfamilie">
+    return f'''<section class="home-sectie kleur uitleg" id="hoe-werkt-het" aria-labelledby="kleur-kop">
+  <div class="container">
+    <div class="kleur-grid">
+      <div class="kleur-tekst">
+      {uitleg.kop_html()}
+      </div>
+      <ul class="flesjes" id="geurfamilies" aria-label="Aantal parfums per geurfamilie">
 {flesjes}
-    </ul>
+      </ul>
+    </div>
+    <div class="uitleg-onder">
+      <h3 class="uitleg-kop">Waar elk parfum punten voor krijgt</h3>
+      {uitleg.criteria_html()}
+      {uitleg.meer_html()}
+      <a class="tekstlink" href="{rel("/hoe-het-werkt/", base)}">Hoe wij rekenen en verdienen {icon('arrow')}</a>
+    </div>
   </div>
 </section>'''
 
-def lijstjes_html(base):
-    return f'''<section class="home-sectie" id="hoe-werkt-het">
-  <div class="container duo">
-    <article class="glaskaart">
-      <h2>Zo werkt het</h2>
-      <p>Je beantwoordt zes korte vragen: voor wie je zoekt, of je een geur kent die diegene draagt, hoe je de persoon zou omschrijven, hoe opvallend het mag zijn, wanneer het gedragen wordt en je budget. Daarna wegen we elk parfum en zie je bij de uitkomst precies waarom er &eacute;&eacute;n bovenaan staat.</p>
-      <a class="tekstlink" href="{rel("/hoe-het-werkt/", base)}">Hoe wij rekenen en verdienen {icon('arrow')}</a>
-    </article>
-    <article class="glaskaart">
-      <h2>Liever meteen een lijstje?</h2>
-      <p>Geen zin in vragen? Dan zijn er kant-en-klare lijstjes: van de tien meest gedragen geuren tot gidsen per gelegenheid.</p>
-      <div class="knoppenrij">
-        <a href="#top10" class="btn btn-outline">Top 10 geuren</a>
-        <a href="{rel("/cadeau-inspiratie/", base)}" class="btn btn-outline">Alle lijstjes en gidsen</a>
-      </div>
-    </article>
+# Een getekende kop per artikel, in de kleuren van de geurfamilies: een woord en een paar glazen
+# flesjes. Geen stockfoto's. Per slug een familie en een woord; onbekende slugs krijgen er een op volgorde.
+ARTIKEL_BEELD = {
+    "parfum-cadeau-kiezen-zonder-kennis": ("bloemig", "Voor wie?"),
+    "wat-betekent-edt-edp-parfum": ("amber", "EDT EDP"),
+    "hoe-lang-blijft-parfum-ruiken": ("fris", "Uren"),
+    "geurfamilies-uitgelegd": ("alle", "Families"),
+    "parfum-gekregen-niet-lekker": ("houtachtig", "Ruilen?"),
+}
+_FAM_RIJ = ("bloemig", "amber", "fris", "houtachtig")
+
+def artikel_beeld_html(a, i=0, groot=False):
+    fam, woord = ARTIKEL_BEELD.get(a["slug"], (_FAM_RIJ[i % 4], a["title"].split()[0]))
+    hoogtes = (0.42, 0.78, 0.58, 0.9)
+    if fam == "alle":
+        fams = _FAM_RIJ
+    else:
+        fams = (fam, fam, fam)
+    flesjes = "".join(
+        f'<span class="flesje fam-{f}" style="--h:{hoogtes[(n + i) % 4]}"><span class="flesje-sap"></span><span class="flesje-glans"></span></span>'
+        for n, f in enumerate(fams))
+    klasse = f'artikel-beeld fam-{fam if fam != "alle" else "fris"}' + (" artikel-beeld--groot" if groot else "")
+    return f'<div class="{klasse}" aria-hidden="true"><span class="ab-woord">{esc(woord)}</span><span class="ab-flesjes">{flesjes}</span></div>'
+
+def artikel_kaart_html(a, base, i=0, uitgelicht=False):
+    href = rel("/cadeau-inspiratie/" + a["slug"] + "/", base)
+    kop = "h3"
+    return f'''<a href="{href}" class="article-card{" article-card--uitgelicht" if uitgelicht else ""}">
+{artikel_beeld_html(a, i, uitgelicht)}
+<div class="art-body">{'<p class="art-label">Uitgelicht</p>' if uitgelicht else ""}<{kop}>{esc(a["title"])}</{kop}><p>{esc(a["excerpt"])}</p>
+<span class="art-voet"><span class="art-minuten">{a.get("minuten", "")} minuten lezen</span><span class="details-link">Lees verder {icon("arrow")}</span></span></div></a>'''
+
+def lijstkaart_html(l, base, i=0):
+    n = len(l["parfums"])
+    vanaf = min(m["prijs"] for _, m in l["parfums"]) if l["parfums"] else None
+    fams = [fam_klasse(p.get("familie_hoofd")) for p, _ in l["parfums"][:3]]
+    stippen = "".join(f'<i class="fam-druppel {f}"></i>' for f in fams)
+    prijs = f', vanaf {euro(vanaf)}' if vanaf is not None else ""
+    return f'''<a class="lijstkaart" href="{rel("/lijstjes/" + l["slug"] + "/", base)}">
+  <span class="lijstkaart-stippen" aria-hidden="true">{stippen}</span>
+  <span class="lijstkaart-titel">{esc(l["title"])}</span>
+  <span class="lijstkaart-kort">{esc(l["kort"])}</span>
+  <span class="lijstkaart-meta">{n} parfums{prijs}</span>
+</a>'''
+
+def leesvoer_html(base):
+    """Artikelen en lijstjes op de homepage: één uitgelicht artikel, vier kaarten en een rij lijstjes."""
+    arts = list(artikelen.ARTIKELEN)
+    eerste = next((a for a in arts if a.get("uitgelicht")), arts[0] if arts else None)
+    rest = [a for a in arts if a is not eerste][:4]
+    kaarten = "\n".join(artikel_kaart_html(a, base, i + 1) for i, a in enumerate(rest))
+    lijsten = "\n".join(lijstkaart_html(l, base, i) for i, l in enumerate(lijstjes.LIJSTJES))
+    return f'''<section class="home-sectie lezen" id="lijstjes" aria-labelledby="lezen-kop">
+  <div class="container">
+    <div class="sectie-kop">
+      <p class="eyebrow eyebrow--klein">Lijstjes en artikelen</p>
+      <h2 id="lezen-kop" class="sectie-titel">Liever eerst wat lezen?</h2>
+    </div>
+    {artikel_kaart_html(eerste, base, 0, True) if eerste else ""}
+    <div class="artikel-grid artikel-grid--vier">
+{kaarten}
+    </div>
+    <h3 class="lijstjes-kop">Kant-en-klare lijstjes</h3>
+    <div class="lijstkaarten">
+{lijsten}
+    </div>
+    <p class="lezen-meer"><a class="tekstlink" href="{rel("/cadeau-inspiratie/", base)}">Alle artikelen en lijstjes {icon('arrow')}</a></p>
   </div>
 </section>'''
 
@@ -520,7 +585,7 @@ def build_homepage():
 window.PP_CONFIG = {cfg};
 </script>'''
     content = f'''
-{kleur_sectie_html()}
+{kleur_sectie_html(base)}
 
 <section class="home-sectie" id="top10" aria-labelledby="top10-kop">
   <div class="container">
@@ -536,15 +601,7 @@ window.PP_CONFIG = {cfg};
   </div>
 </section>
 
-{lijstjes_html(base)}
-
-<section class="home-sectie slot">
-  <div class="container slot-binnen">
-    <h2 class="sectie-titel">Klaar om te kiezen?</h2>
-    <p class="zacht">Zes vragen, daarna zie je welk parfum past en waarom.</p>
-    <a href="#wizard" class="btn btn-primary btn-groot" data-start>Naar de eerste vraag {icon('arrow')}</a>
-  </div>
-</section>
+{leesvoer_html(base)}
 '''
     html_out = base_page(
         title="ParfumPicker.nl: gratis parfumadvies voor het perfecte cadeau",
@@ -583,13 +640,6 @@ def _find_similar_link(name):
             if len(naam_l) > best_len:
                 best, best_len = p, len(naam_l)
     return best
-
-def euro(v):
-    return "€ " + f"{v:.2f}".replace(".", ",")
-
-FAMILIES = ("Bloemig", "Amber", "Fris", "Houtachtig")
-def fam_klasse(f):
-    return "fam-" + (f.lower() if f in FAMILIES else "overig")
 
 _AANBOD = None
 def koop_info(pid):
@@ -765,15 +815,10 @@ def build_hoe_het_werkt():
   <p>Omdat je waarschijnlijk niet voor jezelf shopt. De meeste bezoekers van ParfumPicker zoeken een cadeau voor iemand anders, een partner, ouder, vriend(in) of collega, en kennen diens neus niet uit het hoofd. Daarom vragen we vooral naar dingen die jij wél weet: hoe je die persoon zou omschrijven, hoe opvallend de geur mag zijn, en je budget.</p>
   <h2 id="zo-rekenen-we">Zo rekenen we</h2>
   <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
-  <ul>
-    <li>Lijkt op een geur die je noemde: hooguit 5 punten.</li>
-    <li>Past bij het karakter dat je koos: hooguit 3 punten.</li>
-    <li>Wist je geen geur en koos je een richting (fris, bloemig, warm of houtig): hooguit 3 punten.</li>
-    <li>De sterkte: hooguit 2 punten.</li>
-    <li>Het moment: 1 punt. Het seizoen: 1 punt.</li>
-  </ul>
+  {uitleg.criteria_html()}
   <p>Sla je een vraag over, dan telt dat onderdeel niet mee. Het percentage is het deel van de punten dat een parfum haalt, naar beneden afgerond. De punten staan er altijd bij, zodat je het kunt narekenen. Bij elk parfum zie je ook wat minder goed past.</p>
   <p>Het percentage zegt hoe goed een parfum past bij wat jij invulde. Het voorspelt niet of iemand de geur ook echt lekker vindt. Ruiken blijft het beste bewijs.</p>
+  {uitleg.meer_html()}
   <h2 id="wat-bovenaan-staat">Wat je bovenaan ziet</h2>
   <p>Bovenaan staan de parfums die je direct kunt kopen en die binnen je budget passen, op volgorde van hun punten. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
   <p>Parfums waar we geen prijs voor vonden staan in een eigen groep, met dezelfde punten. Scoort zo'n parfum hoger dan onze eerste keuze, dan zeggen we dat erbij. Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
@@ -789,6 +834,64 @@ def build_hoe_het_werkt():
 '''
     html_out = base_page("Hoe het werkt | ParfumPicker.nl", "Zo werkt de gratis ParfumPicker-wizard: geen account, geen abonnement, gewoon een eerlijk, uitgelegd parfumadvies.", content, path, active_nav="/hoe-het-werkt/")
     write_page(path, html_out)
+
+def build_privacy():
+    path = "/privacy/"
+    base = depth_base(path)
+    content = f'''
+{pagina_kop("Privacy", "Kort en duidelijk: wat we wel en niet van je weten.")}
+<section class="section container prose">
+  <h2>Je antwoorden</h2>
+  <p>De keuzehulp rekent in je eigen browser. We ontvangen je antwoorden niet en slaan ze niet op. Ze staan wel in het adres van de pagina, zodat je terug kunt en de uitkomst kunt bewaren. Deel je die link, dan ziet de ander dus ook wat je hebt ingevuld. Open of ververs je hem, dan komt het adres langs GitHub, waar de site staat.</p>
+  <h2>Cookies en statistieken</h2>
+  <p>ParfumPicker plaatst geen cookies en houdt geen bezoekersstatistieken bij. Je hebt geen account nodig.</p>
+  <h2>Foto's van de winkel</h2>
+  <p>De productfoto's komen rechtstreeks van ICI Paris XL. Als je browser zo'n foto ophaalt, ziet de winkel je IP-adres, net als bij elk ander bezoek. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
+  <h2>Klik je op een koopknop?</h2>
+  <p>Dan ga je via AWIN naar de winkel. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen, en kan daarvoor cookies plaatsen. Vanaf dat moment gelden de privacyregels van AWIN en van de winkel.</p>
+  <h2>Waar de site staat</h2>
+  <p>De site draait op GitHub Pages. GitHub kan IP-adressen van bezoekers vastleggen om de dienst te beveiligen. Wij gebruiken die gegevens niet.</p>
+  <h2>Vragen</h2>
+  <p>Stuur een bericht naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>. We gebruiken je e-mailadres alleen om je te antwoorden.</p>
+</section>
+'''
+    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen account, geen cookies, en je antwoorden slaan we niet op.", content, path))
+
+build_privacy()
+
+def build_404():
+    """Eigen foutpagina. GitHub Pages toont dit bestand op elk onbekend adres, dus zonder relatieve verwijzingen."""
+    with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
+        f.write('''<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deze pagina bestaat niet | ParfumPicker.nl</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F1EC;color:#0A1F1E;font:400 18px/1.6 Geist,system-ui,sans-serif}
+main{max-width:30rem;margin:24px;padding:48px 32px;text-align:center;background:#FFFEFC;border-radius:34px;box-shadow:0 0 0 1px rgba(10,31,30,.05),0 30px 60px -40px rgba(10,31,30,.25)}
+h1{margin:0 0 12px;font-size:clamp(30px,7vw,42px);line-height:1.1;letter-spacing:-.03em}
+p{margin:0 0 28px;color:#56625F}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#0B7778 0%,#03696A 55%,#025F61 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(10,31,30,.16),0 4px 10px -6px rgba(10,31,30,.3);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+a:hover{background:linear-gradient(180deg,#0A7172 0%,#025F61 60%,#015456 100%)}
+a:focus-visible{outline:3px solid #0B7F80;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Deze pagina bestaat niet</h1>
+<p>Misschien is hij verhuisd, of zat er een foutje in de link. Het goede parfum vind je hier nog steeds.</p>
+<a id="home" href="https://parfumpicker.nl/">Naar ParfumPicker</a>
+</main>
+<script>
+document.getElementById("home").href = /github\\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+</script>
+</body>
+</html>''')
+
+build_404()
 
 def build_over_ons():
     path = "/over-ons/"
@@ -823,180 +926,70 @@ def build_faq():
     html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op veelgestelde vragen over ParfumPicker: gratis, geen account, onafhankelijk parfumadvies.", content, path, active_nav="/faq/")
     write_page(path, html_out)
 
-ARTICLES = [
-    {
-        "slug": "parfum-cadeau-kiezen-zonder-kennis",
-        "title": "Parfum cadeau kiezen zonder zelf verstand van parfum te hebben",
-        "excerpt": "De meeste parfumgidsen gaan ervan uit dat je al weet wat een chypre-geur is. Wij niet. Hier is hoe je toch een goede keuze maakt.",
-        "body": '''<p>Parfum is een van de meest gekozen cadeaus, en een van de moeilijkste om goed te doen als je zelf geen neus voor geuren hebt. Het goede nieuws: je hoeft geen kenner te zijn om een goede keuze te maken.</p>
-<h2>Begin bij de persoon, niet bij de geur</h2>
-<p>In plaats van te proberen "de juiste geurfamilie" te vinden, begin bij hoe je de ontvanger zou omschrijven. Stoer, elegant, speels, klassiek? Dat is veel makkelijker te bepalen dan of iemand van "aromatisch-fougère" houdt.</p>
-<h2>Let op de gelegenheid</h2>
-<p>Een verjaardagscadeau mag iets gedurfder zijn dan een eerste cadeau. Voor Kerst of een jubileum kan een net iets duurdere, meer luxe fles goed werken.</p>
-<h2>Gebruik een tool die voor jou vertaalt</h2>
-<p>Precies daarom bestaat ParfumPicker: jij beantwoordt vragen die je wél kan beantwoorden, wij vertalen dat naar een concreet advies, gratis en zonder verplichtingen.</p>''',
-    },
-    {
-        "slug": "geurfamilies-uitgelegd",
-        "title": "Geurfamilies uitgelegd: fris, houtachtig, amber en bloemig",
-        "excerpt": "Vier hoofdcategorieën waarin (bijna) elk parfum past. Geen ingewikkelde vaktaal, gewoon een praktische uitleg.",
-        "body": '''<p>Elk parfum valt grofweg in een van vier hoofdfamilies. Je hoeft ze niet uit je hoofd te kennen, maar een beetje gevoel ervoor helpt.</p>
-<h2>Fris</h2><p>Citrus, water, groene tonen. Denkt aan een schone, actieve uitstraling, populair voor overdag en in de zomer.</p>
-<h2>Houtachtig</h2><p>Cederhout, vetiver, sandelhout. Warm en aards, vaak veelzijdig genoeg voor overdag én 's avonds.</p>
-<h2>Amber (voorheen "oosters")</h2><p>Vanille, kruiden, hars. Warm, soms zoet, meestal een avondkeuze.</p>
-<h2>Bloemig</h2><p>Minder gangbaar bij herenparfum, maar wel aanwezig als subtiele laag in veel geuren.</p>
-<p>Twijfel je nog steeds? Onze <a href="../../index.html">gratis wizard</a> vertaalt dit automatisch voor je.</p>''',
-    },
-    {
-        "slug": "wat-betekent-edt-edp-parfum",
-        "title": "Wat betekent EDT, EDP en Parfum eigenlijk?",
-        "excerpt": "Die letters op het flesje zeggen meer dan je denkt: over hoe lang de geur blijft hangen én over de prijs. Kort uitgelegd.",
-        "body": '''<p>Op bijna elk parfumflesje staat een afkorting: EDT, EDP, soms gewoon "Parfum". Dat is geen marketingtaal, het zegt iets concreets over wat je koopt.</p>
-<h2>Het draait om concentratie</h2><p>Deze letters verwijzen naar het percentage geurolie in het flesje. Hoe meer geurolie, hoe intenser de geur ruikt en hoe langer hij blijft hangen. Eau de Toilette (EDT) zit meestal rond de 5-15%, Eau de Parfum (EDP) rond de 15-20%, en Parfum (of Extrait) kan boven de 20% zitten.</p>
-<h2>Wat betekent dat in de praktijk?</h2><p>Een EDT is over het algemeen lichter en frisser, en werkt goed voor overdag of als je liever een subtiele geur draagt. Een EDP of Parfum trekt meer aandacht, houdt langer stand, vaak 6 tot 8 uur of meer, en is meestal ook duurder per flesje, al gebruik je er doorgaans ook minder van per keer.</p>
-<h2>Wat betekent dit voor een cadeau?</h2><p>Voor een cadeau is dit vooral relevant als je weet hoe iemand geuren draagt. Houdt de ontvanger van een subtiele, alledaagse geur? Dan is een EDT een veilige keuze. Zoekt diegene juist iets met meer statement voor de avond of een speciale gelegenheid? Dan is een EDP of Parfum vaak een betere match.</p>
-<p>Twijfel je welke concentratie bij iemand past? Onze <a href="../../index.html">gratis wizard</a> houdt hier automatisch rekening mee.</p>''',
-    },
-    {
-        "slug": "hoe-lang-blijft-parfum-ruiken",
-        "title": "Hoe lang blijft een parfum ruiken?",
-        "excerpt": "Longevity en sillage zijn de twee termen die bepalen hoe een geur zich gedraagt. Wat betekenen ze, en wat kun je realistisch verwachten?",
-        "body": '''<p>Een van de meestgestelde vragen bij een parfumcadeau: hoe lang ruik je dit eigenlijk nog? Het antwoord hangt af van twee dingen: longevity en sillage.</p>
-<h2>Longevity: hoe lang je 'm zelf nog ruikt</h2><p>Longevity is de tijd dat je de geur op je eigen huid kunt blijven waarnemen. Dit varieert van een paar uur bij lichte, frisse geuren tot een hele dag bij zwaardere, houtachtige of amberachtige parfums. Concentratie speelt hierin een grote rol, zie ook ons artikel over EDT versus EDP.</p>
-<h2>Sillage: wat anderen ruiken</h2><p>Sillage (Frans voor "spoor") is hoeveel geur er om je heen hangt, en hoe ver anderen het kunnen ruiken. Een parfum kan een prima longevity hebben maar toch een intieme sillage, wat betekent dat je 'm zelf nog goed ruikt terwijl anderen het pas merken als ze dichtbij komen.</p>
-<h2>Wat is realistisch?</h2><p>Verwacht geen wondermiddel: huidtype, temperatuur en zelfs wat je eet kunnen invloed hebben op hoe een parfum zich gedraagt. Wat wij aangeven bij elke geur op ParfumPicker is een realistische inschatting op basis van het type parfum, geen belofte, maar een handvat om te weten wat je kunt verwachten.</p>
-<p>Zoek je een geur die de hele dag meegaat? Geef dat aan in <a href="../../index.html">de wizard</a> en we houden er rekening mee.</p>''',
-    },
-    {
-        "slug": "veelgemaakte-fouten-parfum-cadeau",
-        "title": "De meest gemaakte fouten bij het kiezen van een parfumcadeau",
-        "excerpt": "Een parfum cadeau doen lijkt simpel, tot je voor het schap staat. Dit zijn de valkuilen die een goedbedoeld cadeau alsnog laten mislukken.",
-        "body": '''<p>Parfum is een populair cadeau, maar ook een cadeau waar je makkelijk de plank mee mis kunt slaan. Dit zijn de fouten die we het vaakst zien.</p>
-<h2>Kiezen op basis van je eigen smaak</h2><p>De meest voorkomende valkuil: je koopt een geur die jíj lekker vindt, in plaats van iets dat past bij de persoonlijkheid en stijl van de ontvanger. Wat voor jou een fijne, frisse geur is, kan voor iemand anders volledig niet aanvoelen.</p>
-<h2>Een te opvallende geur voor een onbekende gelegenheid</h2><p>Een sterke, gedurfde avondgeur is geweldig, voor de juiste gelegenheid. Als je niet zeker weet wanneer of waar iemand het gaat dragen, is een veelzijdigere, minder uitgesproken geur vaak de veiligere keuze.</p>
-<h2>Afgaan op prijs in plaats van match</h2><p>Duurder is niet automatisch beter passend. Een goedkopere geur die precies bij iemand past, is een beter cadeau dan een prijzige fles die niemand ooit opmaakt.</p>
-<h2>Geen idee hebben en dan maar gokken</h2><p>Begrijpelijk, parfumjargon is ontoegankelijk als je er niet middenin zit. Maar gokken op een merknaam die je toevallig kent, is niet nodig. Beantwoord een paar simpele vragen over de ontvanger en laat een tool het uitzoeken.</p>
-<p>Precies hiervoor bestaat <a href="../../index.html">onze gratis wizard</a>: geen giswerk, wel een onderbouwd advies.</p>''',
-    },
-    {
-        "slug": "prijsklasses-parfum-cadeau-uitgelegd",
-        "title": "Wat kost een goed parfumcadeau? Prijsklasses uitgelegd",
-        "excerpt": "Van budgetvriendelijk tot luxe: wat kun je verwachten voor je geld, en hoeveel moet je eigenlijk uitgeven voor een goed cadeau?",
-        "body": '''<p>Een van de praktischste vragen bij een parfumcadeau: hoeveel geef je eigenlijk uit? Op ParfumPicker werken we met vier prijsklasses, van &euro; tot &euro;&euro;&euro;&euro;, zodat je precies binnen jouw budget kunt zoeken.</p>
-<h2>&euro; - tot &euro;40</h2><p>In dit segment vind je toegankelijke, vaak fris-frisse geuren die prima werken als dagelijkse geur of als eerste kennismaking. Denk aan geuren als <a href="../../parfums/paco-1million/index.html">1 Million</a> of vergelijkbare toegankelijke klassiekers, niet de meest exclusieve keuze, maar wel een veilige.</p>
-<h2>&euro;&euro; - &euro;40 tot &euro;80</h2><p>Dit is het segment waar de meeste bekende, veelgeprezen herengeuren in zitten, denk aan geuren als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> of <a href="../../parfums/chanel-bleu-edt/index.html">Bleu de Chanel</a>. Een prima balans tussen prijs en kwaliteit voor de meeste cadeau-gelegenheden.</p>
-<h2>&euro;&euro;&euro; - &euro;80 tot &euro;150</h2><p>Hier kom je in het segment van geconcentreerdere versies (EDP, Parfum) en meer exclusieve merken. Een goede keuze als je net iets meer wilt uitgeven voor een verjaardag of jubileum.</p>
-<h2>&euro;&euro;&euro;&euro; - geen limiet</h2><p>Niche- en luxemerken, vaak met een meer uitgesproken karakter en kleinere oplages. Voor wie echt indruk wil maken of houdt van iets minder alledaags.</p>
-<h2>Duurder is niet automatisch beter</h2><p>Het belangrijkste om te onthouden: een hogere prijs betekent niet automatisch een betere match. Een geur van &euro;35 die precies bij iemand past, is een beter cadeau dan een fles van &euro;120 die niet aanslaat.</p>
-<p>Geef je budget aan in <a href="../../index.html">de wizard</a> en we zoeken binnen die grens naar de beste match.</p>''',
-    },
-    {
-        "slug": "parfum-cadeau-verjaardag",
-        "title": "Beste parfums voor een verjaardagscadeau (mannen)",
-        "excerpt": "Een verjaardag is misschien wel de meest voorkomende gelegenheid om parfum cadeau te doen. Waar let je op, en welke geuren zijn een veilige gok?",
-        "body": '''<p>Een verjaardag is de meest gekozen gelegenheid voor een parfumcadeau, en ook de gelegenheid met de meeste ruimte. Er is geen vaste "verjaardagsgeur", wat het juist makkelijker maakt: je hebt meer vrijheid om te kiezen op basis van wie de persoon is, in plaats van wat de gelegenheid vereist.</p>
-<h2>Ken je de persoon goed? Ga wat gedurfder</h2><p>Bij een verjaardag van een partner, goede vriend of familielid die je goed kent, kun je iets specifieker kiezen, een geur die echt bij zijn of haar persoonlijkheid past, ook als die iets uitgesprokener is.</p>
-<h2>Ken je de persoon minder goed? Kies veelzijdig</h2><p>Voor een collega of iemand die je minder goed kent, is een breed inzetbare, niet te overheersende geur de veiligere keuze. Klassiekers als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> of <a href="../../parfums/chanel-bleu-edt/index.html">Bleu de Chanel</a> werken bij bijna iedereen, precies omdat ze veelzijdig zijn.</p>
-<h2>Budget hoeft geen probleem te zijn</h2><p>Een verjaardagscadeau hoeft niet duur te zijn om goed te zijn, zie ook ons artikel over prijsklasses. Een geur die goed past, wint het altijd van een dure geur die niet aanslaat.</p>
-<p>Beantwoord een paar vragen in <a href="../../index.html">de wizard</a> en ontvang een advies afgestemd op deze specifieke verjaardag.</p>''',
-    },
-    {
-        "slug": "parfum-cadeau-kerst-sinterklaas",
-        "title": "Parfum cadeau doen met Kerst en Sinterklaas",
-        "excerpt": "De feestdagen zijn hét moment voor een iets luxere geur. Wat maakt een parfum geschikt als kerst- of sinterklaascadeau?",
-        "body": '''<p>Kerst en Sinterklaas zijn traditioneel de piekmomenten voor parfumcadeaus, en met reden. De feestdagen lenen zich goed voor een iets luxere, warmere keuze dan je misschien de rest van het jaar zou kiezen.</p>
-<h2>Warmere, rijkere geuren passen bij het seizoen</h2><p>Winterse gelegenheden zijn een goed moment voor houtachtige of amberachtige geuren, warmer en voller dan de frisse geuren die in de zomer populair zijn. Denk aan geuren met kruidige, houtige of vanille-achtige accenten.</p>
-<h2>Het cadeau-moment zelf mag ook meespelen</h2><p>Bij Kerst wordt een cadeau vaak in gezelschap uitgepakt, en bij Sinterklaas hoort er soms een gedicht of verpakking bij. Een net iets mooiere doos of een bekender merk kan hier net dat beetje extra feestelijkheid geven, zonder dat het cadeau zelf duurder hoeft te zijn.</p>
-<h2>Twijfel je? Een breed toepasbare geur is nooit fout</h2><p>Als je niet zeker weet wat iemand mooi vindt, blijft een veelzijdige, herkenbare geur als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> of <a href="../../parfums/chanel-bleu-parfum/index.html">Bleu de Chanel Parfum</a> een solide keuze voor onder de kerstboom.</p>
-<p>Laat <a href="../../index.html">onze wizard</a> een geur uitzoeken die past bij het seizoen én bij de ontvanger.</p>''',
-    },
-    {
-        "slug": "parfum-cadeau-valentijn",
-        "title": "Parfum als Valentijnscadeau: waar moet je op letten?",
-        "excerpt": "Valentijn vraagt om een net iets persoonlijkere, verleidelijkere keuze. Dit maakt het verschil tussen een standaardcadeau en een cadeau dat opvalt.",
-        "body": '''<p>Valentijnsdag is anders dan de meeste andere cadeau-momenten: het is intiemer, persoonlijker, en de geur mag best iets meer aandacht trekken dan op een doordeweekse dag.</p>
-<h2>Ga voor iets met meer karakter</h2><p>Waar je bij een verjaardag of kantoorcadeau vaak kiest voor iets veelzijdigs, mag een Valentijnscadeau best iets gedurfder of sensueler zijn. Geuren als <a href="../../parfums/versace-eros-edt/index.html">Eros</a> zijn precies om deze reden populair rond Valentijn, warm, opvallend, gemaakt om herinnerd te worden.</p>
-<h2>Denk aan het moment waarop het gedragen wordt</h2><p>Een Valentijnsgeur wordt meestal 's avonds gedragen, vaak tijdens een etentje of avondje uit. Dat betekent dat een geur met wat meer sillage (de "wolk" om iemand heen) hier juist goed op zijn plek is, in tegenstelling tot een subtiele kantoorgeur.</p>
-<h2>Persoonlijk, maar niet te specifiek</h2><p>Het blijft een cadeau, dus je hoeft niet te gokken op iets heel specifieks. Een geur die bij de persoonlijkheid van je partner past, gedurfd, klassiek, speels, is een betere gok dan een geur die alleen "romantisch" moet klinken.</p>
-<p><a href="../../index.html">Onze wizard</a> vraagt naar persoonlijkheid en hoe opvallend de geur mag zijn, dus je krijgt automatisch geuren die bij dit soort avond passen.</p>''',
-    },
-    {
-        "slug": "parfum-cadeau-jubileum",
-        "title": "Het perfecte parfumcadeau voor een jubileum",
-        "excerpt": "Een jubileum, werk, huwelijk of anderszins, vraagt om een cadeau dat de gelegenheid recht doet. Zo kies je iets met net dat beetje meer statuur.",
-        "body": '''<p>Een jubileum is een gelegenheid met gewicht, of het nu een werkjubileum, huwelijksjubileum of een andere mijlpaal is. Dat mag het cadeau ook laten zien, zonder dat het meteen extravagant hoeft te worden.</p>
-<h2>Kies iets met net iets meer statuur</h2><p>Bij een jubileum is dit een goed moment om net een stap hoger te gaan dan je normaal zou doen, bijvoorbeeld een geconcentreerdere variant (EDP of Parfum in plaats van EDT) van een geur die de persoon al kent en waardeert, zoals <a href="../../parfums/chanel-bleu-parfum/index.html">Bleu de Chanel Parfum</a>.</p>
-<h2>Klassieke, tijdloze geuren werken goed</h2><p>Een jubileum vraagt niet om het nieuwste, meest opvallende parfum, maar eerder om iets tijdloos, een geur waarvan je weet dat hij over jaren nog steeds relevant aanvoelt. Klassiekers hebben die status niet voor niets.</p>
-<h2>De verpakking en presentatie mogen meetellen</h2><p>Bij een mijlpaalcadeau als dit hoort vaak ook een mooiere verpakking of een iets uitgebreidere presentatie. Dat verandert niets aan de geur zelf, maar versterkt wel het gevoel dat het cadeau bij de gelegenheid past.</p>
-<p>Kies in <a href="../../index.html">de wizard</a> voor een verfijnde, klassieke persoonlijkheid en een iets hoger budget voor een advies dat recht doet aan het moment.</p>''',
-    },
-    {
-        "slug": "frisse-geuren-uitgelegd",
-        "title": "Frisse geuren uitgelegd: wanneer werkt een fris parfum het beste?",
-        "excerpt": "Citrus, groen, watergedreven: frisse geuren zijn de meest gedragen categorie, en niet zonder reden. Dit is wanneer ze het beste werken.",
-        "body": '''<p>Fris is verreweg de meest gedragen geurfamilie bij herenparfum, en dat is geen toeval. Deze geuren zijn ontworpen om schoon, actief en breed toepasbaar aan te voelen, wat ze tot een veilige keuze maakt in bijna elke situatie.</p>
-<h2>Wat maakt een geur "fris"?</h2><p>Frisse geuren leunen op citrusnoten (bergamot, citroen, grapefruit), groene of aromatische tonen en soms watergedreven accenten. Ze missen de zwaarte van amber of hout, wat ze luchtiger en directer laat aanvoelen.</p>
-<h2>Wanneer werkt een frisse geur het beste?</h2><p>Overdag, op kantoor, in warmere maanden en bij dagelijks gebruik, dit zijn de momenten waar frisse geuren het meest op hun plek zijn. Ze zijn subtieler dan een zware avondgeur en vallen minder snel op in een besloten ruimte zoals een kantoor.</p>
-<h2>Goede voorbeelden</h2><p>Geuren als <a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> combineren frisheid met net genoeg diepte om ook 's avonds te werken, precies waarom ze zo populair zijn als allround keuze.</p>
-<p>Wil je weten of een frisse geur bij iemand past? <a href="../../index.html">Onze wizard</a> houdt rekening met de geurfamilie op basis van persoonlijkheid en hoe opvallend de geur mag zijn. Lees ook onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a> voor het volledige overzicht.</p>''',
-    },
-    {
-        "slug": "amber-oosterse-geuren-uitgelegd",
-        "title": "Amber en oosterse geuren uitgelegd: voor wie is dit een goed cadeau?",
-        "excerpt": "Warm, kruidig, soms zoet: amber-geuren zijn de tegenpool van fris. Voor wie is dit een goede match, en wanneer werkt het het beste?",
-        "body": '''<p>Waar frisse geuren luchtig en direct zijn, is de amberfamilie (vroeger vaak "oosters" genoemd) juist warm, rijk en soms zoet. Het is een geurfamilie met karakter, en niet voor elke gelegenheid de eerste keuze, maar wanneer het past, valt het echt op.</p>
-<h2>Wat maakt een geur "amber"?</h2><p>Denk aan vanille, kruiden zoals kaneel of kardemom, harsachtige noten en soms tabak of leer. Deze noten geven een geur meer gewicht en een langere nazin dan de meeste frisse geuren.</p>
-<h2>Voor wie is dit een goed cadeau?</h2><p>Amber-geuren passen goed bij iemand met een zelfverzekerde, warme of gedurfde persoonlijkheid, iemand die niet bang is om op te vallen. Het is ook een sterke keuze voor de koudere maanden, wanneer een frisse geur soms wat te licht aanvoelt.</p>
-<h2>Wanneer werkt het het beste?</h2><p>'s Avonds, in de herfst en winter, en bij gelegenheden waar een geur mag opvallen, denk aan een avondje uit of een feestelijke gelegenheid. Geuren zoals <a href="../../parfums/paco-1million/index.html">1 Million</a> zijn een goed voorbeeld van hoe amber-accenten een geur direct herkenbaar en gedurfd maken.</p>
-<p>Twijfel je of amber bij iemand past? <a href="../../index.html">De wizard</a> vraagt naar persoonlijkheid en moment, en weegt dat automatisch mee.</p>''',
-    },
-    {
-        "slug": "houtachtige-geuren-uitgelegd",
-        "title": "Houtachtige geuren uitgelegd: de klassieke, tijdloze keuze",
-        "excerpt": "Cederhout, vetiver, sandelhout: houtachtige geuren zitten tussen fris en amber in, en zijn daardoor een van de veelzijdigste categorieën.",
-        "body": '''<p>Houtachtige geuren zijn misschien wel de meest tijdloze categorie binnen herenparfum. Ze combineren de toegankelijkheid van fris met net iets meer diepte, wat ze geschikt maakt voor bijna elke gelegenheid.</p>
-<h2>Wat maakt een geur "houtachtig"?</h2><p>De basis ligt in noten als cederhout, vetiver, sandelhout en patchouli, aardse, droge tonen die een geur warmte geven zonder dat het meteen zwaar of zoet wordt.</p>
-<h2>Waarom deze categorie zo veelzijdig is</h2><p>Houtachtige geuren zitten precies tussen fris en amber in qua karakter. Ze werken overdag én 's avonds, in de zomer én de winter, wat ze tot een van de veiligste keuzes maakt als je niet zeker weet in welke context de geur gedragen gaat worden.</p>
-<h2>Goede voorbeelden</h2><p>Klassiekers als <a href="../../parfums/chanel-bleu-edt/index.html">Bleu de Chanel</a> laten precies zien waarom deze familie zo populair is: elegant genoeg voor kantoor, veelzijdig genoeg voor de avond.</p>
-<p>Zoek je een geur die niet te uitgesproken is, maar ook niet saai? <a href="../../index.html">Onze wizard</a> houdt hier rekening mee. Meer weten over de andere families? Bekijk onze <a href="../geurfamilies-uitgelegd/index.html">algemene uitleg over geurfamilies</a>.</p>''',
-    },
-    {
-        "slug": "lijkt-op-parfums-dupes-uitgelegd",
-        "title": "'Lijkt op'-parfums: hoe werkt dupe-zoeken en is het de moeite waard?",
-        "excerpt": "Een goedkopere geur die lijkt op een bekende, dure klassieker, hoe eerlijk is dat eigenlijk, en wanneer is het een goed idee?",
-        "body": '''<p>Je ziet het steeds vaker: een parfum dat wordt aangeprezen als "lijkt op" een bekende, duurdere geur. Dat roept een logische vraag op: is dat eigenlijk eerlijk, en is het de moeite waard?</p>
-<h2>Wat betekent "lijkt op" precies?</h2><p>Het gaat hier niet om een illegale kopie of namaak, dat is iets anders en raden we altijd af. Het gaat om geuren die, door overlappende noten en accords, een vergelijkbaar geurprofiel hebben als een bekendere, vaak duurdere geur, zonder de formule te kopiëren. Op ParfumPicker gebruiken we dit veld puur als extra informatie: welke geuren een vergelijkbaar karakter hebben, zodat je een budgetvriendelijker alternatief kunt overwegen.</p>
-<h2>Een bekend voorbeeld</h2><p><a href="../../parfums/dior-sauvage-edt/index.html">Sauvage</a> van Dior is een van de meest "gedupliceerde" geuren ter wereld, juist omdat het zo'n herkenbaar en populair profiel heeft. Alternatieven met een vergelijkbaar karakter zijn vaak een fractie van de prijs.</p>
-<h2>Is het de moeite waard?</h2><p>Dat hangt af van wat je zoekt. Voor een budgetvriendelijk cadeau of als eerste kennismaking met een bepaald geurprofiel, kan een "lijkt op"-alternatief prima werken. Maar een dupe is zelden identiek, de nuances en de nazin verschillen vaak net genoeg om het geen 1-op-1 vervanging te maken. Zie het als een verwant alternatief, niet als een kopie.</p>
-<p>Op elke <a href="../../parfums/dior-sauvage-edt/index.html">parfumpagina</a> op ParfumPicker vind je, waar relevant, vergelijkbare geuren, zodat je zelf kunt vergelijken.</p>''',
-    },
-]
+ARTICLES = artikelen.ARTIKELEN
+
+def artikel_body(a, base):
+    """Vult de verwijzingen in een artikel in: {{HOME}} en {{PARFUM:id}}."""
+    def parfum(m):
+        if m.group(1) not in BY_ID:
+            raise SystemExit(f'artikel {a["slug"]} verwijst naar onbekend parfum {m.group(1)}')
+        return rel(f"/parfums/{m.group(1)}/", base)
+    return re.sub(r"\{\{PARFUM:([^}]+)\}\}", parfum, a["body"]).replace("{{HOME}}", rel("/", base))
+
+def build_lijstjes():
+    for l in lijstjes.LIJSTJES:
+        path = f'/lijstjes/{l["slug"]}/'
+        base = depth_base(path)
+        rijen = "\n".join(
+            f'''<li class="lijst-rij {fam_klasse(p["familie_hoofd"])}">
+  <a class="lijst-link" href="{rel("/parfums/" + p["id"] + "/", base)}">
+    <span class="lijst-foto">{bottle_visual_html(BY_ID.get(p["id"], p), w=96, h=120, base=base)}</span>
+    <span class="lijst-tekst"><strong>{esc(p["naam"])}</strong><span>{esc(p["merk"])}, {esc(p["concentratie"])}, {"voor haar" if p["geslacht"] == "dames" else "voor hem"}</span><span class="lijst-zin">{esc(p["beschrijving"])}</span></span>
+    <span class="lijst-prijs"><b>{euro(m["prijs"])}</b> <span>{m["ml"]} ml</span></span>
+  </a></li>''' for p, m in l["parfums"])
+        n = len(l["parfums"])
+        hoeveel = f'Dit zijn de {n} voordeligste van de {l["gevonden"]}' if l["gevonden"] > n else f'Dit zijn alle {n}'
+        content = f'''
+{pagina_kop(esc(l["title"]), esc(l["kort"]), f'<a class="terug-link" href="{rel("/cadeau-inspiratie/", base)}">&larr; Cadeau-inspiratie</a>')}
+<section class="container lijst-sectie">
+  <p class="zacht lijst-uitleg">{hoeveel} {esc(l["regel"])}, op volgorde van prijs. Prijzen van ICI Paris XL op {datum_nl(lijstjes.DATUM)}.</p>
+  <ol class="lijst">{rijen}</ol>
+</section>
+{slot_html(base, "Liever op maat?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
+'''
+        write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} Een lijstje van {n} parfums met prijzen van de winkel.', content, path, active_nav="/cadeau-inspiratie/"))
 
 def build_cadeau_inspiratie():
     path = "/cadeau-inspiratie/"
     base = depth_base(path)
-    cards = "".join(
-        f'''<a href="{rel("/cadeau-inspiratie/"+a["slug"]+"/", base)}" class="article-card">
-<div class="bottle">{marketing_photo_html(aidx, a["title"])}</div>
-<div class="art-body"><h3>{esc(a["title"])}</h3><p>{esc(a["excerpt"])}</p>
-<span class="details-link">Lees verder {icon("arrow")}</span></div></a>'''
-        for aidx, a in enumerate(ARTICLES)
-    )
+    eerste = next((a for a in ARTICLES if a.get("uitgelicht")), ARTICLES[0])
+    rest = [a for a in ARTICLES if a is not eerste]
+    kaarten = "\n".join(artikel_kaart_html(a, base, i + 1) for i, a in enumerate(rest))
+    lijsten = "\n".join(lijstkaart_html(l, base, i) for i, l in enumerate(lijstjes.LIJSTJES))
     content = f'''
 {pagina_kop("Cadeau-inspiratie", "Praktische gidsen om zonder gedoe het juiste parfumcadeau te kiezen.")}
-<section class="container artikelen"><div class="artikel-grid">{cards}</div></section>
+<section class="container artikelen lezen">
+  {artikel_kaart_html(eerste, base, 0, True)}
+  <div class="artikel-grid artikel-grid--vier">
+{kaarten}
+  </div>
+  <h2 class="lijstjes-kop">Kant-en-klare lijstjes</h2>
+  <div class="lijstkaarten">
+{lijsten}
+  </div>
+</section>
 {slot_html(base, "Liever een advies op maat?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''
     html_out = base_page("Cadeau-inspiratie | ParfumPicker.nl", "Praktische artikelen en gidsen over het kiezen van het perfecte parfumcadeau.", content, path, active_nav="/cadeau-inspiratie/")
     write_page(path, html_out)
 
-    for a in ARTICLES:
+    for i, a in enumerate(ARTICLES):
         apath = f'/cadeau-inspiratie/{a["slug"]}/'
         abase = depth_base(apath)
         acontent = f'''
 {pagina_kop(esc(a["title"]), "", f'<a class="terug-link" href="{rel("/cadeau-inspiratie/", abase)}">&larr; Cadeau-inspiratie</a>')}
-<section class="container pagina-foto"><div class="bottle">{marketing_photo_html(a["slug"], a["title"])}</div></section>
-<section class="container prose artikel">{a["body"]}</section>
+<section class="container pagina-beeld">{artikel_beeld_html(a, i)}</section>
+<section class="container prose artikel">{artikel_body(a, abase)}</section>
 {slot_html(abase, "Zelf proberen?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''
         ahtml = base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="/cadeau-inspiratie/")
@@ -1005,13 +998,15 @@ def build_cadeau_inspiratie():
 build_hoe_het_werkt()
 build_over_ons()
 build_faq()
+build_lijstjes()
 build_cadeau_inspiratie()
 print("subpaginas geschreven")
 
 # ---------- sitemap & robots (blijven absolute site-URLs, dit is voor Google, niet voor lokaal bekijken) ----------
 def build_sitemap():
-    static_paths = ["/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/cadeau-inspiratie/"]
+    static_paths = ["/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/privacy/", "/cadeau-inspiratie/"]
     static_paths += [f'/cadeau-inspiratie/{a["slug"]}/' for a in ARTICLES]
+    static_paths += [f'/lijstjes/{l["slug"]}/' for l in lijstjes.LIJSTJES]
     perfume_paths = [f'/parfums/{p["id"]}/' for p in PERFUMES]
     all_paths = static_paths + perfume_paths
     urls = "\n".join(f'  <url><loc>{SITE_URL}{p}</loc></url>' for p in all_paths)

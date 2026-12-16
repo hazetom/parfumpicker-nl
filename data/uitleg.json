@@ -1,0 +1,72 @@
+{
+ "aantallen": {
+  "parfums": 752,
+  "merken": 79,
+  "noten": 336,
+  "groepen": 13,
+  "kenmerken": 6762
+ },
+ "gewicht": {
+  "gelijkenis": 5,
+  "richting": 3,
+  "karakter": 3,
+  "sterkte": 2,
+  "moment": 1,
+  "seizoen": 1
+ },
+ "grenzen": {
+  "onder": 20,
+  "boven": 55,
+  "zeldzaam": 100
+ },
+ "voorbeeld": {
+  "bekend": {
+   "id": "lancome-la-vie-est-belle",
+   "naam": "La Vie Est Belle",
+   "merk": "Lancôme",
+   "familie": "Bloemig"
+  },
+  "gevonden": {
+   "id": "ysl-cinema",
+   "naam": "Cinéma",
+   "merk": "Yves Saint Laurent",
+   "familie": "Bloemig"
+  },
+  "delen": [
+   {
+    "sleutel": "accords",
+    "gewicht": 35,
+    "gedeeld": [
+     "vanille",
+     "patchouli",
+     "jasmijn"
+    ],
+    "samen": 6
+   },
+   {
+    "sleutel": "noten",
+    "gewicht": 35,
+    "gedeeld": [
+     "iris",
+     "jasmijn",
+     "vanille",
+     "patchouli"
+    ],
+    "samen": 11
+   },
+   {
+    "sleutel": "groepen",
+    "gewicht": 20,
+    "gedeeld": [
+     "Zoet en romig",
+     "Houtig",
+     "Bloemig"
+    ],
+    "samen": 5
+   }
+  ],
+  "zelfdeFamilie": true,
+  "overlap": 52,
+  "punten": 4.6
+ }
+}

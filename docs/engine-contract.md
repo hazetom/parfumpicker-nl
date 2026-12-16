@@ -72,7 +72,7 @@ ruw   = 0,35 × J(kern-accords) + 0,35 × J(noten) + 0,20 × J(geurgroepen) + 0,
 score = (ruw − 0,20) / 0,35, begrensd tussen 0 en 1
 ```
 
-J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan over alle paren (twee willekeurige parfums), de bovengrens 0,55 ligt rond het hoogste procent. Het woord erbij volgt uit de score: sterk verwant vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15, anders weinig overlap (in de uitvoer `niveau`: `sterk`, `verwant`, `overlap`, `geen`). Een variant die zeldzame kenmerken zwaarder weegt is getoetst en gaf geen duidelijk betere buren; de eenvoudige formule blijft. Bij twee bekende geuren telt de hoogste.
+J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan over paren van hetzelfde geslacht (over alle paren samen is die 0,13), de bovengrens 0,55 ligt rond het hoogste procent. Het woord erbij volgt uit de score: sterk verwant vanaf 0,75, verwant vanaf 0,45, enige overlap vanaf 0,15, anders weinig overlap (in de uitvoer `niveau`: `sterk`, `verwant`, `overlap`, `geen`). Een variant die zeldzame kenmerken zwaarder weegt is getoetst en gaf geen duidelijk betere buren; de eenvoudige formule blijft. Bij twee bekende geuren telt de hoogste.
 
 `lijkt_op` telt niet mee in de score. Dat veld bleek bij controle niet betrouwbaar genoeg (Sauvage zou op een Aventus-kloon lijken). Het wordt alleen gebruikt om kloon-tips te vinden, en daar moet de gemeten overlap het bevestigen.
 

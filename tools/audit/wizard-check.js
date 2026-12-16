@@ -148,16 +148,42 @@ async function overloop(page) {
     return Math.max(pagina, Math.floor(binnen));
   });
 }
+/* Het vak: de sitekop en de rest van de homepage blijven zichtbaar, het vak heeft een vaste hoogte en
+   de inhoud past erin (de vraag boven het dok, het dok binnen het vak, niets eronder afgesneden). */
+async function vakMeting(page) {
+  return page.evaluate(() => {
+    const zicht = e => !!e && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().height > 0;
+    const vak = document.getElementById('wizard').getBoundingClientRect();
+    const fout = [];
+    const dok = document.querySelector('.dok');
+    const vraag = document.querySelector('#wz .wz-vraag');
+    const reken = document.getElementById('reken');
+    if (reken && !reken.hidden) {
+      for (const e of reken.querySelectorAll('.reken-inhoud *')) {
+        if (!e.getClientRects().length || e.closest('.wr-pct')) continue;
+        const r = e.getBoundingClientRect();
+        if (r.bottom > vak.bottom + 1 && r.height > 0) { fout.push('rekenmoment: ' + (e.className || e.tagName) + ' valt ' + Math.round(r.bottom - vak.bottom) + 'px onder het vak'); break; }
+      }
+    } else if (vraag && zicht(dok)) {
+      const d = dok.getBoundingClientRect();
+      const v = vraag.getBoundingClientRect();
+      if (v.bottom > d.top + 1 && getComputedStyle(dok).position !== 'relative') fout.push('vraag loopt onder het dok door (' + Math.round(v.bottom - d.top) + 'px)');
+      if (d.bottom > vak.bottom + 1) fout.push('dok valt buiten het vak');
+      if (v.top < vak.top) fout.push('vraag begint boven het vak');
+    }
+    return { kop: zicht(document.querySelector('.site-header')), rest: zicht(document.getElementById('home-rest')), h: Math.round(vak.height), fout };
+  });
+}
 async function stil(page) { await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await page.waitForTimeout(300); }
 
 /* De wizard doorlopen zoals een bezoeker, met de antwoorden van een scenario. */
 async function doorloop(page, a, opVraag) {
   // 1. Voor wie: de hero van de homepage is vraag 1. Een cadeau gaat meteen door naar vraag 2.
-  await page.waitForSelector('#hero input[name="voor"]');
+  await page.waitForSelector('#hero button[data-voor]');
   await opVraag(1);
-  if (a.cadeau) await page.check(`#hero input[name="voor"][value="${a.voorWie === 'heren' ? 'hem' : 'haar'}"]`);
+  if (a.cadeau) await page.click(`#hero button[data-voor="${a.voorWie === 'heren' ? 'hem' : 'haar'}"]`);
   else {
-    await page.check('#hero input[name="voor"][value="zelf"]');
+    await page.click('#hero button[data-voor="zelf"]');
     await page.waitForSelector('.wz-scherm[data-stap="1"]');
     await page.check(`#wz input[name="wie"][value="${a.voorWie}"]`);
     await page.click('.dok-verder');
@@ -229,7 +255,7 @@ const clsScript = () => {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
-  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {}, doorverwijzing: '' };
+  const rapport = { fouten: 0, antwoorden: {}, engine: {}, los: {}, mono: {}, vouw: {}, vouwFout: {}, volgorde: {}, console: [], overloop: {}, cls: {}, terugknop: {}, beweging: {}, duur: {}, gewicht: {}, vak: {}, vakFout: {}, toetsenbord: '', leeg: {}, doorverwijzing: '' };
   const fout = (soort, sleutel, tekst) => { (rapport[soort][sleutel] = rapport[soort][sleutel] || []).push(tekst); rapport.fouten++; };
   try {
     for (const [vpNaam, vp] of Object.entries(VPS)) {
@@ -248,8 +274,18 @@ const clsScript = () => {
         await page.goto(BASE, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
         const ov = [];
+        const hoogtes = [];
+        const vakStap = async (naam) => {
+          const m = await vakMeting(page);
+          hoogtes.push(naam + ':' + m.h);
+          if (!m.kop) fout('vakFout', `${sl}/${naam}`, 'sitekop niet zichtbaar');
+          if (!m.rest) fout('vakFout', `${sl}/${naam}`, 'rest van de homepage niet zichtbaar');
+          m.fout.forEach(t => fout('vakFout', `${sl}/${naam}`, t));
+          return m.h;
+        };
         await doorloop(page, sc.a, async k => {
           await stil(page);
+          await vakStap(k === 1 ? 'hero' : 'vraag' + k);
           await page.screenshot({ path: f(`vraag${k}`) });
           const o = await overloop(page);
           if (o > 0) ov.push(`vraag ${k}: ${o}px`);
@@ -269,8 +305,13 @@ const clsScript = () => {
         rapport.cls[sl] = Math.round((await page.evaluate(() => window.__cls)) * 1000) / 1000;
         if (rapport.cls[sl] > 0) rapport.fouten++;
 
-        // 2. Rekenen: echte afspeelduur.
+        // 2. Rekenen: echte afspeelduur. Tijdens het rekenmoment: zelfde vak, kop en rest zichtbaar.
         await page.click('.dok-verder');
+        await page.waitForSelector('#reken:not([hidden])', { timeout: 10000 });
+        await page.waitForTimeout(500);
+        await vakStap('rekenmoment');
+        rapport.vak[sl] = hoogtes.join(' ');
+        if (new Set(hoogtes.map(x => x.split(':')[1])).size !== 1) fout('vakFout', sl, 'hoogte van het vak wisselt: ' + hoogtes.join(' '));
         await page.waitForSelector('body[data-klaar]', { timeout: 10000 });
         await page.waitForTimeout(700);
         const v = await verzamel(page);
@@ -280,7 +321,8 @@ const clsScript = () => {
         if (v.los.length) fout('los', `${sl}/uitkomst`, v.los.join(' | '));
         if (v.mono.length) fout('mono', sl, v.mono.join(' | '));
         rapport.vouw[sl] = v.vouw;
-        if (mob) for (const [k, y] of Object.entries(v.vouw)) if (k !== 'hoogte' && y != null && y > v.vouw.hoogte) fout('vouwFout', sl, `${k} eindigt op ${y}px, onder de vouw (${v.vouw.hoogte}px)`);
+        // Mobiel en desktop (1440x900): naam, score, reden, prijs en knop samen met de sitekop in beeld.
+        for (const [k, y] of Object.entries(v.vouw)) if (k !== 'hoogte' && y != null && y > v.vouw.hoogte) fout('vouwFout', sl, `${k} eindigt op ${y}px, onder de vouw (${v.vouw.hoogte}px)`);
         await page.screenshot({ path: f('uitkomst-boven') });
         await page.screenshot({ path: f('uitkomst-vol'), fullPage: true });
         const o = await overloop(page);
@@ -309,7 +351,7 @@ const clsScript = () => {
         for (const n of [4, 3, 2, 1]) { await page.goBack(); await page.waitForSelector(`.wz-scherm[data-stap="${n}"]`); terug.push(String(n)); }
         await page.goBack();
         await page.waitForSelector('#hero:not([hidden])');
-        terug.push(await page.evaluate(() => (document.getElementById('home-rest').hidden || document.getElementById('wz').hidden === false) ? 'hero (FOUT: rest verborgen)' : 'hero'));
+        terug.push(await page.evaluate(() => (document.getElementById('home-rest').hidden || document.getElementById('wz').hidden === false) ? 'hero (FOUT: rest verborgen of wizard nog open)' : 'hero'));
         rapport.terugknop[sl] = terug.join(' > ');
         if (terug.join(',') !== '6,5,4,3,2,1,hero') { rapport.fouten++; rapport.terugknop[sl] += ' (FOUT)'; }
         await ctx.close();
@@ -394,7 +436,13 @@ const clsScript = () => {
       const page = await ctx.newPage();
       await page.goto(BASE, { waitUntil: 'load' });
       const ov = [];
-      await doorloop(page, sc.a, async k => { const o = await overloop(page); if (o > 0) ov.push(`vraag ${k}: ${o}px`); });
+      const hs = [];
+      await doorloop(page, sc.a, async k => {
+        const o = await overloop(page); if (o > 0) ov.push(`vraag ${k}: ${o}px`);
+        const m = await vakMeting(page); hs.push(m.h); m.fout.forEach(t => fout('vakFout', `smal/s${nr}/vraag${k}`, t));
+      });
+      rapport.vak['smal/s' + nr] = hs.join(' ');
+      if (new Set(hs).size !== 1) fout('vakFout', 'smal/s' + nr, 'hoogte van het vak wisselt: ' + hs.join(' '));
       await page.click('.dok-verder');
       await page.waitForSelector('body[data-klaar]', { timeout: 10000 });
       await page.waitForTimeout(500);
@@ -423,7 +471,7 @@ const clsScript = () => {
     await gp.goto(BASE, { waitUntil: 'load' });
     await gp.waitForTimeout(1000);
     fase.naam = 'eersteTik';
-    await gp.check('#hero input[name="voor"][value="haar"]');
+    await gp.click('#hero button[data-voor="haar"]');
     await gp.waitForSelector('.wz-scherm[data-stap="2"]');
     await gp.waitForLoadState('networkidle');
     await gp.waitForTimeout(300);
@@ -434,6 +482,57 @@ const clsScript = () => {
     };
     for (const naam of Object.keys(bytes.binnenkomst)) if (/engine|wizard|bronnen/.test(naam)) { rapport.console.push(naam + ' laadt al bij binnenkomst'); rapport.fouten++; };
     await gctx.close();
+
+    // 10. Vraag 1 met het toetsenbord: een pijltje kiest niets, Enter kiest.
+    {
+      const kctx = await browser.newContext({ ...VPS.desktop, locale: 'nl-NL' });
+      const kp = await kctx.newPage();
+      await kp.goto(BASE, { waitUntil: 'load' });
+      await kp.focus('#hero button[data-voor="haar"]');
+      await kp.keyboard.press('ArrowRight');
+      await kp.keyboard.press('ArrowDown');
+      await kp.waitForTimeout(400);
+      const naPijl = await kp.evaluate(() => location.search);
+      await kp.focus('#hero button[data-voor="hem"]');
+      await kp.keyboard.press('Enter');
+      await kp.waitForSelector('.wz-scherm[data-stap="2"]', { timeout: 10000 });
+      const naEnter = new URL(kp.url()).search;
+      rapport.toetsenbord = `pijltjes: "${naPijl}", Enter: "${naEnter}"`;
+      if (naPijl !== '' || !/voor=hem/.test(naEnter)) { rapport.fouten++; rapport.toetsenbord += ' (FOUT)'; }
+      await kctx.close();
+    }
+
+    // 11. Alles "Weet ik niet" (maximum 0): geen winnaar, percentage of buisje, wel een knop naar de geurvraag.
+    for (const [vpNaam, vp] of Object.entries(VPS)) {
+      const lctx = await browser.newContext({ ...vp, locale: 'nl-NL' });
+      const lp = await lctx.newPage();
+      lp.on('pageerror', e => { rapport.console.push(`leeg/${vpNaam} pageerror: ${e.message}`); rapport.fouten++; });
+      await lp.goto(BASE + '?voor=hem&geur=weetniet&karakter=weetniet&sterkte=weetniet&moment=weetniet&budget=geen&stap=uitkomst', { waitUntil: 'load' });
+      await lp.waitForSelector('body[data-klaar]', { timeout: 10000 });
+      await lp.waitForTimeout(300);
+      await lp.screenshot({ path: path.join(OUT, `${vpNaam}-leeg-uitkomst.png`) });
+      const lv = await verzamel(lp);
+      const l = await lp.evaluate(() => ({
+        max: window.__pp.uitvoer.maximum,
+        winnaar: !!document.querySelector('.uitkomst .kaart--eerste'),
+        pct: document.querySelectorAll('.uitkomst [data-fmt="pct"]').length,
+        buis: document.querySelectorAll('.uitkomst .buis').length,
+        reken: !document.getElementById('reken') || document.getElementById('reken').hidden,
+        zin: /Past niet bij wat we weten|0 van 0/.test(document.querySelector('.uitkomst').textContent)
+      }));
+      const lf = controleer(lv);
+      if (l.max !== 0) lf.push('maximum is niet 0');
+      if (l.winnaar) lf.push('toont toch een winnaar');
+      if (l.pct) lf.push('toont een percentage');
+      if (l.buis) lf.push('toont een buisje');
+      if (l.zin) lf.push('toont "Past niet bij wat we weten" of "0 van 0"');
+      if (lv.los.length) lf.push('los getal: ' + lv.los.join(' | '));
+      await lp.click('text=Naar de vraag over een bekende geur');
+      await lp.waitForSelector('.wz-scherm[data-stap="2"]', { timeout: 5000 }).catch(() => lf.push('knop naar de geurvraag werkt niet'));
+      rapport.leeg[vpNaam] = lf.length ? lf : 'goed';
+      rapport.fouten += lf.length;
+      await lctx.close();
+    }
 
     // 9. Doorverwijzing: /wizard/ met een toestand komt met dezelfde query op / uit.
     const dctx = await browser.newContext({ ...VPS.desktop });

@@ -671,6 +671,7 @@
   }
 
   function tekenVraag(richting) {
+    zetVast();
     const sc = el('section', 'wz-scherm');
     sc.dataset.stap = String(stap);
     sc.append(VRAAG[stap]());
@@ -717,6 +718,7 @@
   function samenvatting() {
     const u = W.pp.uitvoer;
     const t = u.top[0];
+    if (!u.maximum) return 'Er is nog niets om op te wegen. Met een geur die je kent of een karakter kunnen we wel kiezen.';
     if (!t) return 'Klaar. We vonden niets dat direct te koop is.';
     const p = W.pp.parfums[t.id];
     const pnt = F.punten(t.puntenTonen) + ' van ' + u.maximum + ' punten';
@@ -784,7 +786,8 @@
     inhoudEl = el('div', 'reken-inhoud', balkEl, podiumEl);
     rekenEl.append(bgEl, inhoudEl);
     rekenEl.addEventListener('click', () => { if (!W.framesModus) klaar(); });
-    document.body.append(rekenEl);
+    // Het rekenmoment speelt binnen het vak, over de vraag heen; de rest van de pagina blijft staan.
+    podium.append(rekenEl);
     document.addEventListener('keydown', e => { if (bezig && e.key === 'Escape' && !W.framesModus) klaar(); });
     window.addEventListener('resize', () => { if (bezig && reken && reken.layout) reken.layout(); });
   }
@@ -810,6 +813,17 @@
     toonScherm(resEl, 0);
     werkVoortgangBij(); werkDokBij();
     document.title = 'Je uitkomst | ParfumPicker.nl';
+    // Niets om te wegen (alles overgeslagen): geen rekenmoment, meteen de eerlijke uitkomst.
+    if (!W.pp.uitvoer.maximum) {
+      bezig = false;
+      laatGroeien(true);
+      naarBoven();
+      const h0 = document.getElementById('kop-top');
+      if (h0) h0.focus({ preventScroll: true });
+      meld(samenvatting());
+      afronden(false);
+      return;
+    }
     resEl.setAttribute('aria-hidden', 'true');
     resEl.style.opacity = '0';
     resEl.style.transform = 'translateY(16px)';
@@ -911,6 +925,7 @@
     rekenEl.hidden = true;
     inhoudEl.style.opacity = '';
     document.body.classList.remove('rekent');
+    laatGroeien(viaVT !== true);
     resEl.style.opacity = '';
     resEl.style.transform = '';
     resEl.removeAttribute('aria-hidden');
@@ -934,6 +949,7 @@
     reken_();
     resEl = W.uitkomst.render();
     toonScherm(resEl, 0);
+    podium.classList.remove('vak-vast');
     werkVoortgangBij(); werkDokBij();
     document.title = 'Je uitkomst | ParfumPicker.nl';
     naarBoven();
@@ -972,13 +988,34 @@
   // verborgen (hidden, dus ook onbereikbaar voor toetsenbord en schermlezer).
   let actief = false, podium, heroEl, restEl, balkEl2, sluitEl, kopbalk, titel0;
   const metToestand = () => /[?&](stap|voor)=/.test(location.search);
-  function naarBoven() { window.scrollTo(0, 0); }
+  /* Geen ongevraagd scrollen. Alleen als de bovenkant van het vak uit beeld is (onder de sitekop of
+     ver naar beneden), schuift de pagina rustig terug naar die bovenkant. */
+  function naarBoven() {
+    const kop = kopbalk ? Math.max(0, kopbalk.getBoundingClientRect().bottom) : 0;
+    const r = podium.getBoundingClientRect();
+    if (r.top >= kop - 1 && r.top < window.innerHeight * 0.4) return;
+    const doel = Math.max(0, window.scrollY + r.top - kop - 8);
+    window.scrollTo({ top: doel, behavior: W.reduced() ? 'auto' : 'smooth' });
+  }
+  /* Het vak heeft tijdens de vragen en het rekenmoment een vaste hoogte (.vak-vast). Bij de uitkomst
+     laat het die los en groeit het vloeiend naar beneden. */
+  function zetVast() { podium.classList.add('vak-vast'); }
+  function laatGroeien(metAnimatie) {
+    if (!podium.classList.contains('vak-vast')) return;
+    const van = podium.getBoundingClientRect().height;
+    podium.classList.remove('vak-vast');
+    if (!metAnimatie || W.reduced() || !podium.animate || W.framesModus) return;
+    const naar = podium.getBoundingClientRect().height;
+    if (naar <= van + 1) return;
+    podium.animate([{ height: van + 'px' }, { height: naar + 'px' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
   function aan() {
+    zetVast();
     if (actief) return;
     actief = true;
     document.documentElement.classList.add('wz-aan');
     document.documentElement.classList.remove('wz-laadt');
-    heroEl.hidden = true; restEl.hidden = true; if (kopbalk) kopbalk.hidden = true;
+    heroEl.hidden = true;
     balkEl2.hidden = false; main.hidden = false;
   }
   function sluit() {
@@ -987,8 +1024,8 @@
     document.documentElement.classList.remove('wz-aan', 'wz-laadt');
     main.textContent = ''; main.hidden = true; huidigScherm = null;
     balkEl2.hidden = true; dok.hidden = true;
-    heroEl.hidden = false; restEl.hidden = false; if (kopbalk) kopbalk.hidden = false;
-    heroEl.querySelectorAll('input').forEach(i => { i.checked = false; });
+    podium.classList.remove('vak-vast');
+    heroEl.hidden = false;
     gloed(null);
     S = leeg(); stap = 1; wijzigModus = false;
     document.title = titel0;
