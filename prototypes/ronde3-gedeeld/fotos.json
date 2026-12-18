@@ -1,0 +1,502 @@
+{
+ "uitleg": "Gekeurde rechtenvrije foto's van Unsplash (gratis licentie, geen Unsplash+), 16 december 2026. Gekeurd op: geen herkenbaar gezicht, geen merk of logo, geen herkenbare flesvorm. Gebruik in fase 1 als hotlink: url + '?w=1600&q=75&auto=format&fit=crop' (pas w aan). In fase 2 komen ze op onze eigen site. Nooit een sfeerfoto naast een parfum zetten alsof het dat product is.",
+ "licentie": "https://unsplash.com/license",
+ "fotos": [
+  {
+   "code": "c1",
+   "url": "https://images.unsplash.com/photo-1764845357155-575f5ec36615",
+   "pagina": "https://unsplash.com/photos/7TdlPfNQO9A",
+   "thema": "cadeau",
+   "beschrijving": "Twee cadeaus in bruin papier met rood lint, torso zonder gezicht, houten tafel",
+   "licht": "warm"
+  },
+  {
+   "code": "c2",
+   "url": "https://images.unsplash.com/photo-1764845357195-06f744d1c972",
+   "pagina": "https://unsplash.com/photos/72J7m5LM7bE",
+   "thema": "cadeau",
+   "beschrijving": "Zelfde serie als c1, handen pakken in",
+   "licht": "warm"
+  },
+  {
+   "code": "c3",
+   "url": "https://images.unsplash.com/photo-1792736945393-5374c33a5be7",
+   "pagina": "https://unsplash.com/photos/ztkz84OomYM",
+   "thema": "cadeau",
+   "beschrijving": "Handen pakken cadeaus in, bruin papier, rood lint, dennengroen",
+   "licht": "warm donker"
+  },
+  {
+   "code": "c4",
+   "url": "https://images.unsplash.com/photo-1788713756143-fcfc915940f0",
+   "pagina": "https://unsplash.com/photos/zYPixh1jN9w",
+   "thema": "cadeau",
+   "beschrijving": "Hand houdt klein bruin pakje in zonlicht met schaduwen",
+   "licht": "warm licht"
+  },
+  {
+   "code": "c5",
+   "url": "https://images.unsplash.com/photo-1544639044-4f142ceb6a2b",
+   "pagina": "https://unsplash.com/photos/zMdOBBNPB5o",
+   "thema": "cadeau",
+   "beschrijving": "Handen met cadeau, blauwe trui",
+   "licht": "koel"
+  },
+  {
+   "code": "c6",
+   "url": "https://images.unsplash.com/photo-1712476300464-7a03f02973d2",
+   "pagina": "https://unsplash.com/photos/_sOXcL35PlU",
+   "thema": "cadeau",
+   "beschrijving": "Cadeau openen op houten tafel, van boven",
+   "licht": "licht"
+  },
+  {
+   "code": "c8",
+   "url": "https://images.unsplash.com/photo-1512909481869-0eaa1e9817ba",
+   "pagina": "https://unsplash.com/photos/BkigsnKJK34",
+   "thema": "cadeau",
+   "beschrijving": "Handen pakken in bij kaarslicht, zuurstok",
+   "licht": "warm donker"
+  },
+  {
+   "code": "c9",
+   "url": "https://images.unsplash.com/photo-1575384043001-f37f48835528",
+   "pagina": "https://unsplash.com/photos/GIImjW5MzAA",
+   "thema": "cadeau",
+   "beschrijving": "Handen met wit cadeautje, rood-wit lint, lichte achtergrond",
+   "licht": "licht"
+  },
+  {
+   "code": "c10",
+   "url": "https://images.unsplash.com/photo-1764764138818-0b22ab4d4023",
+   "pagina": "https://unsplash.com/photos/l6A1CggyaS4",
+   "thema": "cadeau",
+   "beschrijving": "Doos met touw en groen op hout",
+   "licht": "warm"
+  },
+  {
+   "code": "c11",
+   "url": "https://images.unsplash.com/photo-1702066054656-bb026b93a89f",
+   "pagina": "https://unsplash.com/photos/7YP6zEGkN7U",
+   "thema": "cadeau",
+   "beschrijving": "Zwart ingepakt cadeau met touw en dennentak, wit",
+   "licht": "licht strak"
+  },
+  {
+   "code": "c12",
+   "url": "https://images.unsplash.com/photo-1766864498722-c9499760c901",
+   "pagina": "https://unsplash.com/photos/rCNn08PrHk8",
+   "thema": "cadeau",
+   "beschrijving": "Cadeaus in bruin papier met dennentak, donker",
+   "licht": "warm donker"
+  },
+  {
+   "code": "c14",
+   "url": "https://images.unsplash.com/photo-1764764138654-9f29a11eed95",
+   "pagina": "https://unsplash.com/photos/gQeug9a4eUA",
+   "thema": "cadeau",
+   "beschrijving": "Bruin pakje met wit touw en rood zegel, close",
+   "licht": "warm licht"
+  },
+  {
+   "code": "c15",
+   "url": "https://images.unsplash.com/photo-1767743189697-dd492c0613d0",
+   "pagina": "https://unsplash.com/photos/7WOpCrgHz50",
+   "thema": "cadeau",
+   "beschrijving": "Cadeaus met blauw lint en labels",
+   "licht": "licht"
+  },
+  {
+   "code": "c16",
+   "url": "https://images.unsplash.com/photo-1702066054562-dee9c2a7062c",
+   "pagina": "https://unsplash.com/photos/u5qXif_tEgI",
+   "thema": "cadeau",
+   "beschrijving": "Bruin pakje met dennentak op wit",
+   "licht": "licht strak"
+  },
+  {
+   "code": "p9",
+   "url": "https://images.unsplash.com/photo-1682251008222-412b140cbf4f",
+   "pagina": "https://unsplash.com/photos/KTWKXxfn1sQ",
+   "thema": "parfum",
+   "beschrijving": "Hand houdt eenvoudige rechthoekige fles zonder etiket, licht",
+   "licht": "licht"
+  },
+  {
+   "code": "p15",
+   "url": "https://images.unsplash.com/photo-1594125311687-3b1b3eafa9f4",
+   "pagina": "https://unsplash.com/photos/iDDGJt3veps",
+   "thema": "parfum",
+   "beschrijving": "Heldere fles met zwarte dop op marmer, buiten",
+   "licht": "licht"
+  },
+  {
+   "code": "p21",
+   "url": "https://images.unsplash.com/photo-1720423514789-15a33e59fc81",
+   "pagina": "https://unsplash.com/photos/MDMrNFnyFQk",
+   "thema": "parfum",
+   "beschrijving": "Heldere rechthoekige fles met zilveren dop, studio grijs",
+   "licht": "licht strak"
+  },
+  {
+   "code": "p25",
+   "url": "https://images.unsplash.com/photo-1786311127561-cd8b4c9d0671",
+   "pagina": "https://unsplash.com/photos/EObxSsgAMSo",
+   "thema": "parfum",
+   "beschrijving": "Klein glazen flesje met kurk op wit",
+   "licht": "licht strak"
+  },
+  {
+   "code": "p26",
+   "url": "https://images.unsplash.com/photo-1778036086682-3c2cb6e05a41",
+   "pagina": "https://unsplash.com/photos/NyrGQhfSojw",
+   "thema": "parfum",
+   "beschrijving": "Amberkleurige glazen pot met houten deksel op wit",
+   "licht": "licht strak"
+  },
+  {
+   "code": "p27",
+   "url": "https://images.unsplash.com/photo-1783206695067-ab714ba2fdfa",
+   "pagina": "https://unsplash.com/photos/D_7XIb3MJfQ",
+   "thema": "parfum",
+   "beschrijving": "Handen bij glazen cilinders, oranje vloeistof, lange schaduwen",
+   "licht": "warm"
+  },
+  {
+   "code": "p28",
+   "url": "https://images.unsplash.com/photo-1783206695085-ac9937d1bbc8",
+   "pagina": "https://unsplash.com/photos/oduaW2XOfPk",
+   "thema": "parfum",
+   "beschrijving": "Zelfde serie, hand reikt naar glas",
+   "licht": "warm"
+  },
+  {
+   "code": "p29",
+   "url": "https://images.unsplash.com/photo-1778178975311-a155a4bc21e6",
+   "pagina": "https://unsplash.com/photos/xSD6GQNhG0I",
+   "thema": "parfum",
+   "beschrijving": "Amberkleurig glas met licht en schaduw",
+   "licht": "warm licht"
+  },
+  {
+   "code": "b1",
+   "url": "https://images.unsplash.com/photo-1511201173873-c327e63eb6c4",
+   "pagina": "https://unsplash.com/photos/y-5pd18ETbg",
+   "thema": "bloemig",
+   "beschrijving": "Roze pioenen op zwart",
+   "licht": "donker"
+  },
+  {
+   "code": "b2",
+   "url": "https://images.unsplash.com/photo-1778779213334-1a6ad0f53413",
+   "pagina": "https://unsplash.com/photos/4qjjk4lcdMM",
+   "thema": "bloemig",
+   "beschrijving": "Witte en roze pioenen in kan, gevallen blaadjes",
+   "licht": "donker"
+  },
+  {
+   "code": "b3",
+   "url": "https://images.unsplash.com/photo-1528117458725-01b9943c0055",
+   "pagina": "https://unsplash.com/photos/eK2lSRUZkbo",
+   "thema": "bloemig",
+   "beschrijving": "Fuchsia pioenen close-up",
+   "licht": "donker"
+  },
+  {
+   "code": "b4",
+   "url": "https://images.unsplash.com/photo-1672665908764-096f5100d87c",
+   "pagina": "https://unsplash.com/photos/LRq5I_oAy-Q",
+   "thema": "bloemig",
+   "beschrijving": "Boeket roze en wit op zwart",
+   "licht": "donker"
+  },
+  {
+   "code": "b5",
+   "url": "https://images.unsplash.com/photo-1786297447389-a3488aa7b7e9",
+   "pagina": "https://unsplash.com/photos/YDdIygRvEIs",
+   "thema": "bloemig",
+   "beschrijving": "Roze roos op donker",
+   "licht": "donker"
+  },
+  {
+   "code": "b6",
+   "url": "https://images.unsplash.com/photo-1787861214708-988fb7f9f5c2",
+   "pagina": "https://unsplash.com/photos/KTWkZKRQAcM",
+   "thema": "bloemig",
+   "beschrijving": "Perzikkleurige rozen, schilderachtig",
+   "licht": "donker warm"
+  },
+  {
+   "code": "b7",
+   "url": "https://images.unsplash.com/photo-1786297447399-e3fd5412e7db",
+   "pagina": "https://unsplash.com/photos/AC9IU9THjlA",
+   "thema": "bloemig",
+   "beschrijving": "Roze rozen op zwart, breed",
+   "licht": "donker"
+  },
+  {
+   "code": "b8",
+   "url": "https://images.unsplash.com/photo-1537583370414-a155cb222ed6",
+   "pagina": "https://unsplash.com/photos/cSeWdEs5dUA",
+   "thema": "bloemig",
+   "beschrijving": "Twee rozen in wit vaasje",
+   "licht": "donker"
+  },
+  {
+   "code": "a1",
+   "url": "https://images.unsplash.com/photo-1701960978417-a3a7103c8b37",
+   "pagina": "https://unsplash.com/photos/7AWTCfzqPrw",
+   "thema": "amber",
+   "beschrijving": "Kaneelstokjes en steranijs, donker",
+   "licht": "warm donker"
+  },
+  {
+   "code": "a2",
+   "url": "https://images.unsplash.com/photo-1765117849007-10692cb39068",
+   "pagina": "https://unsplash.com/photos/-oAPMqGiVDY",
+   "thema": "amber",
+   "beschrijving": "Kaneel en steranijs op zwart, breed",
+   "licht": "donker"
+  },
+  {
+   "code": "a3",
+   "url": "https://images.unsplash.com/photo-1765118433463-93af73bc8ff9",
+   "pagina": "https://unsplash.com/photos/JV34_07dGZo",
+   "thema": "amber",
+   "beschrijving": "Kaneel, kruidnagel en gedroogde bloemen",
+   "licht": "warm"
+  },
+  {
+   "code": "a4",
+   "url": "https://images.unsplash.com/photo-1702918358835-57f0d923bcb7",
+   "pagina": "https://unsplash.com/photos/MCxOHf87xGM",
+   "thema": "amber",
+   "beschrijving": "Kaneel met touw en steranijs, licht",
+   "licht": "licht warm"
+  },
+  {
+   "code": "a5",
+   "url": "https://images.unsplash.com/photo-1682482198446-4cbf92f85a4b",
+   "pagina": "https://unsplash.com/photos/fIGw-jVGy5g",
+   "thema": "amber",
+   "beschrijving": "Bundel vanillestokjes op hout",
+   "licht": "warm"
+  },
+  {
+   "code": "a6",
+   "url": "https://images.unsplash.com/photo-1592788174877-3f99727fd23d",
+   "pagina": "https://unsplash.com/photos/TYA9f8hYEX4",
+   "thema": "amber",
+   "beschrijving": "Twee vanillestokjes op perzik, minimaal",
+   "licht": "licht"
+  },
+  {
+   "code": "f1",
+   "url": "https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7",
+   "pagina": "https://unsplash.com/photos/1CsaVdwfIew",
+   "thema": "fris",
+   "beschrijving": "Doorgesneden citrus op plank, van boven",
+   "licht": "kleurrijk"
+  },
+  {
+   "code": "f2",
+   "url": "https://images.unsplash.com/photo-1680806332728-c85a96e7e466",
+   "pagina": "https://unsplash.com/photos/9h7AQrheM9E",
+   "thema": "fris",
+   "beschrijving": "Halve bloedsinaasappel, grijze achtergrond",
+   "licht": "licht strak"
+  },
+  {
+   "code": "f3",
+   "url": "https://images.unsplash.com/photo-1680806304906-775da5c485ca",
+   "pagina": "https://unsplash.com/photos/ZQb4XMHUlSI",
+   "thema": "fris",
+   "beschrijving": "Halve sinaasappel, grijze achtergrond",
+   "licht": "licht strak"
+  },
+  {
+   "code": "f4",
+   "url": "https://images.unsplash.com/photo-1680806279230-1c59dcd9015a",
+   "pagina": "https://unsplash.com/photos/zvODs9WJpRY",
+   "thema": "fris",
+   "beschrijving": "Halve limoen, grijze achtergrond",
+   "licht": "licht strak"
+  },
+  {
+   "code": "f5",
+   "url": "https://images.unsplash.com/photo-1714837957492-e6852e5baaa1",
+   "pagina": "https://unsplash.com/photos/MxI2gGnPg1g",
+   "thema": "fris",
+   "beschrijving": "Schaal sinaasappels en citroenen, donker hout",
+   "licht": "warm"
+  },
+  {
+   "code": "f6",
+   "url": "https://images.unsplash.com/photo-1755996244192-0240ab35bb91",
+   "pagina": "https://unsplash.com/photos/f4BbfW1EFq0",
+   "thema": "fris",
+   "beschrijving": "Helder water met zonlicht",
+   "licht": "licht"
+  },
+  {
+   "code": "f7",
+   "url": "https://images.unsplash.com/photo-1704080118559-4aa32c2f4e1f",
+   "pagina": "https://unsplash.com/photos/Onlgs9UD_sE",
+   "thema": "fris",
+   "beschrijving": "Rimpelend blauw zeewater",
+   "licht": "licht"
+  },
+  {
+   "code": "h1",
+   "url": "https://images.unsplash.com/photo-1767372259175-2a275f3d9ab4",
+   "pagina": "https://unsplash.com/photos/6oPl2xYOvKo",
+   "thema": "houtachtig",
+   "beschrijving": "Vuur op ruw blok hout met rook",
+   "licht": "warm donker"
+  },
+  {
+   "code": "h2",
+   "url": "https://images.unsplash.com/photo-1541094865033-0eaadeb07b0f",
+   "pagina": "https://unsplash.com/photos/FLapj3W1SQc",
+   "thema": "houtachtig",
+   "beschrijving": "Hout met blauwe rook, donker",
+   "licht": "donker"
+  },
+  {
+   "code": "h3",
+   "url": "https://images.unsplash.com/photo-1794418095525-00edf59b164b",
+   "pagina": "https://unsplash.com/photos/wSUDjWop700",
+   "thema": "houtachtig",
+   "beschrijving": "Houtsnippers, textuur",
+   "licht": "warm"
+  },
+  {
+   "code": "h4",
+   "url": "https://images.unsplash.com/photo-1553147341-29f3a895d0dc",
+   "pagina": "https://unsplash.com/photos/XLEGSF8lRKI",
+   "thema": "houtachtig",
+   "beschrijving": "Schors en tak, textuur",
+   "licht": "warm"
+  },
+  {
+   "code": "m1",
+   "url": "https://images.unsplash.com/photo-1632900182533-c8ee9ba229f4",
+   "pagina": "https://unsplash.com/photos/uWNxBHCCQs4",
+   "thema": "avond",
+   "beschrijving": "Vensterbank met kaarsjes en boek, avond",
+   "licht": "warm donker"
+  },
+  {
+   "code": "m2",
+   "url": "https://images.unsplash.com/photo-1727964506180-cc67958ad833",
+   "pagina": "https://unsplash.com/photos/-vvWGNq1qIk",
+   "thema": "herfst",
+   "beschrijving": "Raam met herfstkleuren, kaars, deken",
+   "licht": "warm"
+  },
+  {
+   "code": "m3",
+   "url": "https://images.unsplash.com/photo-1639527924446-3edc522ae4b0",
+   "pagina": "https://unsplash.com/photos/A9W4Nor4QT8",
+   "thema": "winter",
+   "beschrijving": "Koffie, boek en lichtjes op deken",
+   "licht": "licht warm"
+  },
+  {
+   "code": "m4",
+   "url": "https://images.unsplash.com/photo-1773065557644-812e4f062e84",
+   "pagina": "https://unsplash.com/photos/hHux5YihplY",
+   "thema": "winter",
+   "beschrijving": "Handen in roze trui om kop koffie",
+   "licht": "warm"
+  },
+  {
+   "code": "m5",
+   "url": "https://images.unsplash.com/photo-1586011591237-2772414429d2",
+   "pagina": "https://unsplash.com/photos/3GNesMmbHBo",
+   "thema": "winter",
+   "beschrijving": "Mok op gebreide deken, benen",
+   "licht": "warm"
+  },
+  {
+   "code": "m6",
+   "url": "https://images.unsplash.com/photo-1662038271111-5b1c0b4157e8",
+   "pagina": "https://unsplash.com/photos/u1QfqxhsrXQ",
+   "thema": "dag",
+   "beschrijving": "Mok op tafel voor zonnig raam",
+   "licht": "licht"
+  },
+  {
+   "code": "m7",
+   "url": "https://images.unsplash.com/photo-1758608631036-7a2370684905",
+   "pagina": "https://unsplash.com/photos/nmHNNVIyfow",
+   "thema": "kantoor",
+   "beschrijving": "Bureau met toetsenbord en koffie in zonlicht",
+   "licht": "licht warm"
+  },
+  {
+   "code": "m8",
+   "url": "https://images.unsplash.com/photo-1778664254177-99b082efa8ff",
+   "pagina": "https://unsplash.com/photos/NHSInOpZDEY",
+   "thema": "avond",
+   "beschrijving": "Bureaulamp, boek en kop, schemer",
+   "licht": "warm donker"
+  },
+  {
+   "code": "m9",
+   "url": "https://images.unsplash.com/photo-1774509619298-5ee42287b75b",
+   "pagina": "https://unsplash.com/photos/KfuBPFru1CQ",
+   "thema": "avond",
+   "beschrijving": "Donkere tafel voor twee met wijn en kaars",
+   "licht": "donker"
+  },
+  {
+   "code": "m10",
+   "url": "https://images.unsplash.com/photo-1767547909570-c96777094294",
+   "pagina": "https://unsplash.com/photos/PyTBsZMWSJI",
+   "thema": "avond",
+   "beschrijving": "Feestelijke tafel met kaarsen",
+   "licht": "warm"
+  },
+  {
+   "code": "m11",
+   "url": "https://images.unsplash.com/photo-1767050179711-a8401bd02be9",
+   "pagina": "https://unsplash.com/photos/w9hsioE2Zc4",
+   "thema": "avond",
+   "beschrijving": "Donkerrode bloemen en hoge kaarsen",
+   "licht": "warm"
+  },
+  {
+   "code": "m13",
+   "url": "https://images.unsplash.com/photo-1690893631932-2ad83b51afcd",
+   "pagina": "https://unsplash.com/photos/JQfR0cpHpqE",
+   "thema": "zomer",
+   "beschrijving": "Schaduw van plant op wit laken",
+   "licht": "licht"
+  },
+  {
+   "code": "m14",
+   "url": "https://images.unsplash.com/photo-1682421938316-4b186e25174c",
+   "pagina": "https://unsplash.com/photos/3VSa5sbvdpc",
+   "thema": "zomer",
+   "beschrijving": "Schaduw van plant op gordijn",
+   "licht": "licht"
+  },
+  {
+   "code": "m15",
+   "url": "https://images.unsplash.com/photo-1745780994986-e3a50e0452b1",
+   "pagina": "https://unsplash.com/photos/7aIPVQjUYbs",
+   "thema": "zomer",
+   "beschrijving": "Zon op oranje gordijn",
+   "licht": "warm licht"
+  },
+  {
+   "code": "m16",
+   "url": "https://images.unsplash.com/photo-1653686893504-8287ae6c2dab",
+   "pagina": "https://unsplash.com/photos/OMC7TNp2aoI",
+   "thema": "winter",
+   "beschrijving": "Bevroren raam met lamp, sneeuwbos",
+   "licht": "koel"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+/* fles-6.css: de grote platen van "Waar we op letten" met het nieuwe flesje (ronde 3, ontwerp A).
+   Alleen eigen klassen met f6-. De plaat gebruikt de opmaak van .plaat en .plaat-label uit stijl.css;
+   wat hier staat, verfijnt die. Het flesje zelf heeft geen CSS nodig (zie fles-6.js). */
+
+.f6-svg { overflow: visible; }
+.f6-svg .f6-vloer { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* nevel: fijn en spaarzaam */
+.f6-nevel circle { fill: var(--inkt-2, #5B4E45); }
+
+/* het takje voor het seizoen */
+.f6-takje path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.f6-steel { fill: none; stroke: var(--den, #3E6650); stroke-width: 1.1; stroke-opacity: .85; }
+.f6-blad path { fill: var(--den, #3E6650); fill-opacity: .1; stroke: var(--den, #3E6650); stroke-width: .9; stroke-opacity: .8; }
+.f6-blad .f6-blad-vol { fill-opacity: .2; }
+.f6-nerf path { fill: none; stroke: var(--den, #3E6650); stroke-width: .7; stroke-opacity: .42; }
+.f6-steeltje path { fill: none; stroke: var(--den, #3E6650); stroke-width: .9; stroke-opacity: .8; }
+
+/* aanwijslijnen */
+.f6-aanwijs path { fill: none; stroke: var(--inkt, #241B16); stroke-opacity: .55; stroke-width: .9; vector-effect: non-scaling-stroke; }
+.f6-punt { fill: var(--inkt, #241B16); }
+
+/* labels: iets rustiger dan in stijl.css */
+.f6-plaat .plaat-label b { letter-spacing: -.003em; }
+.f6-plaat .plaat-label span { max-width: 17.5em; }
+
+/* smal: viewBox 0 0 360 616; de laatste twee labels staan onder de vloer, naast elkaar */
+.plaat-smal.f6-smal .plaat-label { top: calc(var(--y) / 616 * 100%); }
+.plaat-smal.f6-smal .plaat-label.f6-boven-links { left: 0; right: auto; width: calc(160 / 360 * 100%); }
+.plaat-smal.f6-smal .plaat-label.f6-onder { right: auto; width: calc(164 / 360 * 100%); }
+.plaat-smal.f6-smal .plaat-label.f6-onder-links { left: 0; }
+.plaat-smal.f6-smal .plaat-label.f6-onder-rechts { left: calc(190 / 360 * 100%); }
+@media (max-width: 359px) {
+  .f6-smal .plaat-label b { font-size: 15.5px; }
+  .f6-smal .plaat-label span { font-size: 12.5px; line-height: 1.36; }
+}
+
+/* breed: de koppen blijven op één regel, ook tussen 1000 en 1200 pixel */
+@media (min-width: 1000px) {
+  .f6-breed .plaat-label b { white-space: nowrap; }
+}
+
+/* beweging: de schaduw schuift langzaam mee met de dag, de nevel fonkelt even */
+@media (prefers-reduced-motion: no-preference) {
+  .f6-nevel circle { animation: f6-nevel 5.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .f6-schaduw { transform-box: view-box; transform-origin: 50% 0; animation: f6-dag 22s ease-in-out infinite alternate; }
+  .f6-breed .f6-schaduw { transform-origin: 560px 590px; }
+  .f6-smal .f6-schaduw { transform-origin: 82px 456px; }
+}
+@keyframes f6-nevel { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: .25; } }
+@keyframes f6-dag { from { transform: skewX(-9deg) scaleX(.9); } to { transform: none; } }

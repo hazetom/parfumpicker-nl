@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<title>ParfumPicker: welk parfum maakt diegene blij?</title>
+<meta name="description" content="Vertel in zes korte vragen wat je van diegene weet. Wij zeggen welk parfum we zouden nemen, en waarom. Gratis, zonder account.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" href="../../src/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&amp;family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap">
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="letten-ring.css">
+<link rel="stylesheet" href="schets-6.css">
+<script src="site.js" defer></script>
+<script src="fles-6.js" defer></script>
+<script src="schets-6.js" defer></script>
+<script src="letten-ring.js" defer></script>
+
+</head>
+<body class="pagina-home">
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="fles" viewBox="0 0 60 90"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><rect x="24" y="3" width="12" height="11" rx="2.5"/><rect x="20.5" y="14" width="19" height="6.5" rx="1"/><path d="M24 20.5V23c0 3.5-16 3-16 9.5V82q0 5 5 5h34q5 0 5-5V32.5c0-6.5-16-6-16-9.5v-2.5"/><rect x="17" y="50" width="26" height="16"/></g></symbol>
+  <symbol id="pijl" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="terug" viewBox="0 0 24 24"><path d="M19.5 12H5M10.5 6.5 5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="kop">
+  <div class="kop-in">
+    <a class="merk" href="index.html">
+      <img src="../../src/assets/img/logo.svg" width="36" height="36" alt="">
+      <span>ParfumPicker</span>
+    </a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="index.html#voor-haar">Voor haar</a>
+      <a href="index.html#voor-hem">Voor hem</a>
+      <a href="index.html#lijstjes">Lijstjes</a>
+      <a href="index.html#artikelen">Artikelen</a>
+      <a href="index.html#zo-werkt-het">Zo werkt het</a>
+    </nav>
+    <a class="knop kop-knop" href="index.html#vak">Vind een parfum</a>
+    <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu-scherm"><span class="menu-streep" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+<div class="menu-scherm" id="menu-scherm" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-scherm-kop">
+    <a class="merk" href="index.html"><img src="../../src/assets/img/logo.svg" width="36" height="36" alt=""><span>ParfumPicker</span></a>
+    <button class="menu-dicht" type="button">Sluiten <span aria-hidden="true" class="kruis"></span></button>
+  </div>
+  <nav class="menu-groot" aria-label="Hoofdmenu">
+    <a href="index.html#voor-haar">Voor haar</a>
+    <a href="index.html#voor-hem">Voor hem</a>
+    <a href="index.html#lijstjes">Lijstjes</a>
+    <a href="index.html#artikelen">Artikelen</a>
+    <a href="index.html#zo-werkt-het">Zo werkt het</a>
+  </nav>
+  <a class="knop knop-groot" href="index.html#vak">Vind een parfum</a>
+  <a class="menu-uitgelicht" href="index.html#lijstjes"><img src="https://images.unsplash.com/photo-1792736945393-5374c33a5be7?w=240&h=240&q=75&auto=format&fit=crop" width="96" height="96" alt="" loading="lazy"><span>Cadeau-ideeën voor de feestdagen<small>Kant-en-klare lijstjes</small></span></a>
+  <p class="menu-klein"><a href="#">Over ons</a><a href="#">Veelgestelde vragen</a><a href="#">Privacy</a></p>
+</div>
+
+<main id="inhoud">
+
+<section class="vak vak-start s6-vak" id="vak" aria-labelledby="vak-kop" data-letter="albert">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="s6-cadeau" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.6" width="17" height="4.4" rx="1.2"/><path d="M5 13v6.2c0 .7.5 1.3 1.3 1.3h11.4c.8 0 1.3-.6 1.3-1.3V13M12 8.6v11.9"/><path d="M12 8.6c-1.3-3.2-5.3-4.3-5.6-2-.3 2 3.3 2 5.6 2Zm0 0c1.3-3.2 5.3-4.3 5.6-2 .3 2-3.3 2-5.6 2Z"/></g></symbol>
+    <symbol id="s6-flesje" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="2.5" width="5" height="3.6" rx="1"/><path d="M10.4 6.1v2.1M13.6 6.1v2.1"/><rect x="5.5" y="8.2" width="13" height="13.3" rx="3.4"/><path d="M9 14.6h6"/></g></symbol>
+    <symbol id="s6-pijl" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s6-terug" viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s6-vink" viewBox="0 0 24 24"><path d="m6.5 12.6 3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s6-kruis" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="s6-loep" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.6 4.6"/></g></symbol>
+  </svg>
+  <figure class="vak-foto">
+    <img src="https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=1400&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=1400&q=75&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=2000&q=75&auto=format&fit=crop 2000w" sizes="100vw" width="2000" height="1333" alt="Hand houdt een klein ingepakt cadeautje in het zonlicht" fetchpriority="high">
+  </figure>
+  <div class="s6-in">
+    <div class="s6-omslag">
+      <h1 id="vak-kop" class="s6-kop" data-s6-kop data-kop="2">Vind in <em>één minuut</em> het perfecte parfum.</h1>
+      <p class="s6-lede" data-s6-lede>Zes korte vragen, voor een cadeau of voor jezelf. Wij zoeken in 752 parfums en zeggen welk we zouden nemen.</p>
+    </div>
+
+    <div class="s6-app" data-s6 data-stap="1" role="region" aria-label="Keuzehulp">
+      <div class="s6-app-kop">
+        <p class="s6-pil"><span class="s6-stip" aria-hidden="true"></span><span data-s6-pil>Gratis keuzehulp, zonder account</span></p>
+        <div class="s6-bediening" hidden>
+          <p class="s6-telling">Vraag <b data-s6-nr>2</b> van 6</p>
+          <span class="s6-balk" aria-hidden="true"><i></i></span>
+          <button class="s6-sluit" type="button" aria-label="Sluiten en opnieuw beginnen"><svg aria-hidden="true"><use href="#s6-kruis"/></svg></button>
+        </div>
+      </div>
+
+      <div class="s6-podium">
+        <!-- Vraag 1 -->
+        <div class="s6-stap" data-stap="1" role="group" aria-labelledby="s6-v1">
+          <h2 class="s6-vraag" id="s6-v1" tabindex="-1">Voor wie zoek je een <em>parfum?</em></h2>
+          <ul class="s6-tegels" role="list">
+            <li><button class="s6-tegel" type="button" data-voor="haar" aria-pressed="false">
+              <span class="s6-lens s6-lens-bloemig" aria-hidden="true"><svg><use href="#s6-cadeau"/></svg></span>
+              <span class="s6-tegel-tekst"><b>Een cadeau voor haar</b><small>Ook als je haar smaak maar half kent</small></span>
+              <span class="s6-knopje" aria-hidden="true"><svg class="s6-knopje-pijl"><use href="#s6-pijl"/></svg><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+            <li><button class="s6-tegel" type="button" data-voor="hem" aria-pressed="false">
+              <span class="s6-lens s6-lens-hout" aria-hidden="true"><svg><use href="#s6-cadeau"/></svg></span>
+              <span class="s6-tegel-tekst"><b>Een cadeau voor hem</b><small>Ook als je zijn smaak maar half kent</small></span>
+              <span class="s6-knopje" aria-hidden="true"><svg class="s6-knopje-pijl"><use href="#s6-pijl"/></svg><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+            <li><button class="s6-tegel" type="button" data-voor="zelf" aria-pressed="false">
+              <span class="s6-lens s6-lens-fris" aria-hidden="true"><svg><use href="#s6-flesje"/></svg></span>
+              <span class="s6-tegel-tekst"><b>Voor mezelf</b><small>Je eigen smaak, of juist iets nieuws</small></span>
+              <span class="s6-knopje" aria-hidden="true"><svg class="s6-knopje-pijl"><use href="#s6-pijl"/></svg><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+          </ul>
+        </div>
+
+        <!-- Vraag 2 -->
+        <div class="s6-stap" data-stap="2" role="group" aria-labelledby="s6-v2" hidden>
+          <h2 class="s6-vraag" id="s6-v2" tabindex="-1" data-s6-tekst="v2">Draagt hij nu al een parfum dat je <em>kent?</em></h2>
+          <p class="s6-hint" id="s6-hint2">Zoek op naam of merk. Dan zoeken we geuren die erop lijken.</p>
+          <div class="s6-gekozen" hidden>
+            <span class="s6-gekozen-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>
+            <span class="s6-gekozen-tekst"><b data-s6-gekozen-naam></b><small data-s6-gekozen-sub></small></span>
+            <button class="s6-gekozen-weg" type="button" aria-label="Weghalen"><svg aria-hidden="true"><use href="#s6-kruis"/></svg></button>
+          </div>
+          <div class="s6-zoek-blok">
+            <div class="s6-zoek">
+              <label class="vh" for="s6-zoekveld">Zoek een parfum op naam of merk</label>
+              <svg class="s6-zoek-loep" aria-hidden="true"><use href="#s6-loep"/></svg>
+              <input class="s6-zoek-veld" id="s6-zoekveld" type="search" placeholder="Bijvoorbeeld Dior Homme Intense" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s6-lijst" aria-describedby="s6-hint2">
+              <ul class="s6-lijst" id="s6-lijst" role="listbox" aria-label="Gevonden parfums" hidden></ul>
+            </div>
+            <p class="s6-zoek-status" aria-live="polite"></p>
+            <p class="s6-label" id="s6-bekend-label">Bekende parfums</p>
+            <ul class="s6-chips" role="list" aria-labelledby="s6-bekend-label" data-s6-bekend></ul>
+          </div>
+          <button class="s6-weet" type="button" aria-pressed="false" data-s6-weet="geur"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><span>Weet ik niet</span></button>
+          <div class="s6-richtingen" role="group" aria-labelledby="s6-richting-label" hidden>
+            <p class="s6-label" id="s6-richting-label" data-s6-tekst="richting">Welke kant gaat zijn smaak op?</p>
+            <div class="s6-richting-rij">
+              <button class="s6-richting" type="button" aria-pressed="false" data-richting="fris"><i class="s6-kleurstip s6-kleur-fris" aria-hidden="true"></i>Fris</button>
+              <button class="s6-richting" type="button" aria-pressed="false" data-richting="bloemig"><i class="s6-kleurstip s6-kleur-bloemig" aria-hidden="true"></i>Bloemig</button>
+              <button class="s6-richting" type="button" aria-pressed="false" data-richting="warm"><i class="s6-kleurstip s6-kleur-warm" aria-hidden="true"></i>Warm</button>
+              <button class="s6-richting" type="button" aria-pressed="false" data-richting="houtig"><i class="s6-kleurstip s6-kleur-hout" aria-hidden="true"></i>Houtachtig</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vraag 3 -->
+        <div class="s6-stap" data-stap="3" role="group" aria-labelledby="s6-v3" hidden>
+          <h2 class="s6-vraag" id="s6-v3" tabindex="-1" data-s6-tekst="v3">Hoe zou je hem <em>omschrijven?</em></h2>
+          <p class="s6-hint" id="s6-hint3">Kies er hooguit drie.</p>
+          <div class="s6-karakters" role="group" aria-labelledby="s6-v3" aria-describedby="s6-hint3">
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="zelfverzekerd"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Zelfverzekerd</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="elegant"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Elegant</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="fris"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Fris</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="warm"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Warm</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="modern"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Modern</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="gedurfd"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Gedurfd</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="verfijnd"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Verfijnd</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="speels"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Speels</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="klassiek"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Klassiek</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="mysterieus"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Mysterieus</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="sportief"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Sportief</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-karakter="stoer"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Stoer</button>
+          </div>
+          <p class="s6-noot" aria-live="polite"></p>
+          <button class="s6-weet" type="button" aria-pressed="false" data-s6-weet="karakter"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><span>Weet ik niet</span></button>
+        </div>
+
+        <!-- Vraag 4 -->
+        <div class="s6-stap" data-stap="4" role="group" aria-labelledby="s6-v4" hidden>
+          <h2 class="s6-vraag" id="s6-v4" tabindex="-1">Hoe aanwezig mag de geur <em>zijn?</em></h2>
+          <ul class="s6-tegels" role="list">
+            <li><button class="s6-tegel s6-tegel-sterkte" type="button" data-sterkte="subtiel" aria-pressed="false">
+              <span class="s6-lens s6-golf" data-n="1" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="s6-tegel-tekst"><b>Subtiel</b><small data-s6-tekst="subtiel">Dichtbij, alleen wie naast hem staat ruikt het</small></span>
+              <span class="s6-knopje s6-knopje-keus" aria-hidden="true"><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+            <li><button class="s6-tegel s6-tegel-sterkte" type="button" data-sterkte="gemiddeld" aria-pressed="false">
+              <span class="s6-lens s6-golf" data-n="2" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="s6-tegel-tekst"><b>Gemiddeld</b><small>Merkbaar in een kamer, zonder te overheersen</small></span>
+              <span class="s6-knopje s6-knopje-keus" aria-hidden="true"><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+            <li><button class="s6-tegel s6-tegel-sterkte" type="button" data-sterkte="opvallend" aria-pressed="false">
+              <span class="s6-lens s6-golf" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="s6-tegel-tekst"><b>Opvallend</b><small data-s6-tekst="opvallend">Blijft even hangen als hij voorbijloopt</small></span>
+              <span class="s6-knopje s6-knopje-keus" aria-hidden="true"><svg class="s6-knopje-vink"><use href="#s6-vink"/></svg></span>
+            </button></li>
+          </ul>
+          <button class="s6-weet" type="button" aria-pressed="false" data-s6-weet="sterkte"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><span>Weet ik niet</span></button>
+        </div>
+
+        <!-- Vraag 5 -->
+        <div class="s6-stap" data-stap="5" role="group" aria-labelledby="s6-v5" hidden>
+          <h2 class="s6-vraag" id="s6-v5" tabindex="-1" data-s6-tekst="v5">Wanneer draagt hij het <em>vooral?</em></h2>
+          <p class="s6-hint">Kies wat past. Meer mag.</p>
+          <div class="s6-momenten" role="group" aria-labelledby="s6-v5">
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-moment="dagelijks"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Elke dag</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-moment="kantoor"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Op kantoor</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-moment="avond"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>'s Avonds</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-moment="uitgaan"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Uitgaan</button>
+          </div>
+          <p class="s6-label" id="s6-seizoen-label">Seizoen</p>
+          <div class="s6-seizoenen" role="group" aria-labelledby="s6-seizoen-label">
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-seizoen="lente_zomer"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Lente en zomer</button>
+            <button class="s6-pilknop" type="button" aria-pressed="false" data-seizoen="herfst_winter"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span>Herfst en winter</button>
+          </div>
+        </div>
+
+        <!-- Vraag 6 -->
+        <div class="s6-stap" data-stap="6" role="group" aria-labelledby="s6-v6" hidden>
+          <h2 class="s6-vraag" id="s6-v6" tabindex="-1">Hoeveel wil je <em>uitgeven?</em></h2>
+          <p class="s6-hint">We kijken naar de prijs van een fles bij de winkel.</p>
+          <div class="s6-budgetten" role="group" aria-labelledby="s6-v6">
+            <button class="s6-budget" type="button" aria-pressed="false" data-budget="40"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><b>Tot &euro;&nbsp;40</b></button>
+            <button class="s6-budget" type="button" aria-pressed="false" data-budget="80"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><b>Tot &euro;&nbsp;80</b></button>
+            <button class="s6-budget" type="button" aria-pressed="false" data-budget="150"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><b>Tot &euro;&nbsp;150</b></button>
+            <button class="s6-budget" type="button" aria-pressed="false" data-budget="geen"><span class="s6-vink" aria-hidden="true"><svg><use href="#s6-vink"/></svg></span><b>Maakt niet uit</b></button>
+          </div>
+        </div>
+
+        <!-- Het rekenmoment -->
+        <div class="s6-stap s6-reken" data-stap="7" role="group" aria-labelledby="s6-reken-kop" hidden>
+          <h2 class="vh" id="s6-reken-kop" tabindex="-1">We zoeken het parfum</h2>
+          <div class="s6-reken-fles" data-s6-rekenfles aria-hidden="true"></div>
+          <ol class="s6-reken-regels" data-s6-regels aria-live="polite"></ol>
+          <button class="s6-overslaan" type="button">Overslaan</button>
+        </div>
+      </div>
+
+      <div class="s6-dok" hidden>
+        <button class="s6-terug" type="button" aria-label="Vorige vraag"><svg aria-hidden="true"><use href="#s6-terug"/></svg></button>
+        <button class="s6-verder" type="button" data-s6-verder aria-disabled="true">Volgende</button>
+      </div>
+
+      <div class="s6-live">
+        <div class="s6-fles" data-s6-fles aria-hidden="true"></div>
+        <div class="s6-live-tekst">
+          <p class="s6-zin s6-leeg" data-s6-zin>Bij elk antwoord kleurt dit flesje mee.</p>
+          <div class="s6-tal">
+            <b class="s6-getal" data-s6-getal>209</b>
+            <p class="s6-tal-tekst"><span>parfums direct te koop<span data-s6-budget></span><span class="s6-winkel"> bij ICI Paris XL</span></span> <span class="s6-richting-tekst" data-s6-richting>Nog alle kanten op</span></p>
+          </div>
+        </div>
+        <p class="vh" aria-live="polite" data-s6-meld></p>
+      </div>
+    </div>
+
+    <aside class="s6-proef" aria-labelledby="s6-proef-kop">
+      <p class="s6-proef-kop" id="s6-proef-kop">Alleen in het prototype</p>
+      <div class="s6-proef-rij" role="group" aria-label="Kop op de foto">
+        <span aria-hidden="true">Kop</span>
+        <button type="button" data-proef-kop="1" aria-pressed="false">1</button>
+        <button type="button" data-proef-kop="2" aria-pressed="true">2</button>
+        <button type="button" data-proef-kop="3" aria-pressed="false">3</button>
+        <button type="button" data-proef-kop="4" aria-pressed="false">4</button>
+      </div>
+      <div class="s6-proef-rij" role="group" aria-label="Letter in het venster">
+        <span aria-hidden="true">Letter</span>
+        <button type="button" data-proef-letter="albert" aria-pressed="true">Albert</button>
+        <button type="button" data-proef-letter="geist" aria-pressed="false">Geist</button>
+        <button type="button" data-proef-letter="newsreader" aria-pressed="false">Newsreader</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="letten l-ring" id="zo-werkt-het" data-letten="ring" aria-labelledby="l-ring-kop">
+  <div class="breed sectie-kop letten-kop">
+    <h2 id="l-ring-kop">Waar we op letten</h2>
+    <p class="lede">Een goede verkoper vraagt eerst voor wie het is. Wij ook. Dit nemen we mee als we zoeken.</p>
+  </div>
+  <div class="breed">
+    <div class="l-ring-vlak">
+      <div class="l-ring-beeld">
+        <svg class="l-ring-svg" viewBox="-230 -230 460 460" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="l-ring-k1" gradientUnits="userSpaceOnUse" x1="-76.3" y1="-153.1" x2="76.3" y2="-153.1"><stop offset="0" stop-color="#72CBB7"/><stop offset="0.25" stop-color="#72CBB7"/><stop offset="0.5" stop-color="#72CBB7"/><stop offset="0.75" stop-color="#7DC9B7"/><stop offset="1" stop-color="#96C2B6"/></linearGradient><linearGradient id="l-ring-k2" gradientUnits="userSpaceOnUse" x1="94.4" y1="-142.6" x2="170.7" y2="-10.4"><stop offset="0" stop-color="#A1BFB6"/><stop offset="0.25" stop-color="#B4B8B5"/><stop offset="0.5" stop-color="#C5B0B5"/><stop offset="0.75" stop-color="#D5A8B4"/><stop offset="1" stop-color="#E3A0B3"/></linearGradient><linearGradient id="l-ring-k3" gradientUnits="userSpaceOnUse" x1="170.7" y1="10.4" x2="94.4" y2="142.6"><stop offset="0" stop-color="#EA9BB3"/><stop offset="0.25" stop-color="#EC9CA8"/><stop offset="0.5" stop-color="#EC9F9C"/><stop offset="0.75" stop-color="#ECA18E"/><stop offset="1" stop-color="#ECA380"/></linearGradient><linearGradient id="l-ring-k4" gradientUnits="userSpaceOnUse" x1="76.3" y1="153.1" x2="-76.3" y2="153.1"><stop offset="0" stop-color="#ECA479"/><stop offset="0.25" stop-color="#ECA569"/><stop offset="0.5" stop-color="#ECA756"/><stop offset="0.75" stop-color="#EAA746"/><stop offset="1" stop-color="#E4A148"/></linearGradient><linearGradient id="l-ring-k5" gradientUnits="userSpaceOnUse" x1="-94.4" y1="142.6" x2="-170.7" y2="10.4"><stop offset="0" stop-color="#E19E49"/><stop offset="0.25" stop-color="#DB984A"/><stop offset="0.5" stop-color="#D5934B"/><stop offset="0.75" stop-color="#CF8D4C"/><stop offset="1" stop-color="#C9884D"/></linearGradient><linearGradient id="l-ring-k6" gradientUnits="userSpaceOnUse" x1="-170.7" y1="-10.4" x2="-94.4" y2="-142.6"><stop offset="0" stop-color="#C5854D"/><stop offset="0.25" stop-color="#BF7F4E"/><stop offset="0.5" stop-color="#BD7D4E"/><stop offset="0.75" stop-color="#BD7D4E"/><stop offset="1" stop-color="#BD7D4E"/></linearGradient></defs>
+          <circle class="l-ring-binnen" r="132"/>
+          <g class="l-ring-was"><path d="M-76.3 -153.1A171 171 0 0 1 76.3 -153.1" stroke="url(#l-ring-k1)"/><path d="M94.4 -142.6A171 171 0 0 1 170.7 -10.4" stroke="url(#l-ring-k2)"/><path d="M170.7 10.4A171 171 0 0 1 94.4 142.6" stroke="url(#l-ring-k3)"/><path d="M76.3 153.1A171 171 0 0 1 -76.3 153.1" stroke="url(#l-ring-k4)"/><path d="M-94.4 142.6A171 171 0 0 1 -170.7 10.4" stroke="url(#l-ring-k5)"/><path d="M-170.7 -10.4A171 171 0 0 1 -94.4 -142.6" stroke="url(#l-ring-k6)"/></g>
+          <g class="l-ring-bogen"><path class="l-ring-boog" style="--i:0" pathLength="1" d="M-80.3 -161.1A180 180 0 0 1 80.3 -161.1"/><path class="l-ring-boog" style="--i:1" pathLength="1" d="M99.3 -150.1A180 180 0 0 1 179.7 -11"/><path class="l-ring-boog" style="--i:2" pathLength="1" d="M179.7 11A180 180 0 0 1 99.3 150.1"/><path class="l-ring-boog" style="--i:3" pathLength="1" d="M80.3 161.1A180 180 0 0 1 -80.3 161.1"/><path class="l-ring-boog" style="--i:4" pathLength="1" d="M-99.3 150.1A180 180 0 0 1 -179.7 11"/><path class="l-ring-boog" style="--i:5" pathLength="1" d="M-179.7 -11A180 180 0 0 1 -99.3 -150.1"/></g>
+          <g class="l-ring-streepjes"><path class="l-ring-streep" style="--i:0" pathLength="1" d="M0 -189L0 -213"/><path class="l-ring-streep" style="--i:1" pathLength="1" d="M163.7 -94.5L184.5 -106.5"/><path class="l-ring-streep" style="--i:2" pathLength="1" d="M163.7 94.5L184.5 106.5"/><path class="l-ring-streep" style="--i:3" pathLength="1" d="M0 189L0 213"/><path class="l-ring-streep" style="--i:4" pathLength="1" d="M-163.7 94.5L-184.5 106.5"/><path class="l-ring-streep" style="--i:5" pathLength="1" d="M-163.7 -94.5L-184.5 -106.5"/></g>
+          <g class="l-ring-kralen"><circle class="l-ring-kraal" style="--i:0" cx="0" cy="-180" r="2.6"/><circle class="l-ring-kraal" style="--i:1" cx="155.9" cy="-90" r="2.6"/><circle class="l-ring-kraal" style="--i:2" cx="155.9" cy="90" r="2.6"/><circle class="l-ring-kraal" style="--i:3" cx="0" cy="180" r="2.6"/><circle class="l-ring-kraal" style="--i:4" cx="-155.9" cy="90" r="2.6"/><circle class="l-ring-kraal" style="--i:5" cx="-155.9" cy="-90" r="2.6"/></g>
+          <g class="l-ring-cijfers"><text class="l-ring-cijfer" style="--i:0" x="0" y="-207">1</text><text class="l-ring-cijfer" style="--i:1" x="179.3" y="-103.5">2</text><text class="l-ring-cijfer" style="--i:2" x="179.3" y="103.5">3</text><text class="l-ring-cijfer" style="--i:3" x="0" y="207">4</text><text class="l-ring-cijfer" style="--i:4" x="-179.3" y="103.5">5</text><text class="l-ring-cijfer" style="--i:5" x="-179.3" y="-103.5">6</text></g>
+        </svg>
+        <span class="l-ring-kern" aria-hidden="true">één geur</span>
+      </div>
+      <ul class="l-ring-lijst" role="list">
+        <li class="l-ring-item l-ring-boven" style="--i:0"><span class="l-ring-nr" aria-hidden="true">1</span><span class="l-ring-tekst"><b>Het karakter</b><span>Stoer, speels, elegant. Jouw woorden voor diegene.</span></span></li>
+        <li class="l-ring-item l-ring-rechts l-ring-hoog" style="--i:1"><span class="l-ring-nr" aria-hidden="true">2</span><span class="l-ring-tekst"><b>De geur die diegene al draagt</b><span>Ken je die, dan zoeken we iets wat daarop lijkt.</span></span></li>
+        <li class="l-ring-item l-ring-rechts l-ring-laag" style="--i:2"><span class="l-ring-nr" aria-hidden="true">3</span><span class="l-ring-tekst"><b>Top, hart en basis</b><span>Wat je meteen ruikt, wat na een uur blijft, en wat er 's avonds nog is.</span></span></li>
+        <li class="l-ring-item l-ring-onder" style="--i:3"><span class="l-ring-nr" aria-hidden="true">4</span><span class="l-ring-tekst"><b>Hoe aanwezig hij is</b><span>Dicht op de huid of merkbaar in de kamer.</span></span></li>
+        <li class="l-ring-item l-ring-links l-ring-laag" style="--i:4"><span class="l-ring-nr" aria-hidden="true">5</span><span class="l-ring-tekst"><b>Het moment</b><span>Elke dag, op kantoor of voor een avond uit.</span></span></li>
+        <li class="l-ring-item l-ring-links l-ring-hoog" style="--i:5"><span class="l-ring-nr" aria-hidden="true">6</span><span class="l-ring-tekst"><b>Het seizoen</b><span>Een warme geur voor de winter, iets frisser voor de zomer.</span></span></li>
+      </ul>
+    </div>
+    <p class="letten-meer"><a class="lees-link" href="#">Meer over hoe we kiezen <svg aria-hidden="true"><use href="#pijl"/></svg></a></p>
+  </div>
+</section>
+
+<section class="cadeaus" id="lijstjes" aria-labelledby="cadeaus-kop">
+  <div class="breed cadeaus-kop">
+    <div class="cadeaus-tekst">
+      <h2 id="cadeaus-kop">Cadeau-ideeën voor de feestdagen</h2>
+      <p class="lede">Kant-en-klare lijstjes, met wat er nu te koop is.</p>
+      <a class="lees-link lees-link-licht" href="#">Alle lijstjes <svg aria-hidden="true"><use href="#pijl"/></svg></a>
+    </div>
+    <figure class="cadeaus-foto">
+      <img src="https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1200&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=600&q=75&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=900&q=75&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1200&q=75&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1600&q=75&auto=format&fit=crop 1600w" sizes="(min-width: 900px) 56vw, 100vw" width="1600" height="1067" alt="Donkerrode bloemen en hoge kaarsen op een feestelijke tafel" loading="lazy">
+    </figure>
+  </div>
+  <ul class="breed lijstjes" role="list">
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw" width="954" height="1192" alt="Cool Water van Davidoff" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Cool Water</span><span class="pack-merk">Davidoff</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE" width="954" height="1192" alt="Flowerbomb van Viktor &amp; Rolf" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Flowerbomb</span><span class="pack-merk">Viktor &amp; Rolf</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-654749-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTgzMDA0fGltYWdlL2pwZWd8YUdGakwyZ3lZaTg1T0RjNE5UVTJNVFEzTnpReUwzQnlaQzFtY205dWRDMDJOVFEzTkRsZk9UVTBlREV4T1RJdWFuQm58ZDU4ODJiY2IzNDgzZDg1MGY1ODAzYTRiOTA2NGYyMjg1OGUzZDk3OWEwNTYxN2UzNDE1NTQzZjI1NmI2OTRiYQ" width="954" height="1192" alt="Legend van Montblanc" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Legend</span><span class="pack-merk">Montblanc</span></span></span></span>
+      <span class="lijstje-titel">Parfum tot € 50</span>
+      <span class="lijstje-kort">Bekende namen die je nu voor hooguit € 50 koopt.</span>
+      <span class="lijstje-prijs">vanaf € 29,99</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-759826-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTYwMDE4fGltYWdlL2pwZWd8YURBMEwyaGhaaTh4TVRVeE16azFOakV3TmpJM01DOXdjbVF0Wm5KdmJuUXROelU1T0RJMlh6azFOSGd4TVRreUxtcHdad3wzMGRkZGYyMWZmYjE2M2QyNGZkOTczMTJmZTBlMWZkNTViN2YwYWQ4ZTllMzQzMzA4NTE1YjI1ODM4ZWFjNzNh" width="954" height="1192" alt="Olympea van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Olympea</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-904502-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTcyMDU3fGltYWdlL2pwZWd8YURSaEwyaGtNUzh4TWpBd01UYzNNVFE0TnpJMk1pOXdjbVF0Wm5KdmJuUXRPVEEwTlRBeVh6azFOSGd4TVRreUxtcHdad3w5YTkyZjJiNGExZTEwNzgyMmIxYTI0NmIwYzUxNzdjNzE1YmY4NmM3ZDkyYTVmMDA3YjIzYjcxZDRkNjNkNmIz" width="954" height="1192" alt="Scandal van Jean Paul Gaultier" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Scandal</span><span class="pack-merk">Jean Paul Gaultier</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-16891-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA1OTA5fGltYWdlL2pwZWd8YURFMkwyaGpZUzh4TURnMk56WXhNamN4TWprNU1DOXdjbVF0Wm5KdmJuUXRNVFk0T1RGZk9UVTBlREV4T1RJdWFuQm58NTY4YWFkNjM3OTBhNWEwYzNlNzQ0NzRhMjE3ZjJhMDdiMzIxNmRhOTIyYTc4NzI1N2JiMmEwODgwZmIwMTEwYg" width="954" height="1192" alt="Hypnotic Poison van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Hypnotic Poison</span><span class="pack-merk">Dior</span></span></span></span>
+      <span class="lijstje-titel">Warme wintergeuren voor haar</span>
+      <span class="lijstje-kort">Amber, vanille en kruiden voor koude dagen.</span>
+      <span class="lijstje-prijs">vanaf € 59,20</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw" width="954" height="1192" alt="1 Million van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">1 Million</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA" width="954" height="1192" alt="Homme van Joop!" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Homme</span><span class="pack-merk">Joop!</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-19865-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTA5NjAxfGltYWdlL2pwZWd8YURkaEwyZzJaQzg1TnpNME16QTVOelF3TlRjMEwzQnlaQzFtY205dWRDMHhPVGcyTlY4NU5UUjRNVEU1TWk1cWNHY3xmZjZmYjUwMjdjNDVmZDYyMGEyNzBjYmJjY2M1MTQ0MDgyNjZhMjM2OWQzMDlhYTdjN2Y1OTc5YWQ0Y2E4ZTcz" width="954" height="1192" alt="Pi van Givenchy" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Pi</span><span class="pack-merk">Givenchy</span></span></span></span>
+      <span class="lijstje-titel">Warme wintergeuren voor hem</span>
+      <span class="lijstje-kort">Zoet, kruidig en vol, gemaakt voor koude dagen.</span>
+      <span class="lijstje-prijs">vanaf € 53,07</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl" width="954" height="1192" alt="CK One van Calvin Klein" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">CK One</span><span class="pack-merk">Calvin Klein</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-18931-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NTc2ODR8aW1hZ2UvanBlZ3xhREUzTDJoaE1TOHhNVFl6TkRRd09EUXlNelExTkM5d2NtUXRabkp2Ym5RdE1UZzVNekZmT1RVMGVERXhPVEl1YW5CbnwxMTYyNDZjYzRlYmI0NzZkNzIxZjU1NGIwYzExNmRiYjY0OTdjZWNjMDg1NmEyMWRiZmYwMWE1ZTJkNzUzNjE0" width="954" height="1192" alt="Noa van Cacharel" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Noa</span><span class="pack-merk">Cacharel</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-664171-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NzI2NTN8aW1hZ2UvanBlZ3xhR1ExTDJoa055OHhNalV5TmpBMk1qUXpOak00TWk5d2NtUXRabkp2Ym5RdE5qWTBNVGN4WHprMU5IZ3hNVGt5TG1wd1p3fGEzNzYxNGVmMzA2NjkzMDA0OTQ1ODUxYjIzMGM2ZmUxMThjMzE1ZGYxNjRiNTBiYzVjOGI0MmY2MDRiNGE2NmM" width="954" height="1192" alt="For Her Eau de Toilette van Narciso Rodriguez" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">For Her Eau de Toilette</span><span class="pack-merk">Narciso Rodriguez</span></span></span></span>
+      <span class="lijstje-titel">Zachte geuren voor kantoor</span>
+      <span class="lijstje-kort">Dicht bij de huid, prettig voor wie naast je zit.</span>
+      <span class="lijstje-prijs">vanaf € 39,99</span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="lezen" id="artikelen" aria-labelledby="lezen-kop">
+  <div class="breed sectie-kop lezen-kop">
+    <h2 id="lezen-kop">Lezen voor je kiest</h2>
+    <a class="lees-link" href="#">Alle artikelen <svg aria-hidden="true"><use href="#pijl"/></svg></a>
+  </div>
+  <article class="uitgelicht">
+    <figure class="uitgelicht-foto">
+      <img src="https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=1600&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=1400&q=75&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=2000&q=75&auto=format&fit=crop 2000w" sizes="100vw" width="2000" height="1333" alt="Twee cadeaus in bruin papier met rood lint op een houten tafel" loading="lazy">
+    </figure>
+    <div class="breed uitgelicht-in">
+      <div class="uitgelicht-blad">
+        <p class="rubriek">Uitgelicht</p>
+        <h3><a href="#">Parfum cadeau geven aan iemand die je niet goed kent</a></h3>
+        <p>Een parfum voor een collega, de nieuwe partner van je broer of de buurvrouw? Zo kies je toch een geur die past.</p>
+        <p class="leestijd">5 minuten lezen</p>
+      </div>
+    </div>
+  </article>
+  <ul class="breed artikelen" role="list">
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Hand houdt een eenvoudige fles zonder etiket" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Wat betekenen EDT, EDP en parfum op het etiket?</span><span class="leestijd">5 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Bureaulamp, boek en kop in de schemering" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Hoe lang blijft parfum ruiken, en waarom is het bij jou zo snel weg?</span><span class="leestijd">5 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Doorgesneden sinaasappels, grapefruits en limoenen op een plank" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Geurfamilies uitgelegd: bloemig, amber, fris en houtachtig</span><span class="leestijd">4 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Handen openen een cadeau op een houten tafel" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Parfum cadeau gekregen, maar je vindt het niet lekker</span><span class="leestijd">4 minuten lezen</span></span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="bekend" id="bekend" aria-labelledby="bekend-kop">
+  <div class="breed sectie-kop bekend-kop">
+    <div>
+      <h2 id="bekend-kop">Bekende geuren</h2>
+      <p class="lede">Namen die je vast weleens bent tegengekomen, met wat ze nu kosten.</p>
+    </div>
+    <div class="wissel" role="tablist" aria-label="Bekende geuren voor">
+      <button type="button" role="tab" id="voor-haar" aria-controls="paneel-haar" aria-selected="true">Voor haar</button>
+      <button type="button" role="tab" id="voor-hem" aria-controls="paneel-hem" aria-selected="false" tabindex="-1">Voor hem</button>
+    </div>
+  </div>
+  <div class="breed" role="tabpanel" id="paneel-haar" aria-labelledby="voor-haar">
+    <ul class="flessen" role="list">
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3" width="954" height="1192" alt="La Vie Est Belle van Lancôme" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">La Vie Est Belle</span><span class="pack-merk">Lancôme</span></span></span><span class="fles-merk">Lancôme</span><span class="fles-naam">La Vie Est Belle</span><span class="fles-prijs">vanaf € 72,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-703098-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzgwMTEwfGltYWdlL2pwZWd8YURNM0wyZzFaaTh4TWpFME16RTNNemMyTXpFd01pOXdjbVF0Wm5KdmJuUXROekF6TURrNFh6azFOSGd4TVRreUxtcHdad3wwYjViMmI5ZDJiYmRiMTYxYTFlY2RhZDk5OWNiYmQxYWMzMzI5ZmNkZGY5Nzg1ZDIzMDcxMDY1YjkxNTM0MjI0" width="954" height="1192" alt="Black Opium van Yves Saint Laurent" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Black Opium</span><span class="pack-merk">Yves Saint Laurent</span></span></span><span class="fles-merk">Yves Saint Laurent</span><span class="fles-naam">Black Opium</span><span class="fles-prijs">vanaf € 74,40</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE" width="954" height="1192" alt="Flowerbomb van Viktor &amp; Rolf" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Flowerbomb</span><span class="pack-merk">Viktor &amp; Rolf</span></span></span><span class="fles-merk">Viktor &amp; Rolf</span><span class="fles-naam">Flowerbomb</span><span class="fles-prijs">vanaf € 29,99</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh" width="954" height="1192" alt="J'adore Eau de Parfum van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">J'adore Eau de Parfum</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">J'adore Eau de Parfum</span><span class="fles-prijs">vanaf € 73,16</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1017342-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODQ2NDF8aW1hZ2UvanBlZ3xhRFpsTDJobVppOHhNVFUyTVRjd05qVTROakUwTWk5d2NtUXRabkp2Ym5RdE1UQXhOek0wTWw4NU5UUjRNVEU1TWk1cWNHY3xjYjcyYjUyZDY3NzM5MmMzMmY5ZGY1YjcwNDZhNDAzZWEwMTEyYTdhY2FjNDdjYmExNWExZjNhNDIwNWMyNGFh" width="954" height="1192" alt="Good Girl van Carolina Herrera" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Good Girl</span><span class="pack-merk">Carolina Herrera</span></span></span><span class="fles-merk">Carolina Herrera</span><span class="fles-naam">Good Girl</span><span class="fles-prijs">vanaf € 65,48</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1193261-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM5NTY5fGltYWdlL2pwZWd8YUdNNEwyaGpOeTh4TVRReU16QTJOekV4TVRRMU5DOXdjbVF0Wm5KdmJuUXRNVEU1TXpJMk1WODVOVFI0TVRFNU1pNXFjR2N8YTU0M2ZkYTUwZmNmYjJhZTgzNzBhMmRiOTE2NjU4Mjc5NDkwYTIxYTBiZDVmMzg0N2FmNjM3ZmNjZDY3YWEwZg" width="954" height="1192" alt="Miss Dior Blooming Bouquet van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Miss Dior Blooming Bouquet</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">Miss Dior Blooming Bouquet</span><span class="fles-prijs">vanaf € 65,44</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-641253-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAxMTE1fGltYWdlL2pwZWd8YUdFMkwyZ3dNaTh4TVRFeE5qazRNekl5TWpNd01pOXdjbVF0Wm5KdmJuUXROalF4TWpVelh6azFOSGd4TVRreUxtcHdad3w2NWM1NTZhZjc3M2NmYjczNGQzMDExMzc5NjgxZWZjYjcyNDRjZjExMGY5Nzc4ZTgwMzExZWJmYzJlNjg5MWU0" width="954" height="1192" alt="Si van Giorgio Armani" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Si</span><span class="pack-merk">Giorgio Armani</span></span></span><span class="fles-merk">Giorgio Armani</span><span class="fles-naam">Si</span><span class="fles-prijs">vanaf € 75,20</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-364123-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODU0ODZ8aW1hZ2UvanBlZ3xhR1l4TDJnNVpTOHhNREl5TXpVek1qZ3pORGcwTmk5d2NtUXRabkp2Ym5RdE16WTBNVEl6WHprMU5IZ3hNVGt5TG1wd1p3fDdmOGNjNjBhOWVkZDY1ZGMyMGY2MTM5NmM1MGYyZWIzNDU1MWE1MWFmNDQxY2Y1MDg2MGRkY2JhNThlYWY3NWM" width="954" height="1192" alt="Daisy van Marc Jacobs" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Daisy</span><span class="pack-merk">Marc Jacobs</span></span></span><span class="fles-merk">Marc Jacobs</span><span class="fles-naam">Daisy</span><span class="fles-prijs">vanaf € 76,80</span></a></li>
+    </ul>
+  </div>
+  <div class="breed" role="tabpanel" id="paneel-hem" aria-labelledby="voor-hem" hidden>
+    <ul class="flessen" role="list">
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh" width="954" height="1192" alt="Sauvage van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Sauvage</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">Sauvage</span><span class="fles-prijs">vanaf € 67,16</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw" width="954" height="1192" alt="1 Million van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">1 Million</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="fles-merk">Paco Rabanne</span><span class="fles-naam">1 Million</span><span class="fles-prijs">vanaf € 53,07</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ" width="954" height="1192" alt="Boss Bottled van Hugo Boss" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Boss Bottled</span><span class="pack-merk">Hugo Boss</span></span></span><span class="fles-merk">Hugo Boss</span><span class="fles-naam">Boss Bottled</span><span class="fles-prijs">vanaf € 56,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg" width="954" height="1192" alt="Eros van Versace" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Eros</span><span class="pack-merk">Versace</span></span></span><span class="fles-merk">Versace</span><span class="fles-naam">Eros</span><span class="fles-prijs">vanaf € 52,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-13926-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjkxMjQwfGltYWdlL2pwZWd8YURCa0wyaGhaQzh4TVRFd01qYzVNalE0TWpnME5pOXdjbVF0Wm5KdmJuUXRNVE01TWpaZk9UVTBlREV4T1RJdWFuQm58MzYyODY5YzAwMzgxNWMxODIyNTY1MDE5OTY0NDNiY2NjZWY2MTI2MzkxMmFmNTVjZGJkMWZkMTg1YWM3MTM0MQ" width="954" height="1192" alt="Le Male van Jean Paul Gaultier" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Le Male</span><span class="pack-merk">Jean Paul Gaultier</span></span></span><span class="fles-merk">Jean Paul Gaultier</span><span class="fles-naam">Le Male</span><span class="fles-prijs">vanaf € 76,60</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw" width="954" height="1192" alt="Y Eau de Parfum van Yves Saint Laurent" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Y Eau de Parfum</span><span class="pack-merk">Yves Saint Laurent</span></span></span><span class="fles-merk">Yves Saint Laurent</span><span class="fles-naam">Y Eau de Parfum</span><span class="fles-prijs">vanaf € 95,20</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA" width="954" height="1192" alt="Homme van Joop!" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Homme</span><span class="pack-merk">Joop!</span></span></span><span class="fles-merk">Joop!</span><span class="fles-naam">Homme</span><span class="fles-prijs">vanaf € 53,60</span></a></li>
+      <li><a class="fles fles-meer" href="#"><span class="fles-meer-tekst">Alles voor hem</span><svg aria-hidden="true"><use href="#pijl"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="voet">
+  <div class="breed voet-in">
+    <div class="voet-merk">
+      <a class="merk merk-licht" href="index.html"><img src="../../src/assets/img/logo.svg" width="40" height="40" alt=""><span>ParfumPicker</span></a>
+      <p>Gratis parfumadvies, zonder account. Koop je via onze links, dan krijgen we een klein bedrag van de winkel. Dat verandert niets aan ons advies.</p>
+    </div>
+    <nav class="voet-kolom" aria-labelledby="voet-ontdekken">
+      <h2 id="voet-ontdekken">Ontdekken</h2>
+      <a href="index.html#voor-haar">Voor haar</a>
+      <a href="index.html#voor-hem">Voor hem</a>
+      <a href="index.html#lijstjes">Lijstjes</a>
+      <a href="index.html#artikelen">Artikelen</a>
+    </nav>
+    <nav class="voet-kolom" aria-labelledby="voet-pp">
+      <h2 id="voet-pp">ParfumPicker</h2>
+      <a href="index.html#zo-werkt-het">Zo werkt het</a>
+      <a href="#">Hoe wij rekenen en verdienen</a>
+      <a href="#">Over ons</a>
+      <a href="#">Veelgestelde vragen</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="voet-kolom">
+      <h2>Contact</h2>
+      <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>
+    </div>
+  </div>
+  <div class="breed voet-onder">
+    <p>© 2026 ParfumPicker.nl</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,2270 @@
+{
+ "uitleg": "Echte gegevens uit data/ en explain(). Toms voorbeeld: cadeau voor hem, draagt Dior Homme Intense, gedurfd en klassiek, opvallend, avond en kantoor, herfst en winter, tot 80 euro. percentageIntern NIET tonen.",
+ "toms_voorbeeld": {
+  "antwoorden": {
+   "voorWie": "heren",
+   "bekendeGeurIds": [
+    "dior-homme-intense"
+   ],
+   "karakter": [
+    "gedurfd",
+    "klassiek"
+   ],
+   "sterkte": "opvallend",
+   "moment": [
+    "avond",
+    "kantoor"
+   ],
+   "seizoen": [
+    "herfst_winter"
+   ],
+   "budgetMax": 80,
+   "cadeau": true
+  },
+  "referentie": {
+   "id": "dior-homme-intense",
+   "naam": "Dior Homme Intense",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "geslacht": "heren",
+   "familie": "Houtachtig",
+   "sub": "Iris-hout",
+   "accords": [
+    "poederig",
+    "houtig",
+    "amber"
+   ],
+   "top": [
+    "Lavendel"
+   ],
+   "hart": [
+    "Iris"
+   ],
+   "basis": [
+    "Vetiver",
+    "Amber"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond"
+   ],
+   "karakter": [
+    "mysterieus",
+    "verfijnd",
+    "volwassen"
+   ],
+   "jaar": 2011,
+   "oudeTekst": "Intensere, donkerdere versie van Dior Homme - meer iris, meer amber, minder cacao, meer avond.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-369352-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTUzMDd8aW1hZ2UvanBlZ3xhRFZpTDJnNU15OHhNVFV3TXpjMU5URXpNamsxT0M5d2NtUXRabkp2Ym5RdE16WTVNelV5WHprMU5IZ3hNVGt5TG1wd1p3fDM2NDNiODZiM2EwZTczMTg2Yzc2MjNlNTI5NWE4OTEwZDFmNDNiOTEzYjVhYzVlMzg0YTU0OThiYTVmOGEwM2U",
+   "maten": [
+    {
+     "ml": 50,
+     "prijs": 89.52
+    },
+    {
+     "ml": 100,
+     "prijs": 125.68
+    },
+    {
+     "ml": 150,
+     "prijs": 150.64
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  "top": [
+   {
+    "id": "dior-fahrenheit",
+    "naam": "Fahrenheit",
+    "merk": "Dior",
+    "concentratie": "EDT",
+    "geslacht": "heren",
+    "familie": "Houtachtig",
+    "sub": "Leer-bloemig",
+    "accords": [
+     "leer",
+     "bloemig",
+     "houtig",
+     "kruidig"
+    ],
+    "top": [
+     "Mandarijn",
+     "Lavendel"
+    ],
+    "hart": [
+     "Viooltjesblad",
+     "Nootmuskaat"
+    ],
+    "basis": [
+     "Leer",
+     "Sandelhout",
+     "Amber"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond"
+    ],
+    "karakter": [
+     "gedurfd",
+     "excentriek",
+     "onvergetelijk"
+    ],
+    "jaar": 1988,
+    "oudeTekst": "Een controversiële klassieker uit de jaren '80 met een unieke benzine-achtige violettint - je ruikt hem, of je ruikt hem niet, tussenweg bestaat niet.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-11205-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Njg0NDV8aW1hZ2UvanBlZ3xhREJqTDJnMFlTOHhNRGcyTnpZeE9UazFORGN4T0M5d2NtUXRabkp2Ym5RdE1URXlNRFZmT1RVMGVERXhPVEl1YW5CbnxmNDQyMmFlNDA5ZmI5YzRmNGQ3NDBmZmMwZDEwZmQzOTk0NDdkM2YwOWY2ZjM2MjdhM2Y1NGViNTNiNmRlZDNj",
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 79.2
+     },
+     {
+      "ml": 100,
+      "prijs": 108.48
+     },
+     {
+      "ml": 200,
+      "prijs": 162.68
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 49,
+    "redenenEngine": [
+     "Enige overlap met Dior Homme Intense: deelt houtig, lavendel en amber",
+     "Past bij gedurfd, minder bij klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 50,
+     "prijs": 79.2,
+     "url": "https://www.awin1.com/pclick.php?p=36409929543&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "valentino-uomo-born-in-roma",
+    "naam": "Uomo Born in Roma",
+    "merk": "Valentino",
+    "concentratie": "EDT",
+    "geslacht": "heren",
+    "familie": "Amber",
+    "sub": "Kruidig-houtig",
+    "accords": [
+     "kruidig",
+     "houtig",
+     "amber"
+    ],
+    "top": [
+     "Bergamot",
+     "Grapefruit"
+    ],
+    "hart": [
+     "Salie",
+     "Roze peper"
+    ],
+    "basis": [
+     "Vetiver",
+     "Amber"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "lente"
+    ],
+    "moment": [
+     "avond",
+     "dagelijks"
+    ],
+    "karakter": [
+     "modern",
+     "stoer",
+     "zelfverzekerd"
+    ],
+    "jaar": 2019,
+    "oudeTekst": "Een eigentijdse, houtig-kruidige geur met Romeinse flair.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-1047435-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjM1MjMxfGltYWdlL2pwZWd8YURFeEwyZzFaaTh4TVRjeE5EWTVORGMwTWpBME5pOXdjbVF0Wm5KdmJuUXRNVEEwTnpRek5WODVOVFI0TVRFNU1pNXFjR2N8ODczN2E1YzBlOGRiZTQ5ZGMxNWVjNmFkZjY1NjNkZjZmZWQxYzQ2NGU4MGMyYjBjYmZkMTVlMmQ4YzQyMGEwYw",
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 80
+     },
+     {
+      "ml": 100,
+      "prijs": 108.8
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 48,
+    "redenenEngine": [
+     "Verwant aan Dior Homme Intense: deelt houtig, amber en vetiver",
+     "Past niet bij gedurfd en klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 50,
+     "prijs": 80,
+     "url": "https://www.awin1.com/pclick.php?p=31831048305&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "davidoff-cool-water-intense",
+    "naam": "Cool Water Intense",
+    "merk": "Davidoff",
+    "concentratie": "EDP",
+    "geslacht": "heren",
+    "familie": "Houtachtig",
+    "sub": "Aromatisch-houtachtig",
+    "accords": [
+     "zeenoten",
+     "kruidig",
+     "hout",
+     "amber"
+    ],
+    "top": [
+     "zeewater",
+     "munt"
+    ],
+    "hart": [
+     "lavendel",
+     "geranium"
+    ],
+    "basis": [
+     "cederhout",
+     "amberhout",
+     "muskus"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond",
+     "uitgaan"
+    ],
+    "karakter": [
+     "zelfverzekerd",
+     "stoer",
+     "modern"
+    ],
+    "jaar": 2020,
+    "oudeTekst": "Geconcentreerde versie van Cool Water met munt, lavendel en amberhout, sterker en langduriger.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-1327479-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTMxMzE5fGltYWdlL2pwZWd8YURZd0wyZzNNQzh4TVRFd01qa3lPRFEzTURBME5pOXdjbVF0Wm5KdmJuUXRNVE15TnpRM09WODVOVFI0TVRFNU1pNXFjR2N8N2I0MWFmNWQyNjkzMmNiY2M0ZjBlYjEyOTIxYzE5MTMxOWJhZGExZTY0ZmFhZWExMjMyYWIxMTYwMDcwMmUxMQ",
+    "maten": [
+     {
+      "ml": 100,
+      "prijs": 75.2
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 47,
+    "redenenEngine": [
+     "Enige overlap met Dior Homme Intense: deelt houtig, amber en lavendel",
+     "Past niet bij gedurfd en klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 100,
+     "prijs": 75.2,
+     "url": "https://www.awin1.com/pclick.php?p=44928563209&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "dior-homme",
+    "naam": "Dior Homme",
+    "merk": "Dior",
+    "concentratie": "EDT",
+    "geslacht": "heren",
+    "familie": "Houtachtig",
+    "sub": "Iris-poederig",
+    "accords": [
+     "poederig",
+     "houtig",
+     "leer",
+     "kruidig"
+    ],
+    "top": [
+     "Bergamot",
+     "Elemi"
+    ],
+    "hart": [
+     "Iris",
+     "Ambrette"
+    ],
+    "basis": [
+     "Leer",
+     "Patchouli",
+     "Cacao"
+    ],
+    "sillage": "gemiddeld",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond",
+     "kantoor"
+    ],
+    "karakter": [
+     "verfijnd",
+     "modern",
+     "elegant"
+    ],
+    "jaar": 2005,
+    "oudeTekst": "De geur die iris tot een herenaccord maakte - poederig, licht cacao-achtig en verrassend elegant.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-1061729-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTI1MTN8aW1hZ2UvanBlZ3xhREEwTDJoaE55OHhNVFV3TXpjMU16VTJNREE1TkM5d2NtUXRabkp2Ym5RdE1UQTJNVGN5T1Y4NU5UUjRNVEU1TWk1cWNHY3wzMGEyY2FkZGEyNmNmMmE4YjE0ZDFhNzNjNDk3YjgwNTNjNzQ1Y2E5NWE1NjUzMDgyYzRjMjAxYWRiYWMwODll",
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 79.2
+     },
+     {
+      "ml": 100,
+      "prijs": 108.48
+     },
+     {
+      "ml": 150,
+      "prijs": 130
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 43,
+    "redenenEngine": [
+     "Enige overlap met Dior Homme Intense: deelt poederig, houtig en iris",
+     "Past niet bij gedurfd en klassiek",
+     "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend",
+     "Past bij de avond en kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 50,
+     "prijs": 79.2,
+     "url": "https://www.awin1.com/pclick.php?p=25732153487&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "gucci-guilty-pour-homme-edp",
+    "naam": "Guilty Pour Homme",
+    "merk": "Gucci",
+    "concentratie": "EDP",
+    "geslacht": "heren",
+    "familie": "Amber",
+    "sub": "Oosters-kruidig",
+    "accords": [
+     "amber",
+     "leer",
+     "kruidig",
+     "bloemig"
+    ],
+    "top": [
+     "Lavendel",
+     "Citroen"
+    ],
+    "hart": [
+     "Sinaasappelbloesem",
+     "Patchouli"
+    ],
+    "basis": [
+     "Amber",
+     "Leer",
+     "Ceder"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond",
+     "uitgaan"
+    ],
+    "karakter": [
+     "gedurfd",
+     "zelfverzekerd",
+     "warm"
+    ],
+    "jaar": 2012,
+    "oudeTekst": "Intensere Eau de Parfum-versie van Guilty Pour Homme, met leer en amber voor extra diepte tijdens avonduren.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-1078872-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEwOTQzfGltYWdlL2pwZWd8YUdNekwyZ3pZeTh4TURFNU5qQXdOakUwTVRrNE1pOXdjbVF0Wm5KdmJuUXRNVEEzT0RnM01sODVOVFI0TVRFNU1pNXFjR2N8NThlMjM3MTdjMWRhYTFmMjA2MTk1NTMzNTdlNWIxYTRhNTVjN2FjY2Y2MmMxOTJhY2ExMDJhYjI5NjA2M2Q2OQ",
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 80
+     },
+     {
+      "ml": 90,
+      "prijs": 112.8
+     },
+     {
+      "ml": 150,
+      "prijs": 134.4
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 41,
+    "redenenEngine": [
+     "Weinig overlap met Dior Homme Intense",
+     "Past bij gedurfd, minder bij klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 50,
+     "prijs": 80,
+     "url": "https://www.awin1.com/pclick.php?p=26334359291&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "armani-emporio-swy-intensely",
+    "naam": "Stronger With You Intensely",
+    "merk": "Emporio Armani",
+    "concentratie": "EDP",
+    "geslacht": "heren",
+    "familie": "Amber",
+    "sub": "Kruidig-zoet",
+    "accords": [
+     "kruidig",
+     "zoet",
+     "houtig"
+    ],
+    "top": [
+     "Kardemom",
+     "Pink Pepper"
+    ],
+    "hart": [
+     "Lavendel"
+    ],
+    "basis": [
+     "Vanille",
+     "Cederhout"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond"
+    ],
+    "karakter": [
+     "warm",
+     "gedurfd"
+    ],
+    "jaar": 2018,
+    "oudeTekst": "Intensere, geconcentreerde versie van Stronger With You.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-1006555-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTU1MDk5fGltYWdlL2pwZWd8YURFeEwyZ3pOaTh4TWpZd05qQXdOelUzTkRVMU9DOXdjbVF0Wm5KdmJuUXRNVEF3TmpVMU5WODVOVFI0TVRFNU1pNXFjR2N8ZTlmZDkxM2IyNmI3NDYwNWMwNGNmMmYwOTg2MjM4ZGM4NmNmMmIwODkwOTI4MjllZTZjNmU5ZTFkNjE3NjQ5MA",
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 69.6
+     },
+     {
+      "ml": 50,
+      "prijs": 82.4
+     },
+     {
+      "ml": 100,
+      "prijs": 108
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 41,
+    "redenenEngine": [
+     "Weinig overlap met Dior Homme Intense",
+     "Past bij gedurfd, minder bij klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 30,
+     "prijs": 69.6,
+     "url": "https://www.awin1.com/pclick.php?p=36997721107&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "versace-eros-flame",
+    "naam": "Eros Flame",
+    "merk": "Versace",
+    "concentratie": "EDP",
+    "geslacht": "heren",
+    "familie": "Amber",
+    "sub": "Kruidig-zoet",
+    "accords": [
+     "kruidig",
+     "zoet",
+     "houtig",
+     "citrus"
+    ],
+    "top": [
+     "Mandarijn",
+     "Zwarte peper"
+    ],
+    "hart": [
+     "Geranium",
+     "Roos"
+    ],
+    "basis": [
+     "Tonkaboon",
+     "Vanille",
+     "Cederhout"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond",
+     "uitgaan"
+    ],
+    "karakter": [
+     "gedurfd",
+     "zelfverzekerd",
+     "warm"
+    ],
+    "jaar": 2018,
+    "oudeTekst": "De pittige, warmere broer van Eros - meer kaneel en hout, minder munt, en daardoor beter geschikt voor koudere avonden.",
+    "foto": "https://www.iciparisxl.nl/medias/zoom-front-1005953-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTkyNjczfGltYWdlL2pwZWd8YUROaUwyaGxZeTg0T1RjNU1Ea3dNalF6TmpFMEwzcHZiMjB0Wm5KdmJuUXRNVEF3TlRrMU0xODVOVFI0TVRFNU1nfDBjMTU1NmQzNWY5NjRlOTUwMTg3ZTJkYWNiZTc1ODc3MzhkZDBmNDU4N2NkM2E2ODFhYWU1MTU2ODc0MmNiOTU",
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 76
+     },
+     {
+      "ml": 100,
+      "prijs": 96
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 41,
+    "redenenEngine": [
+     "Weinig overlap met Dior Homme Intense",
+     "Past bij gedurfd, minder bij klassiek",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 50,
+     "prijs": 76,
+     "url": "https://www.awin1.com/pclick.php?p=39407775503&a=879793&m=16319"
+    }
+   },
+   {
+    "id": "jpg-le-male",
+    "naam": "Le Male",
+    "merk": "Jean Paul Gaultier",
+    "concentratie": "EDT",
+    "geslacht": "heren",
+    "familie": "Amber",
+    "sub": "Fougère-oosters",
+    "accords": [
+     "lavendel",
+     "vanille",
+     "kruidig"
+    ],
+    "top": [
+     "Munt",
+     "Lavendel",
+     "Bergamot"
+    ],
+    "hart": [
+     "Kardemom",
+     "Kaneel"
+    ],
+    "basis": [
+     "Vanille",
+     "Tonkaboon",
+     "Sandelhout"
+    ],
+    "sillage": "sterk",
+    "seizoen": [
+     "herfst",
+     "winter"
+    ],
+    "moment": [
+     "avond",
+     "uitgaan"
+    ],
+    "karakter": [
+     "speels",
+     "klassiek",
+     "zelfverzekerd"
+    ],
+    "jaar": 1995,
+    "oudeTekst": "Herkenbaar aan het matrozenflesje en de lavendel-vanillecombinatie - een tijdloze bestseller.",
+    "foto": "https://www.iciparisxl.nl/medias/prd-front-13926-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjkxMjQwfGltYWdlL2pwZWd8YURCa0wyaGhaQzh4TVRFd01qYzVNalE0TWpnME5pOXdjbVF0Wm5KdmJuUXRNVE01TWpaZk9UVTBlREV4T1RJdWFuQm58MzYyODY5YzAwMzgxNWMxODIyNTY1MDE5OTY0NDNiY2NjZWY2MTI2MzkxMmFmNTVjZGJkMWZkMTg1YWM3MTM0MQ",
+    "maten": [
+     {
+      "ml": 75,
+      "prijs": 76.6
+     },
+     {
+      "ml": 125,
+      "prijs": 104.04
+     }
+    ],
+    "levertijd": "1 tot 2 werkdagen",
+    "percentageIntern": 41,
+    "redenenEngine": [
+     "Weinig overlap met Dior Homme Intense",
+     "Past bij klassiek, minder bij gedurfd",
+     "Heeft de sterkte die je koos: opvallend",
+     "Past bij de avond, minder bij kantoor",
+     "Past bij herfst en winter"
+    ],
+    "gekozenMaat": {
+     "ml": 75,
+     "prijs": 76.6,
+     "url": "https://www.awin1.com/pclick.php?p=23404447085&a=879793&m=16319"
+    }
+   }
+  ],
+  "zonderPrijs": [
+   "Burberry Touch for Men",
+   "Bvlgari Man Extreme",
+   "Paco Rabanne Invictus Legend"
+  ],
+  "zonderBudget_top": [
+   {
+    "id": "prada-lhomme-intense",
+    "naam": "Prada L'Homme Intense",
+    "vanaf": 122.4
+   },
+   {
+    "id": "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "naam": "Yves Saint Laurent La Nuit de L'Homme Eau de Parfum",
+    "vanaf": 148.8
+   },
+   {
+    "id": "givenchy-gentleman-boisee",
+    "naam": "Givenchy Gentleman Boisée",
+    "vanaf": 81.6
+   },
+   {
+    "id": "dior-dior-homme-parfum",
+    "naam": "Dior Dior Homme Parfum",
+    "vanaf": 106.72
+   },
+   {
+    "id": "dolce-gabbana-k-edp",
+    "naam": "Dolce & Gabbana K",
+    "vanaf": 81.6
+   }
+  ],
+  "puurGelijkenis_te_koop": [
+   {
+    "id": "prada-lhomme-intense",
+    "naam": "Prada L'Homme Intense",
+    "vanaf": 122.4,
+    "gelijkenis": {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.9928571428571427,
+     "punten": 4.964285714,
+     "ruw": 0.5475,
+     "niveau": "sterk",
+     "met": "dior-homme-intense",
+     "gedeeld": [
+      "poederig",
+      "houtig",
+      "amber",
+      "iris"
+     ],
+     "tekst": "Sterk verwant aan Dior Homme Intense: deelt poederig, houtig en amber"
+    }
+   },
+   {
+    "id": "dolce-gabbana-k-edp",
+    "naam": "Dolce & Gabbana K",
+    "vanaf": 81.6,
+    "gelijkenis": {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.5928571428571426,
+     "punten": 2.964285714,
+     "ruw": 0.4075,
+     "niveau": "verwant",
+     "met": "dior-homme-intense",
+     "gedeeld": [
+      "houtig",
+      "amber",
+      "lavendel",
+      "vetiver"
+     ],
+     "tekst": "Verwant aan Dior Homme Intense: deelt houtig, amber en lavendel"
+    }
+   },
+   {
+    "id": "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "naam": "Yves Saint Laurent La Nuit de L'Homme Eau de Parfum",
+    "vanaf": 148.8,
+    "gelijkenis": {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.5428571428571428,
+     "punten": 2.714285714,
+     "ruw": 0.39,
+     "niveau": "verwant",
+     "met": "dior-homme-intense",
+     "gedeeld": [
+      "houtig",
+      "amber",
+      "lavendel",
+      "vetiver"
+     ],
+     "tekst": "Verwant aan Dior Homme Intense: deelt houtig, amber en lavendel"
+    }
+   },
+   {
+    "id": "givenchy-gentleman-boisee",
+    "naam": "Givenchy Gentleman Boisée",
+    "vanaf": 81.6,
+    "gelijkenis": {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.5111111111111108,
+     "punten": 2.555555556,
+     "ruw": 0.37888888888888883,
+     "niveau": "verwant",
+     "met": "dior-homme-intense",
+     "gedeeld": [
+      "houtig",
+      "amber",
+      "iris"
+     ],
+     "tekst": "Verwant aan Dior Homme Intense: deelt houtig, amber en iris"
+    }
+   },
+   {
+    "id": "valentino-uomo-born-in-roma",
+    "naam": "Valentino Uomo Born in Roma",
+    "vanaf": 80,
+    "gelijkenis": {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.464285714285714,
+     "punten": 2.321428571,
+     "ruw": 0.36249999999999993,
+     "niveau": "verwant",
+     "met": "dior-homme-intense",
+     "gedeeld": [
+      "houtig",
+      "amber",
+      "vetiver"
+     ],
+     "tekst": "Verwant aan Dior Homme Intense: deelt houtig, amber en vetiver"
+    }
+   }
+  ]
+ },
+ "prada_lhomme_intense": {
+  "id": "prada-lhomme-intense",
+  "naam": "L'Homme Intense",
+  "merk": "Prada",
+  "concentratie": "EDP",
+  "geslacht": "heren",
+  "familie": "Houtachtig",
+  "sub": "Houtig-poederig",
+  "accords": [
+   "poederig",
+   "houtig",
+   "amber",
+   "bloemig"
+  ],
+  "top": [
+   "Neroli",
+   "Bergamot"
+  ],
+  "hart": [
+   "Iris",
+   "Kardemom"
+  ],
+  "basis": [
+   "Amberhout",
+   "Ceder",
+   "Benzoë"
+  ],
+  "sillage": "gemiddeld",
+  "seizoen": [
+   "herfst",
+   "winter"
+  ],
+  "moment": [
+   "avond",
+   "kantoor"
+  ],
+  "karakter": [
+   "elegant",
+   "verfijnd",
+   "warm"
+  ],
+  "jaar": 2018,
+  "oudeTekst": "Intensere versie van L'Homme met meer amberhout en kruiden, warmer en geschikter voor koudere maanden.",
+  "foto": "https://www.iciparisxl.nl/medias/zoom-front-913742-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8Mzg1Nzh8aW1hZ2UvanBlZ3xhRFppTDJnNVlpODRPVGd4TnpnMk16STVNVEU0TDNwdmIyMHRabkp2Ym5RdE9URXpOelF5WHprMU5IZ3hNVGt5fDAwNzlmY2I0MTg2MmEyYjZkYTBmNGI1MmIwYzljOWExNzMyNzUyNTg0NTIyNmQ1M2JmZDZhZDdiYWYyYTEzNDY",
+  "maten": [
+   {
+    "ml": 100,
+    "prijs": 122.4
+   }
+  ],
+  "levertijd": "1 tot 2 werkdagen"
+ },
+ "bekend_haar": [
+  {
+   "id": "lancome-la-vie-est-belle",
+   "naam": "La Vie Est Belle",
+   "merk": "Lancôme",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Gourmand-Bloemig Iris",
+   "accords": [
+    "iris",
+    "praline",
+    "vanille",
+    "patchouli",
+    "jasmijn"
+   ],
+   "top": [
+    "zwarte bes",
+    "peer"
+   ],
+   "hart": [
+    "iris",
+    "jasmijn",
+    "oranjebloesem"
+   ],
+   "basis": [
+    "praline",
+    "vanille",
+    "patchouli"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor",
+    "avond"
+   ],
+   "karakter": [
+    "zelfverzekerd",
+    "warm",
+    "elegant"
+   ],
+   "jaar": 2012,
+   "oudeTekst": "Zoete, gourmand-bloemige geur met iris en praline die uitgroeide tot een van de bestverkochte damesparfums wereldwijd.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 72
+    },
+    {
+     "ml": 50,
+     "prijs": 106.4
+    },
+    {
+     "ml": 75,
+     "prijs": 136.8
+    },
+    {
+     "ml": 150,
+     "prijs": 149.99
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "chanel-coco-mademoiselle-edp",
+   "naam": "Coco Mademoiselle Eau de Parfum",
+   "merk": "Chanel",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Amber",
+   "sub": "Oosters bloemig fris",
+   "accords": [
+    "patchouli",
+    "sinaasappel",
+    "roos",
+    "vanille",
+    "muskus"
+   ],
+   "top": [
+    "sinaasappel",
+    "bergamot",
+    "litchi"
+   ],
+   "hart": [
+    "roos",
+    "jasmijn",
+    "freesia"
+   ],
+   "basis": [
+    "patchouli",
+    "vanille",
+    "muskus",
+    "vetiver"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter",
+    "lente"
+   ],
+   "moment": [
+    "dagelijks",
+    "avond",
+    "kantoor",
+    "uitgaan"
+   ],
+   "karakter": [
+    "modern",
+    "zelfverzekerd",
+    "verfijnd",
+    "elegant"
+   ],
+   "jaar": 2001,
+   "oudeTekst": "Fris-oosterse bestseller met een sinaasappel-opening en warme patchoulibasis, moderner en jeugdiger dan No 5.",
+   "foto": null,
+   "maten": null,
+   "levertijd": null
+  },
+  {
+   "id": "ysl-black-opium",
+   "naam": "Black Opium",
+   "merk": "Yves Saint Laurent",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Amber",
+   "sub": "Oosters gourmand koffie",
+   "accords": [
+    "koffie",
+    "vanille",
+    "witte bloemen",
+    "praline"
+   ],
+   "top": [
+    "roze peper",
+    "oranjebloesem",
+    "peer"
+   ],
+   "hart": [
+    "koffie",
+    "jasmijn",
+    "amandelbloesem"
+   ],
+   "basis": [
+    "vanille",
+    "patchouli",
+    "cederhout"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "gedurfd",
+    "modern",
+    "mysterieus",
+    "zelfverzekerd"
+   ],
+   "jaar": 2014,
+   "oudeTekst": "Verslavende koffie-vanillegeur die de oosterse familie moderniseerde, een must-have voor het uitgaansleven.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-703098-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzgwMTEwfGltYWdlL2pwZWd8YURNM0wyZzFaaTh4TWpFME16RTNNemMyTXpFd01pOXdjbVF0Wm5KdmJuUXROekF6TURrNFh6azFOSGd4TVRreUxtcHdad3wwYjViMmI5ZDJiYmRiMTYxYTFlY2RhZDk5OWNiYmQxYWMzMzI5ZmNkZGY5Nzg1ZDIzMDcxMDY1YjkxNTM0MjI0",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 74.4
+    },
+    {
+     "ml": 50,
+     "prijs": 109.6
+    },
+    {
+     "ml": 90,
+     "prijs": 150.4
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "vr-flowerbomb",
+   "naam": "Flowerbomb",
+   "merk": "Viktor & Rolf",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Bloemig-oriental",
+   "accords": [
+    "bloemig",
+    "patchouli",
+    "muskus",
+    "zoet"
+   ],
+   "top": [
+    "bergamot",
+    "thee",
+    "osmanthus"
+   ],
+   "hart": [
+    "jasmijn",
+    "orchidee",
+    "freesia",
+    "roos"
+   ],
+   "basis": [
+    "patchouli",
+    "muskus",
+    "vanille"
+   ],
+   "sillage": "zeer sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan",
+    "dagelijks"
+   ],
+   "karakter": [
+    "gedurfd",
+    "zelfverzekerd",
+    "elegant"
+   ],
+   "jaar": 2005,
+   "oudeTekst": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE",
+   "maten": [
+    {
+     "ml": 20,
+     "prijs": 29.99
+    },
+    {
+     "ml": 30,
+     "prijs": 75.2
+    },
+    {
+     "ml": 50,
+     "prijs": 108.84
+    },
+    {
+     "ml": 100,
+     "prijs": 147.24
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "dior-miss-dior-blooming-bouquet",
+   "naam": "Miss Dior Blooming Bouquet",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Bloemig fris",
+   "accords": [
+    "roos",
+    "pioenroos",
+    "muskus",
+    "citrus"
+   ],
+   "top": [
+    "mandarijn",
+    "citrus"
+   ],
+   "hart": [
+    "pioenroos",
+    "roos"
+   ],
+   "basis": [
+    "witte muskus"
+   ],
+   "sillage": "intiem",
+   "seizoen": [
+    "lente",
+    "zomer"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor"
+   ],
+   "karakter": [
+    "fris",
+    "speels",
+    "elegant"
+   ],
+   "jaar": 2014,
+   "oudeTekst": "Lichte, frisse rozengeur met pioenroos en citrus, perfect als luchtige parfum voor dagelijks gebruik.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1193261-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM5NTY5fGltYWdlL2pwZWd8YUdNNEwyaGpOeTh4TVRReU16QTJOekV4TVRRMU5DOXdjbVF0Wm5KdmJuUXRNVEU1TXpJMk1WODVOVFI0TVRFNU1pNXFjR2N8YTU0M2ZkYTUwZmNmYjJhZTgzNzBhMmRiOTE2NjU4Mjc5NDkwYTIxYTBiZDVmMzg0N2FmNjM3ZmNjZDY3YWEwZg",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 65.44
+    },
+    {
+     "ml": 50,
+     "prijs": 91.24
+    },
+    {
+     "ml": 100,
+     "prijs": 126.52
+    },
+    {
+     "ml": 150,
+     "prijs": 151.52
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "carolina-herrera-good-girl",
+   "naam": "Good Girl",
+   "merk": "Carolina Herrera",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Amber",
+   "sub": "Amber-bloemig",
+   "accords": [
+    "bloemig",
+    "amber",
+    "kruidig",
+    "cacao"
+   ],
+   "top": [
+    "amandel",
+    "kaffirlimoen"
+   ],
+   "hart": [
+    "tuberoos",
+    "jasmijnsambac"
+   ],
+   "basis": [
+    "cacao",
+    "tonkaboon",
+    "sandelhout"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "gedurfd",
+    "mysterieus",
+    "zelfverzekerd"
+   ],
+   "jaar": 2016,
+   "oudeTekst": "Herkenbaar aan de hakschoenfles, een gedurfde amber-bloemige geur met tuberoos en cacao voor de avond.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1017342-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODQ2NDF8aW1hZ2UvanBlZ3xhRFpsTDJobVppOHhNVFUyTVRjd05qVTROakUwTWk5d2NtUXRabkp2Ym5RdE1UQXhOek0wTWw4NU5UUjRNVEU1TWk1cWNHY3xjYjcyYjUyZDY3NzM5MmMzMmY5ZGY1YjcwNDZhNDAzZWEwMTEyYTdhY2FjNDdjYmExNWExZjNhNDIwNWMyNGFh",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 65.48
+    },
+    {
+     "ml": 50,
+     "prijs": 95.48
+    },
+    {
+     "ml": 80,
+     "prijs": 122.44
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "dior-jadore-edp",
+   "naam": "J'adore Eau de Parfum",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Bloemig fruitig",
+   "accords": [
+    "ylang-ylang",
+    "roos",
+    "jasmijn",
+    "perzik"
+   ],
+   "top": [
+    "perzik",
+    "meloen",
+    "mandarijn"
+   ],
+   "hart": [
+    "jasmijn",
+    "lelietje-van-dalen",
+    "roos"
+   ],
+   "basis": [
+    "muskus",
+    "vanille",
+    "amber"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "lente",
+    "zomer",
+    "herfst"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor",
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "elegant",
+    "klassiek",
+    "zelfverzekerd",
+    "verfijnd"
+   ],
+   "jaar": 1999,
+   "oudeTekst": "Luxueus bloemenboeket rond ylang-ylang en roos, dé signatuurgeur van Dior en wereldwijde bestseller.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 73.16
+    },
+    {
+     "ml": 50,
+     "prijs": 105.88
+    },
+    {
+     "ml": 100,
+     "prijs": 146.36
+    },
+    {
+     "ml": 150,
+     "prijs": 180.76
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "giorgio-armani-si",
+   "naam": "Si",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDP",
+   "geslacht": "dames",
+   "familie": "Houtachtig",
+   "sub": "Fruitig-chypre",
+   "accords": [
+    "fruitig",
+    "chypre",
+    "houtachtig",
+    "poederig",
+    "vanille"
+   ],
+   "top": [
+    "zwarte bes",
+    "mandarijn"
+   ],
+   "hart": [
+    "roos",
+    "freesia"
+   ],
+   "basis": [
+    "patchoeli",
+    "vanille",
+    "muskus"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "kantoor",
+    "avond",
+    "dagelijks"
+   ],
+   "karakter": [
+    "zelfverzekerd",
+    "elegant",
+    "modern",
+    "verfijnd"
+   ],
+   "jaar": 2013,
+   "oudeTekst": "Fruitig-chypre signatuurgeur met zwarte bes en roos op een zachte basis van patchoeli en vanille, hét gezicht van modern Armani.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-641253-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAxMTE1fGltYWdlL2pwZWd8YUdFMkwyZ3dNaTh4TVRFeE5qazRNekl5TWpNd01pOXdjbVF0Wm5KdmJuUXROalF4TWpVelh6azFOSGd4TVRreUxtcHdad3w2NWM1NTZhZjc3M2NmYjczNGQzMDExMzc5NjgxZWZjYjcyNDRjZjExMGY5Nzc4ZTgwMzExZWJmYzJlNjg5MWU0",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 75.2
+    },
+    {
+     "ml": 50,
+     "prijs": 111.2
+    },
+    {
+     "ml": 100,
+     "prijs": 112.99
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "chanel-chance-eau-tendre",
+   "naam": "Chance Eau Tendre",
+   "merk": "Chanel",
+   "concentratie": "EDT",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Bloemig fruitig zacht",
+   "accords": [
+    "grapefruit",
+    "kweepeer",
+    "witte muskus",
+    "jasmijn"
+   ],
+   "top": [
+    "grapefruit",
+    "kweepeer"
+   ],
+   "hart": [
+    "jasmijn",
+    "hyacint"
+   ],
+   "basis": [
+    "witte muskus",
+    "amber"
+   ],
+   "sillage": "intiem",
+   "seizoen": [
+    "lente",
+    "zomer"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor"
+   ],
+   "karakter": [
+    "speels",
+    "fris",
+    "modern"
+   ],
+   "jaar": 2010,
+   "oudeTekst": "Zachte, tedere Chance-variant met kweepeer en witte muskus, populair als eerste parfum voor jonge vrouwen.",
+   "foto": null,
+   "maten": null,
+   "levertijd": null
+  },
+  {
+   "id": "marc-jacobs-daisy",
+   "naam": "Daisy",
+   "merk": "Marc Jacobs",
+   "concentratie": "EDT",
+   "geslacht": "dames",
+   "familie": "Bloemig",
+   "sub": "Bloemig-fruitig",
+   "accords": [
+    "fruitig",
+    "bloemig",
+    "muskus",
+    "hout"
+   ],
+   "top": [
+    "aardbei",
+    "grapefruit",
+    "viooltjesblad"
+   ],
+   "hart": [
+    "jasmijn",
+    "viooltje"
+   ],
+   "basis": [
+    "muskus",
+    "vanille",
+    "mos"
+   ],
+   "sillage": "intiem",
+   "seizoen": [
+    "lente",
+    "zomer"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor"
+   ],
+   "karakter": [
+    "speels",
+    "fris",
+    "modern"
+   ],
+   "jaar": 2007,
+   "oudeTekst": "Frisse fruitig-bloemige geur met aardbei en jasmijn in de herkenbare bloemenflacon, luchtig en speels.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-364123-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODU0ODZ8aW1hZ2UvanBlZ3xhR1l4TDJnNVpTOHhNREl5TXpVek1qZ3pORGcwTmk5d2NtUXRabkp2Ym5RdE16WTBNVEl6WHprMU5IZ3hNVGt5TG1wd1p3fDdmOGNjNjBhOWVkZDY1ZGMyMGY2MTM5NmM1MGYyZWIzNDU1MWE1MWFmNDQxY2Y1MDg2MGRkY2JhNThlYWY3NWM",
+   "maten": [
+    {
+     "ml": 50,
+     "prijs": 76.8
+    },
+    {
+     "ml": 100,
+     "prijs": 104.8
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  }
+ ],
+ "bekend_hem": [
+  {
+   "id": "dior-sauvage-edt",
+   "naam": "Sauvage",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Fris",
+   "sub": "Aromatisch-kruidig",
+   "accords": [
+    "aromatisch",
+    "fris kruidig",
+    "citrus",
+    "amber",
+    "muskus"
+   ],
+   "top": [
+    "Bergamot",
+    "Peper"
+   ],
+   "hart": [
+    "Sichuanpeper",
+    "Lavendel",
+    "Pepermunt",
+    "Geranium"
+   ],
+   "basis": [
+    "Ambroxan",
+    "Cederhout",
+    "Labdanum"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "lente",
+    "zomer",
+    "herfst"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor",
+    "avond"
+   ],
+   "karakter": [
+    "stoer",
+    "zelfverzekerd",
+    "modern"
+   ],
+   "jaar": 2015,
+   "oudeTekst": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 67.16
+    },
+    {
+     "ml": 60,
+     "prijs": 79.2
+    },
+    {
+     "ml": 100,
+     "prijs": 108.48
+    },
+    {
+     "ml": 200,
+     "prijs": 162.68
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "chanel-bleu-edt",
+   "naam": "Bleu de Chanel",
+   "merk": "Chanel",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Houtachtig",
+   "sub": "Aromatisch-fris",
+   "accords": [
+    "citrus",
+    "houtig",
+    "muskus",
+    "amber"
+   ],
+   "top": [
+    "Citroen",
+    "Munt",
+    "Roze peper"
+   ],
+   "hart": [
+    "Gember",
+    "Nootmuskaat",
+    "Jasmijn"
+   ],
+   "basis": [
+    "Cederhout",
+    "Sandelhout",
+    "Wierook"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "lente",
+    "zomer",
+    "herfst"
+   ],
+   "moment": [
+    "kantoor",
+    "dagelijks",
+    "avond"
+   ],
+   "karakter": [
+    "elegant",
+    "verfijnd",
+    "tijdloos"
+   ],
+   "jaar": 2010,
+   "oudeTekst": "Het schoolvoorbeeld van een veelzijdige, verfijnde herengeur - werkt vrijwel overal en bij vrijwel iedereen.",
+   "foto": null,
+   "maten": null,
+   "levertijd": null
+  },
+  {
+   "id": "paco-1million",
+   "naam": "1 Million",
+   "merk": "Paco Rabanne",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Amber",
+   "sub": "Zoet-kruidig",
+   "accords": [
+    "zoet",
+    "kruidig",
+    "leer",
+    "citrus"
+   ],
+   "top": [
+    "Grapefruit",
+    "Munt",
+    "Bloedsinaasappel"
+   ],
+   "hart": [
+    "Kaneel",
+    "Rozenhout",
+    "Speculaas"
+   ],
+   "basis": [
+    "Leer",
+    "Amber",
+    "Houtaccoorden"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "speels",
+    "gedurfd",
+    "zelfverzekerd"
+   ],
+   "jaar": 2008,
+   "oudeTekst": "Zoet, gedurfd en direct herkenbaar - een populair, opvallend cadeau voor de jongere, extraverte man.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 53.07
+    },
+    {
+     "ml": 50,
+     "prijs": 74.04
+    },
+    {
+     "ml": 100,
+     "prijs": 98.4
+    },
+    {
+     "ml": 200,
+     "prijs": 99.99
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "armani-adg-profumo",
+   "naam": "Acqua di Giò Profumo",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDP",
+   "geslacht": "heren",
+   "familie": "Amber",
+   "sub": "Aromatisch-marien",
+   "accords": [
+    "kruidig",
+    "marien",
+    "houtig"
+   ],
+   "top": [
+    "Bergamot",
+    "Zeewater"
+   ],
+   "hart": [
+    "Geranium",
+    "Salie"
+   ],
+   "basis": [
+    "Patchouli",
+    "Incense"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "lente",
+    "herfst"
+   ],
+   "moment": [
+    "avond",
+    "kantoor"
+   ],
+   "karakter": [
+    "volwassen",
+    "zelfverzekerd",
+    "verfijnd"
+   ],
+   "jaar": 2015,
+   "oudeTekst": "Diepere, kruidigere variant van het origineel - favoriet onder kenners.",
+   "foto": null,
+   "maten": null,
+   "levertijd": null
+  },
+  {
+   "id": "ysl-y-edp",
+   "naam": "Y Eau de Parfum",
+   "merk": "Yves Saint Laurent",
+   "concentratie": "EDP",
+   "geslacht": "heren",
+   "familie": "Houtachtig",
+   "sub": "Aromatisch-fris",
+   "accords": [
+    "aromatisch",
+    "houtig",
+    "citrus"
+   ],
+   "top": [
+    "Appel",
+    "Bergamot"
+   ],
+   "hart": [
+    "Salie",
+    "Geranium"
+   ],
+   "basis": [
+    "Ceder",
+    "Vetiver"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "lente",
+    "herfst"
+   ],
+   "moment": [
+    "kantoor",
+    "dagelijks"
+   ],
+   "karakter": [
+    "zelfverzekerd",
+    "modern",
+    "ambitieus"
+   ],
+   "jaar": 2018,
+   "oudeTekst": "Een fris-houtige geur met een 'succesvolle man'-imago - goed cadeau voor een ambitieuze ontvanger.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw",
+   "maten": [
+    {
+     "ml": 60,
+     "prijs": 95.2
+    },
+    {
+     "ml": 100,
+     "prijs": 128.8
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "boss-bottled",
+   "naam": "Boss Bottled",
+   "merk": "Hugo Boss",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Amber",
+   "sub": "Fruitig-kruidig",
+   "accords": [
+    "fruitig",
+    "kruidig",
+    "houtig"
+   ],
+   "top": [
+    "Appel",
+    "Citrusvruchten"
+   ],
+   "hart": [
+    "Kaneel",
+    "Anjer"
+   ],
+   "basis": [
+    "Sandelhout",
+    "Vanille",
+    "Cederhout"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "kantoor",
+    "dagelijks"
+   ],
+   "karakter": [
+    "klassiek",
+    "betrouwbaar",
+    "volwassen"
+   ],
+   "jaar": 1998,
+   "oudeTekst": "Een warme, toegankelijke klassieker met appel en kaneel - een vaste waarde als cadeau.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 56
+    },
+    {
+     "ml": 50,
+     "prijs": 72.8
+    },
+    {
+     "ml": 100,
+     "prijs": 58.99
+    },
+    {
+     "ml": 200,
+     "prijs": 130.4
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "versace-eros-edt",
+   "naam": "Eros",
+   "merk": "Versace",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Fris",
+   "sub": "Aromatisch-zoet",
+   "accords": [
+    "fris",
+    "zoet",
+    "houtig",
+    "amber"
+   ],
+   "top": [
+    "Munt",
+    "Groene appel",
+    "Citroen"
+   ],
+   "hart": [
+    "Tonkaboon",
+    "Ambroxan",
+    "Geranium"
+   ],
+   "basis": [
+    "Vanille",
+    "Ceder",
+    "Vetiver"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "lente",
+    "zomer"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "stoer",
+    "zelfverzekerd",
+    "speels"
+   ],
+   "jaar": 2012,
+   "oudeTekst": "Een krachtige, zoet-frisse geur die opvalt zonder ingewikkeld te zijn - populair bij een jonger publiek.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg",
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 52
+    },
+    {
+     "ml": 50,
+     "prijs": 68
+    },
+    {
+     "ml": 100,
+     "prijs": 88
+    },
+    {
+     "ml": 200,
+     "prijs": 83.99
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "joop-homme",
+   "naam": "Homme",
+   "merk": "Joop!",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Amber",
+   "sub": "Oosters-bloemig",
+   "accords": [
+    "zoet",
+    "bloemig",
+    "kruidig"
+   ],
+   "top": [
+    "Citrus"
+   ],
+   "hart": [
+    "Kruidnagel",
+    "Bloemig"
+   ],
+   "basis": [
+    "Vanille",
+    "Tonkaboon",
+    "Sandelhout"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "gedurfd",
+    "warm",
+    "sensueel"
+   ],
+   "jaar": 1989,
+   "oudeTekst": "Een iconische, zoet-warme geur uit de jaren '80 met een herkenbaar flesje - populair cadeau-idee.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA",
+   "maten": [
+    {
+     "ml": 75,
+     "prijs": 53.6
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "jpg-le-male",
+   "naam": "Le Male",
+   "merk": "Jean Paul Gaultier",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Amber",
+   "sub": "Fougère-oosters",
+   "accords": [
+    "lavendel",
+    "vanille",
+    "kruidig"
+   ],
+   "top": [
+    "Munt",
+    "Lavendel",
+    "Bergamot"
+   ],
+   "hart": [
+    "Kardemom",
+    "Kaneel"
+   ],
+   "basis": [
+    "Vanille",
+    "Tonkaboon",
+    "Sandelhout"
+   ],
+   "sillage": "sterk",
+   "seizoen": [
+    "herfst",
+    "winter"
+   ],
+   "moment": [
+    "avond",
+    "uitgaan"
+   ],
+   "karakter": [
+    "speels",
+    "klassiek",
+    "zelfverzekerd"
+   ],
+   "jaar": 1995,
+   "oudeTekst": "Herkenbaar aan het matrozenflesje en de lavendel-vanillecombinatie - een tijdloze bestseller.",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-13926-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjkxMjQwfGltYWdlL2pwZWd8YURCa0wyaGhaQzh4TVRFd01qYzVNalE0TWpnME5pOXdjbVF0Wm5KdmJuUXRNVE01TWpaZk9UVTBlREV4T1RJdWFuQm58MzYyODY5YzAwMzgxNWMxODIyNTY1MDE5OTY0NDNiY2NjZWY2MTI2MzkxMmFmNTVjZGJkMWZkMTg1YWM3MTM0MQ",
+   "maten": [
+    {
+     "ml": 75,
+     "prijs": 76.6
+    },
+    {
+     "ml": 125,
+     "prijs": 104.04
+    }
+   ],
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  {
+   "id": "rl-polo-blue",
+   "naam": "Polo Blue",
+   "merk": "Ralph Lauren",
+   "concentratie": "EDT",
+   "geslacht": "heren",
+   "familie": "Fris",
+   "sub": "Aquatisch-groen",
+   "accords": [
+    "waterig",
+    "groen",
+    "citrus"
+   ],
+   "top": [
+    "Meloen",
+    "Cucumber"
+   ],
+   "hart": [
+    "Geranium",
+    "Basilicum"
+   ],
+   "basis": [
+    "Musk",
+    "Ceder"
+   ],
+   "sillage": "gemiddeld",
+   "seizoen": [
+    "lente",
+    "zomer"
+   ],
+   "moment": [
+    "dagelijks",
+    "kantoor"
+   ],
+   "karakter": [
+    "fris",
+    "toegankelijk",
+    "klassiek"
+   ],
+   "jaar": 2013,
+   "oudeTekst": "Een frisse, groen-watergedreven zomergeur.",
+   "foto": null,
+   "maten": null,
+   "levertijd": null
+  }
+ ],
+ "lijstjes": [
+  {
+   "slug": "parfum-tot-50-euro",
+   "titel": "Parfum tot € 50",
+   "kort": "Bekende namen die je nu voor hooguit € 50 koopt.",
+   "aantal": 14,
+   "parfums": [
+    {
+     "id": "davidoff-cool-water",
+     "naam": "Cool Water",
+     "merk": "Davidoff",
+     "ml": 125,
+     "prijs": 29.99,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw"
+    },
+    {
+     "id": "vr-flowerbomb",
+     "naam": "Flowerbomb",
+     "merk": "Viktor & Rolf",
+     "ml": 20,
+     "prijs": 29.99,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE"
+    },
+    {
+     "id": "davidoff-cool-water-woman",
+     "naam": "Cool Water Woman",
+     "merk": "Davidoff",
+     "ml": 30,
+     "prijs": 36.8,
+     "foto": "https://www.iciparisxl.nl/medias/zoom-front-13497-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NzM4ODN8aW1hZ2UvanBlZ3xhRGt6TDJnMk9DODRPVGd6TlRRd05UTXhNak13TDNwdmIyMHRabkp2Ym5RdE1UTTBPVGRmT1RVMGVERXhPVEl8M2VhMTEyYjFiZjkwOTQwYTZlOTZlYTc0NmEyZDZjNTNjMTQ4ZGUzMDc0MWI4NzAyYmMwZDk4MTk5NzA3ZTcxNQ"
+    },
+    {
+     "id": "cacharel-amor-amor",
+     "naam": "Amor Amor",
+     "merk": "Cacharel",
+     "ml": 30,
+     "prijs": 39.2,
+     "foto": "https://www.iciparisxl.nl/medias/zoom-front-31644-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTQ0NTV8aW1hZ2UvanBlZ3xhREJqTDJnek9TODRPVGd6TXpJNE5UZzNPREEyTDNwdmIyMHRabkp2Ym5RdE16RTJORFJmT1RVMGVERXhPVEl8MWJmMzI2NTYyMDkzZjFlN2EzYmMzMWY0YzQ0MDY0NGMwYWFmYjRkNWE2NjVmNTQzMjIwZjc5MTI4ZjE5ZDhiOQ"
+    },
+    {
+     "id": "cacharel-anais-anais",
+     "naam": "Anaïs Anaïs",
+     "merk": "Cacharel",
+     "ml": 30,
+     "prijs": 39.2,
+     "foto": "https://www.iciparisxl.nl/medias/zoom-front-35879-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NDk1MDl8aW1hZ2UvanBlZ3xhRGd3TDJneU1pODRPVGM0TlRRNE9EVXdOekU0TDNwdmIyMHRabkp2Ym5RdE16VTROemxmT1RVMGVERXhPVEl8ZjQwMWJlMjFkOGNhMjNkNmNkYjZmMmNjNjBiOWUyZDgzMGJlMWZkNWYyMjZkYjA1ZDhiZGRlNDZjMmUyNjJmNA"
+    },
+    {
+     "id": "montblanc-legend",
+     "naam": "Legend",
+     "merk": "Montblanc",
+     "ml": 30,
+     "prijs": 39.2,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-654749-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTgzMDA0fGltYWdlL2pwZWd8YUdGakwyZ3lZaTg1T0RjNE5UVTJNVFEzTnpReUwzQnlaQzFtY205dWRDMDJOVFEzTkRsZk9UVTBlREV4T1RJdWFuQm58ZDU4ODJiY2IzNDgzZDg1MGY1ODAzYTRiOTA2NGYyMjg1OGUzZDk3OWEwNTYxN2UzNDE1NTQzZjI1NmI2OTRiYQ"
+    }
+   ]
+  },
+  {
+   "slug": "warme-wintergeuren-voor-haar",
+   "titel": "Warme wintergeuren voor haar",
+   "kort": "Amber, vanille en kruiden voor koude dagen.",
+   "aantal": 20,
+   "parfums": [
+    {
+     "id": "moschino-gold-fresh-couture",
+     "naam": "Gold Fresh Couture",
+     "merk": "Moschino",
+     "ml": 50,
+     "prijs": 59.2,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-1053798-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NDM2MTk2fGltYWdlL2pwZWd8YUROaEwyZzRaQzg1T0RJek5EVTBOakkxT0RJeUwzQnlaQzFtY205dWRDMHhNRFV6TnprNFh6azFOSGd4TVRreUxtcHdad3w0NWM0OGFmMmJhZjU1YWZjYTg3NTAyMjc1ZTMwZDM2ZmE2OGRkZTc2OTMxYWUyMzFlZWVhOGIyYzAzMjlhMzQ4"
+    },
+    {
+     "id": "paco-rabanne-olympea",
+     "naam": "Olympea",
+     "merk": "Paco Rabanne",
+     "ml": 30,
+     "prijs": 59.84,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-759826-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTYwMDE4fGltYWdlL2pwZWd8YURBMEwyaGhaaTh4TVRVeE16azFOakV3TmpJM01DOXdjbVF0Wm5KdmJuUXROelU1T0RJMlh6azFOSGd4TVRreUxtcHdad3wzMGRkZGYyMWZmYjE2M2QyNGZkOTczMTJmZTBlMWZkNTViN2YwYWQ4ZTllMzQzMzA4NTE1YjI1ODM4ZWFjNzNh"
+    },
+    {
+     "id": "jpg-scandal",
+     "naam": "Scandal",
+     "merk": "Jean Paul Gaultier",
+     "ml": 30,
+     "prijs": 63.08,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-904502-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTcyMDU3fGltYWdlL2pwZWd8YURSaEwyaGtNUzh4TWpBd01UYzNNVFE0TnpJMk1pOXdjbVF0Wm5KdmJuUXRPVEEwTlRBeVh6azFOSGd4TVRreUxtcHdad3w5YTkyZjJiNGExZTEwNzgyMmIxYTI0NmIwYzUxNzdjNzE1YmY4NmM3ZDkyYTVmMDA3YjIzYjcxZDRkNjNkNmIz"
+    },
+    {
+     "id": "hugo-boss-the-scent-for-her",
+     "naam": "Boss The Scent For Her",
+     "merk": "Hugo Boss",
+     "ml": 30,
+     "prijs": 64.8,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-824779-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA4OTE2fGltYWdlL2pwZWd8YURsbEwyZzFZaTh4TVRVeU9EZzBNRFkzTlRNMU9DOXdjbVF0Wm5KdmJuUXRPREkwTnpjNVh6azFOSGd4TVRreUxtcHdad3w5N2Q4ODllYjQ1ZGVhMzkwNzdkYzljY2Y2Nzk1ZjgzYmYxYzNmMmEzMTVlZDQ4MDYxNDE2NmMzMWQxNzg2ZjU4"
+    },
+    {
+     "id": "dior-hypnotic-poison",
+     "naam": "Hypnotic Poison",
+     "merk": "Dior",
+     "ml": 30,
+     "prijs": 65.44,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-16891-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA1OTA5fGltYWdlL2pwZWd8YURFMkwyaGpZUzh4TURnMk56WXhNamN4TWprNU1DOXdjbVF0Wm5KdmJuUXRNVFk0T1RGZk9UVTBlREV4T1RJdWFuQm58NTY4YWFkNjM3OTBhNWEwYzNlNzQ0NzRhMjE3ZjJhMDdiMzIxNmRhOTIyYTc4NzI1N2JiMmEwODgwZmIwMTEwYg"
+    },
+    {
+     "id": "carolina-herrera-good-girl",
+     "naam": "Good Girl",
+     "merk": "Carolina Herrera",
+     "ml": 30,
+     "prijs": 65.48,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-1017342-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODQ2NDF8aW1hZ2UvanBlZ3xhRFpsTDJobVppOHhNVFUyTVRjd05qVTROakUwTWk5d2NtUXRabkp2Ym5RdE1UQXhOek0wTWw4NU5UUjRNVEU1TWk1cWNHY3xjYjcyYjUyZDY3NzM5MmMzMmY5ZGY1YjcwNDZhNDAzZWEwMTEyYTdhY2FjNDdjYmExNWExZjNhNDIwNWMyNGFh"
+    }
+   ]
+  },
+  {
+   "slug": "warme-wintergeuren-voor-hem",
+   "titel": "Warme wintergeuren voor hem",
+   "kort": "Zoet, kruidig en vol, gemaakt voor koude dagen.",
+   "aantal": 31,
+   "parfums": [
+    {
+     "id": "paco-1million",
+     "naam": "1 Million",
+     "merk": "Paco Rabanne",
+     "ml": 30,
+     "prijs": 53.07,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw"
+    },
+    {
+     "id": "joop-homme",
+     "naam": "Homme",
+     "merk": "Joop!",
+     "ml": 75,
+     "prijs": 53.6,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA"
+    },
+    {
+     "id": "boss-bottled",
+     "naam": "Boss Bottled",
+     "merk": "Hugo Boss",
+     "ml": 30,
+     "prijs": 56.0,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ"
+    },
+    {
+     "id": "givenchy-pi",
+     "naam": "Pi",
+     "merk": "Givenchy",
+     "ml": 50,
+     "prijs": 68.8,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-19865-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTA5NjAxfGltYWdlL2pwZWd8YURkaEwyZzJaQzg1TnpNME16QTVOelF3TlRjMEwzQnlaQzFtY205dWRDMHhPVGcyTlY4NU5UUjRNVEU1TWk1cWNHY3xmZjZmYjUwMjdjNDVmZDYyMGEyNzBjYmJjY2M1MTQ0MDgyNjZhMjM2OWQzMDlhYTdjN2Y1OTc5YWQ0Y2E4ZTcz"
+    },
+    {
+     "id": "armani-emporio-swy-intensely",
+     "naam": "Stronger With You Intensely",
+     "merk": "Emporio Armani",
+     "ml": 30,
+     "prijs": 69.6,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-1006555-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTU1MDk5fGltYWdlL2pwZWd8YURFeEwyZ3pOaTh4TWpZd05qQXdOelUzTkRVMU9DOXdjbVF0Wm5KdmJuUXRNVEF3TmpVMU5WODVOVFI0TVRFNU1pNXFjR2N8ZTlmZDkxM2IyNmI3NDYwNWMwNGNmMmYwOTg2MjM4ZGM4NmNmMmIwODkwOTI4MjllZTZjNmU5ZTFkNjE3NjQ5MA"
+    },
+    {
+     "id": "armani-stronger-with-you",
+     "naam": "Stronger With You",
+     "merk": "Giorgio Armani",
+     "ml": 50,
+     "prijs": 72.8,
+     "foto": "https://www.iciparisxl.nl/medias/zoom-front-892217-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0MzE1fGltYWdlL2pwZWd8YURWakwyZzRNaTg0T1Rnek5ERTVNelUxTVRZMkwzcHZiMjB0Wm5KdmJuUXRPRGt5TWpFM1h6azFOSGd4TVRreXwwNWI1MGM2ZDUyZTc4MTA3YWRhOWQ3NzAwNjYxZjY1YzNlYzdjMGJkNDJjNjI4ZDdjZDg0NTE2MDA0YTlhODAx"
+    }
+   ]
+  },
+  {
+   "slug": "zachte-geuren-voor-kantoor",
+   "titel": "Zachte geuren voor kantoor",
+   "kort": "Dicht bij de huid, prettig voor wie naast je zit.",
+   "aantal": 25,
+   "parfums": [
+    {
+     "id": "calvin-klein-ck-one",
+     "naam": "CK One",
+     "merk": "Calvin Klein",
+     "ml": 200,
+     "prijs": 39.99,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+    },
+    {
+     "id": "ck-one",
+     "naam": "One",
+     "merk": "Calvin Klein",
+     "ml": 200,
+     "prijs": 39.99,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+    },
+    {
+     "id": "cacharel-noa",
+     "naam": "Noa",
+     "merk": "Cacharel",
+     "ml": 30,
+     "prijs": 41.6,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-18931-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NTc2ODR8aW1hZ2UvanBlZ3xhREUzTDJoaE1TOHhNVFl6TkRRd09EUXlNelExTkM5d2NtUXRabkp2Ym5RdE1UZzVNekZmT1RVMGVERXhPVEl1YW5CbnwxMTYyNDZjYzRlYmI0NzZkNzIxZjU1NGIwYzExNmRiYjY0OTdjZWNjMDg1NmEyMWRiZmYwMWE1ZTJkNzUzNjE0"
+    },
+    {
+     "id": "montblanc-legend-spirit",
+     "naam": "Legend Spirit",
+     "merk": "Montblanc",
+     "ml": 50,
+     "prijs": 55.2,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-789338-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTUzNzU2fGltYWdlL2pwZWd8YUdRNUwyaGhZaTg1T0RjNE5UVXpOemc0TkRRMkwzQnlaQzFtY205dWRDMDNPRGt6TXpoZk9UVTBlREV4T1RJdWFuQm58ZTBjMDM2MzhhN2E2Mzg5ZGY1Yzg3MWIzMzE4YjRiNjk3M2NjOTEwZjQ2MWUyNGZhYWZkMjYzYTI0MzYwMDk4ZA"
+    },
+    {
+     "id": "narciso-rodriguez-for-her-eau-de-toilette",
+     "naam": "For Her Eau de Toilette",
+     "merk": "Narciso Rodriguez",
+     "ml": 30,
+     "prijs": 56.0,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-664171-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NzI2NTN8aW1hZ2UvanBlZ3xhR1ExTDJoa055OHhNalV5TmpBMk1qUXpOak00TWk5d2NtUXRabkp2Ym5RdE5qWTBNVGN4WHprMU5IZ3hNVGt5TG1wd1p3fGEzNzYxNGVmMzA2NjkzMDA0OTQ1ODUxYjIzMGM2ZmUxMThjMzE1ZGYxNjRiNTBiYzVjOGI0MmY2MDRiNGE2NmM"
+    },
+    {
+     "id": "versace-yellow-diamond",
+     "naam": "Yellow Diamond",
+     "merk": "Versace",
+     "ml": 30,
+     "prijs": 56.0,
+     "foto": "https://www.iciparisxl.nl/medias/prd-front-558975-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NDgzNjA5fGltYWdlL2pwZWd8YURZMEwyZzFZeTh4TURJeU1EazNNVGd4T1RBek9DOXdjbVF0Wm5KdmJuUXROVFU0T1RjMVh6azFOSGd4TVRreUxtcHdad3w3MjdjNzZjNjUzOTM0ZTcwYzY5MjFkNTI5MjcyZTQ5MTkyYmZhOTk4ZGEyMmNkODczZDQ5Y2Q5NTc1OWVmMzEy"
+    }
+   ]
+  }
+ ],
+ "artikelen": [
+  {
+   "slug": "parfum-cadeau-kiezen-zonder-kennis",
+   "titel": "Parfum cadeau geven aan iemand die je niet goed kent",
+   "intro": "Een parfum voor een collega, de nieuwe partner van je broer of de buurvrouw? Zo kies je toch een geur die past.",
+   "minuten": 5,
+   "uitgelicht": true
+  },
+  {
+   "slug": "wat-betekent-edt-edp-parfum",
+   "titel": "Wat betekenen EDT, EDP en parfum op het etiket?",
+   "intro": "Eau de toilette, eau de parfum of extrait: wat die woorden zeggen over de geur, hoe lang hij blijft en welke versie je kiest, ook als cadeau.",
+   "minuten": 5,
+   "uitgelicht": false
+  },
+  {
+   "slug": "hoe-lang-blijft-parfum-ruiken",
+   "titel": "Hoe lang blijft parfum ruiken, en waarom is het bij jou zo snel weg?",
+   "intro": "Je spuit 's ochtends en een uur later ruik je niets meer. Dit bepaalt hoe lang een geur blijft, en dit kun je zelf doen om hem langer te laten hangen.",
+   "minuten": 5,
+   "uitgelicht": false
+  },
+  {
+   "slug": "geurfamilies-uitgelegd",
+   "titel": "Geurfamilies uitgelegd: bloemig, amber, fris en houtachtig",
+   "intro": "Weet je wat je lekker vindt, maar niet hoe je het moet noemen? Met de vier geurfamilies krijg je woorden voor je smaak en zoek je veel gerichter.",
+   "minuten": 4,
+   "uitgelicht": false
+  },
+  {
+   "slug": "parfum-gekregen-niet-lekker",
+   "titel": "Parfum cadeau gekregen, maar je vindt het niet lekker",
+   "intro": "Een mooie fles, goed bedoeld, maar de geur is niets voor jou. Wat je kunt doen: rustig testen, ruilen, doorgeven, verkopen of er iets anders mee doen.",
+   "minuten": 4,
+   "uitgelicht": false
+  }
+ ]
+}

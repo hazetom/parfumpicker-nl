@@ -1,0 +1,4 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><title>Gekeurde foto's ronde 3</title>
+<style>body{margin:0;font:13px system-ui;background:#f2f0ec}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}figure{margin:0;background:#fff}img{width:100%;height:260px;object-fit:cover;display:block}figcaption{padding:6px 8px}b{background:#111;color:#fff;padding:0 5px;margin-right:6px}</style>
+<div class="g" id="g"></div>
+<script>fetch('fotos.json').then(r=>r.json()).then(d=>{document.getElementById('g').innerHTML=d.fotos.map(f=>`<figure><img src="${f.url}?w=600&q=60&auto=format"><figcaption><b>${f.code}</b>${f.thema}: ${f.beschrijving}</figcaption></figure>`).join('')})</script></html>

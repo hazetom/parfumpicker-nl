@@ -1,6 +1,6 @@
-> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`; dit bestand wordt in ronde 3 herschreven.
-
 # Product
+
+Herschreven op 16 december 2026 (ronde 3, fase 0). Volgt `docs/plan-v3.md`. De vorige versie stuurde op "het rekenwerk is de boodschap"; Tom keurde dat af.
 
 ## Register
 
@@ -8,38 +8,52 @@ brand
 
 ## Platform
 
-web
+web, mobiel eerst
 
 ## Users
 
-People choosing a perfume — either as a gift for someone else or for themselves — who lack deep fragrance expertise and don't want to gamble on an expensive bottle. They're often overwhelmed by the sheer number of options and want a fast, trustworthy, personalized recommendation without first becoming a "geurexpert." Primary audience: gift-givers and self-shoppers, arriving with some intent but low confidence in their own judgment, on desktop or mobile.
+Mensen die een parfum zoeken, meestal als cadeau, soms voor zichzelf. Ze weten weinig van geuren, kennen de ontvanger soms maar half, en willen geen dure fles kopen die verkeerd valt. Ze komen binnen met een vraag ("wat geef ik mijn vader?") en willen weggaan met één naam waar ze een goed gevoel bij hebben. Op de telefoon, vaak in de weken voor een verjaardag, Sinterklaas, kerst, Valentijn of Moederdag.
 
 ## Product Purpose
 
-ParfumPicker.nl helps visitors find a perfume that genuinely fits — their own taste or someone else's — through a short, real algorithm-driven wizard (6 questions, about a minute) that weighs personality, sillage, budget, and scent notes against a real database of 752 perfumes. No account, no subscription, free. Success is a visitor completing the wizard and either buying via the shown affiliate link or leaving confident in a specific recommendation.
+ParfumPicker.nl is een vriend met verstand van parfum. Je vertelt voor wie je zoekt, in zes korte vragen, en je krijgt één parfum dat we zouden nemen, met in gewone taal hoe het ruikt en waarom het bij die persoon past. Daaronder twee of drie andere mooie keuzes, zodat je kunt kiezen. Daarnaast is het een website om rond te kijken: lijstjes, artikelen en overzichten voor haar en voor hem.
+
+Geslaagd is een bezoek als iemand denkt: "Oh fijn, dit is hem", en de fles koopt of met een goed gevoel verder kijkt.
 
 ## Positioning
 
-The only free Dutch perfume-matching tool that shows its real reasoning — every match ships with the actual criteria it satisfied, never vague marketing copy or an invented confidence number.
+Gratis Nederlands parfumadvies dat klinkt als een mens. Geen account, geen score, geen verkooppraatje. Het rekenwerk zit eronder, zoals bij een goede verkoper de ervaring.
 
 ## Brand Personality
 
-Zelfverzekerd, precies, rustig. Confident without being flashy — the voice reads like a knowledgeable friend who already did the analysis, not a salesperson. Matches are never oversold beyond what the data supports, and copy avoids manufactured urgency or hype.
+Warm, direct, met smaak. Enthousiast zonder te overdrijven. Praat zoals je tegen een vriend praat die om advies vraagt: "Dan zou ik deze nemen, en dit is waarom." Nooit een handleiding, nooit een verantwoording.
 
 ## Anti-references
 
-Heavy, dark block-panel design: large saturated color fields paired with dot-texture backgrounds and blinking radar-style decoration. It reads as heavy and undermines the calm-precision tone the brand is after.
+- Een rekentool of dashboard: percentages, punten, balkjes, trechters met aantallen.
+- Een prototype: overal dezelfde witte afgeronde kaartjes op beige, kleine grijze tekst, alles even zwaar.
+- Een site zonder beeld: geen foto, geen mens, geen bloem, geen flacon.
+- Kaal en zwart-wit, of juist een kleurwaas over het hele scherm.
+- Typische stockfoto's met lachende modellen.
 
 ## Design Principles
 
-Structure must encode real data. Numbers, percentages, pills, and counters are never decorative or illustrative — every one must trace back to the real matching engine, or it doesn't ship.
+1. **Helpt het iemand kiezen?** Elk onderdeel moet de keuze makkelijker maken. Zo niet, dan gaat het weg, ook als het klopt.
+2. **Krijg je er zin in?** Echte foto's, ruimte, ritme, een fles die je wilt vasthouden. Beeld over de volle breedte, dan tekst, dan een rij, dan weer beeld.
+3. **Zou een mens het zo zeggen?** Lees elke tekst hardop. Klinkt het als een handleiding, dan opnieuw. Zie `docs/stem.md`.
+4. **Klopt het?** Wat we tonen is waar en komt uit de engine of uit onze gegevens. We tonen alleen veel minder.
 
-Spend boldness in one place per screen. One signature moment (the wizard's live match-counter, a motif tied to scent itself) earns the eye; everything around it stays quiet.
+Eerlijk is niet hetzelfde als alles laten zien. Iets weglaten is niet oneerlijk. Een verkoper die goed adviseert noemt ook geen score.
 
-Calm confidence over decoration. Restraint, generous whitespace, and precise typography carry the premium feel that heavy color blocks and busy textures work against.
+## Vaste afspraken
 
-The tool is the proof, not the illustration. The wizard's own live-updating logic — the narrowing count, the real match criteria — is the marketing message. Decoration should point at that, never distract from it.
+- Geen percentages en punten in de uitslag. Die bestaan intern en mogen alleen op `/hoe-het-werkt/` uitgelegd worden.
+- Geen nepgetallen, verzonnen reviews, valse schaarste of "perfecte match".
+- Commissie heeft geen invloed op de volgorde. Eén korte regel bij de koopknop zegt dat.
+- De wizard staat in het vak op Home, met de site eromheen.
+- Blijvend: het logo, teal als merkkleur, de vier geurkleuren (bloemig, amber, fris, houtachtig).
+- Rustig, vriendelijk Nederlands. Nooit em-dashes.
 
 ## Accessibility & Inclusion
 
-No formal WCAG level has been set beyond good practice; treat WCAG AA as the working baseline. `prefers-reduced-motion` is an established, non-negotiable convention across the existing site — every animated element needs a static or crossfade fallback.
+WCAG AA als werkbasis. Mobiel eerst, snel laden. Elke beweging heeft een `prefers-reduced-motion`-variant.

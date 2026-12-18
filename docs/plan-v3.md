@@ -1,6 +1,8 @@
 # Plan ronde 3: van prototype naar website
 
 Versie 1, 16 december 2026. Geschreven door de dirigent van ronde 2, voor een nieuwe chat zonder voorkennis.
+
+**Stand van zaken:** fase 0 en 1 zijn uitgevoerd en Tom heeft gekozen. Lees daarna `docs/ronde3-voortgang.md`.
 Status: **nog niets van uitgevoerd.** Dit plan gaat vóór `docs/plan-v2.md`, `PRODUCT.md` en `DESIGN.md` waar ze elkaar tegenspreken.
 
 Werkbranch: `ronde-2-wow`, niets gepusht. Werk verder op een nieuwe branch `ronde-3-website` vanaf daar. Niet naar `main` pushen of live zetten zonder Toms akkoord.

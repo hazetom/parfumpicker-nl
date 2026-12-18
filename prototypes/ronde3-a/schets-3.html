@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<title>ParfumPicker: welk parfum maakt diegene blij?</title>
+<meta name="description" content="Vertel in zes korte vragen wat je van diegene weet. Wij zeggen welk parfum we zouden nemen, en waarom. Gratis, zonder account.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" href="../../src/assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&amp;family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="schets-3.css">
+<script src="site.js" defer></script>
+<script src="schets-3.js" defer></script>
+
+</head>
+<body class="pagina-home">
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="fles" viewBox="0 0 60 90"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><rect x="24" y="3" width="12" height="11" rx="2.5"/><rect x="20.5" y="14" width="19" height="6.5" rx="1"/><path d="M24 20.5V23c0 3.5-16 3-16 9.5V82q0 5 5 5h34q5 0 5-5V32.5c0-6.5-16-6-16-9.5v-2.5"/><rect x="17" y="50" width="26" height="16"/></g></symbol>
+  <symbol id="pijl" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="terug" viewBox="0 0 24 24"><path d="M19.5 12H5M10.5 6.5 5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="kop">
+  <div class="kop-in">
+    <a class="merk" href="index.html">
+      <img src="../../src/assets/img/logo.svg" width="36" height="36" alt="">
+      <span>ParfumPicker</span>
+    </a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="index.html#voor-haar">Voor haar</a>
+      <a href="index.html#voor-hem">Voor hem</a>
+      <a href="index.html#lijstjes">Lijstjes</a>
+      <a href="index.html#artikelen">Artikelen</a>
+      <a href="index.html#zo-werkt-het">Zo werkt het</a>
+    </nav>
+    <a class="knop kop-knop" href="index.html#vak">Vind een parfum</a>
+    <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu-scherm"><span class="menu-streep" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+<div class="menu-scherm" id="menu-scherm" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-scherm-kop">
+    <a class="merk" href="index.html"><img src="../../src/assets/img/logo.svg" width="36" height="36" alt=""><span>ParfumPicker</span></a>
+    <button class="menu-dicht" type="button">Sluiten <span aria-hidden="true" class="kruis"></span></button>
+  </div>
+  <nav class="menu-groot" aria-label="Hoofdmenu">
+    <a href="index.html#voor-haar">Voor haar</a>
+    <a href="index.html#voor-hem">Voor hem</a>
+    <a href="index.html#lijstjes">Lijstjes</a>
+    <a href="index.html#artikelen">Artikelen</a>
+    <a href="index.html#zo-werkt-het">Zo werkt het</a>
+  </nav>
+  <a class="knop knop-groot" href="index.html#vak">Vind een parfum</a>
+  <a class="menu-uitgelicht" href="index.html#lijstjes"><img src="https://images.unsplash.com/photo-1792736945393-5374c33a5be7?w=240&h=240&q=75&auto=format&fit=crop" width="96" height="96" alt="" loading="lazy"><span>Cadeau-ideeën voor de feestdagen<small>Kant-en-klare lijstjes</small></span></a>
+  <p class="menu-klein"><a href="#">Over ons</a><a href="#">Veelgestelde vragen</a><a href="#">Privacy</a></p>
+</div>
+
+<main id="inhoud">
+
+<section class="vak vak-start s3" id="vak" aria-labelledby="vak-kop">
+  <figure class="vak-foto">
+    <img src="https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=1400&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=1400&q=75&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1788713756143-fcfc915940f0?w=2000&q=75&auto=format&fit=crop 2000w" sizes="(min-width: 1000px) 135vw, 100vw" width="2000" height="1333" alt="Hand houdt een klein ingepakt cadeautje in het zonlicht" fetchpriority="high">
+  </figure>
+  <div class="vak-in">
+    <div class="blad s3-blad" data-stap="1">
+
+      <div class="s3-intro">
+        <h1 id="vak-kop" class="start-kop">Welk parfum maakt diegene <em>blij?</em></h1>
+        <p class="lede">Vertel in zes korte vragen wat je van diegene weet. Wij zeggen welk parfum we zouden nemen, en waarom.</p>
+      </div>
+
+      <aside class="s3-advies" aria-labelledby="s3-advies-kop">
+        <div class="s3-advies-boven">
+          <h2 class="s3-advies-kop" id="s3-advies-kop">Jouw advies</h2>
+          <p class="s3-stapnr">Vraag <span class="s3-nr">1</span> van 6</p>
+        </div>
+        <div class="s3-fles-plek">
+          <svg class="s3-fles" viewBox="428 92 296 536" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="s3-binnen"><path d="M478 250H642Q656 250 656 264V540Q656 552 644 552H476Q464 552 464 540V264Q464 250 478 250Z"/></clipPath>
+              <pattern id="s3-arcering" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="5" class="arceer"/></pattern>
+            </defs>
+            <path class="lijn" d="M432 590H720"/>
+            <path class="schaduw" fill="url(#s3-arcering)" d="M456 590H670L716 606L704 613H548Z"/>
+            <g clip-path="url(#s3-binnen)">
+              <g class="s3-lagen"></g>
+              <path class="glans" d="M477 308V538"/>
+              <path class="glans glans-dun" d="M645 314V430"/>
+            </g>
+            <path class="glas" d="M534 236H470Q450 236 450 256V574Q450 590 466 590H654Q670 590 670 574V256Q670 236 650 236H586"/>
+            <path class="glas-binnen" d="M478 250H642Q656 250 656 264V540Q656 552 644 552H476Q464 552 464 540V264Q464 250 478 250Z"/>
+            <path class="lijn lijn-zacht" d="M468 573H652"/>
+            <rect class="etiket" x="500" y="392" width="120" height="66"/>
+            <path class="lijn lijn-zacht s3-etiket-lijnen" d="M520 416H600M534 431H586"/>
+            <text class="s3-etiket-tekst" x="560" y="433" text-anchor="middle"></text>
+            <rect class="vlak" x="520" y="204" width="80" height="32" rx="2"/>
+            <path class="lijn lijn-zacht" d="M528 207V233M536 207V233M544 207V233M552 207V233M560 207V233M568 207V233M576 207V233M584 207V233M592 207V233"/>
+            <rect class="vlak" x="538" y="160" width="44" height="44" rx="8"/>
+            <rect class="vlak" x="582" y="173" width="7" height="7" rx="1.5"/>
+            <g class="nevel"><circle cx="627.1" cy="148.4" r="1.37" style="--d:3.71s" opacity="0.76"/><circle cx="609.9" cy="164.9" r="1.23" style="--d:0.21s" opacity="0.90"/><circle cx="611.5" cy="162.3" r="2.07" style="--d:2.13s" opacity="0.88"/><circle cx="650.5" cy="143.7" r="1.16" style="--d:3.11s" opacity="0.63"/><circle cx="681.0" cy="137.3" r="0.84" style="--d:3.41s" opacity="0.46"/><circle cx="643.9" cy="150.2" r="0.78" style="--d:3.00s" opacity="0.68"/><circle cx="687.4" cy="140.5" r="0.74" style="--d:3.93s" opacity="0.43"/><circle cx="620.2" cy="162.7" r="1.29" style="--d:0.43s" opacity="0.84"/><circle cx="618.3" cy="161.5" r="1.72" style="--d:0.34s" opacity="0.84"/><circle cx="649.1" cy="118.5" r="0.84" style="--d:2.36s" opacity="0.55"/><circle cx="645.3" cy="155.6" r="1.16" style="--d:2.85s" opacity="0.69"/><circle cx="642.5" cy="161.0" r="1.55" style="--d:2.50s" opacity="0.72"/><circle cx="634.9" cy="135.0" r="1.12" style="--d:0.71s" opacity="0.67"/><circle cx="628.1" cy="147.1" r="1.33" style="--d:1.97s" opacity="0.75"/><circle cx="626.1" cy="160.2" r="0.91" style="--d:0.01s" opacity="0.80"/><circle cx="661.1" cy="119.9" r="0.76" style="--d:2.17s" opacity="0.50"/><circle cx="657.6" cy="109.7" r="0.83" style="--d:1.63s" opacity="0.48"/><circle cx="655.0" cy="120.2" r="0.94" style="--d:1.93s" opacity="0.53"/><circle cx="655.0" cy="102.2" r="0.79" style="--d:3.54s" opacity="0.46"/><circle cx="630.7" cy="161.3" r="1.79" style="--d:2.86s" opacity="0.78"/><circle cx="632.2" cy="165.2" r="1.04" style="--d:3.30s" opacity="0.78"/><circle cx="684.7" cy="153.3" r="0.86" style="--d:3.03s" opacity="0.47"/><circle cx="651.2" cy="153.0" r="0.98" style="--d:0.82s" opacity="0.65"/><circle cx="694.6" cy="153.4" r="0.81" style="--d:2.80s" opacity="0.41"/><circle cx="654.3" cy="154.7" r="1.10" style="--d:1.35s" opacity="0.64"/><circle cx="618.0" cy="164.6" r="1.33" style="--d:3.00s" opacity="0.85"/><circle cx="669.9" cy="107.4" r="0.74" style="--d:2.74s" opacity="0.42"/><circle cx="670.5" cy="162.3" r="1.11" style="--d:3.29s" opacity="0.56"/><circle cx="649.8" cy="124.9" r="0.73" style="--d:2.99s" opacity="0.57"/><circle cx="638.0" cy="130.2" r="1.41" style="--d:0.79s" opacity="0.64"/><circle cx="631.3" cy="146.2" r="1.53" style="--d:3.94s" opacity="0.73"/><circle cx="703.9" cy="171.5" r="0.75" style="--d:0.95s" opacity="0.37"/><circle cx="703.2" cy="149.5" r="0.72" style="--d:3.34s" opacity="0.36"/><circle cx="665.7" cy="133.3" r="0.87" style="--d:0.74s" opacity="0.53"/><circle cx="608.9" cy="170.8" r="0.90" style="--d:3.06s" opacity="0.92"/><circle cx="616.5" cy="165.5" r="1.37" style="--d:3.97s" opacity="0.86"/><circle cx="626.6" cy="157.6" r="1.30" style="--d:1.63s" opacity="0.79"/><circle cx="666.2" cy="163.0" r="1.12" style="--d:0.94s" opacity="0.58"/><circle cx="655.6" cy="158.1" r="1.27" style="--d:2.99s" opacity="0.64"/><circle cx="655.2" cy="160.7" r="1.41" style="--d:0.34s" opacity="0.64"/><circle cx="669.8" cy="158.0" r="1.17" style="--d:1.49s" opacity="0.56"/><circle cx="668.1" cy="139.3" r="0.83" style="--d:1.37s" opacity="0.53"/><circle cx="675.8" cy="147.8" r="0.71" style="--d:3.15s" opacity="0.51"/><circle cx="658.0" cy="135.8" r="1.15" style="--d:2.13s" opacity="0.57"/><circle cx="639.8" cy="160.3" r="1.66" style="--d:3.17s" opacity="0.73"/><circle cx="608.5" cy="169.3" r="1.48" style="--d:0.24s" opacity="0.92"/><circle cx="645.5" cy="125.7" r="0.98" style="--d:3.68s" opacity="0.59"/><circle cx="603.8" cy="168.9" r="1.08" style="--d:1.72s" opacity="0.94"/><circle cx="699.3" cy="149.1" r="0.71" style="--d:3.78s" opacity="0.38"/><circle cx="622.6" cy="163.3" r="0.74" style="--d:2.17s" opacity="0.83"/><circle cx="624.6" cy="156.3" r="1.80" style="--d:1.75s" opacity="0.80"/><circle cx="610.9" cy="163.9" r="1.35" style="--d:0.07s" opacity="0.89"/><circle cx="650.3" cy="132.6" r="0.89" style="--d:1.58s" opacity="0.60"/><circle cx="649.8" cy="124.0" r="1.27" style="--d:2.49s" opacity="0.57"/><circle cx="620.4" cy="168.0" r="0.96" style="--d:3.76s" opacity="0.85"/><circle cx="652.5" cy="125.2" r="1.09" style="--d:2.93s" opacity="0.56"/><circle cx="622.8" cy="158.0" r="0.98" style="--d:0.22s" opacity="0.81"/><circle cx="685.1" cy="121.4" r="0.74" style="--d:3.47s" opacity="0.40"/><circle cx="678.9" cy="124.4" r="0.70" style="--d:1.64s" opacity="0.43"/><circle cx="659.7" cy="101.0" r="0.87" style="--d:1.15s" opacity="0.43"/></g>
+            <path class="s3-maat" d="M684 300H690V552H684M690 510H685M690 468H685M690 426H685M690 384H685M690 342H685"/>
+          </svg>
+        </div>
+        <div class="s3-advies-tekst">
+          <p class="s3-zin" aria-live="polite"><span class="s3-belofte">Hier verschijnt het parfum dat wij zouden nemen, met de reden erbij.</span></p>
+          <p class="s3-nog" hidden></p>
+          <ol class="s3-stappen" aria-hidden="true"><li class="nu"></li><li></li><li></li><li></li><li></li><li></li></ol>
+        </div>
+        <p class="s3-bron"><span class="s3-stip" aria-hidden="true"></span>We zoeken in 752 parfums. 209 koop je direct bij ICI Paris XL.</p>
+      </aside>
+
+      <div class="s3-vragen">
+        <form class="s3-vraag s3-v1" action="vraag.html" method="get">
+          <fieldset>
+            <legend class="s3-legend s3-legend-v1">Voor wie is het?</legend>
+            <ul class="s3-keuzes" role="list">
+              <li><button class="s3-keuze" type="submit" name="voor" value="haar">
+                <svg class="s3-icoon" viewBox="4 4 40 40" aria-hidden="true" focusable="false">
+                  <rect class="doos" x="12" y="23" width="24" height="17"/>
+                  <rect class="doos" x="10" y="18" width="28" height="6" rx="1"/>
+                  <rect class="lint lint-bloemig" x="21.5" y="18" width="5" height="22"/>
+                  <path class="lint lint-bloemig" d="M24 18c-3-6.5-11-8.5-11-4.2 0 2.6 5 4.2 11 4.2zM24 18c3-6.5 11-8.5 11-4.2 0 2.6-5 4.2-11 4.2z"/>
+                </svg>
+                <span class="keuze-tekst"><b>Een cadeau voor haar</b><small>Ook als je haar smaak maar half kent</small></span>
+                <span class="keuze-pijl" aria-hidden="true"><svg><use href="#pijl"/></svg></span>
+              </button></li>
+              <li><button class="s3-keuze" type="submit" name="voor" value="hem">
+                <svg class="s3-icoon" viewBox="4 4 40 40" aria-hidden="true" focusable="false">
+                  <rect class="doos" x="8" y="23" width="32" height="16"/>
+                  <rect class="doos" x="6.5" y="18.5" width="35" height="5.5" rx="1"/>
+                  <rect class="lint lint-fris" x="17" y="18.5" width="4.2" height="20.5"/>
+                  <rect class="lint lint-fris" x="8" y="29.5" width="32" height="3.6"/>
+                  <path class="lint lint-fris" d="M19.1 18.5c-2.2-5-8.6-6.4-8.6-3.2 0 2 3.8 3.2 8.6 3.2zM19.1 18.5c2.2-5 8.6-6.4 8.6-3.2 0 2-3.8 3.2-8.6 3.2z"/>
+                  <path class="draad" d="M27 17.5c3-1.8 5.4-3.6 7.2-6"/>
+                  <path class="kaartje" d="M33 7.2l6.8-2.4 2.2 6.2-6.8 2.4z"/>
+                </svg>
+                <span class="keuze-tekst"><b>Een cadeau voor hem</b><small>Ook als je zijn smaak maar half kent</small></span>
+                <span class="keuze-pijl" aria-hidden="true"><svg><use href="#pijl"/></svg></span>
+              </button></li>
+              <li><button class="s3-keuze" type="submit" name="voor" value="mezelf">
+                <svg class="s3-icoon" viewBox="4 4 40 40" aria-hidden="true" focusable="false">
+                  <path class="glasje" d="M19.5 17v1.5c0 2.6-9 2.5-9 7.2V40q0 3 3 3h21q3 0 3-3V25.7c0-4.7-9-4.6-9-7.2V17z"/>
+                  <path class="vocht vocht-amber" d="M10.5 31.5q3.2-1.6 6.4 0t6.4 0t6.4 0t7.8 0V40q0 3-3 3h-21q-3 0-3-3z"/>
+                  <path class="glasje-lijn" d="M19.5 17v1.5c0 2.6-9 2.5-9 7.2V40q0 3 3 3h21q3 0 3-3V25.7c0-4.7-9-4.6-9-7.2V17"/>
+                  <rect class="doos" x="16.5" y="12.5" width="15" height="4.5" rx=".8"/>
+                  <rect class="doos" x="19.5" y="5" width="9" height="7.5" rx="2"/>
+                  <rect class="etiketje" x="17" y="33" width="14" height="6.5"/>
+                </svg>
+                <span class="keuze-tekst"><b>Voor mezelf</b><small>Je eigen smaak, of juist iets nieuws</small></span>
+                <span class="keuze-pijl" aria-hidden="true"><svg><use href="#pijl"/></svg></span>
+              </button></li>
+            </ul>
+          </fieldset>
+          <p class="klein blad-voet">Gratis, zonder account. Duurt ongeveer een minuut.</p>
+        </form>
+
+        <form class="s3-vraag s3-v2" action="vraag.html" method="get" hidden>
+          <h2 class="s3-vraag-titel" id="s3-v2-kop" tabindex="-1">Draagt hij een parfum dat je kent?</h2>
+          <label class="s3-zoek-label" for="s3-zoek">Zoek op naam of merk</label>
+          <div class="s3-zoek">
+            <svg class="s3-loep" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+            <input id="s3-zoek" name="draagt" type="text" list="s3-namen" autocomplete="off" spellcheck="false" placeholder="Typ een paar letters">
+            <datalist id="s3-namen"></datalist>
+          </div>
+          <div class="s3-tip-rij">
+            <p class="s3-tip-label" id="s3-tip-label">Bijvoorbeeld</p>
+            <button class="s3-weet-knop" type="button" aria-expanded="false" aria-controls="s3-richting">Weet ik niet</button>
+          </div>
+          <div class="s3-tip">
+            <button class="s3-suggestie" type="button" aria-pressed="false" aria-describedby="s3-tip-label">
+              <span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-369352-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTUzMDd8aW1hZ2UvanBlZ3xhRFZpTDJnNU15OHhNVFV3TXpjMU5URXpNamsxT0M5d2NtUXRabkp2Ym5RdE16WTVNelV5WHprMU5IZ3hNVGt5TG1wd1p3fDM2NDNiODZiM2EwZTczMTg2Yzc2MjNlNTI5NWE4OTEwZDFmNDNiOTEzYjVhYzVlMzg0YTU0OThiYTVmOGEwM2U" width="954" height="1192" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg></span></span>
+              <span class="s3-suggestie-tekst"><b>Dior Homme Intense</b><small>Dior, met lavendel, iris en amber</small></span>
+              <span class="optie-rondje" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="s3-richting" id="s3-richting" hidden>
+            <div class="s3-chips" role="group" aria-labelledby="s3-tip-label">
+              <button class="s3-chip" type="button" data-familie="fris" aria-pressed="false"><i aria-hidden="true"></i>Fris</button>
+              <button class="s3-chip" type="button" data-familie="bloemig" aria-pressed="false"><i aria-hidden="true"></i>Bloemig</button>
+              <button class="s3-chip" type="button" data-familie="amber" aria-pressed="false"><i aria-hidden="true"></i>Warm</button>
+              <button class="s3-chip" type="button" data-familie="hout" aria-pressed="false"><i aria-hidden="true"></i>Houtachtig</button>
+            </div>
+          </div>
+          <div class="s3-voet">
+            <button class="terug s3-terug" type="button" aria-label="Terug naar vraag 1"><svg aria-hidden="true"><use href="#terug"/></svg></button>
+            <button class="knop s3-volgende" type="submit" aria-disabled="true">Volgende <svg aria-hidden="true"><use href="#pijl"/></svg></button>
+          </div>
+          <p class="s3-hint" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="letten" id="zo-werkt-het" aria-labelledby="letten-kop">
+  <div class="breed sectie-kop letten-kop">
+    <h2 id="letten-kop">Waar we op letten</h2>
+    <p class="lede">Een goede verkoper vraagt eerst voor wie het is. Wij ook. Dit nemen we mee als we zoeken.</p>
+  </div>
+  <div class="breed">
+<figure class="plaat plaat-breed">
+  <svg class="plaat-svg" viewBox="80 40 960 620" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="binnen-b"><path d="M478 250H642Q656 250 656 264V540Q656 552 644 552H476Q464 552 464 540V264Q464 250 478 250Z"/></clipPath>
+      <pattern id="arcering-b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="5" class="arceer"/></pattern>
+    </defs>
+    <path class="lijn" d="M200 590H1000"/>
+    <path class="schaduw" fill="url(#arcering-b)" d="M456 590H670L962 628L938 640H704Z"/>
+    <g clip-path="url(#binnen-b)">
+      <path class="laag laag-fris" d="M360 300 q30 -3.5 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H360 Z"/>
+      <path class="laag laag-bloemig" d="M360 362 q30 -3.5 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H360 Z"/>
+      <path class="laag laag-amber" d="M360 426 q30 -3.5 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H360 Z"/>
+      <path class="laag laag-hout" d="M360 488 q30 -3.5 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V560 H360 Z"/>
+      <path class="glans" d="M477 308V538"/>
+      <path class="glans glans-dun" d="M645 314V430"/>
+    </g>
+    <path class="glas" d="M534 236H470Q450 236 450 256V574Q450 590 466 590H654Q670 590 670 574V256Q670 236 650 236H586"/>
+    <path class="glas-binnen" d="M478 250H642Q656 250 656 264V540Q656 552 644 552H476Q464 552 464 540V264Q464 250 478 250Z"/>
+    <path class="lijn lijn-zacht" d="M468 573H652"/>
+    <rect class="etiket" x="500" y="392" width="120" height="66"/>
+    <path class="lijn lijn-zacht" d="M520 416H600M534 431H586"/>
+    <rect class="vlak" x="520" y="204" width="80" height="32" rx="2"/>
+    <path class="lijn lijn-zacht" d="M528 207V233M536 207V233M544 207V233M552 207V233M560 207V233M568 207V233M576 207V233M584 207V233M592 207V233"/>
+    <rect class="vlak" x="538" y="160" width="44" height="44" rx="8"/>
+    <rect class="vlak" x="582" y="173" width="7" height="7" rx="1.5"/>
+    <g class="nevel"><circle cx="627.1" cy="148.4" r="1.37" style="--d:3.71s" opacity="0.76"/><circle cx="609.9" cy="164.9" r="1.23" style="--d:0.21s" opacity="0.90"/><circle cx="611.5" cy="162.3" r="2.07" style="--d:2.13s" opacity="0.88"/><circle cx="650.5" cy="143.7" r="1.16" style="--d:3.11s" opacity="0.63"/><circle cx="681.0" cy="137.3" r="0.84" style="--d:3.41s" opacity="0.46"/><circle cx="643.9" cy="150.2" r="0.78" style="--d:3.00s" opacity="0.68"/><circle cx="687.4" cy="140.5" r="0.74" style="--d:3.93s" opacity="0.43"/><circle cx="620.2" cy="162.7" r="1.29" style="--d:0.43s" opacity="0.84"/><circle cx="618.3" cy="161.5" r="1.72" style="--d:0.34s" opacity="0.84"/><circle cx="649.1" cy="118.5" r="0.84" style="--d:2.36s" opacity="0.55"/><circle cx="645.3" cy="155.6" r="1.16" style="--d:2.85s" opacity="0.69"/><circle cx="642.5" cy="161.0" r="1.55" style="--d:2.50s" opacity="0.72"/><circle cx="634.9" cy="135.0" r="1.12" style="--d:0.71s" opacity="0.67"/><circle cx="628.1" cy="147.1" r="1.33" style="--d:1.97s" opacity="0.75"/><circle cx="626.1" cy="160.2" r="0.91" style="--d:0.01s" opacity="0.80"/><circle cx="661.1" cy="119.9" r="0.76" style="--d:2.17s" opacity="0.50"/><circle cx="657.6" cy="109.7" r="0.83" style="--d:1.63s" opacity="0.48"/><circle cx="655.0" cy="120.2" r="0.94" style="--d:1.93s" opacity="0.53"/><circle cx="655.0" cy="102.2" r="0.79" style="--d:3.54s" opacity="0.46"/><circle cx="630.7" cy="161.3" r="1.79" style="--d:2.86s" opacity="0.78"/><circle cx="632.2" cy="165.2" r="1.04" style="--d:3.30s" opacity="0.78"/><circle cx="684.7" cy="153.3" r="0.86" style="--d:3.03s" opacity="0.47"/><circle cx="651.2" cy="153.0" r="0.98" style="--d:0.82s" opacity="0.65"/><circle cx="694.6" cy="153.4" r="0.81" style="--d:2.80s" opacity="0.41"/><circle cx="654.3" cy="154.7" r="1.10" style="--d:1.35s" opacity="0.64"/><circle cx="618.0" cy="164.6" r="1.33" style="--d:3.00s" opacity="0.85"/><circle cx="669.9" cy="107.4" r="0.74" style="--d:2.74s" opacity="0.42"/><circle cx="670.5" cy="162.3" r="1.11" style="--d:3.29s" opacity="0.56"/><circle cx="649.8" cy="124.9" r="0.73" style="--d:2.99s" opacity="0.57"/><circle cx="638.0" cy="130.2" r="1.41" style="--d:0.79s" opacity="0.64"/><circle cx="631.3" cy="146.2" r="1.53" style="--d:3.94s" opacity="0.73"/><circle cx="703.9" cy="171.5" r="0.75" style="--d:0.95s" opacity="0.37"/><circle cx="703.2" cy="149.5" r="0.72" style="--d:3.34s" opacity="0.36"/><circle cx="665.7" cy="133.3" r="0.87" style="--d:0.74s" opacity="0.53"/><circle cx="608.9" cy="170.8" r="0.90" style="--d:3.06s" opacity="0.92"/><circle cx="616.5" cy="165.5" r="1.37" style="--d:3.97s" opacity="0.86"/><circle cx="626.6" cy="157.6" r="1.30" style="--d:1.63s" opacity="0.79"/><circle cx="666.2" cy="163.0" r="1.12" style="--d:0.94s" opacity="0.58"/><circle cx="655.6" cy="158.1" r="1.27" style="--d:2.99s" opacity="0.64"/><circle cx="655.2" cy="160.7" r="1.41" style="--d:0.34s" opacity="0.64"/><circle cx="669.8" cy="158.0" r="1.17" style="--d:1.49s" opacity="0.56"/><circle cx="668.1" cy="139.3" r="0.83" style="--d:1.37s" opacity="0.53"/><circle cx="675.8" cy="147.8" r="0.71" style="--d:3.15s" opacity="0.51"/><circle cx="658.0" cy="135.8" r="1.15" style="--d:2.13s" opacity="0.57"/><circle cx="639.8" cy="160.3" r="1.66" style="--d:3.17s" opacity="0.73"/><circle cx="608.5" cy="169.3" r="1.48" style="--d:0.24s" opacity="0.92"/><circle cx="645.5" cy="125.7" r="0.98" style="--d:3.68s" opacity="0.59"/><circle cx="603.8" cy="168.9" r="1.08" style="--d:1.72s" opacity="0.94"/><circle cx="699.3" cy="149.1" r="0.71" style="--d:3.78s" opacity="0.38"/><circle cx="622.6" cy="163.3" r="0.74" style="--d:2.17s" opacity="0.83"/><circle cx="624.6" cy="156.3" r="1.80" style="--d:1.75s" opacity="0.80"/><circle cx="610.9" cy="163.9" r="1.35" style="--d:0.07s" opacity="0.89"/><circle cx="650.3" cy="132.6" r="0.89" style="--d:1.58s" opacity="0.60"/><circle cx="649.8" cy="124.0" r="1.27" style="--d:2.49s" opacity="0.57"/><circle cx="620.4" cy="168.0" r="0.96" style="--d:3.76s" opacity="0.85"/><circle cx="652.5" cy="125.2" r="1.09" style="--d:2.93s" opacity="0.56"/><circle cx="622.8" cy="158.0" r="0.98" style="--d:0.22s" opacity="0.81"/><circle cx="685.1" cy="121.4" r="0.74" style="--d:3.47s" opacity="0.40"/><circle cx="678.9" cy="124.4" r="0.70" style="--d:1.64s" opacity="0.43"/><circle cx="659.7" cy="101.0" r="0.87" style="--d:1.15s" opacity="0.43"/></g>
+    <g class="takje"><path class="takje-steel" d="M296 589 Q371.4 589.5 446 578"/><line x1="301.4" y1="589.4" x2="310.0" y2="602.2"/><line x1="301.4" y1="589.4" x2="308.1" y2="575.6"/><line x1="306.8" y1="589.8" x2="316.2" y2="603.6"/><line x1="306.8" y1="589.8" x2="314.0" y2="574.8"/><line x1="312.2" y1="590.1" x2="322.3" y2="605.0"/><line x1="312.2" y1="590.1" x2="320.0" y2="574.0"/><line x1="317.6" y1="590.4" x2="327.3" y2="604.6"/><line x1="317.6" y1="590.4" x2="325.1" y2="574.9"/><line x1="323.0" y1="590.5" x2="331.5" y2="603.0"/><line x1="323.0" y1="590.5" x2="329.6" y2="577.0"/><line x1="328.4" y1="590.7" x2="337.9" y2="604.7"/><line x1="328.4" y1="590.7" x2="335.8" y2="575.4"/><line x1="333.8" y1="590.7" x2="342.6" y2="603.7"/><line x1="333.8" y1="590.7" x2="340.6" y2="576.7"/><line x1="339.2" y1="590.7" x2="347.2" y2="602.5"/><line x1="339.2" y1="590.7" x2="345.4" y2="577.9"/><line x1="344.6" y1="590.7" x2="351.6" y2="601.0"/><line x1="344.6" y1="590.7" x2="350.0" y2="579.5"/><line x1="350.0" y1="590.6" x2="358.5" y2="603.2"/><line x1="350.0" y1="590.6" x2="356.6" y2="576.8"/><line x1="355.3" y1="590.4" x2="362.3" y2="600.7"/><line x1="355.3" y1="590.4" x2="360.7" y2="579.2"/><line x1="360.7" y1="590.1" x2="369.0" y2="602.4"/><line x1="360.7" y1="590.1" x2="367.1" y2="576.8"/><line x1="366.1" y1="589.8" x2="373.6" y2="601.0"/><line x1="366.1" y1="589.8" x2="371.9" y2="577.7"/><line x1="371.4" y1="589.5" x2="379.3" y2="601.1"/><line x1="371.4" y1="589.5" x2="377.5" y2="576.9"/><line x1="376.8" y1="589.1" x2="384.4" y2="600.2"/><line x1="376.8" y1="589.1" x2="382.6" y2="576.9"/><line x1="382.1" y1="588.6" x2="390.0" y2="600.2"/><line x1="382.1" y1="588.6" x2="388.2" y2="575.9"/><line x1="387.5" y1="588.0" x2="393.6" y2="597.1"/><line x1="387.5" y1="588.0" x2="392.3" y2="578.1"/><line x1="392.8" y1="587.4" x2="399.2" y2="596.9"/><line x1="392.8" y1="587.4" x2="397.8" y2="577.1"/><line x1="398.2" y1="586.8" x2="404.3" y2="595.8"/><line x1="398.2" y1="586.8" x2="402.9" y2="577.0"/><line x1="403.5" y1="586.0" x2="409.5" y2="594.9"/><line x1="403.5" y1="586.0" x2="408.1" y2="576.4"/><line x1="408.8" y1="585.2" x2="415.2" y2="594.7"/><line x1="408.8" y1="585.2" x2="413.8" y2="575.0"/><line x1="414.2" y1="584.4" x2="419.7" y2="592.6"/><line x1="414.2" y1="584.4" x2="418.5" y2="575.4"/><line x1="419.5" y1="583.5" x2="425.2" y2="592.0"/><line x1="419.5" y1="583.5" x2="423.9" y2="574.2"/><line x1="424.8" y1="582.5" x2="430.5" y2="590.9"/><line x1="424.8" y1="582.5" x2="429.2" y2="573.4"/><line x1="430.1" y1="581.5" x2="435.5" y2="589.4"/><line x1="430.1" y1="581.5" x2="434.2" y2="572.8"/><line x1="435.4" y1="580.4" x2="441.0" y2="588.6"/><line x1="435.4" y1="580.4" x2="439.7" y2="571.4"/><line x1="440.7" y1="579.2" x2="446.4" y2="587.7"/><line x1="440.7" y1="579.2" x2="445.1" y2="570.0"/></g>
+    <g class="takje"><path class="takje-steel" d="M360 586 Q379.8 577.7 392 560"/><line x1="363.8" y1="585.3" x2="372.5" y2="588.6"/><line x1="363.8" y1="585.3" x2="362.3" y2="576.1"/><line x1="367.4" y1="584.3" x2="375.3" y2="587.3"/><line x1="367.4" y1="584.3" x2="366.1" y2="575.9"/><line x1="370.8" y1="583.0" x2="380.7" y2="586.8"/><line x1="370.8" y1="583.0" x2="369.1" y2="572.6"/><line x1="374.0" y1="581.5" x2="381.0" y2="584.2"/><line x1="374.0" y1="581.5" x2="372.8" y2="574.1"/><line x1="377.0" y1="579.7" x2="384.6" y2="582.6"/><line x1="377.0" y1="579.7" x2="375.7" y2="571.7"/><line x1="379.8" y1="577.7" x2="386.9" y2="580.4"/><line x1="379.8" y1="577.7" x2="378.6" y2="570.1"/><line x1="382.3" y1="575.4" x2="388.9" y2="577.9"/><line x1="382.3" y1="575.4" x2="381.2" y2="568.5"/><line x1="384.7" y1="572.8" x2="392.2" y2="575.7"/><line x1="384.7" y1="572.8" x2="383.4" y2="564.8"/><line x1="386.8" y1="570.0" x2="392.4" y2="572.1"/><line x1="386.8" y1="570.0" x2="385.9" y2="564.1"/><line x1="388.8" y1="566.9" x2="394.0" y2="568.9"/><line x1="388.8" y1="566.9" x2="387.9" y2="561.3"/><line x1="390.5" y1="563.6" x2="396.8" y2="566.0"/><line x1="390.5" y1="563.6" x2="389.4" y2="557.0"/></g>
+    <g class="aanwijs">
+      <path d="M448 162H500L536 180"/><circle class="punt" cx="538" cy="182" r="2.6"/>
+      <path d="M448 340H470L498 422"/><circle class="punt" cx="500" cy="425" r="2.6"/>
+      <path d="M434 548L424 575"/><circle class="punt" cx="423" cy="578" r="2.6"/>
+      <path d="M708 98L695 116"/><circle class="punt" cx="693" cy="119" r="2.6"/>
+      <path d="M684 300H690V552H684M690 362H685M690 426H685M690 331H748"/>
+      <path d="M792 546V608"/><circle class="punt" cx="792" cy="611" r="2.6"/>
+    </g>
+  </svg>
+  <ul class="plaat-labels" role="list">
+    <li class="plaat-label links" style="--x:440;--y:326"><b>De geur die diegene al draagt</b><span>Ken je die, dan zoeken we iets wat daarop lijkt.</span></li>
+    <li class="plaat-label rechts" style="--x:756;--y:314"><b>Top, hart en basis</b><span>Wat je meteen ruikt, wat na een uur blijft, en wat er 's avonds nog is.</span></li>
+    <li class="plaat-label links" style="--x:440;--y:146"><b>Het karakter</b><span>Stoer, speels, elegant. Jouw woorden voor diegene.</span></li>
+    <li class="plaat-label rechts" style="--x:712;--y:60"><b>Hoe aanwezig hij is</b><span>Dicht op de huid of merkbaar in de kamer.</span></li>
+    <li class="plaat-label rechts" style="--x:756;--y:470"><b>Het moment</b><span>Elke dag, op kantoor of voor een avond uit.</span></li>
+    <li class="plaat-label links" style="--x:440;--y:470"><b>Het seizoen</b><span>Een warme geur voor de winter, iets frisser voor de zomer.</span></li>
+  </ul>
+</figure>
+<figure class="plaat plaat-smal">
+  <svg class="plaat-svg" viewBox="0 0 360 780" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="binnen-s"><path d="M40 208H116Q126 208 126 218V578Q126 588 116 588H40Q30 588 30 578V218Q30 208 40 208Z"/></clipPath>
+      <pattern id="arcering-s" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="5" class="arceer"/></pattern>
+    </defs>
+    <path class="lijn" d="M0 620H232"/>
+    <path class="schaduw" fill="url(#arcering-s)" d="M24 620H136L214 652L196 662H74Z"/>
+    <g clip-path="url(#binnen-s)">
+      <path class="laag laag-fris" d="M0 252 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V600 H0 Z"/>
+      <path class="laag laag-bloemig" d="M0 332 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V600 H0 Z"/>
+      <path class="laag laag-amber" d="M0 420 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V600 H0 Z"/>
+      <path class="laag laag-hout" d="M0 500 q20 -3 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V600 H0 Z"/>
+      <path class="glans" d="M39 260V576"/>
+    </g>
+    <path class="glas" d="M62 196H34Q20 196 20 210V606Q20 620 34 620H122Q136 620 136 606V210Q136 196 122 196H94"/>
+    <path class="glas-binnen" d="M40 208H116Q126 208 126 218V578Q126 588 116 588H40Q30 588 30 578V218Q30 208 40 208Z"/>
+    <path class="lijn lijn-zacht" d="M26 605H130"/>
+    <rect class="etiket" x="38" y="352" width="80" height="50"/>
+    <path class="lijn lijn-zacht" d="M50 372H106M58 385H98"/>
+    <rect class="vlak" x="54" y="168" width="48" height="28" rx="2"/>
+    <path class="lijn lijn-zacht" d="M61 171V193M68 171V193M75 171V193M82 171V193M89 171V193M96 171V193"/>
+    <rect class="vlak" x="60" y="130" width="36" height="38" rx="6"/>
+    <rect class="vlak" x="96" y="141" width="6" height="6" rx="1"/>
+    <g class="nevel"><circle cx="131.2" cy="123.9" r="1.08" style="--d:0.30s" opacity="0.76"/><circle cx="137.4" cy="87.6" r="0.73" style="--d:2.87s" opacity="0.49"/><circle cx="122.2" cy="130.7" r="1.75" style="--d:1.08s" opacity="0.85"/><circle cx="137.4" cy="117.7" r="1.16" style="--d:2.57s" opacity="0.69"/><circle cx="137.1" cy="113.8" r="1.26" style="--d:1.60s" opacity="0.67"/><circle cx="120.5" cy="125.9" r="1.70" style="--d:0.14s" opacity="0.84"/><circle cx="136.9" cy="123.9" r="1.27" style="--d:0.20s" opacity="0.72"/><circle cx="127.0" cy="108.4" r="1.42" style="--d:2.91s" opacity="0.68"/><circle cx="180.7" cy="117.8" r="0.72" style="--d:3.10s" opacity="0.37"/><circle cx="116.4" cy="134.9" r="1.99" style="--d:0.71s" opacity="0.91"/><circle cx="125.6" cy="114.2" r="1.46" style="--d:3.75s" opacity="0.73"/><circle cx="163.1" cy="113.4" r="0.87" style="--d:2.37s" opacity="0.49"/><circle cx="147.6" cy="107.7" r="0.85" style="--d:2.47s" opacity="0.57"/><circle cx="148.1" cy="122.0" r="1.27" style="--d:0.55s" opacity="0.63"/><circle cx="115.1" cy="132.9" r="1.30" style="--d:2.33s" opacity="0.91"/><circle cx="123.5" cy="113.1" r="0.85" style="--d:0.66s" opacity="0.73"/><circle cx="116.1" cy="133.2" r="1.11" style="--d:1.30s" opacity="0.90"/><circle cx="152.1" cy="97.6" r="0.77" style="--d:2.17s" opacity="0.48"/><circle cx="125.0" cy="122.4" r="1.15" style="--d:0.60s" opacity="0.79"/><circle cx="117.3" cy="130.3" r="2.09" style="--d:0.11s" opacity="0.88"/><circle cx="131.2" cy="121.9" r="1.55" style="--d:1.37s" opacity="0.75"/><circle cx="124.9" cy="110.6" r="1.23" style="--d:2.81s" opacity="0.71"/><circle cx="173.4" cy="118.8" r="0.83" style="--d:1.53s" opacity="0.43"/><circle cx="125.3" cy="126.3" r="1.80" style="--d:1.94s" opacity="0.81"/><circle cx="155.9" cy="82.7" r="0.75" style="--d:0.91s" opacity="0.37"/><circle cx="148.3" cy="104.9" r="0.76" style="--d:2.73s" opacity="0.55"/><circle cx="137.2" cy="121.1" r="1.19" style="--d:2.66s" opacity="0.70"/><circle cx="138.2" cy="106.7" r="1.34" style="--d:2.51s" opacity="0.62"/><circle cx="153.6" cy="118.6" r="1.17" style="--d:2.85s" opacity="0.58"/><circle cx="163.1" cy="112.0" r="0.85" style="--d:1.44s" opacity="0.48"/><circle cx="120.4" cy="133.8" r="0.79" style="--d:0.37s" opacity="0.88"/><circle cx="131.9" cy="94.2" r="0.94" style="--d:1.54s" opacity="0.56"/><circle cx="164.9" cy="94.5" r="0.79" style="--d:3.05s" opacity="0.39"/><circle cx="143.0" cy="120.6" r="1.24" style="--d:1.94s" opacity="0.66"/><circle cx="141.4" cy="121.4" r="0.98" style="--d:2.06s" opacity="0.68"/><circle cx="144.1" cy="110.5" r="1.13" style="--d:2.39s" opacity="0.60"/><circle cx="130.0" cy="120.0" r="1.22" style="--d:2.55s" opacity="0.74"/><circle cx="142.2" cy="93.8" r="1.03" style="--d:3.01s" opacity="0.51"/><circle cx="133.8" cy="126.1" r="1.47" style="--d:2.49s" opacity="0.75"/><circle cx="149.2" cy="111.7" r="1.12" style="--d:0.29s" opacity="0.58"/><circle cx="170.9" cy="112.4" r="0.84" style="--d:3.86s" opacity="0.42"/><circle cx="169.7" cy="115.4" r="0.95" style="--d:3.40s" opacity="0.44"/></g>
+    <g class="takje"><path class="takje-steel" d="M12 704 Q76.5 705.0 140 694"/><line x1="15.6" y1="704.4" x2="21.3" y2="712.7"/><line x1="15.6" y1="704.4" x2="19.9" y2="695.3"/><line x1="19.2" y1="704.7" x2="25.7" y2="714.2"/><line x1="19.2" y1="704.7" x2="24.2" y2="694.3"/><line x1="22.8" y1="705.0" x2="28.4" y2="713.1"/><line x1="22.8" y1="705.0" x2="27.0" y2="696.1"/><line x1="26.4" y1="705.3" x2="33.0" y2="714.9"/><line x1="26.4" y1="705.3" x2="31.4" y2="694.7"/><line x1="30.0" y1="705.5" x2="36.2" y2="714.6"/><line x1="30.0" y1="705.5" x2="34.7" y2="695.5"/><line x1="33.6" y1="705.7" x2="39.1" y2="713.8"/><line x1="33.6" y1="705.7" x2="37.8" y2="696.8"/><line x1="37.2" y1="705.8" x2="42.9" y2="714.1"/><line x1="37.2" y1="705.8" x2="41.5" y2="696.7"/><line x1="40.8" y1="705.9" x2="45.9" y2="713.4"/><line x1="40.8" y1="705.9" x2="44.7" y2="697.7"/><line x1="44.4" y1="706.0" x2="49.1" y2="713.0"/><line x1="44.4" y1="706.0" x2="48.0" y2="698.3"/><line x1="47.9" y1="706.0" x2="54.0" y2="714.9"/><line x1="47.9" y1="706.0" x2="52.5" y2="696.3"/><line x1="51.5" y1="706.0" x2="56.2" y2="712.9"/><line x1="51.5" y1="706.0" x2="55.1" y2="698.5"/><line x1="55.1" y1="706.0" x2="59.8" y2="712.9"/><line x1="55.1" y1="706.0" x2="58.7" y2="698.4"/><line x1="58.7" y1="705.9" x2="63.9" y2="713.5"/><line x1="58.7" y1="705.9" x2="62.6" y2="697.6"/><line x1="62.2" y1="705.8" x2="67.6" y2="713.6"/><line x1="62.2" y1="705.8" x2="66.3" y2="697.2"/><line x1="65.8" y1="705.6" x2="70.3" y2="712.3"/><line x1="65.8" y1="705.6" x2="69.2" y2="698.4"/><line x1="69.4" y1="705.5" x2="74.8" y2="713.5"/><line x1="69.4" y1="705.5" x2="73.5" y2="696.7"/><line x1="72.9" y1="705.2" x2="77.8" y2="712.3"/><line x1="72.9" y1="705.2" x2="76.6" y2="697.5"/><line x1="76.5" y1="705.0" x2="81.1" y2="711.8"/><line x1="76.5" y1="705.0" x2="80.0" y2="697.5"/><line x1="80.0" y1="704.7" x2="85.3" y2="712.4"/><line x1="80.0" y1="704.7" x2="84.0" y2="696.3"/><line x1="83.6" y1="704.4" x2="87.6" y2="710.3"/><line x1="83.6" y1="704.4" x2="86.7" y2="697.8"/><line x1="87.1" y1="704.0" x2="92.4" y2="711.6"/><line x1="87.1" y1="704.0" x2="91.1" y2="695.6"/><line x1="90.7" y1="703.6" x2="95.0" y2="709.9"/><line x1="90.7" y1="703.6" x2="93.9" y2="696.7"/><line x1="94.2" y1="703.1" x2="99.0" y2="710.1"/><line x1="94.2" y1="703.1" x2="97.8" y2="695.5"/><line x1="97.7" y1="702.7" x2="102.2" y2="709.2"/><line x1="97.7" y1="702.7" x2="101.1" y2="695.5"/><line x1="101.3" y1="702.1" x2="105.7" y2="708.5"/><line x1="101.3" y1="702.1" x2="104.6" y2="695.1"/><line x1="104.8" y1="701.6" x2="109.0" y2="707.6"/><line x1="104.8" y1="701.6" x2="108.0" y2="695.0"/><line x1="108.4" y1="701.0" x2="113.0" y2="707.8"/><line x1="108.4" y1="701.0" x2="111.9" y2="693.5"/><line x1="111.9" y1="700.4" x2="115.8" y2="706.1"/><line x1="111.9" y1="700.4" x2="114.9" y2="694.0"/><line x1="115.4" y1="699.7" x2="119.3" y2="705.4"/><line x1="115.4" y1="699.7" x2="118.4" y2="693.4"/><line x1="118.9" y1="699.0" x2="122.5" y2="704.2"/><line x1="118.9" y1="699.0" x2="121.6" y2="693.3"/><line x1="122.4" y1="698.3" x2="126.0" y2="703.4"/><line x1="122.4" y1="698.3" x2="125.1" y2="692.6"/><line x1="126.0" y1="697.5" x2="130.0" y2="703.4"/><line x1="126.0" y1="697.5" x2="129.0" y2="691.0"/><line x1="129.5" y1="696.7" x2="132.7" y2="701.4"/><line x1="129.5" y1="696.7" x2="132.0" y2="691.4"/><line x1="133.0" y1="695.8" x2="136.4" y2="700.8"/><line x1="133.0" y1="695.8" x2="135.6" y2="690.3"/><line x1="136.5" y1="694.9" x2="140.4" y2="700.7"/><line x1="136.5" y1="694.9" x2="139.5" y2="688.6"/></g>
+    <g class="takje"><path class="takje-steel" d="M58 701 Q71.9 697.1 78 684"/><line x1="60.9" y1="701.0" x2="66.3" y2="702.9"/><line x1="60.9" y1="701.0" x2="59.8" y2="695.3"/><line x1="63.5" y1="700.7" x2="69.1" y2="702.7"/><line x1="63.5" y1="700.7" x2="62.4" y2="694.9"/><line x1="65.9" y1="700.2" x2="71.7" y2="702.3"/><line x1="65.9" y1="700.2" x2="64.8" y2="694.1"/><line x1="68.1" y1="699.4" x2="72.8" y2="701.1"/><line x1="68.1" y1="699.4" x2="67.2" y2="694.5"/><line x1="70.1" y1="698.4" x2="74.4" y2="699.9"/><line x1="70.1" y1="698.4" x2="69.3" y2="693.9"/><line x1="71.9" y1="697.1" x2="76.4" y2="698.7"/><line x1="71.9" y1="697.1" x2="71.0" y2="692.4"/><line x1="73.4" y1="695.5" x2="78.5" y2="697.4"/><line x1="73.4" y1="695.5" x2="72.5" y2="690.2"/><line x1="74.8" y1="693.7" x2="79.1" y2="695.3"/><line x1="74.8" y1="693.7" x2="74.0" y2="689.2"/><line x1="75.9" y1="691.7" x2="79.5" y2="693.0"/><line x1="75.9" y1="691.7" x2="75.2" y2="688.0"/><line x1="76.8" y1="689.4" x2="80.4" y2="690.7"/><line x1="76.8" y1="689.4" x2="76.1" y2="685.6"/><line x1="77.5" y1="686.8" x2="81.3" y2="688.2"/><line x1="77.5" y1="686.8" x2="76.8" y2="682.9"/></g>
+    <g class="aanwijs">
+      <path d="M168 66L161 82"/><circle class="punt" cx="160" cy="85" r="2.4"/>
+      <path d="M96 150H142L166 166"/><circle class="punt" cx="96" cy="150" r="2.4"/>
+      <path d="M118 377H142L166 302"/><circle class="punt" cx="118" cy="377" r="2.4"/>
+      <path d="M140 252H146V588H140M146 332H141M146 420H141M146 436H166"/>
+      <path d="M188 628V646"/><circle class="punt" cx="188" cy="649" r="2.4"/>
+      <path d="M150 692L166 684"/><circle class="punt" cx="147" cy="694" r="2.4"/>
+    </g>
+  </svg>
+  <ul class="plaat-labels" role="list">
+    <li class="plaat-label" style="--y:36"><b>Hoe aanwezig hij is</b><span>Dicht op de huid of merkbaar in de kamer.</span></li>
+    <li class="plaat-label" style="--y:154"><b>Het karakter</b><span>Stoer, speels, elegant. Jouw woorden voor diegene.</span></li>
+    <li class="plaat-label" style="--y:290"><b>De geur die diegene al draagt</b><span>Ken je die, dan zoeken we iets wat daarop lijkt.</span></li>
+    <li class="plaat-label" style="--y:424"><b>Top, hart en basis</b><span>Wat je meteen ruikt, wat na een uur blijft, en wat er 's avonds nog is.</span></li>
+    <li class="plaat-label" style="--y:548"><b>Het moment</b><span>Elke dag, op kantoor of voor een avond uit.</span></li>
+    <li class="plaat-label" style="--y:680"><b>Het seizoen</b><span>Een warme geur voor de winter, iets frisser voor de zomer.</span></li>
+  </ul>
+</figure>
+
+    <p class="letten-meer"><a class="lees-link" href="#">Meer over hoe we kiezen <svg aria-hidden="true"><use href="#pijl"/></svg></a></p>
+  </div>
+</section>
+
+<section class="cadeaus" id="lijstjes" aria-labelledby="cadeaus-kop">
+  <div class="breed cadeaus-kop">
+    <div class="cadeaus-tekst">
+      <h2 id="cadeaus-kop">Cadeau-ideeën voor de feestdagen</h2>
+      <p class="lede">Kant-en-klare lijstjes, met wat er nu te koop is.</p>
+      <a class="lees-link lees-link-licht" href="#">Alle lijstjes <svg aria-hidden="true"><use href="#pijl"/></svg></a>
+    </div>
+    <figure class="cadeaus-foto">
+      <img src="https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1200&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=600&q=75&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=900&q=75&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1200&q=75&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1767050179711-a8401bd02be9?w=1600&q=75&auto=format&fit=crop 1600w" sizes="(min-width: 900px) 56vw, 100vw" width="1600" height="1067" alt="Donkerrode bloemen en hoge kaarsen op een feestelijke tafel" loading="lazy">
+    </figure>
+  </div>
+  <ul class="breed lijstjes" role="list">
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw" width="954" height="1192" alt="Cool Water van Davidoff" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Cool Water</span><span class="pack-merk">Davidoff</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE" width="954" height="1192" alt="Flowerbomb van Viktor &amp; Rolf" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Flowerbomb</span><span class="pack-merk">Viktor &amp; Rolf</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-654749-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTgzMDA0fGltYWdlL2pwZWd8YUdGakwyZ3lZaTg1T0RjNE5UVTJNVFEzTnpReUwzQnlaQzFtY205dWRDMDJOVFEzTkRsZk9UVTBlREV4T1RJdWFuQm58ZDU4ODJiY2IzNDgzZDg1MGY1ODAzYTRiOTA2NGYyMjg1OGUzZDk3OWEwNTYxN2UzNDE1NTQzZjI1NmI2OTRiYQ" width="954" height="1192" alt="Legend van Montblanc" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Legend</span><span class="pack-merk">Montblanc</span></span></span></span>
+      <span class="lijstje-titel">Parfum tot € 50</span>
+      <span class="lijstje-kort">Bekende namen die je nu voor hooguit € 50 koopt.</span>
+      <span class="lijstje-prijs">vanaf € 29,99</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-759826-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTYwMDE4fGltYWdlL2pwZWd8YURBMEwyaGhaaTh4TVRVeE16azFOakV3TmpJM01DOXdjbVF0Wm5KdmJuUXROelU1T0RJMlh6azFOSGd4TVRreUxtcHdad3wzMGRkZGYyMWZmYjE2M2QyNGZkOTczMTJmZTBlMWZkNTViN2YwYWQ4ZTllMzQzMzA4NTE1YjI1ODM4ZWFjNzNh" width="954" height="1192" alt="Olympea van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Olympea</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-904502-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTcyMDU3fGltYWdlL2pwZWd8YURSaEwyaGtNUzh4TWpBd01UYzNNVFE0TnpJMk1pOXdjbVF0Wm5KdmJuUXRPVEEwTlRBeVh6azFOSGd4TVRreUxtcHdad3w5YTkyZjJiNGExZTEwNzgyMmIxYTI0NmIwYzUxNzdjNzE1YmY4NmM3ZDkyYTVmMDA3YjIzYjcxZDRkNjNkNmIz" width="954" height="1192" alt="Scandal van Jean Paul Gaultier" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Scandal</span><span class="pack-merk">Jean Paul Gaultier</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-16891-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTA1OTA5fGltYWdlL2pwZWd8YURFMkwyaGpZUzh4TURnMk56WXhNamN4TWprNU1DOXdjbVF0Wm5KdmJuUXRNVFk0T1RGZk9UVTBlREV4T1RJdWFuQm58NTY4YWFkNjM3OTBhNWEwYzNlNzQ0NzRhMjE3ZjJhMDdiMzIxNmRhOTIyYTc4NzI1N2JiMmEwODgwZmIwMTEwYg" width="954" height="1192" alt="Hypnotic Poison van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Hypnotic Poison</span><span class="pack-merk">Dior</span></span></span></span>
+      <span class="lijstje-titel">Warme wintergeuren voor haar</span>
+      <span class="lijstje-kort">Amber, vanille en kruiden voor koude dagen.</span>
+      <span class="lijstje-prijs">vanaf € 59,20</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw" width="954" height="1192" alt="1 Million van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">1 Million</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA" width="954" height="1192" alt="Homme van Joop!" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Homme</span><span class="pack-merk">Joop!</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-19865-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTA5NjAxfGltYWdlL2pwZWd8YURkaEwyZzJaQzg1TnpNME16QTVOelF3TlRjMEwzQnlaQzFtY205dWRDMHhPVGcyTlY4NU5UUjRNVEU1TWk1cWNHY3xmZjZmYjUwMjdjNDVmZDYyMGEyNzBjYmJjY2M1MTQ0MDgyNjZhMjM2OWQzMDlhYTdjN2Y1OTc5YWQ0Y2E4ZTcz" width="954" height="1192" alt="Pi van Givenchy" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Pi</span><span class="pack-merk">Givenchy</span></span></span></span>
+      <span class="lijstje-titel">Warme wintergeuren voor hem</span>
+      <span class="lijstje-kort">Zoet, kruidig en vol, gemaakt voor koude dagen.</span>
+      <span class="lijstje-prijs">vanaf € 53,07</span>
+    </a></li>
+    <li><a class="lijstje" href="#">
+      <span class="lijstje-flessen"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl" width="954" height="1192" alt="CK One van Calvin Klein" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">CK One</span><span class="pack-merk">Calvin Klein</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-18931-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NTc2ODR8aW1hZ2UvanBlZ3xhREUzTDJoaE1TOHhNVFl6TkRRd09EUXlNelExTkM5d2NtUXRabkp2Ym5RdE1UZzVNekZmT1RVMGVERXhPVEl1YW5CbnwxMTYyNDZjYzRlYmI0NzZkNzIxZjU1NGIwYzExNmRiYjY0OTdjZWNjMDg1NmEyMWRiZmYwMWE1ZTJkNzUzNjE0" width="954" height="1192" alt="Noa van Cacharel" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Noa</span><span class="pack-merk">Cacharel</span></span></span><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-664171-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NzI2NTN8aW1hZ2UvanBlZ3xhR1ExTDJoa055OHhNalV5TmpBMk1qUXpOak00TWk5d2NtUXRabkp2Ym5RdE5qWTBNVGN4WHprMU5IZ3hNVGt5TG1wd1p3fGEzNzYxNGVmMzA2NjkzMDA0OTQ1ODUxYjIzMGM2ZmUxMThjMzE1ZGYxNjRiNTBiYzVjOGI0MmY2MDRiNGE2NmM" width="954" height="1192" alt="For Her Eau de Toilette van Narciso Rodriguez" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">For Her Eau de Toilette</span><span class="pack-merk">Narciso Rodriguez</span></span></span></span>
+      <span class="lijstje-titel">Zachte geuren voor kantoor</span>
+      <span class="lijstje-kort">Dicht bij de huid, prettig voor wie naast je zit.</span>
+      <span class="lijstje-prijs">vanaf € 39,99</span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="lezen" id="artikelen" aria-labelledby="lezen-kop">
+  <div class="breed sectie-kop lezen-kop">
+    <h2 id="lezen-kop">Lezen voor je kiest</h2>
+    <a class="lees-link" href="#">Alle artikelen <svg aria-hidden="true"><use href="#pijl"/></svg></a>
+  </div>
+  <article class="uitgelicht">
+    <figure class="uitgelicht-foto">
+      <img src="https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=1600&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=960&q=75&auto=format&fit=crop 960w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=1400&q=75&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1764845357155-575f5ec36615?w=2000&q=75&auto=format&fit=crop 2000w" sizes="100vw" width="2000" height="1333" alt="Twee cadeaus in bruin papier met rood lint op een houten tafel" loading="lazy">
+    </figure>
+    <div class="breed uitgelicht-in">
+      <div class="uitgelicht-blad">
+        <p class="rubriek">Uitgelicht</p>
+        <h3><a href="#">Parfum cadeau geven aan iemand die je niet goed kent</a></h3>
+        <p>Een parfum voor een collega, de nieuwe partner van je broer of de buurvrouw? Zo kies je toch een geur die past.</p>
+        <p class="leestijd">5 minuten lezen</p>
+      </div>
+    </div>
+  </article>
+  <ul class="breed artikelen" role="list">
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1682251008222-412b140cbf4f?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Hand houdt een eenvoudige fles zonder etiket" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Wat betekenen EDT, EDP en parfum op het etiket?</span><span class="leestijd">5 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1778664254177-99b082efa8ff?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Bureaulamp, boek en kop in de schemering" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Hoe lang blijft parfum ruiken, en waarom is het bij jou zo snel weg?</span><span class="leestijd">5 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Doorgesneden sinaasappels, grapefruits en limoenen op een plank" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Geurfamilies uitgelegd: bloemig, amber, fris en houtachtig</span><span class="leestijd">4 minuten lezen</span></span>
+    </a></li>
+    <li><a class="artikel" href="#">
+      <span class="artikel-foto"><img src="https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=700&h=875&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=450&h=562&q=75&auto=format&fit=crop 450w, https://images.unsplash.com/photo-1712476300464-7a03f02973d2?w=700&h=875&q=75&auto=format&fit=crop 700w" sizes="(min-width: 900px) 25vw, 40vw" width="700" height="875" alt="Handen openen een cadeau op een houten tafel" loading="lazy"></span>
+      <span class="artikel-tekst"><span class="artikel-titel">Parfum cadeau gekregen, maar je vindt het niet lekker</span><span class="leestijd">4 minuten lezen</span></span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="bekend" id="bekend" aria-labelledby="bekend-kop">
+  <div class="breed sectie-kop bekend-kop">
+    <div>
+      <h2 id="bekend-kop">Bekende geuren</h2>
+      <p class="lede">Namen die je vast weleens bent tegengekomen, met wat ze nu kosten.</p>
+    </div>
+    <div class="wissel" role="tablist" aria-label="Bekende geuren voor">
+      <button type="button" role="tab" id="voor-haar" aria-controls="paneel-haar" aria-selected="true">Voor haar</button>
+      <button type="button" role="tab" id="voor-hem" aria-controls="paneel-hem" aria-selected="false" tabindex="-1">Voor hem</button>
+    </div>
+  </div>
+  <div class="breed" role="tabpanel" id="paneel-haar" aria-labelledby="voor-haar">
+    <ul class="flessen" role="list">
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3" width="954" height="1192" alt="La Vie Est Belle van Lancôme" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">La Vie Est Belle</span><span class="pack-merk">Lancôme</span></span></span><span class="fles-merk">Lancôme</span><span class="fles-naam">La Vie Est Belle</span><span class="fles-prijs">vanaf € 72,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-703098-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzgwMTEwfGltYWdlL2pwZWd8YURNM0wyZzFaaTh4TWpFME16RTNNemMyTXpFd01pOXdjbVF0Wm5KdmJuUXROekF6TURrNFh6azFOSGd4TVRreUxtcHdad3wwYjViMmI5ZDJiYmRiMTYxYTFlY2RhZDk5OWNiYmQxYWMzMzI5ZmNkZGY5Nzg1ZDIzMDcxMDY1YjkxNTM0MjI0" width="954" height="1192" alt="Black Opium van Yves Saint Laurent" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Black Opium</span><span class="pack-merk">Yves Saint Laurent</span></span></span><span class="fles-merk">Yves Saint Laurent</span><span class="fles-naam">Black Opium</span><span class="fles-prijs">vanaf € 74,40</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE" width="954" height="1192" alt="Flowerbomb van Viktor &amp; Rolf" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Flowerbomb</span><span class="pack-merk">Viktor &amp; Rolf</span></span></span><span class="fles-merk">Viktor &amp; Rolf</span><span class="fles-naam">Flowerbomb</span><span class="fles-prijs">vanaf € 29,99</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1350068-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTIxMTB8aW1hZ2UvanBlZ3xhRE0xTDJneVl5OHhNVFUyTVRnMk5ETTVOamd6TUM5d2NtUXRabkp2Ym5RdE1UTTFNREEyT0Y4NU5UUjRNVEU1TWk1cWNHY3wwYTA2MTQ1NzQ0ZDI4MmZmMTU1NmFhYTY2ODhhYmM5OTZkMTgzN2VmZjIxZTBjMzgzN2RkZDk2YzNmNDdjMDhh" width="954" height="1192" alt="J'adore Eau de Parfum van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">J'adore Eau de Parfum</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">J'adore Eau de Parfum</span><span class="fles-prijs">vanaf € 73,16</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1017342-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODQ2NDF8aW1hZ2UvanBlZ3xhRFpsTDJobVppOHhNVFUyTVRjd05qVTROakUwTWk5d2NtUXRabkp2Ym5RdE1UQXhOek0wTWw4NU5UUjRNVEU1TWk1cWNHY3xjYjcyYjUyZDY3NzM5MmMzMmY5ZGY1YjcwNDZhNDAzZWEwMTEyYTdhY2FjNDdjYmExNWExZjNhNDIwNWMyNGFh" width="954" height="1192" alt="Good Girl van Carolina Herrera" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Good Girl</span><span class="pack-merk">Carolina Herrera</span></span></span><span class="fles-merk">Carolina Herrera</span><span class="fles-naam">Good Girl</span><span class="fles-prijs">vanaf € 65,48</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1193261-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM5NTY5fGltYWdlL2pwZWd8YUdNNEwyaGpOeTh4TVRReU16QTJOekV4TVRRMU5DOXdjbVF0Wm5KdmJuUXRNVEU1TXpJMk1WODVOVFI0TVRFNU1pNXFjR2N8YTU0M2ZkYTUwZmNmYjJhZTgzNzBhMmRiOTE2NjU4Mjc5NDkwYTIxYTBiZDVmMzg0N2FmNjM3ZmNjZDY3YWEwZg" width="954" height="1192" alt="Miss Dior Blooming Bouquet van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Miss Dior Blooming Bouquet</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">Miss Dior Blooming Bouquet</span><span class="fles-prijs">vanaf € 65,44</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-641253-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAxMTE1fGltYWdlL2pwZWd8YUdFMkwyZ3dNaTh4TVRFeE5qazRNekl5TWpNd01pOXdjbVF0Wm5KdmJuUXROalF4TWpVelh6azFOSGd4TVRreUxtcHdad3w2NWM1NTZhZjc3M2NmYjczNGQzMDExMzc5NjgxZWZjYjcyNDRjZjExMGY5Nzc4ZTgwMzExZWJmYzJlNjg5MWU0" width="954" height="1192" alt="Si van Giorgio Armani" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Si</span><span class="pack-merk">Giorgio Armani</span></span></span><span class="fles-merk">Giorgio Armani</span><span class="fles-naam">Si</span><span class="fles-prijs">vanaf € 75,20</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-364123-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODU0ODZ8aW1hZ2UvanBlZ3xhR1l4TDJnNVpTOHhNREl5TXpVek1qZ3pORGcwTmk5d2NtUXRabkp2Ym5RdE16WTBNVEl6WHprMU5IZ3hNVGt5TG1wd1p3fDdmOGNjNjBhOWVkZDY1ZGMyMGY2MTM5NmM1MGYyZWIzNDU1MWE1MWFmNDQxY2Y1MDg2MGRkY2JhNThlYWY3NWM" width="954" height="1192" alt="Daisy van Marc Jacobs" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Daisy</span><span class="pack-merk">Marc Jacobs</span></span></span><span class="fles-merk">Marc Jacobs</span><span class="fles-naam">Daisy</span><span class="fles-prijs">vanaf € 76,80</span></a></li>
+    </ul>
+  </div>
+  <div class="breed" role="tabpanel" id="paneel-hem" aria-labelledby="voor-hem" hidden>
+    <ul class="flessen" role="list">
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh" width="954" height="1192" alt="Sauvage van Dior" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Sauvage</span><span class="pack-merk">Dior</span></span></span><span class="fles-merk">Dior</span><span class="fles-naam">Sauvage</span><span class="fles-prijs">vanaf € 67,16</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw" width="954" height="1192" alt="1 Million van Paco Rabanne" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">1 Million</span><span class="pack-merk">Paco Rabanne</span></span></span><span class="fles-merk">Paco Rabanne</span><span class="fles-naam">1 Million</span><span class="fles-prijs">vanaf € 53,07</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ" width="954" height="1192" alt="Boss Bottled van Hugo Boss" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Boss Bottled</span><span class="pack-merk">Hugo Boss</span></span></span><span class="fles-merk">Hugo Boss</span><span class="fles-naam">Boss Bottled</span><span class="fles-prijs">vanaf € 56,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg" width="954" height="1192" alt="Eros van Versace" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Eros</span><span class="pack-merk">Versace</span></span></span><span class="fles-merk">Versace</span><span class="fles-naam">Eros</span><span class="fles-prijs">vanaf € 52,00</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-13926-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjkxMjQwfGltYWdlL2pwZWd8YURCa0wyaGhaQzh4TVRFd01qYzVNalE0TWpnME5pOXdjbVF0Wm5KdmJuUXRNVE01TWpaZk9UVTBlREV4T1RJdWFuQm58MzYyODY5YzAwMzgxNWMxODIyNTY1MDE5OTY0NDNiY2NjZWY2MTI2MzkxMmFmNTVjZGJkMWZkMTg1YWM3MTM0MQ" width="954" height="1192" alt="Le Male van Jean Paul Gaultier" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Le Male</span><span class="pack-merk">Jean Paul Gaultier</span></span></span><span class="fles-merk">Jean Paul Gaultier</span><span class="fles-naam">Le Male</span><span class="fles-prijs">vanaf € 76,60</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw" width="954" height="1192" alt="Y Eau de Parfum van Yves Saint Laurent" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Y Eau de Parfum</span><span class="pack-merk">Yves Saint Laurent</span></span></span><span class="fles-merk">Yves Saint Laurent</span><span class="fles-naam">Y Eau de Parfum</span><span class="fles-prijs">vanaf € 95,20</span></a></li>
+      <li><a class="fles" href="#"><span class="pack"><img src="https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA" width="954" height="1192" alt="Homme van Joop!" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pack-terug" aria-hidden="true"><svg viewBox="0 0 60 90" class="pack-fles"><use href="#fles"/></svg><span class="pack-naam">Homme</span><span class="pack-merk">Joop!</span></span></span><span class="fles-merk">Joop!</span><span class="fles-naam">Homme</span><span class="fles-prijs">vanaf € 53,60</span></a></li>
+      <li><a class="fles fles-meer" href="#"><span class="fles-meer-tekst">Alles voor hem</span><svg aria-hidden="true"><use href="#pijl"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="voet">
+  <div class="breed voet-in">
+    <div class="voet-merk">
+      <a class="merk merk-licht" href="index.html"><img src="../../src/assets/img/logo.svg" width="40" height="40" alt=""><span>ParfumPicker</span></a>
+      <p>Gratis parfumadvies, zonder account. Koop je via onze links, dan krijgen we een klein bedrag van de winkel. Dat verandert niets aan ons advies.</p>
+    </div>
+    <nav class="voet-kolom" aria-labelledby="voet-ontdekken">
+      <h2 id="voet-ontdekken">Ontdekken</h2>
+      <a href="index.html#voor-haar">Voor haar</a>
+      <a href="index.html#voor-hem">Voor hem</a>
+      <a href="index.html#lijstjes">Lijstjes</a>
+      <a href="index.html#artikelen">Artikelen</a>
+    </nav>
+    <nav class="voet-kolom" aria-labelledby="voet-pp">
+      <h2 id="voet-pp">ParfumPicker</h2>
+      <a href="index.html#zo-werkt-het">Zo werkt het</a>
+      <a href="#">Hoe wij rekenen en verdienen</a>
+      <a href="#">Over ons</a>
+      <a href="#">Veelgestelde vragen</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="voet-kolom">
+      <h2>Contact</h2>
+      <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>
+    </div>
+  </div>
+  <div class="breed voet-onder">
+    <p>© 2026 ParfumPicker.nl</p>
+  </div>
+</footer>
+
+</body>
+</html>

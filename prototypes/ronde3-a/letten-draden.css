@@ -1,0 +1,91 @@
+/* Waar we op letten, optie "Zes draden, één strik".
+   Zes fijne draden lopen vanuit de zes onderdelen naar elkaar toe en komen samen
+   in de strik op een klein ingepakt pakje. Alleen klassen met l-draden-. */
+
+.l-draden-fig { position: relative; margin-top: 40px; }
+
+/* ---------- de lijst (mobiel eerst) ---------- */
+.l-draden-lijst { list-style: none; margin: 0; padding: 0; max-width: 34em; }
+.l-draden-punt { position: relative; padding: 0 0 28px 48px; }
+.l-draden-punt::before {
+  content: ""; position: absolute; left: 30.5px; top: 13.5px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--inkt);
+}
+.l-draden-titel { font: 400 20px/1.3 var(--serif); color: var(--inkt); letter-spacing: -.005em; }
+.l-draden-tekst { margin-top: 5px; font: 400 16px/1.5 var(--sans); color: var(--inkt-2); text-wrap: pretty; }
+
+/* de kantlijn: draden lopen mee naar beneden, elk onderdeel voegt er een toe */
+.l-draden-goot { position: absolute; left: 0; top: 0; width: 40px; height: 100%; overflow: visible; }
+.l-draden-goot line, .l-draden-goot path {
+  fill: none; stroke: var(--inkt); stroke-opacity: .62; stroke-width: .85; stroke-linecap: round;
+}
+
+/* onder de lijst: de bundel buigt af naar het pakje */
+.l-draden-slot { display: block; width: 100%; max-width: 390px; height: 232px; overflow: hidden; }
+.l-draden-breed { display: none; }
+
+.l-draden-meer { margin-top: 28px; }
+
+/* ---------- de tekening ---------- */
+.l-draden-schaduw { fill: var(--inkt); opacity: .075; }
+.l-draden-vlak { fill: var(--papier); stroke: var(--inkt); stroke-width: 1.05; stroke-opacity: .8; stroke-linejoin: round; }
+.l-draden-zij { fill: var(--papier); stroke: none; }
+.l-draden-rand { fill: none; stroke: var(--inkt); stroke-width: 1.05; stroke-opacity: .8; stroke-linejoin: round; stroke-linecap: round; }
+.l-draden-ribbe { fill: none; stroke: var(--inkt); stroke-width: .8; stroke-opacity: .55; }
+.l-draden-touw { fill: none; stroke: var(--inkt); stroke-width: .8; stroke-opacity: .7; stroke-linecap: round; }
+.l-draden-draad { fill: none; stroke-width: .95; stroke-linecap: round; stroke-linejoin: round; }
+.l-draden-kleur { stroke-width: 1.1; }
+.l-draden-lus, .l-draden-eind { fill: none; stroke: var(--inkt); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.l-draden-knoop { fill: var(--papier); stroke: var(--inkt); stroke-width: 1.15; }
+.l-draden-lus-kleur { stroke: var(--bloemig-d); }
+.l-draden-eind-kleur { stroke: var(--amber-d); }
+.l-draden-naad { fill: none; stroke: var(--inkt); stroke-width: .75; stroke-opacity: .32; stroke-linecap: round; }
+.l-draden-plooi { fill: none; stroke: var(--inkt); stroke-opacity: .35; stroke-width: .75; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* ---------- breed: pakje links, de draden waaieren naar de lijst rechts ---------- */
+@media (min-width: 1100px) {
+  .l-draden-fig {
+    display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: start; margin-top: 64px;
+  }
+  .l-draden-breed {
+    display: block; grid-column: 1; grid-row: 1; justify-self: end;
+    width: 100%; max-width: 740px; height: 600px; overflow: visible;
+  }
+  .l-draden-lijst { grid-column: 2; grid-row: 1; display: grid; grid-auto-rows: 96px; max-width: none; }
+  .l-draden-punt { padding: 0 0 0 26px; }
+  .l-draden-punt::before { left: -2.5px; top: 13.5px; }
+  .l-draden-titel { font-size: 22px; line-height: 1.25; }
+  .l-draden-goot, .l-draden-slot { display: none; }
+  .l-draden-meer { margin-top: 8px; padding-left: calc(100% - 420px + 26px); }
+}
+
+/* ---------- beweging: de draden tekenen zich als de sectie in beeld komt ----------
+   Alleen als JavaScript draait en er geen voorkeur voor minder beweging is.
+   Zonder JavaScript staat het eindbeeld er gewoon. */
+@media (prefers-reduced-motion: no-preference) {
+  /* breed en de bundel onder de lijst */
+  .l-draden-wacht [data-l-draden-teken] .l-draden-draad { stroke-dasharray: 1 1.02; stroke-dashoffset: 1; }
+  .l-draden-wacht [data-l-draden-teken] .l-draden-pakje { opacity: 0; }
+  .l-draden-wacht [data-l-draden-teken] .l-draden-strik { opacity: 0; transform: scale(.88) rotate(-6deg); }
+  .l-draden-strik { transform-box: fill-box; transform-origin: 50% 50%; }
+
+  .l-draden-wacht .l-draden-aan .l-draden-pakje { opacity: 1; transition: opacity .7s ease; }
+  .l-draden-wacht .l-draden-aan .l-draden-draad {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.3s cubic-bezier(.5, 0, .25, 1) calc(.1s + var(--i) * 70ms);
+  }
+  .l-draden-wacht .l-draden-aan .l-draden-strik {
+    opacity: 1; transform: none;
+    transition: opacity .45s ease 1.25s, transform .7s cubic-bezier(.2, .7, .3, 1) 1.25s;
+  }
+
+  /* onder de lijst op mobiel korter: de lijn is daar al onderweg */
+  .l-draden-wacht .l-draden-slot.l-draden-aan .l-draden-draad { transition-duration: .8s; transition-delay: calc(var(--i) * 35ms); }
+  .l-draden-wacht .l-draden-slot.l-draden-aan .l-draden-strik { transition-delay: .6s, .6s; transition-duration: .35s, .5s; }
+
+  /* mobiel: de kantlijn loopt per onderdeel naar beneden vol */
+  .l-draden-wacht .l-draden-punt .l-draden-goot { clip-path: inset(0 0 100% 0); }
+  .l-draden-wacht .l-draden-punt::before { transform: scale(0); }
+  .l-draden-wacht .l-draden-punt.l-draden-aan .l-draden-goot { clip-path: inset(0 0 0 0); transition: clip-path .42s cubic-bezier(.45, 0, .55, 1); }
+  .l-draden-wacht .l-draden-punt.l-draden-aan::before { transform: none; transition: transform .35s ease; }
+}

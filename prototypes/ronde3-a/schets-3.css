@@ -1,0 +1,266 @@
+/* Schets 3: de fles die meedenkt.
+   Alleen het startvak op Home. Komt na stijl.css; alles hangt aan .s3 en .s3-*. Mobiel eerst. */
+
+.s3 [hidden] { display: none !important; }
+
+/* ---------- het blad ---------- */
+.s3 .s3-blad { display: grid; grid-template-columns: minmax(0, 1fr); padding: 22px 20px 16px; }
+.s3 .s3-intro .lede { margin-top: 12px; font-size: 16.5px; line-height: 1.5; }
+
+/* ---------- de kaart "Jouw advies" (mobiel: compact, boven de vraag) ---------- */
+.s3-advies {
+  margin-top: 15px; background: var(--linnen);
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; align-items: center;
+  padding: 10px 12px 12px 6px;
+}
+.s3-advies-boven { grid-column: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.s3-advies-kop { font: italic 400 17px/1.2 var(--serif); color: var(--teal); }
+.s3-stapnr { font-size: 12.5px; font-weight: 500; color: var(--inkt-2); white-space: nowrap; }
+.s3-fles-plek { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+.s3-advies-tekst { grid-column: 2; }
+.s3-zin { margin-top: 2px; font: italic 400 14.5px/1.38 var(--serif); color: var(--inkt); min-height: 2.76em; text-wrap: balance; }
+.s3-belofte { color: var(--inkt-2); }
+.s3-zin .nieuw { color: var(--teal); }
+.s3-nog { display: none; }
+.s3-bron { display: none; }
+
+/* de zes stapjes */
+.s3-stappen {
+  position: relative; display: flex; justify-content: space-between; align-items: center;
+  max-width: 150px; margin: 7px 0 0; padding: 0; list-style: none;
+}
+.s3-stappen::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 1px; background: var(--lijn-sterk); }
+.s3-stappen li {
+  position: relative; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--linnen); box-shadow: inset 0 0 0 1px var(--lijn-sterk);
+  transition: background-color .6s ease, box-shadow .6s ease;
+}
+.s3-stappen li.nu { background: var(--papier); box-shadow: inset 0 0 0 2px var(--teal); }
+.s3-stappen li.af { background: var(--c); box-shadow: inset 0 0 0 1px var(--cd); }
+
+[data-familie="fris"]    { --c: var(--fris);    --cd: var(--fris-d);    --cl: var(--fris-l); }
+[data-familie="bloemig"] { --c: var(--bloemig); --cd: var(--bloemig-d); --cl: var(--bloemig-l); }
+[data-familie="amber"]   { --c: var(--amber);   --cd: var(--amber-d);   --cl: var(--amber-l); }
+[data-familie="hout"]    { --c: var(--hout);    --cd: var(--hout-d);    --cl: var(--hout-l); }
+
+/* ---------- de getekende fles (dezelfde tekening als "Waar we op letten") ---------- */
+.s3-fles { width: 100%; height: auto; overflow: visible; }
+.s3-fles * { vector-effect: non-scaling-stroke; }
+.s3-fles .lijn { fill: none; stroke: var(--inkt); stroke-width: 1; }
+.s3-fles .lijn-zacht { stroke-width: .7; opacity: .55; }
+.s3-fles .glas { fill: none; stroke: var(--inkt); stroke-width: 1.3; stroke-linejoin: round; }
+.s3-fles .glas-binnen { fill: none; stroke: var(--inkt); stroke-width: .7; opacity: .5; }
+.s3-fles .vlak { fill: var(--papier); stroke: var(--inkt); stroke-width: 1.1; }
+.s3-fles .etiket { fill: var(--papier); stroke: var(--inkt); stroke-width: 1; }
+.s3-fles .glans { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.s3-fles .glans-dun { stroke-width: 1.6; opacity: .4; }
+.s3-fles .arceer { vector-effect: none; stroke: var(--inkt); stroke-width: 1.6; opacity: .55; }
+.s3-fles .nevel circle { fill: var(--inkt); }
+.s3-fles .s3-maat { fill: none; stroke: var(--inkt); stroke-width: .8; opacity: .4; }
+.s3-fles .s3-etiket-tekst { font-family: var(--serif); font-style: italic; font-size: 23px; fill: var(--inkt); }
+.s3-fles.beschreven .s3-etiket-lijnen { display: none; }
+
+.s3-golf { fill: var(--c); stroke: var(--cd); fill-opacity: .8; stroke-width: 1.1; }
+
+/* klein formaat: alleen de hoofdlijnen, anders wordt het grijs gekras */
+.s3-advies .schaduw, .s3-advies .nevel, .s3-advies .s3-maat, .s3-advies .s3-etiket-tekst,
+.s3-advies .glans-dun, .s3-advies .lijn-zacht { display: none; }
+
+/* ---------- vraag 1: voor wie ---------- */
+.s3-vragen { min-width: 0; }
+.s3-v1 fieldset { margin-top: 12px; }
+.s3-legend { padding: 0; margin: 0 0 6px; font: italic 400 17px/1.3 var(--serif); color: var(--teal); }
+@media (max-width: 767px) {
+  .s3-legend-v1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.s3-keuzes { border-top: 1px solid var(--lijn-sterk); }
+.s3-keuze {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; margin: 0; background: none; border: 0; border-bottom: 1px solid var(--lijn);
+  font: inherit; color: var(--inkt); text-align: left; cursor: pointer;
+  transition: background-color .2s ease, padding .25s ease;
+}
+.s3-keuze .keuze-tekst { flex: 1; min-width: 0; }
+.s3-keuze b { font: 400 20px/1.15 var(--serif); }
+.s3-keuze small { font-size: 13.5px; line-height: 1.35; color: var(--inkt-2); }
+.s3-keuze .keuze-pijl { width: 34px; height: 34px; }
+.s3-keuze .keuze-pijl svg { width: 18px; height: 18px; }
+.s3-keuze:hover, .s3-keuze.gekozen { background: rgba(240, 231, 219, .55); }
+.s3-keuze:hover .keuze-pijl, .s3-keuze:focus-visible .keuze-pijl, .s3-keuze.gekozen .keuze-pijl { background: var(--teal); border-color: var(--teal); color: #fff; }
+.s3-keuze:focus-visible { outline-offset: 2px; }
+
+/* lijnicoontjes in de tekenstijl van A */
+.s3-icoon { flex: none; width: 38px; height: 38px; overflow: visible; }
+.s3-icoon * { stroke-linejoin: round; }
+.s3-icoon .doos { fill: var(--linnen-2); stroke: var(--inkt); stroke-width: 1; }
+.s3-icoon .lint { stroke-width: .9; }
+.s3-icoon .lint-bloemig { fill: var(--bloemig); stroke: var(--bloemig-d); }
+.s3-icoon .lint-fris { fill: var(--fris); stroke: var(--fris-d); }
+.s3-icoon .draad { fill: none; stroke: var(--inkt); stroke-width: .8; }
+.s3-icoon .kaartje { fill: var(--papier); stroke: var(--inkt); stroke-width: .9; }
+.s3-icoon .glasje { fill: var(--papier); }
+.s3-icoon .glasje-lijn { fill: none; stroke: var(--inkt); stroke-width: 1; }
+.s3-icoon .vocht-amber { fill: var(--amber); fill-opacity: .85; }
+.s3-icoon .etiketje { fill: var(--papier); stroke: var(--inkt); stroke-width: .8; }
+.s3-keuze:hover .doos, .s3-keuze.gekozen .doos { fill: var(--teal-zacht); }
+
+.s3 .blad-voet { margin-top: 10px; font-size: 13.5px; }
+
+/* ---------- vraag 2: wat draagt diegene al ---------- */
+.s3-v2 { padding-top: 16px; }
+.s3-terug { cursor: pointer; }
+.s3-vraag-titel { font: 400 29px/1.08 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.s3-vraag-titel:focus { outline: none; }
+.s3-zoek-label { display: block; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--inkt-2); }
+.s3-zoek { position: relative; margin-top: 6px; }
+.s3-zoek input {
+  width: 100%; height: 50px; padding: 0 14px 0 42px; margin: 0;
+  font: 400 17px/1 var(--sans); color: var(--inkt); background: #FFFDF9;
+  border: 1px solid var(--lijn-sterk); border-radius: 4px; -webkit-appearance: none; appearance: none;
+}
+.s3-zoek input::placeholder { color: rgba(91, 78, 69, .72); }
+.s3-zoek input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.s3-zoek input::-webkit-calendar-picker-indicator { opacity: 0; }
+.s3-loep { position: absolute; left: 13px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--inkt-2); stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+
+.s3-tip-rij { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.s3-tip-label { font: italic 400 15.5px/1.3 var(--serif); color: var(--inkt-2); }
+.s3-suggestie {
+  width: 100%; display: flex; align-items: center; gap: 14px; margin-top: 4px;
+  padding: 8px 14px 8px 8px; background: #FFFDF9; border: 1px solid var(--lijn-sterk); border-radius: 4px;
+  font: inherit; color: var(--inkt); text-align: left; cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.s3-suggestie .pack { flex: none; width: 42px; }
+.s3-suggestie .pack-fles { width: 46%; margin: 0; }
+.s3-suggestie-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.s3-suggestie b { font: 400 20px/1.15 var(--serif); }
+.s3-suggestie small { font-size: 14px; line-height: 1.35; color: var(--inkt-2); }
+.s3-suggestie:hover { border-color: var(--inkt); }
+.s3-suggestie[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); background: var(--teal-zacht); }
+.s3-suggestie[aria-pressed="true"] .optie-rondje { border-color: var(--teal); }
+.s3-suggestie[aria-pressed="true"] .optie-rondje::after { transform: none; }
+
+.s3-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.s3-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px;
+  background: #FFFDF9; border: 1px solid var(--lijn-sterk); border-radius: 4px;
+  font: 500 15.5px/1 var(--sans); color: var(--inkt); cursor: pointer;
+}
+.s3-chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--cd); }
+.s3-chip:hover { border-color: var(--inkt); }
+.s3-chip[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); background: var(--teal-zacht); }
+
+.s3-voet { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+[data-stap="2"] .s3-advies { margin-top: 0; }
+.s3-weet-knop {
+  background: none; border: 0; padding: 6px 0; cursor: pointer;
+  font: 500 15px/1.2 var(--sans); color: var(--inkt-2);
+  text-decoration: underline; text-decoration-color: var(--lijn-sterk); text-underline-offset: 4px;
+}
+.s3-weet-knop:hover { color: var(--teal); text-decoration-color: currentColor; }
+.s3 .s3-volgende { min-width: 148px; }
+.s3-hint { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--amber-d); }
+.s3-hint:empty { display: none; }
+
+/* ---------- tablet: zelfde opbouw, iets ruimer ---------- */
+@media (min-width: 768px) {
+  .s3 .s3-blad { max-width: 620px; padding: 40px 44px 34px; }
+  .s3-advies { grid-template-columns: 70px minmax(0, 1fr); padding: 12px 18px 14px 8px; }
+  .s3-zin { font-size: 16px; }
+  .s3-icoon { width: 42px; height: 42px; }
+  .s3-keuze b { font-size: 22px; }
+  .s3-keuze small { font-size: 15px; }
+  .s3-keuze .keuze-pijl { width: 40px; height: 40px; }
+}
+
+/* ---------- desktop: de kaart staat naast de vraag ---------- */
+@media (min-width: 1000px) {
+  /* de foto schuift op, zodat het pakje rechts naast het bredere blad blijft staan */
+  .vak-start.s3 .vak-foto img { width: 145%; max-width: none; object-position: 50% 44%; }
+
+  .s3 .s3-blad {
+    width: auto; max-width: none;
+    grid-template-columns: minmax(0, 448px) 280px; grid-template-rows: auto 1fr; min-height: 610px;
+    grid-template-areas: "intro advies" "vragen advies";
+    column-gap: 40px; padding: 22px 22px 22px 52px;
+  }
+  .s3-intro { grid-area: intro; padding-top: 30px; }
+  .s3 .s3-intro .lede { margin-top: 14px; font-size: 17.5px; line-height: 1.55; }
+  .s3-vragen { grid-area: vragen; padding-bottom: 16px; }
+  [data-stap="2"] .s3-vragen { align-self: center; padding-bottom: 8px; }
+  .s3-v2 { padding-top: 0; }
+
+  .s3-advies {
+    grid-area: advies; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 20px 22px 18px;
+  }
+  .s3-advies-boven { width: 100%; }
+  .s3-advies-kop { font-size: 19px; }
+  .s3-stapnr { font-size: 13.5px; }
+  .s3-fles-plek { width: 150px; margin: 10px auto 0; align-self: center; }
+  .s3 .s3-intro .lede, .s3-zin { text-wrap: pretty; }
+  .s3-zin { text-wrap: balance; }
+  .s3-advies-tekst { width: 100%; }
+  .s3-zin { margin-top: 10px; font-size: 18px; line-height: 1.42; min-height: 2.84em; }
+  .s3-nog { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--inkt-2); }
+  .s3-stappen { max-width: 168px; margin: 14px auto 0; }
+  .s3-bron {
+    display: flex; gap: 9px; align-items: baseline; text-align: left; width: 100%;
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--lijn);
+    font-size: 13.5px; line-height: 1.45; color: var(--inkt-2);
+  }
+  .s3-stip { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fris-d); transform: translateY(-1px); }
+  .s3-advies-tekst + .s3-bron { margin-top: auto; }
+  .s3-advies-tekst { margin-bottom: 16px; }
+
+  /* op dit formaat mag de tekening weer helemaal */
+  .s3-advies .schaduw, .s3-advies .nevel, .s3-advies .s3-maat, .s3-advies .s3-etiket-tekst,
+  .s3-advies .glans-dun, .s3-advies .lijn-zacht { display: inline; }
+  .s3-fles.beschreven .s3-etiket-lijnen { display: none; }
+  .s3-fles .glas { stroke-width: 1.5; }
+
+  .s3-v1 fieldset { margin-top: 22px; }
+  .s3-legend { margin: 0 0 8px; font-size: 19px; }
+  .s3-keuze { gap: 16px; padding: 13px 0; }
+  .s3-keuze:hover { padding-left: 8px; }
+  .s3-icoon { width: 46px; height: 46px; }
+  .s3-keuze b { font-size: 24px; }
+  .s3-keuze small { font-size: 15px; }
+  .s3-keuze .keuze-pijl { width: 42px; height: 42px; }
+  .s3-keuze .keuze-pijl svg { width: 20px; height: 20px; }
+  .s3 .blad-voet { margin-top: 14px; font-size: 14px; }
+
+  .s3-vraag-titel { font-size: 44px; }
+  .s3-zoek-label { margin-top: 22px; }
+  .s3-zoek input { height: 54px; font-size: 18px; }
+  .s3-tip-rij { margin-top: 18px; }
+  .s3-suggestie .pack { width: 48px; }
+  .s3-suggestie b { font-size: 22px; }
+  .s3-voet { margin-top: 24px; }
+}
+@media (min-width: 1200px) {
+  .vak-start.s3 .vak-foto img { width: 128%; }
+  .s3 .s3-blad { grid-template-columns: minmax(0, 452px) 278px; column-gap: 42px; }
+  .s3-fles-plek { width: 160px; }
+}
+
+/* ---------- beweging: de lagen vloeien zacht in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .s3-laag { transition: transform 1.6s cubic-bezier(.22, .7, .2, 1), opacity 1.1s ease; }
+  .s3-laag.s3-onder { transform: translateY(58px); opacity: .25; }
+  .s3-golf { animation: golf 9s linear infinite; }
+  .s3-laag[data-i="1"] .s3-golf { animation-duration: 12s; animation-direction: reverse; }
+  .s3-laag[data-i="2"] .s3-golf { animation-duration: 14s; }
+  .s3-laag[data-i="3"] .s3-golf { animation-duration: 17s; animation-direction: reverse; }
+  .s3-fles .nevel circle { animation: nevel 4.5s ease-in-out infinite; animation-delay: var(--d); }
+  .s3-zin .nieuw { animation: erbij .9s ease both; }
+  .s3-vraag.s3-in { animation: s3-in .5s ease both; }
+}
+@keyframes s3-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* minder beweging: de fles vult zich in één keer, zonder golf of nevel */
+@media (prefers-reduced-motion: reduce) {
+  .s3-laag, .s3-golf, .s3-fles .nevel circle { transition: none !important; animation: none !important; }
+  .s3-fles .nevel circle { opacity: .45; }
+}

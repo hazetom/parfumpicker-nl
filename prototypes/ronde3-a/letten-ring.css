@@ -1,0 +1,98 @@
+/* Waar we op letten: de ring.
+   Een fijne ring in zes bogen, met in het midden een rustige kern.
+   Mobiel: ring boven de lijst, cijfers koppelen boog en tekst.
+   Vanaf 1000 px: de zes onderdelen staan rond de ring, als op een wijzerplaat.
+   Maten in de ring zijn eenheden van de viewBox (460 breed); --u is pixels per eenheid. */
+
+.l-ring { --u: .76px; }
+.l-ring-vlak { margin-top: 36px; }
+
+/* ---------- de ring ---------- */
+.l-ring-beeld { position: relative; width: calc(460 * var(--u)); max-width: 100%; margin-inline: auto; }
+.l-ring-svg { width: 100%; height: auto; overflow: visible; }
+
+.l-ring-boog { fill: none; stroke: var(--inkt); stroke-opacity: .82; stroke-width: 1.35; stroke-linecap: round; }
+.l-ring-was path { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: .9; }
+.l-ring-binnen { fill: none; stroke: var(--inkt); stroke-opacity: .14; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.l-ring-kraal { fill: var(--inkt); }
+.l-ring-streep { fill: none; stroke: var(--inkt); stroke-opacity: .55; stroke-width: 1; display: none; }
+.l-ring-cijfer { font: italic 400 25px var(--serif); fill: var(--teal); text-anchor: middle; dominant-baseline: central; }
+
+.l-ring-kern {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: italic 400 21px/1 var(--serif); color: var(--inkt); letter-spacing: -.005em;
+}
+
+/* ---------- de lijst (mobiel) ---------- */
+.l-ring-lijst { margin-top: 30px; border-top: 1px solid var(--lijn-sterk); }
+.l-ring-item {
+  display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; align-items: baseline;
+  padding: 15px 0 16px; border-bottom: 1px solid var(--lijn);
+}
+.l-ring-nr { font: italic 400 22px/1.2 var(--serif); color: var(--teal); }
+.l-ring-tekst b { display: block; font: 400 20px/1.22 var(--serif); margin-bottom: 4px; }
+.l-ring-tekst span { display: block; font-size: 15.5px; line-height: 1.45; color: var(--inkt-2); text-wrap: pretty; }
+
+@media (min-width: 430px) { .l-ring { --u: .8px; } }
+
+/* tablet: lijst in twee kolommen */
+@media (min-width: 600px) and (max-width: 999px) {
+  .l-ring { --u: .86px; }
+  .l-ring-lijst { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; margin-top: 40px; }
+}
+
+/* ---------- wijzerplaat (desktop) ---------- */
+@media (min-width: 1000px) {
+  .l-ring { --u: .9px; }
+  .l-ring-vlak { position: relative; height: calc(620 * var(--u)); margin-top: 44px; }
+  .l-ring-beeld { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); max-width: none; }
+  .l-ring-boog { stroke-width: 1; }
+  .l-ring-streep { display: inline; }
+  .l-ring-cijfers { display: none; }
+  .l-ring-kern { font-size: 30px; }
+
+  .l-ring-lijst { position: absolute; inset: 0; margin: 0; border: 0; }
+  .l-ring-item { position: absolute; display: block; padding: 0; border: 0; width: calc(50% - 197 * var(--u)); max-width: 300px; }
+  .l-ring-nr { display: none; }
+  .l-ring-tekst b { font-size: 21px; line-height: 1.2; margin-bottom: 5px; text-wrap: balance; }
+  .l-ring-tekst span { font-size: 15.5px; line-height: 1.42; text-wrap: balance; }
+
+  /* ankers: het eind van elk streepje, gemeten vanaf het midden van de ring */
+  .l-ring-rechts { left: calc(50% + 197 * var(--u)); }
+  .l-ring-links { right: calc(50% + 197 * var(--u)); text-align: right; }
+  .l-ring-hoog { top: calc(50% - 106.5 * var(--u) - 13px); }
+  .l-ring-laag { top: calc(50% + 106.5 * var(--u) - 13px); }
+  .l-ring-boven, .l-ring-onder { left: calc(50% - 170 * var(--u)); width: calc(340 * var(--u)); max-width: none; text-align: center; }
+  .l-ring-boven { bottom: calc(50% + 222 * var(--u)); }
+  .l-ring-onder { top: calc(50% + 221 * var(--u)); }
+}
+@media (min-width: 1100px) { .l-ring { --u: 1px; } }
+
+/* ---------- beweging: de bogen tekenen zich als de ring in beeld komt ----------
+   De beginstand geldt alleen met .l-ring-js (gezet door letten-ring.js). Zonder JavaScript staat het eindbeeld er meteen. */
+@media (prefers-reduced-motion: no-preference) {
+  .l-ring-js .l-ring-boog { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  .l-ring-js .l-ring-streep { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+  .l-ring-js .l-ring-kraal, .l-ring-js .l-ring-cijfer { opacity: 0; }
+  .l-ring-js .l-ring-was, .l-ring-js .l-ring-binnen, .l-ring-js .l-ring-kern { opacity: 0; }
+
+  .l-ring-aan .l-ring-boog {
+    stroke-dashoffset: 0; opacity: 1;
+    transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .25, 1) calc(var(--i) * .15s), opacity .1s linear calc(var(--i) * .15s);
+  }
+  .l-ring-aan .l-ring-kraal, .l-ring-aan .l-ring-cijfer { opacity: 1; transition: opacity .6s ease calc(.55s + var(--i) * .15s); }
+  .l-ring-aan .l-ring-streep {
+    stroke-dashoffset: 0; opacity: 1;
+    transition: stroke-dashoffset .6s cubic-bezier(.3, 0, .2, 1) calc(.7s + var(--i) * .15s), opacity .1s linear calc(.7s + var(--i) * .15s);
+  }
+  .l-ring-aan .l-ring-was { opacity: 1; transition: opacity 2s ease .7s; }
+  .l-ring-aan .l-ring-binnen { opacity: 1; transition: opacity 1.6s ease 1s; }
+  .l-ring-aan .l-ring-kern { opacity: 1; transition: opacity 1.2s ease 1.5s; }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .l-ring-js .l-ring-item { opacity: 0; translate: 0 6px; }
+  .l-ring-aan .l-ring-item {
+    opacity: 1; translate: none;
+    transition: opacity .8s ease calc(.95s + var(--i) * .15s), translate .9s cubic-bezier(.2, .7, .2, 1) calc(.95s + var(--i) * .15s);
+  }
+}

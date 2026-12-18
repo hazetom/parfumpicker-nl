@@ -47,7 +47,7 @@ components:
     shape: "pill (999px)"
 ---
 
-> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`; dit bestand wordt in ronde 3 herschreven.
+> **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`. Geef dit bestand niet aan ontwerpers of Reviewers. In fase 2 komt er een nieuwe `DESIGN.md`, afgeleid van het ontwerp dat Tom kiest.
 
 ## Overview
 

@@ -4,7 +4,9 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 ## Lees eerst
 
+- **`docs/plan-livegang.md`: scan en plan van 18 december 2026 om smal live te gaan.** Waar het smaller is dan plan-v3, geldt het livegangplan. Bevat ook hoe Iris (Superblaze) de site daarna overneemt.
 - **`docs/plan-v3.md`: het lopende plan (ronde 3: van prototype naar website). Dit gaat voor alles hieronder.** Het bevat Toms feedback van 16 december 2026, het nieuwe kompas, de fases en het eerste bericht voor een nieuwe chat.
+- **`docs/ronde3-voortgang.md`: wat er in ronde 3 al gedaan en besloten is** (Toms keuzes, schets 6, wat nog open staat). Lees dit direct na het plan.
 - `docs/engine-contract.md`: het rekenmodel en de vorm van `explain()`. Engine en interface praten alleen via die vorm.
 - `docs/scenarios.md`: de cadeau-scenario's waarmee we testen.
 - Alleen als naslag: `docs/plan-v2.md` (ronde 2, afgesloten) en `docs/audit-v2.md`.
@@ -12,7 +14,9 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 ## Stand van zaken
 
-Ronde 2 is afgesloten op branch `ronde-2-wow`, niets gepusht. Er staat een werkende site: wizard in het vak op de homepage, uitkomst op `explain()`, parfumpagina's, vijf artikelen (`artikelen.py`), vier lijstjes (`lijstjes.py`), uitleg (`uitleg.py`; na een wijziging in engine of parfums `node tools/maak-uitleg.js`), privacy- en foutpagina. Alle controles zijn groen. Tom is tevreden over losse onderdelen, maar vindt het geheel een prototype: geen foto's, te veel verantwoording, te weinig menselijk. Van ronde 3 is nog niets uitgevoerd.
+Ronde 2 is afgesloten op branch `ronde-2-wow`, niets gepusht. Er staat een werkende site: wizard in het vak op de homepage, uitkomst op `explain()`, parfumpagina's, vijf artikelen (`artikelen.py`), vier lijstjes (`lijstjes.py`), uitleg (`uitleg.py`; na een wijziging in engine of parfums `node tools/maak-uitleg.js`), privacy- en foutpagina. Alle controles zijn groen. Tom is tevreden over losse onderdelen, maar vindt het geheel een prototype: geen foto's, te veel verantwoording, te weinig menselijk.
+
+Ronde 3 (branch `ronde-3-website`, niets gecommit): fase 0 en 1 zijn klaar. Tom koos ontwerp A en schets 6 voor het vak op Home. In de echte site is nog niets gebouwd. Zie `docs/ronde3-voortgang.md`.
 
 Agents staan in `.claude/agents/` (bouwer, vormgever, reviewer). Ze laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
 

@@ -1,0 +1,69 @@
+/* "Waar we op letten", optie Zes geurstrips.
+   Zes papieren teststrookjes (mouillettes), licht gewaaierd, net gedoopt: de punt wijst omlaag
+   en staat precies boven de eerste letter van het onderdeel waar hij bij hoort.
+   Mobiel twee kolommen, vanaf 600 px drie, vanaf 1200 px alle zes op een rij. */
+
+.l-strips-lijst {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 22px; margin: 40px 0 36px;
+}
+.l-strips-item { min-width: 0; }
+
+/* De strip. Linkerkant op x=22 (lijnt uit met de tekst), punt op x=32, y=284; om die punt draait hij. */
+.l-strips-svg {
+  display: block; overflow: visible;
+  width: 34px; height: 159px; margin: 0 0 8px -11.7px;
+}
+.l-strips-stand {
+  transform-box: view-box; transform-origin: 32px 284px;
+  transform: rotate(var(--l-strips-k));
+}
+.l-strips-papier { fill: #FFFEFA; }
+.l-strips-lijn {
+  fill: none; stroke: var(--inkt-2); stroke-width: 1; stroke-opacity: .62;
+  stroke-linejoin: miter; vector-effect: non-scaling-stroke;
+}
+.l-strips-schaduw { fill: var(--hout-d); opacity: .16; }
+.l-strips-rand { fill: none; stroke-width: 1.1; stroke-opacity: .42; }
+.l-strips-nat { transform-box: view-box; transform-origin: 32px 290px; }
+
+.l-strips-titel { font: 400 18px/1.25 var(--serif); color: var(--inkt); margin: 0 0 6px; text-wrap: balance; }
+.l-strips-tekst { font-size: 15px; line-height: 1.5; color: var(--inkt-2); }
+
+@media (min-width: 600px) {
+  .l-strips-lijst { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 36px; margin: 56px 0 44px; }
+  .l-strips-svg { width: 51px; height: 240px; margin: 0 0 12px -17.5px; }
+  .l-strips-titel { font-size: 19px; }
+  .l-strips-tekst { font-size: 15.5px; }
+}
+
+@media (min-width: 1200px) {
+  .l-strips-lijst { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 30px; margin: 68px 0 52px; }
+  .l-strips-svg { width: 64px; height: 300px; margin: 0 0 14px -22px; }
+  .l-strips-titel { font-size: 20px; }
+}
+
+/* Beweging: de strip zakt zacht op zijn plek en de kleur trekt vanuit de punt omhoog het papier in.
+   Alleen met JavaScript en zonder voorkeur voor minder beweging; anders staat het eindbeeld er meteen. */
+[data-l-strips="wacht"] .l-strips-item:not([data-l-strips-zien]) .l-strips-svg { opacity: 0; transform: translateY(-10px); }
+[data-l-strips="wacht"] .l-strips-item:not([data-l-strips-zien]) .l-strips-nat { transform: scaleY(.03); }
+[data-l-strips="wacht"] .l-strips-item:not([data-l-strips-zien]) :is(.l-strips-titel, .l-strips-tekst) { opacity: 0; transform: translateY(6px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-l-strips] .l-strips-svg {
+    transition: opacity .7s ease, transform 1s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--l-strips-i) * 90ms);
+  }
+  [data-l-strips] .l-strips-nat {
+    transition: transform 1.6s cubic-bezier(.12, .62, .25, 1);
+    transition-delay: calc(var(--l-strips-i) * 90ms + 420ms);
+  }
+  [data-l-strips] :is(.l-strips-titel, .l-strips-tekst) {
+    transition: opacity .7s ease, transform .7s ease;
+    transition-delay: calc(var(--l-strips-i) * 90ms + 260ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-l-strips] .l-strips-item :is(.l-strips-svg, .l-strips-titel, .l-strips-tekst) { opacity: 1 !important; transform: none !important; transition: none; }
+  [data-l-strips] .l-strips-item .l-strips-nat { transform: none !important; transition: none; }
+}

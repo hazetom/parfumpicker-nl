@@ -1,0 +1,481 @@
+/* Schets 6, de volgende versie van "Omslag met app".
+   Omslag links met een directe kop, het glazen appvenster rechts met de hele wizard: zes vragen en het rekenmoment.
+   Mobiel eerst. Komt na stijl.css en raakt alleen section.s6-vak. */
+
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("/src/assets/fonts/Geist-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 500 700; font-display: swap; src: url("/src/assets/fonts/Geist-SemiBold.woff2") format("woff2"); }
+
+.s6-vak {
+  --s6-uit: cubic-bezier(.22, 1, .36, 1);
+  --s6-glas: rgba(252, 248, 242, .76);
+  --s6-glas-2: rgba(248, 241, 231, .8);
+  --s6-tegel: linear-gradient(180deg, #FFFDF9 0%, #F9F3EA 100%);
+  --s6-tegel-schaduw: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 27, 22, .05), 0 0 0 1px rgba(36, 27, 22, .07),
+    0 1px 2px rgba(36, 27, 22, .07), 0 10px 22px -14px rgba(36, 27, 22, .45);
+  --s6-tegel-schaduw-op: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(36, 27, 22, .05), 0 0 0 1px rgba(36, 27, 22, .08),
+    0 2px 4px rgba(36, 27, 22, .07), 0 18px 30px -16px rgba(36, 27, 22, .5);
+  --s6-gekozen: linear-gradient(180deg, #EFF6F3 0%, #DBEAE5 100%);
+  --s6-gekozen-schaduw: inset 0 1px 0 #fff, inset 0 0 0 1.5px rgba(2, 95, 97, .45), 0 12px 24px -14px rgba(2, 95, 97, .5);
+  --s6-teal-knop: linear-gradient(180deg, #0B7778 0%, #03696A 55%, #025F61 100%);
+  --s6-donker: 20, 14, 10;
+  /* hulpteksten op het glas: donkerder dan de site, zodat ze ook op het beige glas minstens 4,5 op 1 halen */
+  --inkt-2: #463B33;
+  /* waar de tekst van de omslag begint en eindigt, voor het verloop achter de kop */
+  --s6-links: max(var(--rand), calc((100vw - var(--breed)) / 2 + var(--rand)));
+
+  /* de letter in het venster: vraagkop en meegroeiende zin (wisselbaar met ?letter=) */
+  --s6-letter: var(--sans);
+  --s6-vraag-gewicht: 600; --s6-vraag-maat: 26px; --s6-vraag-lh: 1.12; --s6-vraag-ls: -.022em; --s6-em-stijl: normal;
+  --s6-zin-letter: var(--sans); --s6-zin-gewicht: 500; --s6-zin-maat: 15px; --s6-zin-stijl: normal; --s6-zin-ls: -.006em;
+}
+.s6-vak[data-letter="geist"] {
+  --s6-letter: "Geist", var(--sans); --s6-vraag-ls: -.035em; --s6-vraag-lh: 1.08;
+  --s6-zin-letter: "Geist", var(--sans); --s6-zin-gewicht: 400; --s6-zin-ls: -.01em;
+}
+.s6-vak[data-letter="newsreader"] {
+  --s6-letter: "Newsreader", Georgia, serif; --s6-vraag-gewicht: 500; --s6-vraag-maat: 29px; --s6-vraag-lh: 1.08; --s6-vraag-ls: -.012em; --s6-em-stijl: italic;
+  --s6-zin-letter: "Newsreader", Georgia, serif; --s6-zin-gewicht: 400; --s6-zin-maat: 16.5px; --s6-zin-stijl: italic; --s6-zin-ls: 0;
+}
+.s6-vak [hidden] { display: none !important; }
+
+/* ---------- de omslag: foto met de kop ---------- */
+/* de foto is altijd hoog genoeg voor kop en onderregel, plus het stuk waar het venster overheen valt (--s6-foto-min komt uit schets-6.js) */
+.s6-vak .vak-foto { height: max(var(--s6-foto-min, 0px), clamp(330px, calc(100svh - 404px), 440px)); }
+.s6-vak .vak-foto img { object-position: 60% 50%; }
+.s6-vak .vak-foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  /* alleen donker achter kop en onderregel (--s6-omslag-h komt uit schets-6.js); daaronder blijft de foto licht */
+  --h: var(--s6-omslag-h, 240px);
+  background: linear-gradient(180deg, rgba(var(--s6-donker), .74) 0, rgba(var(--s6-donker), .66) calc(var(--h) - 30px), rgba(var(--s6-donker), .56) calc(var(--h) + 6px), rgba(var(--s6-donker), .22) calc(var(--h) + 38px), rgba(var(--s6-donker), 0) calc(var(--h) + 80px));
+}
+.s6-in { padding: 0 10px 28px; }
+.s6-omslag { position: absolute; top: 0; left: 0; right: 0; z-index: 1; padding: 22px 22px 0; color: var(--papier); }
+.s6-kop {
+  font: 400 clamp(32px, 10vw, 42px)/1.02 var(--display); letter-spacing: -.018em; text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(20, 14, 10, .35), 0 2px 24px rgba(20, 14, 10, .4);
+}
+.s6-kop em { font: italic 400 1em/1 var(--serif); letter-spacing: -.035em; color: var(--amber-l); padding-right: .03em; white-space: nowrap; }
+.s6-kop[data-kop="3"] > span { display: block; }
+.s6-kop[data-kop="3"] em { white-space: normal; }
+.s6-lede {
+  margin-top: 12px; max-width: 25em;
+  font: 400 15.5px/1.45 var(--serif); color: rgba(250, 246, 240, .94);
+  text-shadow: 0 1px 2px rgba(20, 14, 10, .45), 0 1px 14px rgba(20, 14, 10, .5);
+}
+
+/* ---------- het appvenster: glas op de foto ---------- */
+.s6-app {
+  position: relative; z-index: 2; isolation: isolate;
+  margin-top: -110px; padding: 14px 12px 0;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--s6-glas) 0%, var(--s6-glas-2) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(1.1) sepia(.22) brightness(1.05);
+  backdrop-filter: blur(30px) saturate(1.1) sepia(.22) brightness(1.05);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 1px 1px rgba(36, 27, 22, .06), 0 20px 44px -24px rgba(24, 16, 10, .55), 0 60px 90px -60px rgba(24, 16, 10, .55);
+}
+.s6-app::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(168deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, 0) 52%);
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .s6-app { background: var(--papier); }
+}
+
+/* kopregel van de app */
+.s6-app-kop { display: flex; align-items: center; min-height: 38px; }
+.s6-pil {
+  display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  font: 600 13.5px/1.2 var(--sans); letter-spacing: .005em; color: var(--teal-d);
+  background: linear-gradient(180deg, rgba(236, 244, 241, .95), rgba(222, 235, 231, .9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(2, 95, 97, .13), 0 4px 10px -6px rgba(2, 95, 97, .35);
+}
+.s6-stip {
+  flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8FE0D3 0%, #2FA2A0 45%, var(--teal) 100%);
+  box-shadow: 0 0 0 3px rgba(2, 95, 97, .13), 0 0 9px 1px rgba(47, 162, 160, .75);
+}
+.s6-bediening { display: flex; align-items: center; gap: 12px; width: 100%; }
+.s6-telling { font: 500 14px/1 var(--sans); color: var(--inkt-2); white-space: nowrap; }
+.s6-telling b { font-weight: 600; color: var(--inkt); }
+.s6-balk {
+  flex: none; width: 84px; height: 6px; border-radius: 99px; overflow: hidden;
+  background: rgba(36, 27, 22, .09); box-shadow: inset 0 1px 1px rgba(36, 27, 22, .12), 0 1px 0 rgba(255, 255, 255, .7);
+}
+.s6-balk i {
+  display: block; height: 100%; width: calc(var(--deel, .1667) * 100%); border-radius: inherit;
+  background: linear-gradient(90deg, #138486, var(--teal)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: width .7s var(--s6-uit);
+}
+.s6-sluit {
+  margin-left: auto; flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: var(--inkt-2);
+  background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(36, 27, 22, .08), inset 0 1px 0 #fff;
+  transition: background-color .2s ease, color .2s ease;
+}
+.s6-sluit svg { width: 18px; height: 18px; }
+.s6-sluit:hover { background: rgba(255, 255, 255, .85); color: var(--inkt); }
+
+/* de vraag is de kop van de app, in de gekozen letter */
+.s6-podium { position: relative; }
+.s6-vraag {
+  margin-top: 12px; outline: none; color: var(--inkt); text-wrap: balance;
+  font-family: var(--s6-letter); font-weight: var(--s6-vraag-gewicht); font-size: var(--s6-vraag-maat);
+  line-height: var(--s6-vraag-lh); letter-spacing: var(--s6-vraag-ls);
+}
+.s6-vraag em { font-style: var(--s6-em-stijl); color: var(--teal); }
+.s6-vraag:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.s6-hint { margin-top: 7px; font: 400 14.5px/1.45 var(--sans); color: var(--inkt-2); }
+.s6-label { margin-top: 16px; font: 600 13px/1.3 var(--sans); letter-spacing: .01em; color: var(--inkt-2); }
+
+/* ---------- tegels (vraag 1 en 4) ---------- */
+.s6-tegels { display: grid; gap: 9px; margin-top: 16px; }
+.s6-tegel {
+  position: relative; width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr) 30px; align-items: center; gap: 11px;
+  min-height: 68px; padding: 10px 11px 10px 10px; border: 0; border-radius: 20px; cursor: pointer; text-align: left; color: var(--inkt);
+  background: var(--s6-tegel); box-shadow: var(--s6-tegel-schaduw);
+  transition: transform .35s var(--s6-uit), box-shadow .35s var(--s6-uit);
+  -webkit-tap-highlight-color: transparent;
+}
+.s6-tegel::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: var(--s6-gekozen); box-shadow: var(--s6-gekozen-schaduw); opacity: 0; transition: opacity .3s var(--s6-uit);
+}
+.s6-tegel > * { position: relative; z-index: 1; }
+.s6-tegel:hover { transform: translateY(-2px); box-shadow: var(--s6-tegel-schaduw-op); }
+.s6-tegel:active { transform: scale(.985); transition-duration: .08s; }
+.s6-tegel[aria-pressed="true"]::after { opacity: 1; }
+.s6-tegel[aria-pressed="true"] b { color: var(--teal-d); }
+.s6-tegel-tekst { display: grid; gap: 2px; }
+.s6-tegel b { font: 600 16.5px/1.2 var(--sans); letter-spacing: -.012em; }
+.s6-tegel small { font: 400 13px/1.35 var(--sans); color: var(--inkt-2); text-wrap: pretty; }
+
+/* glanzend icoontje in een afgerond vierkant, in de geurkleuren */
+.s6-lens {
+  --l1: #FFFFFF; --l2: #E6F1EE; --l3: #BFDDD6; --li: var(--teal); --lg: rgba(2, 95, 97, .4);
+  position: relative; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--li);
+  background: radial-gradient(120% 100% at 30% 12%, var(--l1) 0%, var(--l2) 46%, var(--l3) 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -8px 12px -6px var(--lg), 0 0 0 1px rgba(36, 27, 22, .06), 0 6px 12px -6px var(--lg);
+}
+.s6-lens::before {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 42%; border-radius: 10px 10px 50% 50% / 10px 10px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0)); pointer-events: none;
+}
+.s6-lens svg { position: relative; width: 25px; height: 25px; }
+.s6-lens-bloemig { --l2: #FBE4EB; --l3: #F2B7C9; --li: var(--bloemig-d); --lg: rgba(197, 86, 124, .42); }
+.s6-lens-hout { --l2: #F6E3D2; --l3: #E2B892; --li: var(--hout-d); --lg: rgba(122, 67, 34, .4); }
+.s6-lens-fris { --l2: #DFF5EF; --l3: #A8DFD1; --li: var(--fris-d); --lg: rgba(36, 144, 126, .42); }
+
+/* sterkte: ringen die verder reiken */
+.s6-golf i { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.6px solid var(--teal); transform: translate(-50%, -50%); opacity: .14; }
+.s6-golf i:nth-child(1) { width: 9px; height: 9px; background: var(--teal); opacity: 1; }
+.s6-golf i:nth-child(2) { width: 22px; height: 22px; }
+.s6-golf i:nth-child(3) { width: 35px; height: 35px; }
+.s6-golf[data-n="2"] i:nth-child(2), .s6-golf[data-n="3"] i:nth-child(2) { opacity: .6; }
+.s6-golf[data-n="3"] i:nth-child(3) { opacity: .38; }
+
+/* rond knopje: pijl, of bij een keuze een vinkje */
+.s6-knopje {
+  position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--teal);
+  background: linear-gradient(180deg, #FFFFFF, #F5EFE6);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(2, 95, 97, .16), 0 3px 8px -4px rgba(36, 27, 22, .35);
+  transition: transform .35s var(--s6-uit);
+}
+.s6-knopje svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: opacity .25s ease, transform .35s var(--s6-uit); }
+.s6-knopje-vink { opacity: 0; transform: scale(.5); color: #fff; }
+.s6-tegel:hover .s6-knopje { transform: translateX(2px); }
+.s6-tegel:hover .s6-knopje-keus { transform: none; }
+.s6-tegel[aria-pressed="true"] .s6-knopje {
+  background: radial-gradient(circle at 35% 28%, #2FA2A0, var(--teal) 60%, var(--teal-d));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 10px -3px rgba(2, 95, 97, .6); transform: none;
+}
+.s6-tegel[aria-pressed="true"] .s6-knopje-pijl { opacity: 0; transform: scale(.5); }
+.s6-tegel[aria-pressed="true"] .s6-knopje-vink { opacity: 1; transform: none; }
+
+/* ---------- vinkje in een glazen bolletje ---------- */
+.s6-vink {
+  position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(36, 27, 22, .04); box-shadow: inset 0 1px 2px rgba(36, 27, 22, .16), inset 0 0 0 1px rgba(36, 27, 22, .08), 0 1px 0 #fff;
+}
+.s6-vink::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #2FA2A0, var(--teal) 60%, var(--teal-d));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 8px -2px rgba(2, 95, 97, .55);
+  opacity: 0; transform: scale(.4); transition: opacity .22s var(--s6-uit), transform .32s var(--s6-uit);
+}
+.s6-vink svg { position: relative; width: 14px; height: 14px; color: #fff; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s var(--s6-uit); }
+[aria-pressed="true"] > .s6-vink::before, [aria-pressed="true"] > .s6-vink svg { opacity: 1; transform: none; }
+/* waar je meer mag kiezen: afgeronde vierkantjes, zoals een vinkvakje */
+.s6-karakters .s6-vink, .s6-momenten .s6-vink, .s6-seizoenen .s6-vink { width: 21px; height: 21px; border-radius: 6px; }
+.s6-karakters .s6-vink::before, .s6-momenten .s6-vink::before, .s6-seizoenen .s6-vink::before { border-radius: 6px; }
+
+/* ---------- knoppen in de vorm van een bolle pil (karakter, moment, seizoen, weet ik niet) ---------- */
+.s6-weet, .s6-pilknop, .s6-richting, .s6-budget {
+  position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; border: 0; cursor: pointer; text-align: left;
+  font: 600 15px/1.2 var(--sans); letter-spacing: -.01em; color: var(--inkt);
+  background: var(--s6-tegel); box-shadow: var(--s6-tegel-schaduw);
+  transition: transform .3s var(--s6-uit), box-shadow .3s var(--s6-uit), opacity .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.s6-weet:hover, .s6-pilknop:hover, .s6-richting:hover, .s6-budget:hover { transform: translateY(-1px); box-shadow: var(--s6-tegel-schaduw-op); }
+.s6-weet:active, .s6-pilknop:active, .s6-richting:active, .s6-budget:active { transform: scale(.98); transition-duration: .08s; }
+.s6-weet[aria-pressed="true"], .s6-pilknop[aria-pressed="true"], .s6-richting[aria-pressed="true"], .s6-budget[aria-pressed="true"] {
+  background: var(--s6-gekozen); box-shadow: var(--s6-gekozen-schaduw); color: var(--teal-d);
+}
+.s6-weet { width: 100%; min-height: 50px; margin-top: 12px; padding: 0 16px 0 13px; border-radius: 18px; color: var(--inkt-2); }
+.s6-pilknop { min-height: 46px; padding: 0 12px 0 10px; border-radius: 999px; }
+.s6-pilknop[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--s6-tegel-schaduw); }
+
+/* ---------- vraag 2: zoeken en bekende parfums ---------- */
+.s6-zoek { position: relative; margin-top: 14px; }
+.s6-zoek-loep { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--teal); pointer-events: none; }
+.s6-zoek-veld {
+  width: 100%; min-height: 52px; padding: 0 16px 0 46px; border: 0; border-radius: 18px;
+  font: 500 16px/1.2 var(--sans); color: var(--inkt);
+  background: linear-gradient(180deg, #FFFEFB, #FBF7F0);
+  box-shadow: inset 0 1px 2px rgba(36, 27, 22, .13), inset 0 0 0 1px rgba(36, 27, 22, .09), 0 1px 0 rgba(255, 255, 255, .8), 0 10px 22px -16px rgba(36, 27, 22, .4);
+  -webkit-appearance: none; appearance: none;
+}
+.s6-zoek-veld::placeholder { color: var(--inkt-2); opacity: 1; }
+.s6-zoek-veld::-webkit-search-cancel-button { -webkit-appearance: none; }
+.s6-zoek-veld:focus { outline: none; box-shadow: inset 0 1px 2px rgba(36, 27, 22, .13), inset 0 0 0 1.5px var(--teal), 0 0 0 4px rgba(2, 95, 97, .15); }
+.s6-zoek-veld:disabled { opacity: .65; }
+.s6-lijst {
+  position: absolute; z-index: 6; left: 0; right: 0; top: calc(100% + 6px); padding: 6px; border-radius: 18px;
+  background: #FFFDF9; box-shadow: 0 0 0 1px rgba(36, 27, 22, .08), 0 2px 4px rgba(36, 27, 22, .06), 0 22px 40px -18px rgba(24, 16, 10, .45);
+  max-height: 252px; overflow: auto;
+}
+.s6-optie { display: grid; gap: 1px; padding: 9px 12px; border-radius: 12px; cursor: pointer; }
+.s6-optie b { font: 600 15.5px/1.25 var(--sans); color: var(--inkt); }
+.s6-optie small { font: 400 13px/1.3 var(--sans); color: var(--inkt-2); }
+.s6-optie:hover, .s6-optie[aria-selected="true"] { background: var(--teal-zacht); }
+.s6-zoek-status { font: 400 14px/1.4 var(--sans); color: var(--inkt-2); }
+.s6-zoek-status:not(:empty) { margin-top: 10px; }
+
+.s6-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.s6-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; padding: 9px 12px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 13.5px/1.15 var(--sans); letter-spacing: -.008em; color: var(--inkt); text-align: left;
+  background: var(--s6-tegel); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(36, 27, 22, .08), 0 4px 10px -7px rgba(36, 27, 22, .4);
+  transition: transform .25s var(--s6-uit), box-shadow .25s var(--s6-uit);
+}
+.s6-chip small { font: 400 12px/1.15 var(--sans); color: var(--inkt-2); }
+.s6-chip:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(2, 95, 97, .25), 0 8px 14px -8px rgba(36, 27, 22, .45); }
+.s6-chip-leeg { width: 96px; color: transparent; background: rgba(36, 27, 22, .05); box-shadow: none; cursor: default; }
+
+.s6-gekozen {
+  display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 14px; padding: 8px 6px 8px 13px; border-radius: 18px;
+  background: var(--s6-gekozen); box-shadow: var(--s6-gekozen-schaduw);
+}
+.s6-gekozen-vink {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle at 35% 28%, #2FA2A0, var(--teal) 60%, var(--teal-d)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.s6-gekozen-vink svg { width: 16px; height: 16px; }
+.s6-gekozen-tekst { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.s6-gekozen-tekst b { font: 600 16px/1.25 var(--sans); color: var(--teal-d); }
+.s6-gekozen-tekst small { font: 400 13.5px/1.3 var(--sans); color: var(--inkt-2); }
+.s6-gekozen-weg { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--inkt-2); background: none; }
+.s6-gekozen-weg svg { width: 18px; height: 18px; }
+.s6-gekozen-weg:hover { color: var(--inkt); background: rgba(255, 255, 255, .6); }
+
+/* richtingen bij "Weet ik niet", elk met een kleurstip */
+.s6-richting-rij { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.s6-richting { min-height: 46px; padding: 0 12px; border-radius: 999px; }
+.s6-kleurstip {
+  flex: none; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .85) 0 18%, var(--k) 52%, var(--kd) 100%);
+  box-shadow: 0 0 0 1px rgba(36, 27, 22, .08), 0 2px 5px -1px var(--kd);
+}
+.s6-kleur-fris { --k: var(--fris); --kd: var(--fris-d); }
+.s6-kleur-bloemig { --k: var(--bloemig); --kd: var(--bloemig-d); }
+.s6-kleur-warm { --k: var(--amber); --kd: var(--amber-d); }
+.s6-kleur-hout { --k: var(--hout); --kd: var(--hout-d); }
+
+/* ---------- vraag 3: alle twaalf karakters ---------- */
+.s6-karakters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+.s6-karakters .s6-pilknop { min-height: 42px; }
+.s6-noot { font: 500 13.5px/1.4 var(--sans); color: var(--teal-d); }
+.s6-noot:not(:empty) { margin-top: 10px; }
+
+/* ---------- vraag 5: moment en seizoen ---------- */
+.s6-momenten, .s6-seizoenen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.s6-seizoenen { margin-top: 8px; }
+
+/* ---------- vraag 6: budget ---------- */
+.s6-budgetten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
+.s6-budget { min-height: 64px; padding: 0 14px 0 12px; border-radius: 20px; gap: 11px; }
+.s6-budget b { font: 600 18px/1.15 var(--sans); letter-spacing: -.02em; }
+
+/* ---------- bediening onderin ---------- */
+.s6-dok { display: flex; gap: 10px; margin-top: 18px; }
+.s6-terug {
+  flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--teal);
+  background: linear-gradient(180deg, #FFFFFF, #F7F2EA);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(2, 95, 97, .16), 0 6px 14px -8px rgba(36, 27, 22, .4);
+  transition: transform .25s var(--s6-uit);
+}
+.s6-terug svg { width: 22px; height: 22px; }
+.s6-terug:active { transform: scale(.95); }
+.s6-verder {
+  position: relative; flex: 1; min-height: 52px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  font: 600 16.5px/1 var(--sans); letter-spacing: -.005em; color: #fff;
+  background: var(--s6-teal-knop);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 1px 2px rgba(10, 31, 30, .16), 0 10px 20px -12px rgba(2, 95, 97, .65);
+  transition: transform .3s var(--s6-uit), filter .2s ease;
+}
+.s6-verder:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.s6-verder:active { transform: scale(.985); transition-duration: .08s; }
+.s6-verder[aria-disabled="true"] {
+  cursor: default; transform: none; filter: none; color: rgba(36, 27, 22, .44);
+  background: #ECE5DB; box-shadow: inset 0 1px 2px rgba(36, 27, 22, .1), inset 0 0 0 1px rgba(36, 27, 22, .05), 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+/* ---------- het rekenmoment ---------- */
+.s6-reken { display: grid; justify-items: center; text-align: center; padding: 6px 0 4px; }
+.s6-reken-fles { width: 84px; margin-top: 8px; }
+.s6-reken-fles svg, .s6-fles svg { display: block; width: 100%; height: auto; }
+.s6-reken-regels { display: grid; gap: 8px; min-height: 104px; margin: 16px 0 0; padding: 0; list-style: none; }
+.s6-reken-regels li {
+  font-family: var(--s6-zin-letter); font-weight: var(--s6-zin-gewicht); font-style: var(--s6-zin-stijl);
+  font-size: calc(var(--s6-zin-maat) + 2px); line-height: 1.35; letter-spacing: var(--s6-zin-ls); color: var(--inkt);
+}
+.s6-reken-regels li:last-child:not(:first-child) { color: var(--teal-d); }
+.s6-overslaan {
+  margin-top: 14px; min-height: 44px; padding: 0 14px; border: 0; background: none; cursor: pointer; border-radius: 12px;
+  font: 500 15px/1 var(--sans); color: var(--inkt-2); text-decoration: underline; text-decoration-color: rgba(36, 27, 22, .3); text-underline-offset: 4px;
+}
+.s6-overslaan:hover { color: var(--inkt); text-decoration-color: currentColor; }
+
+/* ---------- het levende deel: het flesje kleurt mee ---------- */
+.s6-live {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px;
+  margin: 16px -12px 0; padding: 13px 16px 15px 14px; border-radius: 0 0 28px 28px;
+  background: linear-gradient(180deg, rgba(240, 231, 219, .58), rgba(240, 231, 219, .36));
+  box-shadow: inset 0 1px 0 rgba(36, 27, 22, .07), inset 0 2px 0 rgba(255, 255, 255, .45);
+}
+.s6-fles { width: 38px; }
+.s6-app[data-stap="7"] .s6-live { grid-template-columns: minmax(0, 1fr); }
+.s6-app[data-stap="7"] .s6-fles { display: none; }
+.s6-live-tekst { display: grid; gap: 4px; min-width: 0; }
+.s6-zin {
+  font-family: var(--s6-zin-letter); font-weight: var(--s6-zin-gewicht); font-style: var(--s6-zin-stijl);
+  font-size: var(--s6-zin-maat); line-height: 1.38; letter-spacing: var(--s6-zin-ls); color: var(--inkt); text-wrap: pretty;
+}
+.s6-zin .s6-nieuw { color: var(--teal-d); }
+.s6-zin.s6-leeg { color: var(--inkt-2); font-weight: 400; }
+.s6-tal { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.s6-getal {
+  flex: none;
+  font-family: var(--s6-letter); font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: -.03em; color: var(--teal);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.s6-tal-tekst { display: grid; gap: 1px; min-width: 0; font: 400 13px/1.3 var(--sans); color: var(--inkt-2); }
+.s6-richting-tekst { font-weight: 600; }
+.s6-winkel { display: none; }
+
+/* eenvoudig flesje zolang fles-6.js er niet is */
+.s6-eigenfles .lijn { fill: none; stroke: var(--inkt); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* ---------- proefpaneeltje: alleen in het prototype ---------- */
+.s6-proef {
+  position: relative; z-index: 2; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 10px 12px 11px;
+  border-radius: 12px; border: 1.5px dashed rgba(36, 27, 22, .35); background: rgba(250, 246, 240, .94);
+  font: 500 12.5px/1.2 var(--sans); color: var(--inkt-2);
+}
+.s6-proef-kop { font: 600 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--wijn-2); margin-bottom: 7px; }
+.s6-proef-rij { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.s6-proef-rij + .s6-proef-rij { margin-top: 6px; }
+.s6-proef-rij > span { width: 44px; }
+.s6-proef button {
+  min-height: 30px; min-width: 30px; padding: 0 9px; border: 0; border-radius: 7px; cursor: pointer;
+  font: 600 12.5px/1 var(--sans); color: var(--inkt); background: rgba(36, 27, 22, .06);
+}
+.s6-proef button:hover { background: rgba(36, 27, 22, .12); }
+.s6-proef button[aria-pressed="true"] { background: var(--inkt); color: var(--papier); }
+
+/* ---------- beweging ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .s6-stip { animation: s6-gloei 2.6s ease-in-out infinite; }
+  .s6-zin .s6-nieuw, .s6-reken-regels li { animation: s6-erbij .7s ease both; }
+  .s6-app { view-transition-name: vak-blad; }
+}
+@keyframes s6-gloei {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(2, 95, 97, .13), 0 0 8px 1px rgba(47, 162, 160, .6); }
+  50% { box-shadow: 0 0 0 5px rgba(2, 95, 97, .06), 0 0 13px 3px rgba(47, 162, 160, .85); }
+}
+@keyframes s6-erbij { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) {
+  .s6-vak .vak-foto { height: max(var(--s6-foto-min, 0px), 440px); }
+  .s6-omslag { padding: 40px var(--rand) 0; }
+  .s6-kop { font-size: 54px; max-width: 12em; }
+  .s6-lede { font-size: 18px; margin-top: 16px; }
+  .s6-in { padding: 0 var(--rand) 40px; }
+  .s6-app { max-width: 580px; margin: -116px auto 0; padding: 18px 20px 0; border-radius: 30px; }
+  .s6-live { margin-inline: -20px; padding-inline: 20px; border-radius: 0 0 30px 30px; }
+  .s6-winkel { display: inline; }
+  .s6-karakters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .s6-karakters .s6-pilknop { min-height: 46px; }
+  .s6-chips { gap: 7px; }
+  .s6-chip { min-height: 38px; padding: 9px 13px; font-size: 14px; }
+  .s6-chip small { font-size: 12.5px; }
+  .s6-richting-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .s6-vak { --s6-vraag-maat: 29px; }
+  .s6-vak[data-letter="newsreader"] { --s6-vraag-maat: 32px; }
+}
+
+/* ---------- desktop: de omslag links, de app zweeft rechts en schuift uit waar dat nodig is ---------- */
+@media (min-width: 1000px) {
+  .s6-vak {
+    --s6-b: 440px; --s6-b-breed: 520px;
+    /* de tekst blijft altijd ruim weg van het venster, ook als dat uitschuift */
+    --s6-tekst-b: min(480px, calc(100vw - 2 * var(--rand) - var(--s6-b-breed) - 64px - 24px));
+    --s6-vraag-maat: 31px; --s6-zin-maat: 15.5px;
+  }
+  .s6-vak[data-letter="newsreader"] { --s6-vraag-maat: 35px; --s6-zin-maat: 17px; }
+  .s6-vak .vak-foto { height: auto; }
+  .s6-vak .vak-foto img { object-position: 50% 56%; }
+  .s6-vak .vak-foto::after {
+    /* een zachte ovaal achter kop en onderregel; de rest van de foto blijft licht */
+    background: radial-gradient(
+      ellipse calc(var(--s6-tekst-b) * .5 + 340px) calc(var(--s6-omslag-h, 400px) * .5 + 260px)
+      at calc(var(--s6-links) + var(--s6-tekst-b) * .45) var(--s6-omslag-mid, 46%),
+      rgba(var(--s6-donker), .74) 0%, rgba(var(--s6-donker), .68) 40%, rgba(var(--s6-donker), .52) 64%,
+      rgba(var(--s6-donker), .2) 84%, rgba(var(--s6-donker), 0) 100%);
+  }
+  .s6-in {
+    position: relative; z-index: 1; width: 100%; max-width: var(--breed); margin: 0 auto; padding: 44px var(--rand) 22px;
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--s6-b); grid-template-rows: 1fr auto; column-gap: 64px; align-items: center;
+  }
+  .s6-omslag { position: static; grid-row: 1; padding: 0 0 8px; max-width: var(--s6-tekst-b); }
+  .s6-kop { font-size: clamp(52px, 5.3vw, 84px); line-height: .98; max-width: none; text-wrap: balance; }
+  .s6-lede { font-size: clamp(17px, 1.55vw, 19.5px); line-height: 1.5; margin-top: 24px; }
+  .s6-app {
+    grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: center;
+    width: var(--s6-b); max-width: none; margin: 0; padding: 20px 24px 0; border-radius: 30px;
+    --s6-glas: rgba(252, 248, 242, .72); --s6-glas-2: rgba(248, 241, 231, .8);
+  }
+  .s6-app:not([data-stap="1"]) { width: var(--s6-b-breed); }
+  .s6-proef { grid-column: 1; grid-row: 2; justify-self: start; align-self: end; margin: 16px 0 0; }
+  .s6-tegels { gap: 10px; margin-top: 20px; }
+  .s6-tegel { min-height: 72px; grid-template-columns: 50px minmax(0, 1fr) 34px; padding: 12px 14px 12px 12px; }
+  .s6-lens { width: 50px; height: 50px; border-radius: 15px; }
+  .s6-lens svg { width: 26px; height: 26px; }
+  .s6-knopje { width: 34px; height: 34px; }
+  .s6-tegel b { font-size: 17px; }
+  .s6-tegel small { font-size: 14px; }
+  .s6-verder { min-height: 50px; font-size: 16px; }
+  .s6-terug { width: 50px; height: 50px; }
+  .s6-live { margin: 20px -24px 0; padding: 15px 24px 17px 22px; gap: 18px; border-radius: 0 0 30px 30px; }
+  .s6-fles { width: 44px; }
+  .s6-reken-fles { width: 100px; }
+}
+@media (min-width: 1240px) {
+  .s6-vak { --s6-b: 488px; --s6-b-breed: 568px; --s6-tekst-b: 480px; }
+  .s6-in { column-gap: 88px; }
+
+}

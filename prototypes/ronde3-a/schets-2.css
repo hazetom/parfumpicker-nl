@@ -1,0 +1,263 @@
+/* Schets 2, "Het zoekveld". Alleen het startvak op Home; de rest komt uit stijl.css.
+   Een veld dat meedenkt: voor wie, wat draagt diegene nu, en dan de volgende vraag in hetzelfde blad. */
+
+/* ---------- het blad ---------- */
+.vak-zoek .blad { padding: 20px 20px 14px; display: flex; flex-direction: column; }
+.zb-boven { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.zb-rubriek { font: italic 400 15px/1.3 var(--serif); color: var(--teal); }
+.zb-streep { flex: none; display: grid; grid-template-columns: repeat(6, 8px); gap: 3px; }
+.zb-streep i { height: 2px; background: var(--lijn-sterk); transition: background-color .4s ease; }
+.zb-streep i.af { background: var(--teal); }
+.vak-zoek .start-kop { margin-top: 8px; font-size: 34px; }
+.vak-zoek .start-kop:focus { outline: none; }
+.vak-zoek .blad .lede { margin-top: 8px; font-size: 16px; line-height: 1.5; }
+
+/* ---------- schakelaar: voor haar, voor hem, voor mezelf ---------- */
+.zb-wie { margin-top: 16px; }
+.zb-wie-baan {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--linnen); border-radius: 4px; padding: 4px;
+}
+.zb-wie label { position: relative; z-index: 1; display: grid; place-items: center; min-height: 40px; cursor: pointer; border-radius: 3px; }
+.zb-wie input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zb-wie label span { font: 400 16px/1.1 var(--serif); color: var(--inkt); transition: color .25s ease; white-space: nowrap; }
+.zb-wie label:hover span { color: var(--teal); }
+.zb-wie label:has(input:checked) span { color: var(--teal); }
+.zb-wie label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 1px; }
+.zb-wie-schuif {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3);
+  background: var(--papier); border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(36, 27, 22, .16), 0 0 0 1px rgba(36, 27, 22, .05);
+  transform: translateX(calc(var(--i, 0) * 100%)); opacity: 0;
+}
+.zb-wie-baan.gekozen .zb-wie-schuif { opacity: 1; }
+.zb-wie-schuif::after {
+  content: ""; position: absolute; left: 50%; bottom: 5px; width: 18px; height: 1.5px; margin-left: -9px; background: var(--teal);
+}
+
+/* ---------- het veld ---------- */
+.zb-veld { margin-top: 15px; }
+.zb-vraag { display: block; font: 400 19.5px/1.25 var(--serif); color: var(--inkt); }
+.zb-vraag em { font-style: italic; color: var(--teal); }
+.zb-invoer {
+  position: relative; margin-top: 8px; display: flex; align-items: center;
+  background: #FFFDF8; box-shadow: inset 0 0 0 1px var(--lijn);
+  border-bottom: 1.5px solid var(--inkt);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.zb-invoer:hover { box-shadow: inset 0 0 0 1px var(--lijn-sterk); }
+.zb-invoer:focus-within { box-shadow: inset 0 0 0 1.5px var(--teal); border-bottom-color: var(--teal); }
+.zb-invoer input {
+  flex: 1; min-width: 0; height: 54px; margin: 0; border: 0; border-radius: 0; background: transparent; outline: none;
+  padding: 4px 44px 0 46px; font: 400 21px/1.2 var(--serif); color: var(--inkt);
+  -webkit-appearance: none; appearance: none;
+}
+.zb-invoer input::placeholder { color: var(--inkt-2); opacity: .7; font-style: italic; }
+.zb-invoer.met-voorbeeld input::placeholder { color: transparent; }
+.zb-invoer.heeft-keuze input { padding-right: 104px; }
+.zb-fles { position: absolute; left: 15px; top: 50%; width: 19px; height: 28px; margin-top: -15px; color: var(--teal); pointer-events: none; }
+.zb-voorbeeld {
+  position: absolute; left: 46px; right: 16px; top: 50%; transform: translateY(-46%);
+  display: none; align-items: baseline; gap: 8px; pointer-events: none; white-space: nowrap; overflow: hidden;
+}
+.zb-invoer.met-voorbeeld .zb-voorbeeld { display: flex; }
+.zb-voorbeeld-bijv { font: 500 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--inkt-2); }
+.zb-lang { display: none; }
+.zb-voorbeeld-naam { font: italic 400 20px/1.2 var(--serif); color: rgba(36, 27, 22, .62); }
+.zb-caret { align-self: center; width: 1.5px; height: 22px; margin-left: -6px; background: var(--teal); }
+.zb-merk {
+  position: absolute; right: 46px; top: 50%; transform: translateY(-50%); pointer-events: none;
+  font: 500 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--inkt-2);
+}
+.zb-merk:empty { display: none; }
+.zb-wis {
+  position: absolute; right: 6px; top: 50%; width: 36px; height: 36px; margin-top: -18px;
+  display: grid; place-items: center; border: 0; background: none; color: var(--inkt-2); cursor: pointer; border-radius: 50%;
+}
+.zb-wis[hidden] { display: none; }
+.zb-wis svg { width: 20px; height: 20px; }
+.zb-wis:hover { color: var(--inkt); background: var(--linnen); }
+
+/* suggesties */
+.zb-lijst {
+  position: absolute; left: -1px; right: -1px; top: calc(100% + 1.5px); z-index: 30;
+  max-height: min(360px, 52vh); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--papier); border: 1px solid var(--lijn-sterk); border-top: 0;
+  box-shadow: 0 22px 40px -18px rgba(36, 27, 22, .45);
+}
+.zb-lijst[hidden] { display: none; }
+.zb-optie {
+  display: grid; grid-template-columns: 10px 1fr 20px; align-items: center; gap: 14px;
+  padding: 9px 14px 9px 18px; cursor: pointer; border-left: 2px solid transparent;
+}
+.zb-optie + .zb-optie { border-top: 1px solid var(--lijn); }
+.zb-optie[aria-selected="true"] { background: var(--linnen); border-left-color: var(--teal); }
+.zb-o-kleur { width: 10px; height: 10px; border-radius: 50%; }
+.zb-o-tekst { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.zb-o-naam { font: 400 18px/1.2 var(--serif); color: var(--inkt); }
+.zb-o-naam mark { background: none; color: var(--teal); }
+.zb-o-merk { font: 500 11.5px/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--inkt-2); }
+.zb-o-pijl { width: 18px; height: 18px; color: var(--teal); opacity: 0; transition: opacity .15s ease; }
+.zb-optie[aria-selected="true"] .zb-o-pijl { opacity: 1; }
+
+/* de vier geurkleuren */
+.zb-k-fris { background: var(--fris); }
+.zb-k-bloemig { background: var(--bloemig); }
+.zb-k-amber { background: var(--amber); }
+.zb-k-hout { background: var(--hout); }
+
+.zb-melding { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--wijn); }
+.zb-melding:empty { display: none; }
+.zb-weetniet {
+  display: block; width: 100%; margin: 0; padding: 8px 0 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: 400 14.5px/1.45 var(--sans); color: var(--inkt-2);
+}
+.zb-weetniet-vraag { color: var(--teal); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.zb-weetniet:hover .zb-weetniet-vraag { text-decoration-thickness: 2px; }
+
+/* knop en statusregel */
+.zb-voet { margin-top: 14px; }
+.zb-zoek { width: 100%; }
+.zb-status {
+  display: flex; align-items: center; gap: 9px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--lijn);
+  font-size: 12.75px; line-height: 1.4; color: var(--inkt-2);
+}
+.zb-status b { font-weight: 600; color: var(--inkt); font-variant-numeric: tabular-nums; }
+.zb-status-tekst.vers { animation: zb-vers .5s ease both; }
+.zb-stip { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fris-d); box-shadow: 0 0 0 3px rgba(36, 144, 126, .16); }
+.zb-stip::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--fris-d); opacity: 0; }
+
+/* ---------- de stappen erna, in hetzelfde blad ---------- */
+.zb-stap[hidden] { display: none; }
+.zb-stap { flex: 1; display: flex; flex-direction: column; }
+.zb .vraag-voet { margin-top: auto; padding-top: 20px; }
+.zb .voortgang { flex: none; }
+.zb .zin { margin-top: 16px; padding-bottom: 0; border: 0; font-size: 19px; }
+.zb .zin:empty, .zb .zin:has([data-zin-basis]:empty):has(.nieuw:empty) { display: none; }
+.zb .vraag-titel { font-size: 30px; margin-top: 16px; text-wrap: balance; }
+.zb .vraag-titel:focus { outline: none; }
+.zb-vraagblok { margin-top: 2px; }
+
+.zb-smaak .zin { padding-bottom: 14px; border-bottom: 1px solid var(--lijn); }
+
+/* gekozen geur: kleine productfoto met de zin ernaast */
+.zb-gekozen {
+  display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center;
+  margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--lijn);
+}
+.zb-gekozen.zonder-beeld { grid-template-columns: 1fr; }
+.zb-gekozen .zin { margin-top: 0; font-size: 18.5px; line-height: 1.4; }
+.zb-pack { width: 52px; }
+.zb-pack[hidden] { display: none; }
+.zb-pack.geen-foto .pack-fles { width: 46%; margin: 0; }
+.zb-staal-rond { width: 52px; height: 52px; border-radius: 50%; }
+.zb-staal-rond[hidden] { display: none; }
+.zb-noten { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--inkt-2); }
+.zb-noten:empty { display: none; }
+
+/* karakter: woorden om aan te vinken */
+.zb-hulp { margin-top: 6px; font-size: 14.5px; color: var(--inkt-2); }
+.zb-woorden { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.zb-woord { position: relative; display: inline-flex; }
+.zb-woord input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zb-woord span {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 13px 6px;
+  border: 1px solid var(--lijn-sterk); border-radius: 2px; background: var(--papier);
+  font: 400 17px/1 var(--serif); color: var(--inkt);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.zb-woord:hover span { border-color: var(--teal); }
+.zb-woord input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; }
+.zb-woord input:checked + span::before {
+  content: ""; width: 9px; height: 5px; margin: -3px 1px 0 0; border-left: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(-45deg);
+}
+.zb-woord input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+.zb-woord input:disabled { cursor: default; }
+.zb-woord input:disabled + span { opacity: .42; border-color: var(--lijn); }
+
+/* smaak: vier stalen in de geurkleuren */
+.zb-families { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.zb-fam {
+  position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 12px 12px;
+  border: 1px solid var(--lijn-sterk); background: var(--papier); cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.zb-fam input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zb-staal { display: block; }
+.zb-fam .zb-staal { height: 30px; margin: 0 -12px 10px; }
+.zb-fam b { font: 400 21px/1.1 var(--serif); }
+.zb-fam small { font-size: 13.5px; line-height: 1.35; color: var(--inkt-2); }
+.zb-fam:hover { border-color: var(--teal); }
+.zb-fam:has(input:checked) { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.zb-fam:has(input:checked)::after {
+  content: ""; position: absolute; right: 9px; top: 7px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.zb-fam:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- groter scherm ---------- */
+@media (min-width: 768px) {
+  .vak-zoek .blad { max-width: 620px; padding: 34px 44px 26px; }
+  .vak-zoek .start-kop { font-size: 48px; }
+  .vak-zoek .blad .lede { font-size: 17.5px; }
+  .zb-rubriek { font-size: 17px; }
+  .zb-streep { grid-template-columns: repeat(6, 14px); }
+  .zb-wie { margin-top: 20px; }
+  .zb-wie label { min-height: 46px; }
+  .zb-wie label span { font-size: 18px; }
+  .zb-veld { margin-top: 20px; }
+  .zb-vraag { font-size: 23px; }
+  .zb-invoer input { height: 64px; font-size: 23px; padding-left: 50px; }
+  .zb-fles { left: 17px; }
+  .zb-voorbeeld { left: 50px; }
+  .zb-voorbeeld-naam { font-size: 22px; }
+  .zb-voorbeeld-bijv { font-size: 12px; }
+  .zb-lang { display: inline; }
+  .zb-kort { display: none; }
+  .zb-optie { padding-block: 10px; }
+  .zb-o-naam { font-size: 19px; }
+  .zb-zoek { width: auto; }
+  .zb-voet { margin-top: 18px; }
+  .zb-status { margin-top: 18px; padding-top: 13px; font-size: 14px; }
+  .zb .vraag-titel { font-size: 38px; margin-top: 18px; }
+  .zb .zin { font-size: 20px; }
+  .zb-gekozen { grid-template-columns: 84px 1fr; gap: 22px; margin-top: 20px; padding-bottom: 18px; }
+  .zb-gekozen.zonder-beeld { grid-template-columns: 1fr; }
+  .zb-pack { width: 84px; }
+  .zb-staal-rond { width: 64px; height: 64px; }
+  .zb-woord span { font-size: 19px; min-height: 46px; padding-inline: 16px; }
+  .zb-woorden { gap: 9px; margin-top: 16px; }
+  .zb-hulp { font-size: 15px; }
+  .zb-families { gap: 12px; margin-top: 18px; }
+  .zb-fam { padding: 0 16px 16px; }
+  .zb-fam .zb-staal { height: 40px; margin: 0 -16px 12px; }
+  .zb-fam b { font-size: 24px; }
+  .zb-fam small { font-size: 14.5px; }
+}
+@media (min-width: 1000px) {
+  .vak-zoek .blad { width: 620px; padding: 42px 52px 30px; }
+  .vak-zoek .start-kop { font-size: 58px; margin-top: 14px; }
+  .vak-zoek .blad .lede { font-size: 18px; }
+  .zb-wie, .zb-veld { margin-top: 22px; }
+  .zb-status { margin-top: 20px; padding-top: 14px; }
+  .zb .vraag-titel { font-size: 42px; }
+}
+
+/* ---------- beweging, alleen als dat mag ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .zb-wie-schuif { transition: transform .4s cubic-bezier(.3, .7, .2, 1), opacity .25s ease; }
+  .zb-caret { animation: zb-knipper 1.05s steps(1) infinite; }
+  .zb-stip::after { animation: zb-adem 2.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .zb-stap.zb-in { animation: zb-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .zb-lijst:not([hidden]) { animation: zb-open .18s ease-out both; }
+  .zb-invoer.net-gekozen { animation: zb-gekozen .7s ease both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-caret { display: none; }
+  .zb-stip::after { display: none; }
+}
+@keyframes zb-knipper { 50% { opacity: 0; } }
+@keyframes zb-adem { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes zb-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes zb-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes zb-vers { from { opacity: .2; } to { opacity: 1; } }
+@keyframes zb-gekozen { 0% { background-color: var(--teal-zacht); } 100% { background-color: #FFFDF8; } }
