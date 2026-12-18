@@ -88,10 +88,3 @@ def meer_html():
     <p>Smaak blijft persoonlijk, dus ruiken is altijd het beste bewijs. Maar je begint wel met een parfum dat ergens op gebaseerd is.</p>
   </div>
 </details>'''
-
-def kop_html():
-    a = U["aantallen"]
-    return f'''<p class="eyebrow eyebrow--klein">Zo werkt het</p>
-      <h2 id="kleur-kop" class="sectie-titel">Elke geur heeft een kleur.<br>En nog veel meer.</h2>
-      <p>De vier families zijn het begin. Van elk parfum kennen we ook de noten, het karakter, de sterkte en wanneer het goed tot zijn recht komt. Samen zijn dat {_g(a["kenmerken"])} geurkenmerken van {_g(a["parfums"])} parfums. Daar zitten {a["noten"]} verschillende noten in, en we delen ze in {a["groepen"]} geurgroepen in.</p>
-      <p class="zacht">Jouw zes antwoorden leggen we daarnaast. Elk parfum krijgt punten, en je ziet altijd waar die vandaan komen.</p>'''

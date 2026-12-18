@@ -483,7 +483,7 @@
         hoofdletter(S) + " draagt " + N + ", en deze heeft datzelfde " + A + ".",
         "Dit komt dicht bij " + N + ", met datzelfde " + A + ".",
         "Wie " + N + " kent, ruikt hier het " + A + " terug.",
-        "Zit je op " + N + ", dan herken je hier meteen het " + A + ".",
+        "Houdt " + S + " van " + N + ", dan herken je hier meteen het " + A + ".",
         "Bijna dezelfde kant op als " + N + ": " + Ap + ", en dat voel je direct.",
         "Staat " + N + " al in de kast, dan klopt dit: ook " + Ap + "."
       ] : [
@@ -499,14 +499,14 @@
         "Net als " + N + " heeft deze een " + A + " kant, maar hij slaat zijn eigen weg in.",
         "Er zit iets van " + N + " in: " + Ap + ", in een eigen jasje.",
         "Deze heeft iets van " + N + ", ook " + Ap + ", maar niet hetzelfde.",
-        "Een neef van " + N + ": ook " + Ap + ", maar met een eigen karakter.",
+        "Familie van " + N + ": ook " + Ap + ", maar met een eigen karakter.",
         "Je herkent " + N + " in het " + A + ", al gaat deze net een andere kant op.",
-        "Dat " + Ap + " ken je van " + N + ", hier in een andere verpakking."
+        "Dat " + Ap + " ken je van " + N + ". Deze doet er iets eigens mee."
       ] : [
         "Deze heeft iets van " + N + ", maar slaat zijn eigen weg in.",
         "Er zit iets van " + N + " in, in een eigen jasje.",
         "Deze zit in de buurt van " + N + ", maar is niet hetzelfde.",
-        "Een verre neef van " + N + ", met een eigen smoel.",
+        "Verwant aan " + N + ", maar met een eigen karakter.",
         "Je kunt " + N + " er een beetje in terugvinden, maar het blijft een andere geur."
       ];
     }
@@ -522,7 +522,7 @@
         hoofdletter(Xp) + ": dat zocht je, en dat krijg je hier.",
         "Je vroeg om iets " + X + ", en dat is precies wat deze doet.",
         "Dit is wat je beschreef: " + Xp + ".",
-        "Iets " + X + " dus. Hier zit het.",
+        "Iets " + X + ", zei je. Dat is deze geur ten voeten uit.",
         "Als je " + Xp + " in een flesje vraagt, kom je hier uit."
       ];
     } else {
@@ -530,10 +530,10 @@
       vormen = [
         "Deze heeft het " + Aa + " dat je zocht.",
         "Het " + Aa + " dat je zocht zit er in.",
-        "Het " + Aa + " krijg je hier, de rest iets minder.",
-        "Voor het " + Aa + " ben je hier aan het goede adres.",
+        "Het " + Aa + " dat je noemde, zit hier mooi in.",
+        "Je noemde iets " + eigenschappen(c.raak) + ". Dat ruik je hier terug.",
         "Je ruikt er het " + Aa + " in, precies waar je om vroeg.",
-        "Het " + Aa + " zit erin, al is het niet alles wat je noemde."
+        "Vooral het " + Aa + " dat je zocht, komt hier goed uit."
       ];
     }
     return kies(vormen, ctx.p.id, "karakter");
@@ -544,26 +544,26 @@
       opvallend: [
         hoofdletter(ctx.v.s) + " mag gezien worden, en deze valt op.",
         "Deze valt op, en dat zocht je.",
-        "Deze loopt voor je uit de kamer in.",
+        "Als " + ctx.v.s + " binnenkomt, ruiken ze het.",
         "Dit is een geur waar mensen naar omkijken.",
-        "Wie naast je staat, merkt dat je er bent. Dat wilde je.",
+        "Een geur die gemerkt wordt, zoals je wilde.",
         "Hij laat zich ruiken, ook op een paar stappen afstand."
       ],
       gemiddeld: [
-        "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
-        "Deze is er, maar neemt de ruimte niet over.",
+        "Niet te veel en niet te weinig, zoals je zocht.",
+        "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
         "Dichtbij ruik je hem goed, verderop wordt het stiller.",
         "Je merkt hem, zonder dat hij zich opdringt.",
-        "Een geur die meedoet, maar niet de hoofdrol wil.",
+        "Aanwezig, maar nooit te veel.",
         "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
       ],
       subtiel: [
         "Deze blijft dicht bij de huid, zoals je wilde.",
         "Heel rustig: alleen wie dichtbij staat ruikt hem.",
-        "Deze fluistert meer dan hij roept, precies wat je zocht.",
-        "Een geur voor jezelf en voor wie vlak naast je staat.",
+        "Rustig en dichtbij, precies wat je zocht.",
+        "Alleen wie vlakbij komt, ruikt hem.",
         "Hij blijft op de achtergrond, zoals je vroeg.",
-        "Zacht genoeg dat niemand erover begint, en toch fijn dichtbij."
+        "Zacht, en fijn van dichtbij."
       ]
     }[c.sterkte];
     return kies(vormen, ctx.p.id, "sterkte");
@@ -577,7 +577,7 @@
         "Je vroeg om iets " + r.p + ", en dit is " + r.p + " van begin tot eind.",
         "Deze is door en door " + r.p + ", precies de richting die je koos.",
         "Dit is " + r.p + " zoals je het bedoelde.",
-        "Zit je op " + r.p + ", dan zit je hier goed.",
+        "Je wilde iets " + r.p + ". Dit is het.",
         "Van het begin tot het eind een " + r.a + " geur."
       ];
     } else {
@@ -586,7 +586,7 @@
         "Een deel van de geur is " + r.p + ", in de richting die je koos.",
         "Er zit een " + r.a + " kant in, passend bij wat je vroeg.",
         "De " + r.a + " kant zit er ook in, naast iets anders.",
-        "Niet alleen " + r.p + ", maar dat deel is er zeker."
+        "Ook " + r.p + ", met nog iets anders erbij."
       ];
     }
     return kies(vormen, ctx.p.id, "richting");
@@ -602,21 +602,21 @@
       "Op zijn best op " + M + " " + Sx + ".",
       "Doet het goed op " + M + " " + Sx + ".",
       "Een geur voor " + M + " " + Sx + ".",
-      "Pak hem voor " + M + " " + Sx + ", dan komt hij het best tot zijn recht.",
+      "Mooi voor " + M + " " + Sx + ".",
       "Past bij " + M + ", zeker " + Sx + "."
     ];
     else if (m) vormen = [
       "Op zijn best op " + M + ".",
       "Doet het goed op " + M + ", zoals je zocht.",
       "Een geur voor " + M + ".",
-      "Pak hem voor " + M + ", dan zit je goed.",
-      "Past bij " + M + ", dat merk je meteen."
+      "Mooi voor " + M + ".",
+      "Past goed bij " + M + "."
     ];
     else vormen = [
       "Doet het goed " + Sx + ".",
       "Een geur voor " + Sx + ".",
       "Op zijn best " + Sx + ".",
-      "Pak hem " + Sx + ", dan klopt hij het meest.",
+      "Mooi " + Sx + ".",
       "Past bij de tijd van het jaar die je koos."
     ];
     return kies(vormen, ctx.p.id, "momentseizoen");
@@ -648,7 +648,7 @@
       c = criteria[i];
       if (c.sleutel === "sterkte" && c.score === 0.5) {
         var eigen = STERKTE_NAAM.indexOf(c.klasse), gekozen = STERKTE_NAAM.indexOf(c.sterkte);
-        return eigen > gekozen ? "Deze is wat steviger dan je vroeg. Eén spray is genoeg." : "Deze is wat zachter dan je vroeg. Spray gerust wat extra.";
+        return eigen > gekozen ? "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg." : "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.";
       }
     }
     for (i = 0; i < criteria.length; i++) {

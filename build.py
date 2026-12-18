@@ -12,7 +12,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-18-ronde3-site"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-18-ronde3-uitslag-inhoud"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -52,7 +52,7 @@ def depth_base(path):
     return "../" * len(segs)
 
 def rel(target, base):
-    """Zet een absoluut site-pad (bv. '/uitslag/', '/assets/css/style.css', '/#vak', '/cadeau-inspiratie/#lijstjes')
+    """Zet een absoluut site-pad (bv. '/uitslag/', '/assets/css/style.css', '/#vak', '/lijstjes/#lijsten')
     om naar een relatief pad t.o.v. de huidige pagina, met index.html-suffix voor mappen."""
     frag = ""
     if "#" in target:
@@ -165,8 +165,8 @@ def fles_kaart_html(p, base, tag="li"):
 NAV = [
     ("voor-haar", "/voor-haar/", "Voor haar"),
     ("voor-hem", "/voor-hem/", "Voor hem"),
-    ("lijstjes", "/cadeau-inspiratie/#lijstjes", "Lijstjes"),
-    ("artikelen", "/cadeau-inspiratie/#artikelen", "Artikelen"),
+    ("lijstjes", "/lijstjes/", "Lijstjes"),
+    ("artikelen", "/cadeau-inspiratie/", "Artikelen"),
     ("zo-werkt-het", "/hoe-het-werkt/", "Zo werkt het"),
 ]
 
@@ -196,7 +196,7 @@ def header_html(base, active=""):
     {groot}
   </nav>
   <a class="knop knop-groot" href="{rel("/#vak", base)}" data-start>Vind een parfum</a>
-  <a class="menu-uitgelicht" href="{rel("/cadeau-inspiratie/#lijstjes", base)}">{foto_html("cadeau-doos-touw", "96px", base, "menu-foto")}<span>Cadeau-ideeën voor de feestdagen<small>Kant-en-klare lijstjes</small></span></a>
+  <a class="menu-uitgelicht" href="{rel("/lijstjes/", base)}">{foto_html("cadeau-doos-touw", "96px", base, "menu-foto")}<span>Cadeau-ideeën voor de feestdagen<small>Kant-en-klare lijstjes</small></span></a>
 </div>'''
 
 def footer_html(base):
@@ -211,8 +211,8 @@ def footer_html(base):
       <h2 id="voet-ontdekken">Ontdekken</h2>
       <a href="{rel("/voor-haar/", base)}">Voor haar</a>
       <a href="{rel("/voor-hem/", base)}">Voor hem</a>
-      <a href="{rel("/cadeau-inspiratie/#lijstjes", base)}">Lijstjes</a>
-      <a href="{rel("/cadeau-inspiratie/#artikelen", base)}">Artikelen</a>
+      <a href="{rel("/lijstjes/", base)}">Lijstjes</a>
+      <a href="{rel("/cadeau-inspiratie/", base)}">Artikelen</a>
     </nav>
     <nav class="voet-kolom" aria-labelledby="voet-pp">
       <h2 id="voet-pp">ParfumPicker</h2>
@@ -313,6 +313,32 @@ def write_bronnen():
     return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
 
 BRONNEN_VERSIE = write_bronnen()
+
+# ---------- geurverhalen (data/verhalen.jsonl): één per parfum dat te koop is ----------
+# De uitslag laadt de verhalen uit één klein bestand, dist/assets/data/verhalen.json ({id: {z, p, g}}), en alleen op /uitslag/.
+# De parfumpagina's lezen ze hier. Een parfum zonder verhaal krijgt wel een pagina, maar geen indexering en geen plek in de sitemap.
+def _lees_verhalen():
+    uit = {}
+    with open(os.path.join(ROOT, "data", "verhalen.jsonl"), encoding="utf-8") as f:
+        for regel in f:
+            if regel.strip():
+                v = json.loads(regel)
+                uit[v["id"]] = {"z": v["zo_ruikt_het"].strip(), "p": (v.get("past_bij") or "").strip(), "g": (v.get("goed_om_te_weten") or "").strip()}
+    return uit
+
+VERHALEN = _lees_verhalen()
+
+def write_verhalen():
+    import hashlib
+    teksten = {pid: v for pid, v in VERHALEN.items() if koop_info(pid)}
+    tekst = json.dumps(teksten, ensure_ascii=False, separators=(",", ":")) + chr(10)
+    map_ = os.path.join(DIST, "assets", "data")
+    os.makedirs(map_, exist_ok=True)
+    with open(os.path.join(map_, "verhalen.json"), "w", encoding="utf-8", newline="") as f:
+        f.write(tekst)
+    return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
+
+VERHALEN_VERSIE = write_verhalen()
 
 def te_koop_aantal():
     """Hoeveel parfums nu te koop zijn, met dezelfde regel als de engine: minstens één maat op voorraad met een prijs."""
@@ -534,7 +560,7 @@ def build_homepage():
     totaal = len(PERFUMES)
     koop, winkel, _datum = te_koop_aantal()
     vak = (wizard_venster(totaal, koop).replace("{BASE}", base)
-           .replace("{WINKEL}", esc(winkel)).replace("{LIJSTJES}", rel("/cadeau-inspiratie/#lijstjes", base)))
+           .replace("{WINKEL}", esc(winkel)).replace("{LIJSTJES}", rel("/lijstjes/", base)))
 
     # Cadeau-ideeën: de lijstjes, elk met een eigen foto.
     kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
@@ -543,7 +569,7 @@ def build_homepage():
     <div class="cadeaus-tekst">
       <h2 id="cadeaus-kop">Cadeau-ideeën voor de feestdagen</h2>
       <p class="lede">Kant-en-klare lijstjes, met wat er nu te koop is.</p>
-      <a class="lees-link lees-link-licht" href="{rel("/cadeau-inspiratie/#lijstjes", base)}">Alle lijstjes {icon("arrow")}</a>
+      <a class="lees-link lees-link-licht" href="{rel("/lijstjes/", base)}">Alle lijstjes {icon("arrow")}</a>
     </div>
     <figure class="cadeaus-foto">{foto_html("avond-kaarsen", "(min-width: 900px) 56vw, 100vw", base)}</figure>
   </div>
@@ -575,7 +601,7 @@ def build_homepage():
     lezen = f'''<section class="lezen" id="artikelen" aria-labelledby="lezen-kop">
   <div class="breed sectie-kop lezen-kop">
     <h2 id="lezen-kop">Lezen voor je kiest</h2>
-    <a class="lees-link" href="{rel("/cadeau-inspiratie/#artikelen", base)}">Alle artikelen {icon("arrow")}</a>
+    <a class="lees-link" href="{rel("/cadeau-inspiratie/", base)}">Alle artikelen {icon("arrow")}</a>
   </div>
   {uitgelicht}
   <ul class="breed artikelen" role="list">
@@ -645,8 +671,8 @@ print("componenten geladen")
 build_homepage()
 print("homepage geschreven")
 
-# ---------- /uitslag/: de schil van de uitslag (een volgende bouwer maakt hem af) ----------
-COMMISSIE = "Via deze knop krijgen wij een kleine commissie van de winkel. Jij betaalt niets extra, en de commissie telt niet mee in de volgorde."
+# ---------- /uitslag/: de uitslag ----------
+COMMISSIE = "Koop je via deze knop, dan krijgen wij een klein bedrag van de winkel. Jij betaalt hetzelfde en ons advies verandert er niet door."
 
 def build_uitslag():
     path = "/uitslag/"
@@ -657,21 +683,23 @@ def build_uitslag():
         "base": base,
         "engine": rel("/assets/js/engine.js", base) + "?v=" + v,
         "data": base + "assets/data/bronnen.js?v=" + BRONNEN_VERSIE,
+        "verhalen": base + "assets/data/verhalen.json?v=" + VERHALEN_VERSIE,
         "commissie": COMMISSIE,
     })
-    content = f'''<section class="uitslag" aria-labelledby="uitslag-kop">
-  <div class="breed" data-uitslag>
-    <p class="uitslag-label" data-uitslag-label>Je uitslag</p>
-    <h1 id="uitslag-kop" class="uitslag-kop" tabindex="-1">We zoeken je parfum</h1>
-    <p class="uitslag-laden" data-uitslag-laden aria-live="polite">Een momentje.</p>
-    <noscript><p>De uitslag rekent in je browser. Zet JavaScript aan, of kijk bij <a href="{rel("/cadeau-inspiratie/#lijstjes", base)}">de lijstjes</a>.</p></noscript>
+    content = f'''<section class="vak vak-uitslag" aria-label="Je uitslag">
+  <figure class="vak-foto">{foto_html("amber-glas", "100vw", base, eager=True, alt="")}</figure>
+  <div class="vak-in">
+    <article class="blad uk" data-uitslag>
+      <p class="uitslag-laden" data-uitslag-laden aria-live="polite">Een momentje.</p>
+      <noscript><p>De uitslag rekent in je browser. Zet JavaScript aan, of kijk bij <a href="{rel("/lijstjes/", base)}">de lijstjes</a>.</p></noscript>
+    </article>
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("adres.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("adres.js", "maat.js", "uitslag.js")))
 
 build_uitslag()
-print("uitslag-schil geschreven")
+print("uitslag geschreven")
 
 # ---------- Voor haar en Voor hem: eenvoudige overzichten ----------
 def build_voor(wie):
@@ -693,113 +721,124 @@ def build_voor(wie):
     write_page(path, base_page(f"Parfums voor {wie} | ParfumPicker.nl", f"Alle {len(lijst)} parfums voor {wie} die nu te koop zijn, met foto en prijs, op naam gesorteerd.", content, path, active_nav=f"voor-{wie}"))
 
 # ---------- parfumpagina's ----------
-def _tag_list(items):
-    return "".join(f'<span class="tag">{esc(t)}</span>' for t in items)
+# Zelfde verhaal als de uitslag, met meer ruimte. Een parfum met verhaal (209, alle te koop) is een gewone pagina. De overige 543 blijven bestaan
+# (de uitslag kan ernaar linken), maar met noindex en zonder plek in sitemap.xml: ze tonen noten, familie en seizoen, geen oude beschrijving.
+VERGELIJKBAAR = _lees_json("vergelijkbaar.json")   # per parfum de 4 meest gelijkende die te koop zijn (node tools/maak-vergelijkbaar.js)
+FAMILIE_BIJV = {"Bloemig": "bloemige", "Amber": "warme", "Fris": "frisse", "Houtachtig": "houtige"}
 
-def _find_similar_link(name):
-    """Brand-blind substring match on 'naam' alone, so short names (e.g. 'CH')
-    can spuriously match inside an unrelated word (e.g. 'GivenCHy'). Guard
-    against that with a minimum length, and prefer the longest (most
-    specific) match instead of the first one in list order, so a precise
-    match like 'L'Interdit Eau de Parfum Intense' wins over a short
-    incidental one."""
-    name_l = name.lower()
-    best, best_len = None, 0
-    for p in PERFUMES:
-        naam_l = p["naam"].lower()
-        if len(naam_l) < 4:
-            continue
-        if naam_l in name_l or name_l in naam_l:
-            if len(naam_l) > best_len:
-                best, best_len = p, len(naam_l)
-    return best
+def _opsomming(delen):
+    delen = list(delen)
+    return delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " en " + delen[-1]
 
-FAMILIES = ("Bloemig", "Amber", "Fris", "Houtachtig")
-def fam_klasse(f):
-    return "fam-" + (f.lower() if f in FAMILIES else "overig")
+def _eerste_zin(tekst, max_len=160):
+    m = re.match(r".*?[.!?](?=\s|$)", tekst, re.S)
+    zin = (m.group(0) if m else tekst).strip()
+    if len(zin) > max_len:
+        zin = re.sub(r"\s+\S*$", "", zin[:max_len - 3]) + "..."
+    return zin
+
+def koop_maten(pid):
+    """Alle maten op voorraad met een prijs, op grootte. Zelfde regel als koop_info en de engine."""
+    koop_info(pid)
+    a = _AANBOD.get("parfums", {}).get(pid) or {}
+    return sorted((m for m in a.get("maten", []) if m.get("voorraad", 0) > 0 and m.get("prijs", 0) > 0), key=lambda m: m["ml"])
+
+def noten_html(p, kop_id="noten-kop"):
+    rijen = [(label, p.get(key) or []) for label, key in (("Top", "noten_top"), ("Hart", "noten_hart"), ("Basis", "noten_basis"))]
+    rijen = [(l, n) for l, n in rijen if n]
+    if not rijen:
+        return ""
+    dl = "".join(f"<dt>{l}</dt><dd>{esc(', '.join(n).lower())}</dd>" for l, n in rijen)
+    return f'<section class="keus-deel keus-noten" aria-labelledby="{kop_id}"><h2 id="{kop_id}">Noten</h2><dl class="noten">{dl}</dl></section>'
+
+def koopblok_html(p, base):
+    """Maten om uit te kiezen, prijs, koopknop, levertijd, prijsdatum en één regel over de commissie. Zonder prijs: een rustige regel."""
+    k = koop_info(p["id"])
+    if not k:
+        return '<div class="koop keus-koop"><p class="koop-geen">Nu niet te koop bij onze winkel. Hieronder staan geuren die lijken op deze en wel te koop zijn.</p></div>'
+    maten = koop_maten(p["id"])
+    gekozen = k["maat"]
+    radios = ""
+    if len(maten) > 1:
+        radios = ('<fieldset class="maten"><legend>Kies een maat</legend><div class="maten-rij">' + "".join(
+            f'<label class="maat"><input type="radio" name="maat" value="{m["ml"]}" data-ml="{m["ml"]}" data-prijs="{euro(m["prijs"])}" data-url="{esc(m["url"])}"'
+            f'{" checked" if m["ml"] == gekozen["ml"] else ""}><span><b>{m["ml"]} ml</b><em>{euro(m["prijs"])}</em></span></label>' for m in maten)
+            + '</div></fieldset>')
+    lever = f'Levertijd {esc(k["levertijd"])}. ' if k.get("levertijd") else ""
+    return (f'<div class="koop keus-koop" data-koop>{radios}'
+            f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{gekozen["ml"]} ml</small></p>'
+            f'<a class="knop knop-groot" data-maat-knop href="{esc(gekozen["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
+            f'<p class="koop-klein">{lever}Prijs van {datum_nl(k["datum"])}.</p>'
+            f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
 
 def build_perfume_page(p):
     path = f'/parfums/{p["id"]}/'
     base = depth_base(path)
-    fk = fam_klasse(p.get("familie_hoofd"))
-    notes_html = "".join(
-        f'<div class="noot-kaart"><h4>{label}</h4><p>{esc(", ".join(p.get(key, [])) or "n.v.t.")}</p></div>'
-        for key, label in [("noten_top","Topnoten"),("noten_hart","Hartnoten"),("noten_basis","Basisnoten")]
-    )
-    similar_html = ""
-    gezien = set()
-    for naam in p.get("lijkt_op", []):
-        match = _find_similar_link(naam)
-        if match and match["id"] != p["id"] and match["id"] not in gezien:
-            gezien.add(match["id"])
-            similar_html += fles_kaart_html(match, base)
-
-    spec_items = [
-        ("Merk", esc(p["merk"])), ("Jaar", esc(p["jaar"])), ("Concentratie", esc(p["concentratie"])),
-        ("Geurfamilie", f'{esc(p["familie_hoofd"])} &middot; {esc(p["familie_sub"])}'),
-        ("Longevity", esc(p["longevity"].capitalize())), ("Sillage", esc(p["sillage"].capitalize())),
-        ("Prijsklasse", esc(p["prijsklasse"])), ("Geslacht", esc(p["geslacht"].capitalize())),
-        ("Seizoen", esc(", ".join(p.get("seizoen", [])).capitalize())),
-    ]
-    specs_html = "".join(
-        f'<div class="spec-item"><div class="k">{k}</div><div class="v">{v}</div></div>' for k, v in spec_items
-    )
-
+    naam = naam_kort(p)
+    v = VERHALEN.get(p["id"])
     k = koop_info(p["id"])
-    if k:
-        m = k["maat"]
-        vanaf = "Vanaf " if k["aantal"] > 1 else ""
-        lever = f', levertijd <span data-bron="aanbod.json">{esc(k["levertijd"])}</span>' if k.get("levertijd") else ""
-        koop_html = f'''<div class="pd-koop">
-      <p class="pd-prijs">{vanaf}<b data-bron="aanbod.json">{euro(m["prijs"])}</b> <span class="pd-maat">voor <span data-bron="aanbod.json">{m["ml"]} ml</span></span></p>
-      <p class="pd-datum">Prijs bij {esc(k["winkel"])} van <span data-bron="aanbod.json">{datum_nl(k["datum"])}</span>{lever}.</p>
-      <a class="knop knop-groot pd-koopknop" href="{esc(m["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon('arrow')}</a>
-      <p class="pd-commissie">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/", base)}">Hoe wij rekenen en verdienen</a></p>
-    </div>'''
+
+    # Zo ruikt hij, Past bij, Goed om te weten (alleen met verhaal). Zonder verhaal: familie en seizoen, rustig.
+    if v:
+        geur = f'<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt hij</h2><p>{esc(v["z"])}</p></section>'
+        past = f'<section class="keus-deel keus-waarom" aria-labelledby="past-kop"><h2 id="past-kop">Past bij</h2><p class="past-bij">{esc(v["p"])}</p></section>' if v["p"] else ""
+        weten = f'<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Goed om te weten</h2><p>{esc(v["g"])}</p></aside>' if v["g"] else ""
     else:
-        koop_html = '<p class="pd-geen-prijs">Geen prijs gevonden. We vonden nu geen winkel met een prijs voor dit parfum.</p>'
+        bijv = FAMILIE_BIJV.get(p.get("familie_hoofd"))
+        sub = (p.get("familie_sub") or "").lower()
+        zinnen = []
+        if bijv:
+            zinnen.append(f'Een {bijv} geur' + (f': {esc(sub)}' if sub else "") + ".")
+        seizoenen = p.get("seizoen") or []
+        if seizoenen:
+            zinnen.append(f'Past bij {esc(_opsomming(seizoenen))}.')
+        geur = f'<section class="keus-deel keus-geur keus-geur--stil" aria-labelledby="geur-kop"><h2 id="geur-kop">De geur in het kort</h2><p>{" ".join(zinnen)}</p></section>' if zinnen else ""
+        past = weten = ""
 
-    # De wizard op de homepage, met dit parfum al ingevuld als bekende geur (vraag 2).
-    match_href = rel("/", base) + "?geur=" + p["id"] + "&stap=1"
+    match_href = rel("/", base) + "?geur=" + p["id"] + "&stap=2#vak"
+    match = f'<p class="pf-match">Zoek je iets in deze richting? <a class="tekstlink-klein" href="{match_href}" data-start>Start de keuzehulp met {esc(naam)}</a></p>'
 
-    content = f'''
-<section class="pd-boven">
-  <div class="breed pd-hero">
-    <div class="pd-podium {fk}">
-      {pack_html(p, lui=False)}
-      <p class="fam-label"><i class="fam-druppel {fk}" aria-hidden="true"></i>{esc(p["familie_hoofd"])}</p>
+    lang = " keus-naam--lang" if len(naam) > 24 else " keus-naam--midden" if len(naam) > 14 else ""
+    boven = f"""<section class="breed pf uk" aria-labelledby="pf-naam">
+  <div class="keus">
+    <div class="keus-links">
+      <figure class="keus-foto">{pack_html(p, lui=False)}</figure>
+      {noten_html(p)}
     </div>
-    <div class="pd-info">
-      <h1 class="pd-naam">{esc(p["naam"])}</h1>
-      <p class="pd-sub">{esc(p["merk"])} &middot; {esc(p["concentratie"])}</p>
-      <p class="lede">{esc(p["beschrijving"])}</p>
-      <div class="pd-tags">{_tag_list(p.get("persoonlijkheid", []))}</div>
-      {koop_html}
-      <div class="pd-cta">
-        <a href="{match_href}" class="knop knop-stil">Check de match {icon('arrow')}</a>
-        <span class="pd-cta-noot">Start de keuzehulp met {esc(p["naam"])} als geur die je kent.</span>
-      </div>
+    <div class="keus-rechts">
+      <h1 id="pf-naam" class="keus-naam{lang}">{esc(naam)}</h1>
+      <p class="keus-merk">{esc(p["merk"])}, {esc(p["concentratie"])}</p>
+      {geur}{past}{koopblok_html(p, base)}{weten}{match}
     </div>
   </div>
-</section>
+</section>"""
 
-<section class="breed pd-feiten" aria-label="Kenmerken">
-  <div class="note-cols">{notes_html}</div>
-  <div class="spec-grid">{specs_html}</div>
-  <div class="noot-kaart pd-cadeau">
-    <h4>Goed cadeau bij</h4>
-    {_tag_list(p.get("cadeau_gelegenheid", []))}
-  </div>
-</section>
+    # Vergelijkbare geuren: de 4 meest gelijkende die te koop zijn (data/vergelijkbaar.json).
+    kaarten = "".join(fles_kaart_html(BY_ID[i], base) for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID)
+    vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen" aria-labelledby="vergelijk-kop"><div class="breed"><div class="sectie-kop"><h2 id="vergelijk-kop">Vergelijkbare geuren</h2></div>'
+                     f'<ul class="flessen" role="list">{kaarten}</ul></div></section>') if kaarten else ""
 
-{f'<section class="rij-sectie rij-sectie--linnen"><div class="breed"><div class="sectie-kop"><h2>Lijkt op {esc(p["naam"])}</h2></div><ul class="flessen flessen--raster">{similar_html}</ul></div></section>' if similar_html else ""}
+    # De feitentabel is klein en staat onderaan.
+    geslacht = {"heren": "Heren", "dames": "Dames", "unisex": "Unisex"}.get(p["geslacht"], p["geslacht"].capitalize())
+    feiten = [("Merk", p["merk"]), ("Jaar", p["jaar"]), ("Concentratie", p["concentratie"]),
+              ("Geurfamilie", f'{p["familie_hoofd"]}, {p["familie_sub"].lower()}' if p.get("familie_sub") else p["familie_hoofd"]), ("Voor", geslacht)]
+    tabel = "".join(f"<div><dt>{k_}</dt><dd>{esc(w)}</dd></div>" for k_, w in feiten)
+    feiten_html = f'<section class="breed pf-feiten" aria-label="Kenmerken"><dl>{tabel}</dl></section>'
 
+    content = f"""{boven}
+{vergelijkbaar}
+{feiten_html}
 {slot_html(base, "Twijfel je nog?", "Doe de gratis keuzehulp en krijg een advies op maat.")}
-'''
-    title = f'{p["naam"]} ({p["merk"]}): geurprofiel en cadeautip | ParfumPicker.nl'
-    desc = f'{p["naam"]} van {p["merk"]}: {p["beschrijving"]} Notenpiramide, geurfamilie en cadeautips op ParfumPicker.nl.'
-    html_out = base_page(title=title, description=desc, content=content, path=path)
-    write_page(path, html_out)
+"""
+    if v:
+        title = f'{naam} van {p["merk"]}: zo ruikt hij, noten en prijs | ParfumPicker.nl'
+        desc = f'{_eerste_zin(v["z"])} {naam} van {p["merk"]}, met noten, maten en prijs.'
+        extra = ""
+    else:
+        title = f'{naam} van {p["merk"]}: noten en geurfamilie | ParfumPicker.nl'
+        desc = f'{naam} van {p["merk"]}: noten, geurfamilie en geuren die erop lijken.'
+        extra = '<meta name="robots" content="noindex">'
+    write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra, scripts=("maat.js",)))
 
 # ---------- subpagina's ----------
 def pagina_kop(titel, lead="", boven="", foto=""):
@@ -823,32 +862,49 @@ def slot_html(base, titel, tekst=""):
 def build_hoe_het_werkt():
     path = "/hoe-het-werkt/"
     base = depth_base(path)
+    stappen = [
+        ("Jij vertelt wat je weet", "Zes korte vragen. Voor wie je zoekt, of diegene al een geur draagt, hoe je diegene zou omschrijven, hoe opvallend het mag zijn, wanneer hij of zij hem draagt en wat het mag kosten. Weet je iets niet, dan sla je het over."),
+        ("Wij zoeken de geur die erbij past", "We leggen jouw antwoorden naast alle parfums die je nu kunt kopen. Draagt diegene al iets, dan zoeken we een geur die daar in de buurt komt, en laten we die zelf weg. Past iets niet bij je budget, dan zetten we het niet bovenaan."),
+        ("Jij krijgt een keuze", "Eén parfum waar wij zelf voor zouden gaan, met in gewone woorden hoe hij ruikt en waarom hij past. Daarnaast een paar andere die ook kunnen. Bevalt het, dan bestel je bij ICI Paris XL. Ons advies is gratis en je hebt geen account nodig."),
+    ]
+    stap_html = "\n".join(
+        f'    <li class="stap"><span class="stap-nr" aria-hidden="true">{i}</span><div><h2>{esc(t)}</h2><p>{esc(x)}</p></div></li>'
+        for i, (t, x) in enumerate(stappen, 1))
     content = f'''
-{pagina_kop("Zo werkt ParfumPicker", "Geen account, geen abonnement, geen verborgen addertjes. Gewoon een eerlijk advies, in een paar minuten.")}
-<section class="breed prose uitleg-pagina" id="hoe-werkt-het">
-  <p>Je beantwoordt zes korte vragen: voor wie je zoekt, of je een geur kent die diegene draagt, hoe je de persoon zou omschrijven, hoe opvallend het mag zijn, wanneer het gedragen wordt en je budget. Daarna wegen we elk parfum en zie je bij de uitkomst waarom er één bovenaan staat.</p>
-  <h2 id="zo-rekenen-we">Zo rekenen we</h2>
-  <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
-  {uitleg.criteria_html()}
-  <p>Sla je een vraag over, dan telt dat onderdeel niet mee. Het percentage is het deel van de punten dat een parfum haalt, naar beneden afgerond. De punten staan er altijd bij, zodat je het kunt narekenen.</p>
-  <p>Het percentage zegt hoe goed een parfum past bij wat jij invulde. Het voorspelt niet of iemand de geur ook echt lekker vindt. Ruiken blijft het beste bewijs.</p>
-  {uitleg.meer_html()}
-  <h2 id="wat-bovenaan-staat">Wat je bovenaan ziet</h2>
-  <p>Bovenaan staan de parfums die je direct kunt kopen en die binnen je budget passen, op volgorde van hun punten. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
-  <p>Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
-  <h2>Waarom vragen we dit niet gewoon: &ldquo;welke geur vind jij lekker?&rdquo;</h2>
-  <p>Omdat je waarschijnlijk niet voor jezelf shopt. De meeste bezoekers van ParfumPicker zoeken een cadeau voor iemand anders, een partner, ouder, vriend(in) of collega, en kennen diens neus niet uit het hoofd. Daarom vragen we vooral naar dingen die jij wél weet: hoe je die persoon zou omschrijven, hoe opvallend de geur mag zijn, en je budget.</p>
-  <h2 id="zo-verdienen-we">Zo verdienen we</h2>
-  <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar een winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
-  <ul>
-    <li>De punten komen alleen uit jouw antwoorden. Hoeveel wij ergens aan verdienen telt niet mee. Die bedragen staan niet eens in onze gegevens.</li>
-    <li>Aan parfums zonder prijs verdienen we niets.</li>
-    <li>Prijzen veranderen. We zetten de datum erbij. De prijs in de winkel zelf is altijd de juiste.</li>
-  </ul>
+{pagina_kop("Zo werkt ParfumPicker", "Jij vertelt wat je weet over diegene voor wie je zoekt. Wij zoeken de geur die erbij past, en zeggen erbij waarom.", foto=foto_html("cadeau-zonlicht", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
+<section class="breed stappen" aria-label="In drie stappen">
+  <ol class="stappen-lijst" role="list">
+{stap_html}
+  </ol>
 </section>
-{slot_html(base, "Klaar om het te proberen?")}
+<section class="diep" aria-labelledby="diep-kop">
+  <div class="breed">
+    <p class="rubriek">Voor wie het precies wil weten</p>
+    <h2 id="diep-kop" class="diep-titel">De berekening en hoe we verdienen</h2>
+    <div class="leestekst">
+      <h3 id="zo-rekenen-we">Zo rekenen we</h3>
+      <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
+      {uitleg.criteria_html()}
+      <p>Je ziet die punten niet in je uitslag. Daar lees je gewoon welke geur we zouden nemen en waarom. Ruiken blijft het beste bewijs, want smaak is persoonlijk.</p>
+      {uitleg.meer_html()}
+      <h3 id="wat-bovenaan-staat">Wat je bovenaan ziet</h3>
+      <p>Bovenaan staat het parfum dat de meeste punten haalt van de geuren die je direct kunt kopen en die binnen je budget passen. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
+      <p>Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
+      <h3>Waarom vragen we niet gewoon welke geur je zelf lekker vindt?</h3>
+      <p>Omdat je vaak voor iemand anders zoekt. Dan ken je diens neus niet uit je hoofd. Daarom vragen we vooral wat jij wel weet: hoe je diegene omschrijft, hoe opvallend de geur mag zijn en wat het mag kosten.</p>
+      <h3 id="zo-verdienen-we">Zo verdienen we</h3>
+      <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar de winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
+      <ul>
+        <li>De punten komen alleen uit jouw antwoorden. Wat wij ergens aan verdienen telt niet mee. Die bedragen staan niet eens in onze gegevens.</li>
+        <li>Aan parfums zonder prijs verdienen we niets.</li>
+        <li>Prijzen veranderen. Waar we een prijs tonen, staat de datum erbij. De prijs in de winkel zelf is altijd de juiste.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{slot_html(base, "Klaar om het te proberen?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    html_out = base_page("Zo werkt het | ParfumPicker.nl", "Zo werkt de gratis ParfumPicker-keuzehulp: geen account, geen abonnement, gewoon een eerlijk, uitgelegd parfumadvies.", content, path, active_nav="zo-werkt-het")
+    html_out = base_page("Zo werkt het | ParfumPicker.nl", "Zo werkt ParfumPicker: je vertelt wat je weet, wij zoeken de geur die past. Gratis, zonder account, en je leest ook hoe we rekenen en verdienen.", content, path, active_nav="zo-werkt-het")
     write_page(path, html_out)
 
 def build_privacy():
@@ -856,54 +912,50 @@ def build_privacy():
     base = depth_base(path)
     content = f'''
 {pagina_kop("Privacy", "Kort en duidelijk: wat we wel en niet van je weten.")}
-<section class="breed prose">
+<div class="breed"><div class="leestekst leestekst--recht">
+  <h2>Geen cookies, geen teller</h2>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. We tellen op dit moment ook geen bezoekers. Komt er later een teller, dan werken we deze pagina bij.</p>
   <h2>Je antwoorden</h2>
-  <p>De keuzehulp rekent in je eigen browser. We ontvangen je antwoorden niet en slaan ze niet op. Ze staan wel in het adres van de pagina, zodat je terug kunt en de uitkomst kunt bewaren. Deel je die link, dan ziet de ander dus ook wat je hebt ingevuld. Open of ververs je hem, dan komt het adres langs GitHub, waar de site staat.</p>
-  <h2>Cookies en statistieken</h2>
-  <p>ParfumPicker plaatst geen cookies en houdt geen bezoekersstatistieken bij. Je hebt geen account nodig.</p>
-  <h2>Foto's van de winkel</h2>
-  <p>De productfoto's komen rechtstreeks van ICI Paris XL. Als je browser zo'n foto ophaalt, ziet de winkel je IP-adres, net als bij elk ander bezoek. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
+  <p>De keuzehulp rekent in je eigen browser. We ontvangen je antwoorden niet en slaan ze niet op. Ze staan wel in het adres van de pagina, zodat de terugknop werkt en je de uitslag kunt bewaren. Deel je die link, dan ziet de ander ook wat je hebt ingevuld.</p>
+  <h2>Lettertypes en foto's</h2>
+  <p>De lettertypes en alle foto's op de site staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
+  <h2>Foto's van de parfumflessen</h2>
+  <p>Alleen de productfoto's komen rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
   <h2>Klik je op een koopknop?</h2>
-  <p>Dan ga je via AWIN naar de winkel. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen, en kan daarvoor cookies plaatsen. Vanaf dat moment gelden de privacyregels van AWIN en van de winkel.</p>
+  <p>Dan ga je via AWIN naar ICI Paris XL. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen. AWIN en ICI Paris XL zetten daarbij hun eigen cookies. Vanaf dat moment gelden hun privacyregels, niet de onze.</p>
   <h2>Waar de site staat</h2>
-  <p>De site draait op GitHub Pages. GitHub kan IP-adressen van bezoekers vastleggen om de dienst te beveiligen. Wij gebruiken die gegevens niet.</p>
+  <p>De site draait op GitHub Pages. Een bezoek loopt dus langs GitHub, en dat kan IP-adressen vastleggen om de dienst te beveiligen. Ook het adres van de pagina, met je antwoorden erin, gaat dan mee, net als bij elke website. Wij gebruiken die gegevens niet.</p>
   <h2>Vragen</h2>
   <p>Stuur een bericht naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>. We gebruiken je e-mailadres alleen om je te antwoorden.</p>
-</section>
+  <p class="bijgewerkt">Bijgewerkt op 18 december 2026.</p>
+</div></div>
+{slot_html(base, "Terug naar het zoeken", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen account, geen cookies, en je antwoorden slaan we niet op.", content, path))
+    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en je antwoorden slaan we niet op.", content, path))
 
 def build_404():
-    """Eigen foutpagina. GitHub Pages toont dit bestand op elk onbekend adres, dus zonder relatieve verwijzingen."""
-    with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
-        f.write('''<!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Deze pagina bestaat niet | ParfumPicker.nl</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAF6F0;color:#241B16;font:400 18px/1.6 "Albert Sans",system-ui,sans-serif}
-main{max-width:30rem;margin:24px;padding:48px 32px;text-align:center}
-h1{margin:0 0 12px;font:400 clamp(32px,7vw,46px)/1.05 "Libre Caslon Display",Georgia,serif}
-p{margin:0 0 28px;color:#5B4E45}
-a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;background:#025F61;color:#fff;font-weight:600;font-size:16px;text-decoration:none}
-a:hover{background:#014446}
-a:focus-visible{outline:3px solid #025F61;outline-offset:3px}
-</style>
-</head>
-<body>
-<main>
-<h1>Deze pagina bestaat niet</h1>
-<p>Misschien is hij verhuisd, of zat er een foutje in de link. Het goede parfum vind je hier nog steeds.</p>
-<a id="home" href="https://parfumpicker.nl/">Naar ParfumPicker</a>
-</main>
-<script>
-document.getElementById("home").href = /github\\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
-</script>
-</body>
-</html>''')
+    """Eigen foutpagina in dezelfde stijl. GitHub Pages toont dit bestand op elk onbekend adres, op elke diepte.
+    Daarom zet een klein script <base> op de root van de site (of op de map van het project bij github.io),
+    zodat de relatieve links en bestanden van een gewone pagina kloppen."""
+    base = ""
+    content = f'''<section class="fout">
+  <div class="breed fout-in">
+    <div class="fout-tekst">
+      <p class="rubriek">Hier ligt niets</p>
+      <h1>Deze pagina bestaat niet</h1>
+      <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Het goede parfum vind je hier nog steeds.</p>
+      <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/", base)}">Naar ParfumPicker {icon("arrow")}</a><a class="lees-link" href="{rel("/lijstjes/", base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
+    </div>
+    <figure class="fout-foto">{foto_html("herfst-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True)}</figure>
+  </div>
+</section>'''
+    html_out = base_page("Deze pagina bestaat niet | ParfumPicker.nl", "Deze pagina bestaat niet.", content, "/", noindex=True)
+    script = ('<script>document.write(\'<base href="\'+(/github\\.io$/.test(location.hostname)?"/"+location.pathname.split("/")[1]+"/":"/")+\'">\');</script>')
+    html_out = html_out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + script, 1)
+    html_out = html_out.replace('<a class="overslaan" href="#inhoud">Naar de inhoud</a>\n', "", 1)
+    html_out = html_out.replace('<link rel="canonical" href="' + SITE_URL + '/">\n', "", 1)
+    write_page("/404.html", html_out)
+
 
 for p in PERFUMES:
     build_perfume_page(p)
@@ -942,37 +994,68 @@ build_voor("haar")
 build_voor("hem")
 print("Voor haar en Voor hem geschreven")
 
+def slot_link_html(base, titel, tekst, href, label):
+    """Zoals slot_html, maar met een knop naar een andere pagina."""
+    return f'''<section class="slot">
+  <div class="breed slot-binnen">
+    <h2>{titel}</h2><p class="lede">{tekst}</p>
+    <a href="{rel(href, base)}" class="knop knop-groot">{label} {icon("arrow")}</a>
+  </div>
+</section>'''
+
+# ---------- inhoud uit tekstbestanden: Over ons en de veelgestelde vragen ----------
+def _relatief(html_tekst, base):
+    """Links als /hoe-het-werkt/ in een tekstbestand worden relatief, zoals de rest van de site."""
+    return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{rel(m.group(1), base)}"', html_tekst)
+
+def _md_secties(naam, base):
+    """Leest inhoud/<naam> en splitst op koppen met ##. Geeft [(kop, html)]. Een regel <!-- ... --> blijft onzichtbaar."""
+    bestand = "inhoud/" + naam
+    with open(os.path.join(ROOT, "inhoud", naam), encoding="utf-8") as f:
+        regels = f.read().replace("\r\n", "\n").split("\n")
+    secties, kop, tekst = [], None, []
+    for r in regels:
+        if r.startswith("## "):
+            if kop is not None:
+                secties.append((kop, tekst))
+            kop, tekst = r[3:].strip(), []
+        elif kop is not None:
+            tekst.append(r)
+    if kop is not None:
+        secties.append((kop, tekst))
+    if not secties:
+        raise SystemExit(f"{bestand}: geen koppen met ## gevonden")
+    return [(k, _relatief(artikelen.markdown_naar_html("\n".join(t), bestand), base)) for k, t in secties]
+
 def build_over_ons():
     path = "/over-ons/"
     base = depth_base(path)
+    secties = _md_secties("over-ons.md", base)
+    titel, eerste = secties[0]
+    alineas = re.findall(r"<p>.*?</p>", eerste, re.S)
+    lede = alineas[0][3:-4] if alineas else ""
+    rest = "".join(alineas[1:]) + "".join(f"<h2>{esc(k)}</h2>{h}" for k, h in secties[1:])
+    kop = pagina_kop(esc(titel), lede, foto=foto_html("hand-glas", "(min-width: 900px) 40vw, 100vw", base, eager=True))
     content = f'''
-{pagina_kop("Over ParfumPicker", "Gemaakt voor iedereen die weleens voor een parfumschap heeft gestaan en geen idee had waar te beginnen.", foto=foto_html("avond-bureaulamp", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
-<section class="breed prose">
-  <p>ParfumPicker.nl is gestart vanuit een simpele frustratie: parfum kopen als cadeau is verrassend lastig als je zelf geen parfumkenner bent. Bestaande parfumsites zijn gebouwd vóór en dóór liefhebbers, met vaktermen als "chypre" en "oosters-houtachtig" die weinig zeggen als je gewoon een leuk cadeau zoekt voor je moeder, partner of collega.</p>
-  <p>Daarom bouwden we een tool die andersom werkt: jij beschrijft de persoon, wij vertalen dat naar een parfum dat past, mét uitleg waarom.</p>
-  <p>We werken onafhankelijk: we sturen op match, niet op wat toevallig het duurst is of het meest in de aanbieding. Waar het kan bouwen we onze database uit en verbeteren we de aanbevelingen, altijd met hetzelfde uitgangspunt: eerlijk, gratis en zonder gedoe.</p>
-</section>
+{kop}
+<div class="breed"><div class="leestekst leestekst--recht">{rest}</div></div>
+{slot_html(base, "Probeer het zelf", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: eerlijk, gratis parfumadvies voor iedereen die geen parfumkenner is.", content, path)
+    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies in gewone woorden, voor iedereen die geen parfumkenner is.", content, path)
     write_page(path, html_out)
-
-FAQS = [
-    ("Is ParfumPicker echt helemaal gratis?", "Ja. Je betaalt niets. Koop je iets via een knop op onze site, dan krijgen wij een kleine vergoeding van de winkel. Dat kost jou niets extra en het bepaalt nooit welk parfum we aanraden. Op de pagina Zo werkt het lees je precies hoe dat zit."),
-    ("Moet ik me registreren of een e-mailadres achterlaten?", "Nee. Je kunt de keuzehulp direct gebruiken zonder account, zonder e-mailadres."),
-    ("Hoe weten jullie of een parfum echt goed past?", "We combineren data over notenpiramide, geurfamilie en stemmingen met jouw antwoorden over persoonlijkheid, sillage en budget. Bij elk resultaat leggen we uit waarom het past."),
-    ("Verkopen jullie zelf parfum?", "Nee, ParfumPicker is geen webshop. We geven onafhankelijk advies; waar je het uiteindelijk koopt is aan jou."),
-    ("Waarom zie ik soms een parfum die ik niet ken?", "Omdat we bewust niet alleen bestsellers tonen. Een minder bekende geur kan alsnog de beste match zijn, dat is precies waar we op sturen."),
-    ("Hebben jullie ook parfum voor dames?", "Ja, voor dames en voor heren. Bij Voor haar en Voor hem zie je alles wat nu te koop is."),
-]
 
 def build_faq():
     path = "/faq/"
-    items = "".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQS)
+    base = depth_base(path)
+    items = "\n".join(f'  <details class="faq-item"><summary>{esc(q)}</summary><div class="faq-antwoord">{a}</div></details>' for q, a in _md_secties("faq.md", base))
     content = f'''
-{pagina_kop("Veelgestelde vragen", "Antwoorden op de vragen die we het vaakst krijgen over ParfumPicker.")}
-<section class="breed prose faq-lijst">{items}</section>
+{pagina_kop("Veelgestelde vragen", "Kort antwoord op wat je misschien wilt weten.")}
+<div class="breed"><div class="leestekst leestekst--recht faq-lijst">
+{items}
+</div></div>
+{slot_html(base, "Nog iets anders?", "Stuur een mailtje naar hallo@parfumpicker.nl, of probeer de keuzehulp.")}
 '''
-    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op veelgestelde vragen over ParfumPicker: gratis, geen account, onafhankelijk parfumadvies.", content, path)
+    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen en waar de prijzen vandaan komen.", content, path)
     write_page(path, html_out)
 
 ARTICLES = artikelen.ARTIKELEN
@@ -985,74 +1068,129 @@ def artikel_body(a, base):
         return rel(f"/parfums/{m.group(1)}/", base)
     return re.sub(r"\{\{PARFUM:([^}]+)\}\}", parfum, a["body"]).replace("{{HOME}}", rel("/", base))
 
+# ---------- lijstjes ----------
+_PAST_BIJ = None
+def past_bij_zin(p):
+    """De ene zin waarom een parfum erin staat: past_bij uit data/verhalen.jsonl, anders de korte beschrijving."""
+    global _PAST_BIJ
+    if _PAST_BIJ is None:
+        _PAST_BIJ = {}
+        with open(os.path.join(ROOT, "data", "verhalen.jsonl"), encoding="utf-8") as f:
+            for r in f:
+                if r.strip():
+                    d = json.loads(r)
+                    _PAST_BIJ[d["id"]] = d.get("past_bij", "")
+    return _PAST_BIJ.get(p["id"]) or p["beschrijving"]
+
+def lijst_kaart_html(p, base):
+    """Een parfum in een lijstje: grote productfoto, merk, naam, waarom hij erin staat en de prijs vanaf."""
+    k = koop_info(p["id"])
+    wie = {"dames": "voor haar", "heren": "voor hem"}.get(p["geslacht"], "voor haar en hem")
+    prijs = f'<span class="lk-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</span>' if k else ""
+    return f'''    <li><a class="lk" href="{rel("/parfums/" + p["id"] + "/", base)}">
+      <span class="lk-foto">{pack_html(p)}</span>
+      <span class="lk-tekst"><span class="fles-merk">{esc(p["merk"])} &middot; {wie}</span><span class="lk-naam">{esc(p["naam"])}</span><span class="lk-zin">{esc(past_bij_zin(p))}</span>{prijs}</span>
+    </a></li>'''
+
 def build_lijstjes():
+    # Het overzicht
+    path = "/lijstjes/"
+    base = depth_base(path)
+    kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
+    content = f'''
+{pagina_kop("Lijstjes", "Kant-en-klare lijstjes met wat er nu te koop is. Handig als je liever iets krijgt aangewezen dan zelf zoekt.", foto=foto_html("cadeau-doos-touw", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
+<section class="breed lijstjes-over" aria-label="Alle lijstjes">
+  <ul class="lijstjes lijstjes--licht lijstjes--raster" role="list">
+{kaarten}
+  </ul>
+</section>
+{slot_html(base, "Liever op maat?", "Zes vragen, daarna weet je welk parfum past.")}
+'''
+    write_page(path, base_page("Lijstjes | ParfumPicker.nl", "Kant-en-klare parfumlijstjes met foto en prijs, bijvoorbeeld warme wintergeuren of parfum tot 50 euro.", content, path, active_nav="lijstjes"))
+
+    # Elk lijstje
     for l in lijstjes.LIJSTJES:
         path = f'/lijstjes/{l["slug"]}/'
         base = depth_base(path)
-        rijen = "\n".join(
-            f'''<li class="lijst-rij {fam_klasse(p["familie_hoofd"])}">
-  <a class="lijst-link" href="{rel("/parfums/" + p["id"] + "/", base)}">
-    <span class="lijst-foto">{pack_html(p)}</span>
-    <span class="lijst-tekst"><strong>{esc(p["naam"])}</strong><span>{esc(p["merk"])}, {esc(p["concentratie"])}, {"voor haar" if p["geslacht"] == "dames" else "voor hem"}</span><span class="lijst-zin">{esc(p["beschrijving"])}</span></span>
-    <span class="lijst-prijs"><b>{euro(m["prijs"])}</b> <span>{m["ml"]} ml</span></span>
-  </a></li>''' for p, m in l["parfums"])
         n = len(l["parfums"])
-        hoeveel = f'Dit zijn de {n} voordeligste van de {l["gevonden"]}' if l["gevonden"] > n else f'Dit zijn alle {n}'
-        foto = foto_html(l["foto"], "(min-width: 900px) 40vw, 100vw", base, eager=True) if l.get("foto") else ""
+        telling = f'Dit zijn de {n} voordeligste van de {l["gevonden"]} die passen' if l["gevonden"] > n else f'Dit zijn alle {n} die passen'
+        inleiding = " ".join(re.findall(r"<p>(.*?)</p>", l["inleiding"], re.S)) or esc(l["kort"])
+        rijen = "\n".join(lijst_kaart_html(p, base) for p, _m in l["parfums"])
         content = f'''
-{pagina_kop(esc(l["title"]), esc(l["kort"]), f'<a class="terug-link" href="{rel("/cadeau-inspiratie/#lijstjes", base)}">&larr; Lijstjes</a>', foto)}
-<section class="breed lijst-sectie">
-  <p class="lijst-uitleg">{hoeveel} {esc(l["regel"])}, op volgorde van prijs. Prijzen van ICI Paris XL op {datum_nl(lijstjes.DATUM)}.</p>
-  <ol class="lijst">{rijen}</ol>
+{pagina_kop(esc(l["title"]), inleiding, f'<a class="terug-link" href="{rel("/lijstjes/", base)}">&larr; Alle lijstjes</a>', foto_html(l["foto"], "(min-width: 900px) 40vw, 100vw", base, eager=True) if l.get("foto") else "")}
+<section class="breed lk-sectie">
+  <p class="lk-noot">{telling}, de goedkoopste eerst. Prijzen van {esc(te_koop_aantal()[1])} van {datum_nl(lijstjes.DATUM)}.</p>
+  <ul class="lk-raster" role="list">
+{rijen}
+  </ul>
 </section>
-{slot_html(base, "Liever op maat?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
+{slot_html(base, "Liever op maat?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-        write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} Een lijstje van {n} parfums met prijzen van de winkel.', content, path, active_nav="lijstjes"))
+        write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} {n} parfums met foto en de prijs van de winkel.', content, path, active_nav="lijstjes"))
 
+# ---------- artikelen ----------
 def build_cadeau_inspiratie():
     path = "/cadeau-inspiratie/"
     base = depth_base(path)
     eerste = next((a for a in ARTICLES if a.get("uitgelicht")), ARTICLES[0])
     rest = [a for a in ARTICLES if a is not eerste]
-    def kaart(a, groot=False):
-        foto = foto_html(a["foto"], "(min-width: 900px) 30vw, 100vw", base) if a.get("foto") else ""
-        return f'''<a class="art-kaart{" art-kaart--groot" if groot else ""}" href="{rel("/cadeau-inspiratie/" + a["slug"] + "/", base)}">
+    def kaart(a, kbase, groot=False):
+        foto = foto_html(a["foto"], "(min-width: 900px) 60vw, 100vw" if groot else "(min-width: 900px) 30vw, 100vw", kbase) if a.get("foto") else ""
+        return f'''<a class="art-kaart{" art-kaart--groot" if groot else ""}" href="{rel("/cadeau-inspiratie/" + a["slug"] + "/", kbase)}">
   <span class="art-kaart-foto">{foto}</span>
   <span class="art-kaart-tekst">{'<span class="rubriek">Uitgelicht</span>' if groot else ""}<span class="art-kaart-titel">{esc(a["title"])}</span><span class="art-kaart-kort">{esc(a["excerpt"])}</span><span class="leestijd">{a["minuten"]} minuten lezen</span></span>
 </a>'''
-    kaarten = "\n".join(kaart(a) for a in rest)
-    lijsten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
+    kaarten = "\n".join(kaart(a, base) for a in rest)
     content = f'''
-{pagina_kop("Cadeau-inspiratie", "Kant-en-klare lijstjes en praktische gidsen om zonder gedoe het juiste parfumcadeau te kiezen.")}
-<section class="breed lijstjes-blok" id="lijstjes" aria-labelledby="lijstjes-kop">
-  <h2 id="lijstjes-kop" class="blok-kop">Kant-en-klare lijstjes</h2>
-  <ul class="lijstjes lijstjes--licht" role="list">
-{lijsten}
-  </ul>
-</section>
-<section class="breed artikelen-blok" id="artikelen" aria-labelledby="artikelen-kop">
-  <h2 id="artikelen-kop" class="blok-kop">Gidsen om te lezen</h2>
-  {kaart(eerste, True)}
+{pagina_kop("Lezen voor je kiest", "Korte gidsen voor wie een parfum zoekt, geeft of cadeau heeft gekregen.", foto=foto_html("winter-bevroren-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
+<section class="breed artikelen-over" aria-label="Alle artikelen">
+  {kaart(eerste, base, True)}
   <div class="art-grid">
 {kaarten}
   </div>
 </section>
-{slot_html(base, "Liever een advies op maat?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
+{slot_link_html(base, "Liever een kant-en-klaar lijstje?", "Bij de lijstjes zie je meteen wat er te koop is, met foto en prijs.", "/lijstjes/", "Naar de lijstjes")}
 '''
-    html_out = base_page("Cadeau-inspiratie | ParfumPicker.nl", "Lijstjes en praktische artikelen over het kiezen van het perfecte parfumcadeau.", content, path)
-    write_page(path, html_out)
+    write_page(path, base_page("Lezen voor je kiest | ParfumPicker.nl", "Korte gidsen over parfum kiezen, geven en dragen: wat EDT en EDP betekenen, hoe lang een geur blijft en wat je doet met een cadeau dat je niet lekker vindt.", content, path, active_nav="artikelen"))
 
     for i, a in enumerate(ARTICLES):
         apath = f'/cadeau-inspiratie/{a["slug"]}/'
         abase = depth_base(apath)
         foto = foto_html(a["foto"], "(min-width: 900px) 40vw, 100vw", abase, eager=True) if a.get("foto") else ""
+        boven = f'<p class="kop-boven"><a class="terug-link" href="{rel("/cadeau-inspiratie/", abase)}">&larr; Alle artikelen</a><span class="leestijd">{a["minuten"]} minuten lezen</span></p>'
+        # Parfums die in de tekst voorkomen en te koop zijn, nog eens als kleine kaartjes
+        ids = []
+        for pid in re.findall(r"\{\{PARFUM:([^}]+)\}\}", a["body"]):
+            if pid in BY_ID and pid not in ids and koop_info(pid):
+                ids.append(pid)
+        genoemd = ""
+        if ids:
+            kaartjes = "\n".join(fles_kaart_html(BY_ID[pid], abase) for pid in ids[:6])
+            genoemd = f'''<section class="genoemd" aria-labelledby="genoemd-kop">
+  <div class="breed">
+    <h2 id="genoemd-kop" class="genoemd-kop">Genoemd in dit artikel</h2>
+    <ul class="flessen flessen--klein" role="list">
+{kaartjes}
+    </ul>
+  </div>
+</section>'''
+        ander = [ARTICLES[(i + 1) % len(ARTICLES)], ARTICLES[(i + 2) % len(ARTICLES)]]
+        ander = [x for j, x in enumerate(ander) if x is not a and x not in ander[:j]]
+        lees_ook = f'''<section class="breed lees-ook" aria-labelledby="lees-ook-kop">
+  <h2 id="lees-ook-kop" class="genoemd-kop">Lees ook</h2>
+  <div class="lees-ook-raster">
+{chr(10).join(kaart(x, abase) for x in ander)}
+  </div>
+</section>''' if ander else ""
         acontent = f'''
-{pagina_kop(esc(a["title"]), "", f'<a class="terug-link" href="{rel("/cadeau-inspiratie/#artikelen", abase)}">&larr; Artikelen</a>', foto)}
-<section class="breed prose artikel">{artikel_body(a, abase)}</section>
-{slot_html(abase, "Zelf proberen?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
+{pagina_kop(esc(a["title"]), esc(a["excerpt"]), boven, foto)}
+<div class="breed"><article class="leestekst">{artikel_body(a, abase)}</article></div>
+{genoemd}
+{lees_ook}
+{slot_html(abase, "Zelf proberen?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-        ahtml = base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="artikelen")
-        write_page(apath, ahtml)
+        write_page(apath, base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="artikelen"))
+
 
 build_hoe_het_werkt()
 build_over_ons()
@@ -1063,10 +1201,10 @@ print("subpaginas geschreven")
 
 # ---------- sitemap & robots (blijven absolute site-URLs, dit is voor Google, niet voor lokaal bekijken) ----------
 def build_sitemap():
-    static_paths = ["/", "/voor-haar/", "/voor-hem/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/privacy/", "/cadeau-inspiratie/"]
+    static_paths = ["/", "/voor-haar/", "/voor-hem/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/privacy/", "/cadeau-inspiratie/", "/lijstjes/"]
     static_paths += [f'/cadeau-inspiratie/{a["slug"]}/' for a in ARTICLES]
     static_paths += [f'/lijstjes/{l["slug"]}/' for l in lijstjes.LIJSTJES]
-    perfume_paths = [f'/parfums/{p["id"]}/' for p in PERFUMES]
+    perfume_paths = [f'/parfums/{p["id"]}/' for p in PERFUMES if p["id"] in VERHALEN]   # zonder verhaal: noindex en niet in de sitemap
     all_paths = static_paths + perfume_paths
     urls = "\n".join(f'  <url><loc>{SITE_URL}{p}</loc></url>' for p in all_paths)
     xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'

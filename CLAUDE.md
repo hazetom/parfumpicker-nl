@@ -42,6 +42,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/audit/gevoeligheid.js data/parfums.jsonl
 node tools/maak-voorbeelden.js
 node tools/maak-uitleg.js                                  (getallen voor /hoe-het-werkt/)
+node tools/maak-vergelijkbaar.js                            (data/vergelijkbaar.json: 4 vergelijkbare geuren per parfum, na een nieuwe feed of engine-wijziging)
 node tools/audit/uitslagverdeling.js C:/ParfumIdee/parfumpicker-nl   (hoe hoog uitslagen uitvallen)
 node tools/audit/livecheck.js C:/ParfumIdee/parfumpicker-nl          (doorverwijzing, trage telefoon, toetsenbord)
 bekijk-prototypes.bat                                     (dubbelklik: opent prototypes/index.html via een lokale server)
