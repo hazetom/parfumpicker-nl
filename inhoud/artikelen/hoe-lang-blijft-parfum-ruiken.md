@@ -3,7 +3,7 @@ titel: Hoe lang blijft parfum ruiken, en waarom is het bij jou zo snel weg?
 kort: Je spuit 's ochtends en een uur later ruik je niets meer. Dit bepaalt hoe lang een geur blijft, en dit kun je zelf doen om hem langer te laten hangen.
 minuten: 5
 uitgelicht: nee
-foto:
+foto: avond-bureaulamp
 datum: 2026-12-18
 ---
 

@@ -1,7 +1,7 @@
 ---
 titel: Zachte geuren voor kantoor
 kort: Dicht bij de huid, prettig voor wie naast je zit.
-foto:
+foto: bureau-koffie
 geslacht:
 familie:
 seizoen:

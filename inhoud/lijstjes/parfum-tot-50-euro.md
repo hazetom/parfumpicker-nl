@@ -1,7 +1,7 @@
 ---
 titel: Parfum tot € 50
 kort: Bekende namen die je nu voor hooguit € 50 koopt.
-foto:
+foto: cadeau-inpakken
 geslacht:
 familie:
 seizoen:

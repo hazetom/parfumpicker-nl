@@ -3,7 +3,7 @@ titel: Geurfamilies uitgelegd: bloemig, amber, fris en houtachtig
 kort: Weet je wat je lekker vindt, maar niet hoe je het moet noemen? Met de vier geurfamilies krijg je woorden voor je smaak en zoek je veel gerichter.
 minuten: 4
 uitgelicht: nee
-foto:
+foto: fris-citrus
 datum: 2026-12-18
 ---
 

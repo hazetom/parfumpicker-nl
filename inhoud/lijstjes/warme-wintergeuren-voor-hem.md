@@ -1,7 +1,7 @@
 ---
 titel: Warme wintergeuren voor hem
 kort: Zoet, kruidig en vol, gemaakt voor koude dagen.
-foto:
+foto: hout-vuur
 geslacht: heren
 familie: Amber
 seizoen: winter

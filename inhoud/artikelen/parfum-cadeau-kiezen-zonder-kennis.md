@@ -3,7 +3,7 @@ titel: Parfum cadeau geven aan iemand die je niet goed kent
 kort: Een parfum voor een collega, de nieuwe partner van je broer of de buurvrouw? Zo kies je toch een geur die past.
 minuten: 5
 uitgelicht: ja
-foto:
+foto: cadeau-pakjes
 datum: 2026-12-18
 ---
 

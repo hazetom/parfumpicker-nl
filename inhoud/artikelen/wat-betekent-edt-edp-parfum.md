@@ -3,7 +3,7 @@ titel: Wat betekenen EDT, EDP en parfum op het etiket?
 kort: Eau de toilette, eau de parfum of extrait: wat die woorden zeggen over de geur, hoe lang hij blijft en welke versie je kiest, ook als cadeau.
 minuten: 5
 uitgelicht: nee
-foto:
+foto: hand-flesje
 datum: 2026-12-18
 ---
 

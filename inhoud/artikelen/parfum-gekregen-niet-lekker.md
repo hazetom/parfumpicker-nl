@@ -3,7 +3,7 @@ titel: Parfum cadeau gekregen, maar je vindt het niet lekker
 kort: Een mooie fles, goed bedoeld, maar de geur is niets voor jou. Wat je kunt doen: rustig testen, ruilen, doorgeven, verkopen of er iets anders mee doen.
 minuten: 4
 uitgelicht: nee
-foto:
+foto: cadeau-openen
 datum: 2026-12-18
 ---
 
