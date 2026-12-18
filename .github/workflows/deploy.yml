@@ -3,6 +3,8 @@ name: Build en deploy naar GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"   # elke maandag 05:00 UTC: verse prijzen
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,34 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verse prijzen ophalen (alleen als het secret AWIN_FEED_URL gevuld is)
+        env:
+          AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
+        run: |
+          if [ -z "$AWIN_FEED_URL" ]; then
+            echo "Geen AWIN_FEED_URL: data/aanbod.json blijft zoals hij in de repo staat."
+            exit 0
+          fi
+          feeddir="$(mktemp -d)"
+          cp data/aanbod.json "$feeddir/aanbod.oud.json"
+          terugzetten() {
+            echo "::warning::$1 De oude data/aanbod.json is teruggezet; er wordt gebouwd met de prijzen uit de repo."
+            cp "$feeddir/aanbod.oud.json" data/aanbod.json
+          }
+          if ! curl --fail --silent --show-error --location --max-time 300 -o "$feeddir/feed.csv.gz" "$AWIN_FEED_URL"; then
+            terugzetten "De feed kon niet worden gedownload."
+            exit 0
+          fi
+          if ! python -I scripts/update_feed.py "$feeddir/feed.csv.gz" --datum "$(date -u +%F)" --apply; then
+            terugzetten "update_feed.py is mislukt."
+            exit 0
+          fi
+          aantal="$(python -c "import json; print(len(json.load(open('data/aanbod.json', encoding='utf-8'))['parfums']))")"
+          echo "Parfums te koop na de update: $aantal"
+          if [ "$aantal" -lt 150 ]; then
+            terugzetten "Na de update zijn er maar $aantal parfums te koop (minimaal 150)."
+          fi
+
       - name: Site bouwen
         run: python build.py
 
@@ -34,6 +64,7 @@ jobs:
           python scripts/validate_parfums.py
           python scripts/check_html.py
           python scripts/check_links.py
+          python scripts/check_verhalen.py
 
       - name: Node instellen
         uses: actions/setup-node@v4

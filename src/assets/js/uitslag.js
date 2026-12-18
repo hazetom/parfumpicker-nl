@@ -78,7 +78,7 @@
     klein.push(CFG.commissie);
     return '<div class="koop keus-koop" data-koop>' + radios +
       '<div class="koop-rij"><p class="prijs" aria-live="polite">' + euro(gekozen.prijs) + ' <small>' + gekozen.ml + ' ml</small></p>' +
-      '<a class="knop knop-groot" data-maat-knop href="' + esc(gekozen.url) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
+      '<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="eerste" href="' + esc(gekozen.url) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
       ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></div>' +
       klein.map(function (k) { return '<p class="koop-klein">' + esc(k) + '</p>'; }).join('') + '</div>';
   }
@@ -135,7 +135,7 @@
 
   function onderkant(u, r, winkelNaam) {
     var zonder = (u.zonderPrijs || []).filter(function (x) { return perId[x.id]; }).slice(0, 4);
-    var details = zonder.length ? '<details><summary>Ook mooi, maar nu niet te koop bij onze winkel</summary><ul role="list">' + zonder.map(function (x) {
+    var details = zonder.length ? '<details><summary>Ook mooi, maar nu nergens te koop</summary><ul role="list">' + zonder.map(function (x) {
       var p = perId[x.id]; return '<li><a href="' + esc(parfumUrl(x.id)) + '">' + esc(kort(p.naam)) + ' van ' + esc(p.merk) + '</a></li>';
     }).join('') + '</ul></details>' : '<span></span>';
     return '<footer class="blad-onder">' + details + '<p class="acties"><a href="' + esc(CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak') + '">Antwoorden aanpassen</a>' +
@@ -189,6 +189,16 @@
       '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + onderkant(u, r);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
+    tel(a);
+  }
+
+  /* Bezoekersteller (Umami): alleen voor en budget, nooit vrije tekst. Zonder teller gebeurt er niets. */
+  function tel(a) {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track('uitslag', { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : 'geen' });
+      }
+    } catch (e) { /* de teller mag nooit iets stukmaken */ }
   }
 
   function kopieer() {

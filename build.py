@@ -12,7 +12,8 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-18-teksten"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
+ASSET_VERSION = "2026-12-18-live"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -45,6 +46,12 @@ BY_ID = {p["id"]: p for p in PERFUMES}
 def _lees_json(naam):
     with open(os.path.join(ROOT, "data", naam), encoding="utf-8") as f:
         return json.load(f)
+
+# ---------- bezoekersteller (data/teller.json): leeg website_id = niets op de pagina's ----------
+TELLER = _lees_json("teller.json")
+TELLER_AAN = bool((TELLER.get("website_id") or "").strip())
+TELLER_TAG = (f'<script defer src="{html.escape(TELLER["script"], quote=True)}" data-website-id="{html.escape(TELLER["website_id"].strip(), quote=True)}" '
+              f'data-domains="parfumpicker.nl"></script>') if TELLER_AAN else ""
 
 # ---------- relatieve links ----------
 def depth_base(path):
@@ -84,6 +91,9 @@ def esc(s):
 
 def euro(v):
     return "€ " + f"{v:.2f}".replace(".", ",")
+
+def fmt_ml(v):
+    return f"{v:g}".replace(".", ",")
 
 MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
 def datum_nl(iso):
@@ -156,7 +166,7 @@ def pack_html(p, lui=True):
 def fles_kaart_html(p, base, tag="li"):
     """Een kaartje met productfoto, merk, naam en prijs vanaf (Home, Voor haar, Voor hem, vergelijkbare geuren)."""
     k = koop_info(p["id"])
-    prijs = f'<span class="fles-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</span>' if k else '<span class="fles-prijs fles-prijs--geen">Nu niet te koop bij onze winkel</span>'
+    prijs = f'<span class="fles-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} <span class="fles-ml">voor {fmt_ml(k["maat"]["ml"])} ml</span></span>' if k else '<span class="fles-prijs fles-prijs--geen">Nu niet te koop</span>'
     kaart = (f'<a class="fles" href="{rel("/parfums/" + p["id"] + "/", base)}">{pack_html(p)}'
              f'<span class="fles-merk">{esc(p["merk"])}</span><span class="fles-naam">{esc(p["naam"])}</span>{prijs}</a>')
     return f"<li>{kaart}</li>" if tag == "li" else kaart
@@ -256,6 +266,14 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="ParfumPicker">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="{DEEL_BEELD}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{DEEL_BEELD}">
+{TELLER_TAG}
 {extra_head}
 </head>
 <body>
@@ -415,7 +433,7 @@ def wizard_venster(totaal, koop):
   <div class="wz-in">
     <div class="wz-omslag">
       <h1 id="vak-kop" class="wz-kop">Vind in <em>één minuut</em> het perfecte parfum.</h1>
-      <p class="wz-lede">Zes korte vragen, voor een cadeau of voor jezelf. We kennen <span data-wz-totaal>{totaal}</span> parfums. <span data-wz-koopbaar>{koop}</span> kun je direct kopen.</p>
+      <p class="wz-lede">Zes korte vragen, voor een cadeau of voor jezelf. Daarna weet je welke geur wij zouden kopen, en waarom.</p>
     </div>
 
     <div class="wz-app" data-wz data-stap="1" role="region" aria-label="Keuzehulp">
@@ -756,7 +774,7 @@ def koopblok_html(p, base):
     """Maten om uit te kiezen, prijs, koopknop, levertijd, prijsdatum en één regel over de commissie. Zonder prijs: een rustige regel."""
     k = koop_info(p["id"])
     if not k:
-        return '<div class="koop keus-koop"><p class="koop-geen">Nu niet te koop bij onze winkel. Hieronder staan geuren die lijken op deze en wel te koop zijn.</p></div>'
+        return '<div class="koop keus-koop"><p class="koop-geen">Op dit moment nergens te koop. Hieronder staan geuren die lijken op deze en wel te koop zijn.</p></div>'
     maten = koop_maten(p["id"])
     gekozen = k["maat"]
     radios = ""
@@ -768,7 +786,7 @@ def koopblok_html(p, base):
     lever = f'Levertijd {esc(k["levertijd"])}. ' if k.get("levertijd") else ""
     return (f'<div class="koop keus-koop" data-koop>{radios}'
             f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{gekozen["ml"]} ml</small></p>'
-            f'<a class="knop knop-groot" data-maat-knop href="{esc(gekozen["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
+            f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="parfumpagina" href="{esc(gekozen["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
             f'<p class="koop-klein">{lever}Prijs van {datum_nl(k["datum"])}.</p>'
             f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
 
@@ -912,13 +930,21 @@ def build_hoe_het_werkt():
 def build_privacy():
     path = "/privacy/"
     base = depth_base(path)
+    if TELLER_AAN:
+        teller_blok = """  <h2>Geen cookies, wel een teller</h2>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we bezoeken, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
+  <p>We zien hoeveel mensen een pagina bekijken, hoeveel mensen de keuzehulp afmaken en hoeveel mensen op een koopknop klikken. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
+        antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
+    else:
+        antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."
+        teller_blok = """  <h2>Geen cookies, geen teller</h2>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. We tellen op dit moment ook geen bezoekers. Komt er later een teller, dan werken we deze pagina bij.</p>"""
     content = f'''
 {pagina_kop("Privacy", "Kort en duidelijk: wat we wel en niet van je weten.")}
 <div class="breed"><div class="leestekst leestekst--recht">
-  <h2>Geen cookies, geen teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. We tellen op dit moment ook geen bezoekers. Komt er later een teller, dan werken we deze pagina bij.</p>
+{teller_blok}
   <h2>Je antwoorden</h2>
-  <p>De keuzehulp rekent in je eigen browser. We ontvangen je antwoorden niet en slaan ze niet op. Ze staan wel in het adres van de pagina, zodat de terugknop werkt en je de uitslag kunt bewaren. Deel je die link, dan ziet de ander ook wat je hebt ingevuld.</p>
+  <p>De keuzehulp rekent in je eigen browser. {antw_zin} Ze staan wel in het adres van de pagina, zodat de terugknop werkt en je de uitslag kunt bewaren. Deel je die link, dan ziet de ander ook wat je hebt ingevuld.</p>
   <h2>Lettertypes en foto's</h2>
   <p>De lettertypes en alle foto's op de site staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
   <h2>Foto's van de parfumflessen</h2>

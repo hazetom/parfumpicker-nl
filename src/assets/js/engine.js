@@ -455,15 +455,17 @@
     return {s: "diegene", z: "diens"};
   }
 
-  function geurBijvoeglijk(idx, p, refId){
-    var inRef = {}, uit = [], gezien = {};
-    idx.profielen[refId].groepen.forEach(function(g){ inRef[g] = true; });
-    idx.profielen[p.id].groepen.forEach(function(g){
-      if (!inRef[g] || !GROEP_BIJV[g] || gezien[GROEP_BIJV[g].p]) return;
+  // Wat ze delen, in de volgorde van de bekende geur: wat die het meest typeert, eerst.
+  // Bij een losse verwantschap noemen we er maar één, zodat we niets beloven wat er niet is.
+  function geurBijvoeglijk(idx, p, refId, max){
+    var inP = {}, uit = [], gezien = {};
+    idx.profielen[p.id].groepen.forEach(function(g){ inP[g] = true; });
+    idx.profielen[refId].groepen.forEach(function(g){
+      if (!inP[g] || !GROEP_BIJV[g] || gezien[GROEP_BIJV[g].p]) return;
       gezien[GROEP_BIJV[g].p] = true;
       uit.push(GROEP_BIJV[g]);
     });
-    return uit.slice(0, 2);
+    return uit.slice(0, max || 2);
   }
   function metEn(lijst, sleutel){ return opsomming(lijst.map(function(x){ return x[sleutel]; })); }
 
@@ -475,7 +477,7 @@
 
   function zinGelijkenis(c, ctx){
     var ref = ctx.perId[c.met], N = sprekNaam(ref.naam), S = ctx.v.s;
-    var bij = geurBijvoeglijk(ctx.idx, ctx.p, c.met);
+    var bij = geurBijvoeglijk(ctx.idx, ctx.p, c.met, c.niveau === "sterk" ? 2 : 1);
     var heeft = bij.length > 0, A = heeft ? metEn(bij, "a") : "", Ap = heeft ? metEn(bij, "p") : "";
     var vormen;
     if (c.niveau === "sterk") {
@@ -865,6 +867,18 @@
       tipBovenBudget: tipBovenBudget,
       bekend: maakBekend(bronnen.top10, voorWie, idx, refIds, inBudget, budgetMax, top)
     };
+    // Lijkt een andere keuze of de tip meer op de bekende geur, zeg dan eerlijk waarom deze toch eerst staat.
+    if (refs.length && top.length && uit.keuzes.eerste) {
+      var e = top[0].item, eg = e.criteria[0];
+      var dichter = !!tipBovenBudget || uit.keuzes.anderen.some(function(k){ return /^Lijkt meer op /.test(k.label); });
+      if (dichter && eg && eg.sleutel === "gelijkenis" && eg.niveau !== "sterk" && idx.perId[eg.met]) {
+        var naamRef = sprekNaam(idx.perId[eg.met].naam);
+        e.redenen = [kies([
+          "Er zijn geuren die meer op " + naamRef + " lijken, maar deze past het best bij al je andere antwoorden.",
+          "Wil je zo dicht mogelijk bij " + naamRef + " blijven, kijk dan bij de andere keuzes. Deze past het best bij de rest van je antwoorden."
+        ], e.id, "waaromeerste")].concat(e.redenen.filter(function(r){ return r.indexOf(naamRef) < 0; })).slice(0, 3);
+      }
+    }
     if (opties && opties.leden) {
       var id = function(p){ return p.id; };
       uit.trechterLeden = {

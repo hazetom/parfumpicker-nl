@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 """Deelafbeelding (1200x630) maken: src/assets/img/deel.jpg.
 
-Warme hero-foto als achtergrond, onderin donkerder, logo en kop erop.
-Vereist dat scripts/fotos.py de foto al gemaakt heeft. Voor de letter wordt
-Geist (woff2 uit src/assets/fonts) eenmalig naar ttf omgezet met fontTools.
+Links een rustig papiervlak met logo, kop en de naam van de site, rechts een foto
+(hand-flesje, uit scripts/fotos.py). De kop staat in Libre Caslon Display, zoals op
+de site zelf; de lettertypes komen uit src/assets/fonts (woff2, eenmalig naar ttf
+omgezet met fontTools in de tijdelijke map).
 """
 import tempfile
 from pathlib import Path
@@ -11,20 +12,24 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FOTO = ROOT / "src" / "assets" / "foto" / "cadeau-pakjes-1600.jpg"
+FOTO = ROOT / "src" / "assets" / "foto" / "hand-flesje-1600.jpg"
 UIT = ROOT / "src" / "assets" / "img" / "deel.jpg"
 FONTS = ROOT / "src" / "assets" / "fonts"
 W, H = 1200, 630
+PAPIER = (250, 246, 240)
+INKT = (36, 27, 22)
+INKT2 = (91, 78, 69)
 TEAL = (2, 95, 97)
 WIT = (253, 252, 251)
-KOP = "Vind in één minuut het perfecte parfum."
+VLAK = 660  # breedte van het papiervlak
+KOP = ["Vind in één minuut", "het perfecte", "parfum."]
 
 
-def lettertype(naam, grootte):
+def lettertype(bestand, grootte):
     from fontTools.ttLib import TTFont
-    ttf = Path(tempfile.gettempdir()) / f"{naam}.ttf"
+    ttf = Path(tempfile.gettempdir()) / f"pp-{bestand}.ttf"
     if not ttf.exists():
-        f = TTFont(FONTS / f"{naam}.woff2")
+        f = TTFont(FONTS / f"{bestand}.woff2")
         f.flavor = None
         f.save(ttf)
     return ImageFont.truetype(str(ttf), grootte)
@@ -36,7 +41,7 @@ def logo(maat):
     im = Image.new("RGBA", (round(64 * s), round(64 * s)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([2 * s, 2 * s, 62 * s, 62 * s], radius=18 * s, fill=TEAL)
-    d.text((15 * s, 41 * s), "PP", font=lettertype("Geist-Black", round(26 * s)), fill=WIT, anchor="ls")
+    d.text((15 * s, 41 * s), "PP", font=lettertype("LibreCaslonText-Bold", round(25 * s)), fill=WIT, anchor="ls")
     for pts, w, a in (([(46, 14), (49, 15.5), (49.5, 19), (49, 21)], 2.4, 217),
                       ([(51, 12), (55, 14), (56, 18), (55, 21.5)], 2.2, 140)):
         d.line([(x * s, y * s) for x, y in pts], fill=WIT + (a,), width=round(w * s), joint="curve")
@@ -45,33 +50,27 @@ def logo(maat):
 
 
 def main():
+    bg = Image.new("RGB", (W, H), PAPIER)
+
+    # foto rechts: op breedte schalen, bijsnijden rond fles en hand
+    br = W - VLAK
     foto = Image.open(FOTO).convert("RGB")
-    schaal = max(W / foto.width, H / foto.height)
+    schaal = max(br / foto.width, H / foto.height)
     foto = foto.resize((round(foto.width * schaal), round(foto.height * schaal)), Image.LANCZOS)
-    x, y = (foto.width - W) // 2, (foto.height - H) // 2
-    bg = foto.crop((x, y, x + W, y + H)).convert("RGBA")
+    y = round((foto.height - H) * 0.22)
+    bg.paste(foto.crop(((foto.width - br) // 2, y, (foto.width - br) // 2 + br, y + H)), (VLAK, 0))
 
-    # donkerder onderin: verloop van 35% tot onderkant
-    verloop = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    px = verloop.load()
-    start = int(H * 0.22)
-    for j in range(start, H):
-        t = (j - start) / (H - start)
-        a = round(235 * t ** 1.0)
-        for i in range(W):
-            px[i, j] = (24, 14, 8, a)
-    bg = Image.alpha_composite(bg, verloop)
-
-    pad = 64
-    l = logo(88)
-    bg.alpha_composite(l, (pad, pad))
-
+    pad = 72
+    bg = bg.convert("RGBA")
+    bg.alpha_composite(logo(56), (pad, pad))
     d = ImageDraw.Draw(bg)
-    font = lettertype("Geist-SemiBold", 66)
-    regels = ["Vind in één minuut", "het perfecte parfum."]
-    y0 = H - pad - len(regels) * 80
-    for n, r in enumerate(regels):
-        d.text((pad, y0 + n * 80), r, font=font, fill=WIT)
+    d.text((pad + 56 + 16, pad + 28), "ParfumPicker", font=lettertype("LibreCaslonText-Regular", 30), fill=INKT, anchor="lm")
+
+    font = lettertype("LibreCaslonDisplay-Regular", 76)
+    y0 = 210
+    for n, r in enumerate(KOP):
+        d.text((pad, y0 + n * 88), r, font=font, fill=INKT)
+    d.text((pad, H - pad), "Zes vragen, één parfum dat past.", font=lettertype("LibreCaslonText-Regular", 28), fill=INKT2, anchor="ls")
 
     UIT.parent.mkdir(parents=True, exist_ok=True)
     for q in (88, 82, 76, 70, 64):

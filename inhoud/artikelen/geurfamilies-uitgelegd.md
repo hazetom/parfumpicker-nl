@@ -1,5 +1,5 @@
 ---
-titel: Geurfamilies uitgelegd: bloemig, amber, fris en houtachtig
+titel: Geurfamilies uitgelegd: bloemig, amber, fris en houtig
 kort: Weet je wat je lekker vindt, maar niet hoe je het moet noemen? Met de vier geurfamilies krijg je woorden voor je smaak en zoek je veel gerichter.
 minuten: 4
 uitgelicht: nee
@@ -9,13 +9,13 @@ datum: 2026-12-18
 
 Een medewerker in de parfumerie vraagt wat voor geur je zoekt, en je weet het niet goed te zeggen. Je herkent het als je het ruikt, maar je hebt er geen woorden voor. Dat overkomt bijna iedereen.
 
-Geurfamilies helpen daarbij. Ze delen parfums in op hun belangrijkste karakter. Wij gebruiken er vier: bloemig, amber, fris en houtachtig. Die indeling is gangbaar in de parfumwereld en sluit aan bij het bekende geurwiel van parfumkenner Michael Edwards. Weet je welke familie je aanspreekt, dan zoek je een stuk gerichter.
+Geurfamilies helpen daarbij. Ze delen parfums in op hun belangrijkste karakter. Wij gebruiken er vier: bloemig, amber, fris en houtig. Die indeling is gangbaar in de parfumwereld en sluit aan bij het bekende geurwiel van parfumkenner Michael Edwards. Weet je welke familie je aanspreekt, dan zoek je een stuk gerichter.
 
 ## Bloemig
 
 De grootste familie. Bloemige geuren draaien om een of meer bloemen, zoals roos, jasmijn, pioenroos, tubereuze, iris of lelietje-van-dalen. Dat klinkt eenzijdig, maar de verschillen zijn groot. Een frisse bloemengeur met citrus ruikt licht en vrolijk, een geur met witte bloemen zoals tubereuze en gardenia is vol en weelderig.
 
-[Gucci Bloom](parfum:gucci-bloom) laat die weelderige kant goed horen, met jasmijn, tubereuze en gardenia op een zachte basis van muskus en sandelhout.
+[Gucci Bloom](parfum:gucci-bloom) laat die weelderige kant goed ruiken, met jasmijn, tubereuze en gardenia op een zachte basis van muskus en sandelhout.
 
 Je voelt je hier waarschijnlijk thuis als je van verse bloemen houdt, van zeep die naar rozen ruikt of van zachte, verzorgde geuren.
 
@@ -35,11 +35,11 @@ Frisse geuren zijn licht en helder. Ze zijn gebouwd op citrus, zoals citroen, be
 
 Fris is jouw familie als je houdt van de geur van schone was, een zomerochtend of een net gesneden citroen, en als zware geuren je benauwen.
 
-## Houtachtig
+## Houtig
 
-Houtachtige geuren draaien om cederhout, sandelhout, vetiver, patchouli of eikenmos. Ze zijn warmer dan frisse geuren en droger dan ambergeuren. Veel mensen noemen ze rustig, verzorgd of aards. Bij herengeuren is dit een van de meest gedragen families, maar er zijn ook mooie houtachtige damesgeuren.
+Houtige geuren draaien om cederhout, sandelhout, vetiver, patchouli of eikenmos. Ze zijn warmer dan frisse geuren en droger dan ambergeuren. Veel mensen noemen ze rustig, verzorgd of aards. Bij herengeuren is dit een van de meest gedragen families, maar er zijn ook mooie houtige damesgeuren.
 
-[Terre d'Hermès](parfum:hermes-terre-dhermes) laat goed horen hoe hout kan klinken: een opening van grapefruit en sinaasappel, daarna peper en een droge basis van vetiver en cederhout. [Chloé Nomade](parfum:chloe-nomade) is een houtachtige damesgeur, met sappige mirabelle bovenin en eikenmos en sandelhout eronder.
+[Terre d'Hermès](parfum:hermes-terre-dhermes) laat goed ruiken wat hout in een parfum doet: een opening van grapefruit en sinaasappel, daarna peper en een droge basis van vetiver en cederhout. [Chloé Nomade](parfum:chloe-nomade) is een houtige damesgeur, met sappige mirabelle bovenin en eikenmos en sandelhout eronder.
 
 Je voelt je hier thuis als je houdt van een boswandeling, een houtvuur of gewoon iets dat ingetogen en volwassen ruikt.
 

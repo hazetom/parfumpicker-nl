@@ -37,6 +37,7 @@ python build.py
 python scripts/validate_parfums.py
 python scripts/check_html.py
 python scripts/check_links.py
+python scripts/check_verhalen.py
 npm test
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/audit/gevoeligheid.js data/parfums.jsonl
@@ -44,17 +45,19 @@ node tools/maak-voorbeelden.js
 node tools/maak-uitleg.js                                  (getallen voor /hoe-het-werkt/)
 node tools/maak-vergelijkbaar.js                            (data/vergelijkbaar.json: 4 vergelijkbare geuren per parfum, na een nieuwe feed of engine-wijziging)
 node tools/audit/uitslagverdeling.js C:/ParfumIdee/parfumpicker-nl   (hoe hoog uitslagen uitvallen)
-node tools/audit/livecheck.js C:/ParfumIdee/parfumpicker-nl          (doorverwijzing, trage telefoon, toetsenbord)
+node tools/audit/livecheck.js https://parfumpicker.nl                  (korte controle van een live adres: Home, wizard, uitslag, deelafbeelding, robots, sitemap)
 bekijk-prototypes.bat                                     (dubbelklik: opent prototypes/index.html via een lokale server)
 bekijk-site.bat                                           (dubbelklik: bouwt de site en opent hem op poort 4181)
-node tools/audit/wizard-check.js <uitvoermap> 4176        (controle van de wizard; zie tools/audit/README.md)
+node tools/audit/wizard-check.js <uitvoermap>               (tien zoekopdrachten door wizard en uitslag, telefoon en desktop; start zelf een server; zie tools/audit/README.md)
 python -I scripts/update_feed.py <feed.csv.gz>            (rapport)
-python -I scripts/update_feed.py <feed.csv.gz> --apply    (schrijft data/aanbod.json)
+python -I scripts/update_feed.py <feed.csv.gz> --apply    (schrijft data/aanbod.json; de workflow doet dit elke maandag met --datum <vandaag> als secret AWIN_FEED_URL gevuld is)
+python scripts/deelbeeld.py                               (maakt src/assets/img/deel.jpg, 1200x630)
 ```
 
 Nieuwe feed: eerst het rapport lezen, twijfelgevallen beslissen in `data/koppelingen.json`, dan pas `--apply`, daarna voorbeelden en tests opnieuw.
 
-Screenshots en animatieframes: zie `tools/audit/README.md`.
+Live zetten (domein, DNS, Search Console, Umami-teller in `data/teller.json`, AWIN-secret): zie `docs/live-zetten.md`.
+Controles met de browser: zie `tools/audit/README.md`.
 
 ## Spelregels
 

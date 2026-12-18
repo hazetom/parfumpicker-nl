@@ -1,19 +1,21 @@
 # Audit-gereedschap
 
-Eenmalig `npm install` in de repo-root (haalt `playwright-core`).
+Eenmalig `npm install` in de repo-root (haalt `playwright-core`). Voor de browsercontroles is Chrome nodig, standaard
+`C:/Program Files/Google/Chrome/Application/chrome.exe` (anders via het laatste argument of de omgevingsvariabele `CHROME`).
+Bouw eerst de site: `python build.py`.
 
-- `walk.js`: loopt de wizard door met Playwright en maakt screenshots plus contactvellen met animatieframes.
-  Vereist een gebouwde `dist/` (`python build.py`) en een draaiende server op poort 4173:
-  `python -m http.server 4173 --bind 127.0.0.1 --directory dist`, daarna
-  `node tools/audit/walk.js <desktop|mobile> <uitvoermap> <pad-naar-chrome.exe>`.
-- `gevoeligheid.js`: meet per vraag hoeveel de top 3 verandert als je het antwoord weglaat. Gebruikt de echte engine (`src/assets/js/engine.js`).
-  `node tools/audit/gevoeligheid.js` (optioneel met pad naar `data/parfums.jsonl`).
+- `wizard-check.js`: de belangrijkste controle. Loopt tien verschillende zoekopdrachten van begin tot eind door op Home door echt
+  te klikken (voor haar, hem en jezelf; met en zonder bekende geur; verschillende karakters, sterktes, momenten, seizoenen en alle
+  budgetstappen; "Weet ik niet"; de terugknop in het venster en die van de browser), op telefoon (390x844) en desktop (1440x900).
+  Per zoekopdracht moet de uitslag op `/uitslag/` laden met een eerste keuze met naam, prijs en koopknop, zonder `%`, "punten",
+  `undefined`, `NaN` of `null`, zonder consolefouten en zonder horizontale overloop, en de link opnieuw openen moet dezelfde
+  eerste keuze geven. De server (`python -m http.server <poort> --bind 127.0.0.1 --directory dist`) start en stopt het script zelf.
+  `node tools/audit/wizard-check.js <uitvoermap> [poort] [pad-naar-chrome.exe]`. Schrijft een schermbeeld per uitslag en
+  `rapport.json` in de uitvoermap. Exit-code 1 bij fouten. Duurt een paar minuten (het rekenmoment heeft timers).
+- `livecheck.js`: korte controle van een live adres: Home laadt, de keuzehulp start, een uitslag laadt, de deelafbeelding,
+  `robots.txt` en `sitemap.xml` zijn bereikbaar. `node tools/audit/livecheck.js [adres]` (standaard https://parfumpicker.nl).
+- `gevoeligheid.js`: meet per vraag hoeveel de top 3 verandert als je het antwoord weglaat. Gebruikt de echte engine
+  (`src/assets/js/engine.js`). `node tools/audit/gevoeligheid.js data/parfums.jsonl`.
+- `uitslagverdeling.js`, `ruw-verdeling.js`, `keuring.js`: losse metingen op de engine (hoe hoog uitslagen uitvallen en dergelijke).
 
-De negen cadeau-scenario's staan in `tests/fixtures/scenarios.js` en worden gedeeld met de tests (`npm test`).
-`engine-port.js` is vervallen: de engine is nu een losse module.
-- `wizard-check.js`: controle van de wizard op `/wizard/` (fase 5). Bouwt niets zelf; verwacht `dist/` op poort 4176:
-  `python -m http.server 4176 --bind 127.0.0.1 --directory dist`, daarna `node tools/audit/wizard-check.js <uitvoermap> [poort]`.
-  Loopt scenario 2, 3 en 4 door op mobiel en desktop (plus overloop op 360 breed), maakt beelden per vraag, een contactvel
-  van het rekenmoment en de volledige uitkomst, en schrijft `rapport.json` (data-engine tegen `window.__pp`, uitvoer tegen
-  `explain()` in Node, losse cijfers, consolefouten, overloop, CLS, terugknop, reduced motion, duren, paginagewicht).
-  Stopt met code 1 als er fouten zijn.
+De cadeau-scenario's voor de engine staan in `tests/fixtures/` en worden gedeeld met de tests (`npm test`).
