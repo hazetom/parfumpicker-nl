@@ -12,7 +12,7 @@ DIST = os.path.join(ROOT, "dist")
 DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
-ASSET_VERSION = "2026-12-18-ronde3-uitslag-inhoud"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-18-teksten"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -366,7 +366,7 @@ for _id in BEKEND_HAAR + BEKEND_HEM:
 KARAKTERS = ["zelfverzekerd", "elegant", "fris", "warm", "modern", "gedurfd", "verfijnd", "speels", "klassiek", "mysterieus", "sportief", "stoer"]
 MOMENTEN = [("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Uitgaan")]
 SEIZOENEN = [("lente_zomer", "Lente en zomer"), ("herfst_winter", "Herfst en winter")]
-RICHTINGEN = [("fris", "Fris", "fris"), ("bloemig", "Bloemig", "bloemig"), ("warm", "Warm", "warm"), ("houtig", "Houtachtig", "hout")]
+RICHTINGEN = [("fris", "Fris", "fris"), ("bloemig", "Bloemig", "bloemig"), ("warm", "Warm", "warm"), ("houtig", "Houtig", "hout")]
 TEGELS = [
     ("haar", "Een cadeau voor haar", "Ook als je haar smaak maar half kent", "bloemig", "wz-cadeau"),
     ("hem", "Een cadeau voor hem", "Ook als je zijn smaak maar half kent", "hout", "wz-cadeau"),
@@ -724,6 +724,7 @@ def build_voor(wie):
 # Zelfde verhaal als de uitslag, met meer ruimte. Een parfum met verhaal (209, alle te koop) is een gewone pagina. De overige 543 blijven bestaan
 # (de uitslag kan ernaar linken), maar met noindex en zonder plek in sitemap.xml: ze tonen noten, familie en seizoen, geen oude beschrijving.
 VERGELIJKBAAR = _lees_json("vergelijkbaar.json")   # per parfum de 4 meest gelijkende die te koop zijn (node tools/maak-vergelijkbaar.js)
+CONC_VOLUIT = {"EDP": "eau de parfum", "EDT": "eau de toilette", "Parfum": "parfum", "Extrait de Parfum": "extrait de parfum", "Parfum Intense": "parfum intense"}
 FAMILIE_BIJV = {"Bloemig": "bloemige", "Amber": "warme", "Fris": "frisse", "Houtachtig": "houtige"}
 
 def _opsomming(delen):
@@ -788,7 +789,8 @@ def build_perfume_page(p):
         sub = (p.get("familie_sub") or "").lower()
         zinnen = []
         if bijv:
-            zinnen.append(f'Een {bijv} geur' + (f': {esc(sub)}' if sub else "") + ".")
+            hart = [n.lower() for n in (p.get("noten_hart") or [])][:2]
+            zinnen.append(f'Een {bijv} geur' + (f' met {esc(_opsomming(hart))}' if hart else "") + ".")
         seizoenen = p.get("seizoen") or []
         if seizoenen:
             zinnen.append(f'Past bij {esc(_opsomming(seizoenen))}.')
@@ -807,7 +809,7 @@ def build_perfume_page(p):
     </div>
     <div class="keus-rechts">
       <h1 id="pf-naam" class="keus-naam{lang}">{esc(naam)}</h1>
-      <p class="keus-merk">{esc(p["merk"])}, {esc(p["concentratie"])}</p>
+      <p class="keus-merk">{esc(p["merk"])}, {esc(CONC_VOLUIT.get(p["concentratie"], p["concentratie"]))}</p>
       {geur}{past}{koopblok_html(p, base)}{weten}{match}
     </div>
   </div>

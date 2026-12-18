@@ -186,7 +186,7 @@
     wortel.innerHTML = bovenregel(r) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + esc(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + p.concentratie) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + onderkant(u, r);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
   }

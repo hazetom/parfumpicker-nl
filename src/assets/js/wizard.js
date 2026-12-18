@@ -51,9 +51,9 @@
       geur: n => `Je draagt nu ${n}.`, weet: 'Je begint zonder voorbeeld.', houdt: w => `Je zoekt iets ${w}.`
     }
   };
-  const WOORD = { Fris: 'fris', Bloemig: 'bloemig', Amber: 'warm', Houtachtig: 'houtachtig' };
-  const IETS = { fris: 'fris', bloemig: 'bloemigs', warm: 'warms', houtig: 'houtachtigs' };
-  const RICHTING_ZIN = { fris: 'fris', bloemig: 'bloemig', warm: 'warm', houtig: 'houtachtig' };
+  const WOORD = { Fris: 'fris', Bloemig: 'bloemig', Amber: 'warm', Houtachtig: 'houtig' };
+  const IETS = { fris: 'fris', bloemig: 'bloemigs', warm: 'warms', houtig: 'houtigs' };
+  const RICHTING_ZIN = { fris: 'fris', bloemig: 'bloemig', warm: 'warm', houtig: 'houtig' };
   const STERKTE = { subtiel: 'subtiel', gemiddeld: 'gemiddeld sterk', opvallend: 'opvallend' };
   const MOMENT = { dagelijks: 'elke dag', kantoor: 'op kantoor', avond: "'s avonds", uitgaan: 'om uit te gaan' };
   const euro = n => '€ ' + n;
@@ -409,7 +409,7 @@
     zoekVeld.placeholder = placeholder();
     richtingen.hidden = !S.geurWeetNiet;
     weetGeur.setAttribute('aria-pressed', String(S.geurWeetNiet));
-    hint2.textContent = S.geurWeetNiet ? 'Geen punt. Dan wegen we op de rest van je antwoorden.' : 'Zoek op naam of merk. Dan zoeken we geuren die erop lijken. Hooguit twee.';
+    hint2.textContent = S.geurWeetNiet ? 'Geen probleem. Dan kijken we naar de rest van je antwoorden.' : 'Zoek op naam of merk. Dan zoeken we geuren die erop lijken. Hooguit twee.';
     $$('.wz-richting').forEach(b => b.setAttribute('aria-pressed', String(S.geurWeetNiet && b.dataset.richting === S.richting)));
     tekenBekend();
   }

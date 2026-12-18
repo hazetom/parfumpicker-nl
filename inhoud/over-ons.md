@@ -12,6 +12,6 @@ Naast de keuzehulp vind je op de site gidsen en lijstjes: hoe je een cadeau kies
 
 ## Hoe we verdienen
 
-ParfumPicker is gratis voor jou. Koop je een parfum via de knop bij ICI Paris XL, dan krijgen wij een kleine commissie. Jij betaalt daardoor niets extra. Die commissie telt niet mee in de volgorde: welk parfum bovenaan staat, bepalen de antwoorden die je gaf. Meer daarover lees je bij [Hoe het werkt](/hoe-het-werkt/).
+ParfumPicker is gratis voor jou. Koop je een parfum via de knop bij ICI Paris XL, dan krijgen wij een kleine commissie. Jij betaalt daardoor niets extra. Die commissie telt niet mee in de volgorde: welk parfum bovenaan staat, bepalen de antwoorden die je gaf. Meer daarover lees je bij [Zo werkt het](/hoe-het-werkt/).
 
 <!-- blok van Tom -->
