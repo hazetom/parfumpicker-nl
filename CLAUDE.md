@@ -14,11 +14,11 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 ## Stand van zaken
 
-Ronde 2 is afgesloten op branch `ronde-2-wow`, niets gepusht. Er staat een werkende site: wizard in het vak op de homepage, uitkomst op `explain()`, parfumpagina's, vijf artikelen (`artikelen.py`), vier lijstjes (`lijstjes.py`), uitleg (`uitleg.py`; na een wijziging in engine of parfums `node tools/maak-uitleg.js`), privacy- en foutpagina. Alle controles zijn groen. Tom is tevreden over losse onderdelen, maar vindt het geheel een prototype: geen foto's, te veel verantwoording, te weinig menselijk.
+**De site staat sinds 18 december 2026 live op https://parfumpicker.nl** (GitHub Pages, `main` deployt zelf). Ronde 3 is af: ontwerp A, schets 6 voor het vak op Home, eigen foto's, 209 geurverhalen, gidsen en lijstjes als tekstbestanden in `inhoud/`, alleen de 209 koopbare parfums zijn indexeerbaar. Zie `docs/plan-livegang.md` en `docs/ronde3-voortgang.md`. Nog niet: Umami-teller (`data/teller.json`), de AWIN-link voor de wekelijkse prijsverversing, en de eigen tekst van Tom in `inhoud/over-ons.md`.
 
-Ronde 3 (branch `ronde-3-website`, niets gecommit): fase 0 en 1 zijn klaar. Tom koos ontwerp A en schets 6 voor het vak op Home. In de echte site is nog niets gebouwd. Zie `docs/ronde3-voortgang.md`.
+**Iris (Superblaze) runt de site.** Zij voegt gidsen en lijstjes toe in `inhoud/` en pusht ze naar `main` (de eerste tien keurt Tom). Alles buiten `inhoud/` is niet van haar. Haar regels staan in de datarepo (`teams/iris/team.md`), niet hier.
 
-Agents staan in `.claude/agents/` (bouwer, vormgever, reviewer). Ze laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
+Agents in `.claude/agents/` (bouwer, vormgever, reviewer) laden alleen als de sessie in deze map start; vanuit `C:\ParfumIdee` geef je dezelfde opdracht en hetzelfde model mee aan een algemene subagent.
 
 ## Hoe het in elkaar zit
 
@@ -67,7 +67,7 @@ Controles met de browser: zie `tools/audit/README.md`.
 - Mobiel eerst, snel laden, toegankelijk, altijd een `prefers-reduced-motion`-variant.
 - Geen zwaar framework zonder overtuigende reden.
 - Teksten op de site: Nederlands, rustig en vriendelijk, niet zakelijk. Nooit em-dashes.
-- Werk op een aparte branch. Niet naar `main` pushen of deployen zonder akkoord van Tom.
+- Code, ontwerp, data en tests: werk op een aparte branch. Niet naar `main` pushen of deployen zonder akkoord van Tom. Uitzondering: Iris mag gidsen en lijstjes in `inhoud/` naar `main` pushen, na de controles uit `inhoud/LEESMIJ.md` (zie `teams/iris/team.md` in de datarepo).
 - Zuinig met tokens: subagents krijgen een strakke opdracht en leveren een korte samenvatting. Documenten niet groter dan nodig.
 - Data: schema-geldig is niet hetzelfde als feitelijk juist. Nieuwe of gewijzigde parfumfeiten altijd tegen een bron controleren.
 - Agents pas vastleggen in `.claude/agents/` na akkoord van Tom.
