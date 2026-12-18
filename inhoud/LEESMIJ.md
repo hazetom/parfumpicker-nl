@@ -1,0 +1,70 @@
+# Een gids of lijstje toevoegen
+
+Een gids schrijven is een tekstbestand toevoegen. Je hoeft geen Python te kennen.
+
+## Een gids
+
+1. Maak een bestand in `inhoud/artikelen/`. De bestandsnaam is het webadres: `parfum-voor-moederdag.md` wordt `/cadeau-inspiratie/parfum-voor-moederdag/`. Gebruik kleine letters en streepjes.
+2. Zet bovenaan een kop tussen twee `---`-regels:
+
+```
+---
+titel: Parfum voor Moederdag
+kort: Eén of twee zinnen die op de kaart staan.
+minuten: 4
+uitgelicht: nee
+foto: slug-van-een-foto (mag leeg)
+datum: 2026-12-18
+---
+```
+
+3. Schrijf daaronder de tekst. Alle velden zijn verplicht, behalve `foto`. `uitgelicht: ja` zet de gids bovenaan; doe dat maar bij een.
+
+## Opmaak
+
+- Een lege regel tussen alinea's.
+- `## Kop` en `### Kleinere kop`.
+- Lijst met `- ` aan het begin van elke regel, genummerd met `1. `.
+- `**vet**` voor nadruk.
+- Link naar een parfum: `[Acqua di Giò](parfum:armani-acqua-di-gio)`. Het id staat in `data/parfums.jsonl`. Een onbekend id geeft bij het bouwen een foutmelding met je bestandsnaam.
+- Link naar de keuzehulp: `[keuzehulp](home)`.
+- Link naar een andere pagina: `[tekst](https://...)`.
+
+## Een lijstje
+
+Maak een bestand in `inhoud/lijstjes/`. De kop bevat de regel. Laat een veld leeg als het niet meedoet:
+
+```
+---
+titel: Frisse geuren voor de zomer
+kort: Licht en fris voor warme dagen.
+foto:
+geslacht: dames of heren, of leeg
+familie: Fris
+seizoen: zomer
+moment: kantoor
+sillage: licht, intiem
+max_prijs: 60
+---
+```
+
+Daaronder komt een inleiding van twee of drie zinnen. De parfums zoeken we zelf op en staan op volgorde van prijs. Een lijstje met minder dan drie parfums verschijnt niet.
+
+Keuzes: `seizoen` is lente, zomer, herfst of winter. `moment` is dagelijks, kantoor, avond of uitgaan. `sillage` is intiem, licht, gemiddeld, sterk of zeer sterk, en mag een lijstje met komma's zijn.
+
+## Schrijfstijl
+
+Het stemblad `docs/stem.md` geldt voor elke tekst. Lees het eerst: er staan verboden woorden in, en we gebruiken geen streepje als leesteken.
+
+## Daarna
+
+Draai in de hoofdmap:
+
+```
+python build.py
+python scripts/check_html.py
+```
+
+Staat er een foutmelding, dan noemt die het bestand en wat er niet klopt.
+
+Over ons en de veelgestelde vragen staan in `inhoud/over-ons.md` en `inhoud/faq.md`.

@@ -156,3 +156,70 @@ Met `explain(bronnen, antwoorden, { leden: true })` komt er `trechterLeden: { vo
 - Een signaal voor "veilige keuze". De feed bevat geen beoordelingen, dus dat moet uit onze eigen data of een aparte bron komen.
 - Slimme vervolgvraag bij gelijke stand of weinig informatie: de engine stelt de ene vraag die de gelijk scorende parfums het best uit elkaar trekt. Tot die er is beslist het alfabet bij gelijke stand, en dat is geen inhoudelijke reden.
 - Controle van de parfumgegevens zelf. Er staat minstens één parfum in dat niet bestaat ("Maison Francis Kurkdjian Gentleman Boisée") en `lijkt_op` bevat fouten.
+
+## Uitbreiding ronde 3 (livegang, 18 december 2026)
+
+Vastgelegd door de dirigent van de livegang. De uitslag toont geen percentage en geen punten meer. Die blijven intern bestaan (volgorde, tests). Wat de uitslag wel nodig heeft, levert `explain()` zelf. De interface verzint niets.
+
+### Voornaamwoord
+
+`antwoorden.cadeau === false` geeft "je". Anders `heren` "hij", `dames` "zij", `alle` "diegene". Bezittelijk: "zijn", "haar", "diens", "je". Alle nieuwe teksten gebruiken dit.
+
+### Per item in `top`, `tips` en `tipBovenBudget`
+
+- `redenen`: 1 tot 3 korte zinnen in spreektaal, op volgorde van `punten` van het criterium (hoogste eerst). Alleen criteria met score minstens 0,5; gelijkenis alleen vanaf niveau `verwant`. Per criterium meerdere zinsvormen, gekozen op score en antwoord, en deterministisch gekozen (bijvoorbeeld op een hash van parfum-id plus sleutel), zodat drie kaarten niet dezelfde zin krijgen. Voorbeelden van de toon:
+  - gelijkenis sterk: "Hij draagt Sauvage, en deze heeft datzelfde frisse en kruidige." Verwant: "Net als Sauvage heeft hij iets frisse en kruidigs, maar hij gaat er zijn eigen kant mee op." De bijvoeglijke woorden komen uit de gedeelde geurgroepen (`accord-map.json` groepen), niet uit losse noten. Hooguit twee.
+  - karakter alles raak: "Je zocht iets gedurfds en klassieks. Dat is deze." Deels: "Hij heeft het klassieke dat je zocht."
+  - sterkte raak: opvallend "Hij mag gezien worden, en deze valt op." Subtiel "Hij blijft dicht bij de huid, zoals je wilde."
+  - richting: "Een echte frisse geur, zoals je vroeg."
+  - moment en seizoen samen in één zin waar dat kan: "Op zijn best op een avond als het buiten koud is."
+- `goedOmTeWeten`: één zin of `null`. Alleen als het de aankoop raakt, in deze volgorde: sterkte een klasse naast de keuze ("Hij is wat steviger dan je vroeg. Eén spray is genoeg."), seizoen mist ("Hij is op zijn best in de kou, op een warme zomerdag is hij wat zwaar."), concentratie of naam lijkt op de bekende geur maar is een andere geur. Nooit "past niet".
+
+`criteria[].tekst` blijft bestaan voor `/hoe-het-werkt/` en de tests. De uitslag gebruikt alleen `redenen` en `goedOmTeWeten`.
+
+### `keuzes`: de eerste keuze en echt andere opties
+
+```js
+keuzes: { eerste: "<id>", anderen: [ { id, label: "Iets frisser" }, ... ] }   // 2 of 3 anderen
+```
+
+- `eerste` is `top[0]`.
+- `anderen` komen uit `top` (alleen te koop), in de volgorde van de ranking, maar een kandidaat telt alleen als hij een label krijgt dat nog niet gebruikt is. Labels, vergeleken met de eerste keuze:
+  - "Voordeliger": goedkoopste maat minstens 15 procent lager.
+  - "Iets frisser", "Iets bloemiger", "Iets warmer", "Iets houtiger": andere `familie_hoofd` (Fris, Bloemig, Amber, Houtachtig; overige families volgen hun naaste richting).
+  - "Iets zachter", "Iets steviger": andere sterkteklasse.
+  - "Lijkt meer op <naam bekende geur>": hogere gelijkenis-score dan de eerste, met verschil minstens 0,15.
+  - Bij meerdere passende labels: het eerste uit deze volgorde dat nog vrij is: gelijkenis, familie, sterkte, prijs.
+- Dezelfde geur in een andere concentratie of maat van de eerste keuze telt niet als ander (basisnaam en merk gelijk).
+- Lukt het niet om 2 anderen met een label te vinden, vul dan aan met de volgende in de ranking en label `"Ook mooi"`.
+- Kijk niet verder dan de eerste 10 van `top`.
+
+### `tipBovenBudget`
+
+Eén item of `null`. Alleen met een budget en een bekende geur. Kandidaat: te koop, zelfde pool behalve het budget, goedkoopste maat boven `budgetMax` maar hooguit `budgetMax × 1,6`. Voorwaarde: gelijkenis-score minstens `NIVEAU_STERK` en minstens 0,25 hoger dan die van de eerste keuze. Bij meer kandidaten de hoogste gelijkenis. Vorm: het gewone item plus `tekst`: "Mag het iets meer zijn? Prada L'Homme Intense lijkt het meest op wat hij al draagt." Toms geval (hem, Dior Homme Intense, gedurfd en klassiek, opvallend, avond en kantoor, herfst en winter, tot € 80) hoort deze tip te geven. Een tip is nooit de eerste keuze.
+
+### Niets of bijna niets ingevuld
+
+`bekend`: altijd aanwezig, 4 tot 6 parfums uit `data/top10.json` (`ids` voor heren, `ids_dames` voor dames, gemengd bij `alle`), alleen te koop en binnen budget, met `koop`. Als `maximum === 0` toont de interface die in plaats van een uitslag, met de vraag om één ding te vertellen. `explain` krijgt `top10` als extra bron in `bronnen`; ontbreekt die, dan is `bekend` leeg.
+
+### Budgetstappen
+
+`BUDGET_STAPPEN = [60, 80, 100]` plus "maakt niet uit" (`null`), geëxporteerd door de engine. De wizard gebruikt deze. Oude adressen met `budget=40` of `150` vallen terug op de dichtstbijzijnde stap (40 naar 60, 150 naar "maakt niet uit").
+
+### Gebouwd en gekozen waar het contract zweeg
+
+- Elk item in `top`, `zonderPrijs`, `tips` en `tipBovenBudget` heeft `redenen` en `goedOmTeWeten`. `explain` geeft ook `keuzes`, `tipBovenBudget` en `bekend` terug, ook als ze leeg zijn (`keuzes.eerste` is dan null, `tipBovenBudget` null, `bekend` []).
+- `redenen` kan leeg zijn als geen enkel criterium 0,5 haalt. De interface laat dan de reden weg.
+- Sterkte telt alleen als reden bij een volle raak (score 1). Een sterkte een klasse ernaast (score 0,5) komt als `goedOmTeWeten`. Moment en seizoen vormen samen één zin (of één van de twee, als de ander onder 0,5 zit) en tellen als één reden met de som van hun punten.
+- Het voornaamwoord staat alleen in zinnen die over de ontvanger gaan. De geur zelf heet "deze". Een bekende geur staat zonder concentratie in de zin ("Coco Mademoiselle", niet "Coco Mademoiselle Eau de Parfum").
+- Karakterwoorden krijgen "s" voor "iets gedurfds" en "e" voor "het gedurfde". Geurgroepen worden twee bijvoeglijke woorden: citrus en aromatisch zijn "fris", waterig "zilt", amber "warm", muskus "poederig", leer "leerachtig", mos "aards".
+- `goedOmTeWeten`, derde geval: zelfde merk en de ene basisnaam begint met de andere (Dior Homme tegen Dior Homme Intense). De zin is "Niet te verwarren met X: dit is een andere geur, ook al lijkt de naam erop."
+- `keuzes.anderen` kijkt naar `top[1]` tot en met `top[9]`. Ook een kandidaat met dezelfde basisnaam als een eerder gekozen andere valt af. Lukt het niet om twee gelabelde anderen te vinden, dan krijgt de eerste aanvuller "Ook mooi" en de tweede "Ook een goede optie" (labels blijven uniek).
+- `tipBovenBudget` zoekt in de pool zonder budgetfilter. De eerste keuze waarmee de gelijkenis wordt vergeleken is `top[0]`; is die er niet, dan geldt 0.
+- `bekend` voor `alle` wisselt heren en dames af. Valt er door het budget te veel weg (minder dan 4), dan vult de engine aan met de bovenste van `top`. Elk item is `{id, naam, merk, concentratie, koop}`.
+- `budgetNaarStap(x)` is geëxporteerd naast `BUDGET_STAPPEN`: tot en met 100 de dichtstbijzijnde stap, daarboven en bij leeg of onbekend `null`.
+- De v1-engine (`scoreItem`, `rankedList`, `liveMatchCount`, `matchChecklist`, `percentages`, `pctFor` en hun constanten) is verwijderd, samen met `tests/fixtures/golden.json` en `scenarios.js`. `normalize`, `findMatches`, `exactMatch`, `findRef`, `genderPool` en `autocompletePool` blijven.
+- Keuring: `node tools/audit/keuring.js [nummer]` toont 15 vaste zoekopdrachten zoals de bezoeker ze ziet.
+- Labels gaan niet tegen de wens in. "Iets zachter" en "Iets steviger" alleen zonder gekozen sterkte, of als de andere niet verder van de gekozen klasse ligt dan de eerste keuze. Familielabels bij een gekozen richting alleen als de andere in die richting valt. Valt een label af, dan probeert de kandidaat het volgende uit de volgorde.
+- Bij `voorWie: "alle"` met bekende geuren die allemaal hetzelfde geslacht hebben (heren of dames, geen unisex) bestaat de pool uit dat geslacht plus unisex. Het voornaamwoord blijft "diegene" (of "je").
+- Elk criterium heeft vijf of zes zinsvormen, zodat zinnen minder snel terugkomen.

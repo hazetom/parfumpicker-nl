@@ -1,0 +1,481 @@
+{
+ "uitleg": "Gemaakt door scripts/fotos.py. Alle foto's: Unsplash-licentie.",
+ "licentie": "https://unsplash.com/license",
+ "fotos": [
+  {
+   "slug": "cadeau-pakjes",
+   "code": "c1",
+   "thema": "hero",
+   "beschrijving": "Twee cadeaus in bruin papier met rood lint op een houten tafel",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/7TdlPfNQO9A",
+   "maker": "Cemrecan Yurtman",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "cadeau-zonlicht",
+   "code": "c4",
+   "thema": "hero",
+   "beschrijving": "Een hand houdt een klein bruin pakje in warm zonlicht",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 658,
+   "beeldverhouding": 1.4599,
+   "bron": "https://unsplash.com/photos/zYPixh1jN9w",
+   "maker": "Liana S",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "winter-koffie-trui",
+   "code": "m4",
+   "thema": "hero",
+   "beschrijving": "Handen in een roze trui om een kop koffie",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 640,
+   "beeldverhouding": 1.5004,
+   "bron": "https://unsplash.com/photos/hHux5YihplY",
+   "maker": "Alehandra",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "fris-citrus",
+   "code": "f1",
+   "thema": "fris",
+   "beschrijving": "Doorgesneden citrusvruchten op een houten plank",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/1CsaVdwfIew",
+   "maker": "Odiseo Castrejon",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "fris-sinaasappels",
+   "code": "f5",
+   "thema": "fris",
+   "beschrijving": "Schaal met sinaasappels en citroenen op donker hout",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6669,
+   "bron": "https://unsplash.com/photos/MxI2gGnPg1g",
+   "maker": "Yann Khatchadourian",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "bloemig-rozen",
+   "code": "b6",
+   "thema": "bloemig",
+   "beschrijving": "Perzikkleurige rozen in zacht licht",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6669,
+   "bron": "https://unsplash.com/photos/KTWkZKRQAcM",
+   "maker": "Heather Newsom",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "bloemig-twee-rozen",
+   "code": "b8",
+   "thema": "bloemig",
+   "beschrijving": "Twee rozen in een wit vaasje",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1837,
+   "beeldverhouding": 0.5226,
+   "bron": "https://unsplash.com/photos/cSeWdEs5dUA",
+   "maker": "Han Chenxu",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "warm-kaneel",
+   "code": "a3",
+   "thema": "warm",
+   "beschrijving": "Kaneel, kruidnagel en gedroogde bloemen",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 640,
+   "beeldverhouding": 1.5004,
+   "bron": "https://unsplash.com/photos/JV34_07dGZo",
+   "maker": "Asli Dokuzeylul",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "warm-vanille",
+   "code": "a5",
+   "thema": "warm",
+   "beschrijving": "Een bundel vanillestokjes op hout",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 540,
+   "beeldverhouding": 1.7778,
+   "bron": "https://unsplash.com/photos/fIGw-jVGy5g",
+   "maker": "sidath vimukthi",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "hout-rook",
+   "code": "h2",
+   "thema": "houtig",
+   "beschrijving": "Blauwe rook boven verkoolde houtblokken",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 636,
+   "beeldverhouding": 1.5094,
+   "bron": "https://unsplash.com/photos/FLapj3W1SQc",
+   "maker": "Taylor Flowe",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "hout-vuur",
+   "code": "h1",
+   "thema": "houtig",
+   "beschrijving": "Vuur op een ruw houtblok met rook",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/6oPl2xYOvKo",
+   "maker": "Miles Smith",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "avond-tafel-twee",
+   "code": "m9",
+   "thema": "moment",
+   "beschrijving": "Donkere tafel voor twee met wijn en kaarslicht",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1200,
+   "beeldverhouding": 0.8,
+   "bron": "https://unsplash.com/photos/KfuBPFru1CQ",
+   "maker": "Max Griss",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "winter-bevroren-raam",
+   "code": "m16",
+   "thema": "seizoen",
+   "beschrijving": "Bevroren raam met een lamp en sneeuwbos erachter",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 822,
+   "beeldverhouding": 1.1675,
+   "bron": "https://unsplash.com/photos/OMC7TNp2aoI",
+   "maker": "Stockholm Paris Studio",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "herfst-raam",
+   "code": "m2",
+   "thema": "seizoen",
+   "beschrijving": "Raam met herfstkleuren, een kaars en een deken",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1443,
+   "beeldverhouding": 0.6653,
+   "bron": "https://unsplash.com/photos/-vvWGNq1qIk",
+   "maker": "Kristīne Kozaka",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "zomer-schaduw",
+   "code": "m14",
+   "thema": "seizoen",
+   "beschrijving": "Schaduw van een plant op een gordijn in de zomerzon",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 720,
+   "beeldverhouding": 1.3333,
+   "bron": "https://unsplash.com/photos/3VSa5sbvdpc",
+   "maker": "Saad Ahmad",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "zomer-oranje-gordijn",
+   "code": "m15",
+   "thema": "seizoen",
+   "beschrijving": "Zon op een oranje gordijn",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/7aIPVQjUYbs",
+   "maker": "Harrman Singh",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "cadeau-openen",
+   "code": "c6",
+   "thema": "artikel",
+   "beschrijving": "Een cadeau openen op een houten tafel, van boven gezien",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 540,
+   "beeldverhouding": 1.7778,
+   "bron": "https://unsplash.com/photos/_sOXcL35PlU",
+   "maker": "Teddy Bae",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "hand-flesje",
+   "code": "p9",
+   "thema": "artikel",
+   "beschrijving": "Een hand houdt een eenvoudige rechthoekige glazen fles",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/KTWKXxfn1sQ",
+   "maker": "Content Pixie",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "hand-glas",
+   "code": "p28",
+   "thema": "artikel",
+   "beschrijving": "Een hand reikt naar glazen cilinders met lange schaduwen",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/oduaW2XOfPk",
+   "maker": "Madeline Liu",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "bureau-koffie",
+   "code": "m7",
+   "thema": "artikel",
+   "beschrijving": "Bureau met toetsenbord en koffie in zonlicht",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1320,
+   "beeldverhouding": 0.7273,
+   "bron": "https://unsplash.com/photos/nmHNNVIyfow",
+   "maker": "Todd Jiang",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "cadeau-doos-touw",
+   "code": "c10",
+   "thema": "artikel",
+   "beschrijving": "Doos met touw en groen op hout",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1375,
+   "beeldverhouding": 0.6981,
+   "bron": "https://unsplash.com/photos/l6A1CggyaS4",
+   "maker": "Raymond Petrik",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "avond-kaarsen",
+   "code": "m11",
+   "thema": "lijstje",
+   "beschrijving": "Donkerrode bloemen en hoge kaarsen",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1279,
+   "beeldverhouding": 0.7508,
+   "bron": "https://unsplash.com/photos/w9hsioE2Zc4",
+   "maker": "Katie Puzatova",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "cadeau-inpakken",
+   "code": "c3",
+   "thema": "lijstje",
+   "beschrijving": "Handen pakken cadeaus in bruin papier met rood lint in",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1440,
+   "beeldverhouding": 0.6667,
+   "bron": "https://unsplash.com/photos/ztkz84OomYM",
+   "maker": "Illia Bondar",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "amber-glas",
+   "code": "p29",
+   "thema": "lijstje",
+   "beschrijving": "Amberkleurig glas met licht en schaduw",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1772,
+   "beeldverhouding": 0.5419,
+   "bron": "https://unsplash.com/photos/xSD6GQNhG0I",
+   "maker": "Gaana Srinivas",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  },
+  {
+   "slug": "avond-bureaulamp",
+   "code": "m8",
+   "thema": "overons",
+   "beschrijving": "Bureaulamp, boek en kop in het schemerlicht",
+   "breedtes": [
+    480,
+    960,
+    1600
+   ],
+   "breedte_origineel": 2000,
+   "hoogte_op_960": 1707,
+   "beeldverhouding": 0.5624,
+   "bron": "https://unsplash.com/photos/NHSInOpZDEY",
+   "maker": "Leylâ",
+   "licentie": "Unsplash-licentie",
+   "licentie_url": "https://unsplash.com/license",
+   "gedownload": "2026-12-18"
+  }
+ ]
+}

@@ -1,12 +1,28 @@
 # -*- coding: utf-8 -*-
 """Kant-en-klare lijstjes, bij elke bouw opnieuw gemaakt uit de parfumgegevens en de winkelprijzen.
 
+Elk lijstje is een tekstbestand in inhoud/lijstjes/<slug>.md: een kop met de regel (geslacht, familie, seizoen,
+moment, sillage, max_prijs) en daaronder een korte inleiding. Zie inhoud/LEESMIJ.md.
 Elk lijstje is een regel, geen mening. De volgorde is altijd de prijs, laagste eerst.
 """
-import json, os
+import json
+import os
 
-_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+from artikelen import fout, lees_kop, markdown_naar_html
+
+_HIER = os.path.dirname(os.path.abspath(__file__))
+_DATA = os.path.join(_HIER, "data")
+MAP = os.path.join(_HIER, "inhoud", "lijstjes")
 MAX = 12
+MIN = 3  # een lijstje met minder parfums wordt niet getoond
+
+_GESLACHT = {"dames": "damesgeuren", "heren": "herengeuren"}
+_SEIZOENEN = ("lente", "zomer", "herfst", "winter")
+_MOMENTEN = {"kantoor": "bij kantoor", "dagelijks": "bij elke dag", "avond": "bij de avond", "uitgaan": "bij uitgaan"}
+_SILLAGES = ("intiem", "licht", "gemiddeld", "sterk", "zeer sterk")
+_SILLAGE_ZIN = {"intiem": "dicht bij de huid blijven", "licht": "dicht bij de huid blijven",
+                "gemiddeld": "een gemiddelde geurwolk hebben", "sterk": "ver reiken", "zeer sterk": "ver reiken"}
+
 
 def _laad():
     with open(os.path.join(_DATA, "parfums.jsonl"), encoding="utf-8") as f:
@@ -20,24 +36,99 @@ def _laad():
             uit.append((p, min(maten, key=lambda m: (m["prijs"], m["ml"]))))
     return sorted(uit, key=lambda x: (x[1]["prijs"], x[0]["id"])), aanbod["bijgewerkt"]
 
+
 _TE_KOOP, DATUM = _laad()
 
-def _warm(geslacht):
-    return lambda p, m: p["geslacht"] == geslacht and "winter" in p["seizoen"] and p["familie_hoofd"] == "Amber"
 
-_REGELS = [
-    ("parfum-tot-50-euro", "Parfum tot € 50", "Bekende namen die je nu voor hooguit € 50 koopt.",
-     "parfums die nu te koop zijn voor hooguit € 50", lambda p, m: m["prijs"] <= 50),
-    ("warme-wintergeuren-voor-haar", "Warme wintergeuren voor haar", "Amber, vanille en kruiden voor koude dagen.",
-     "damesgeuren uit de familie Amber die bij de winter passen", _warm("dames")),
-    ("warme-wintergeuren-voor-hem", "Warme wintergeuren voor hem", "Zoet, kruidig en vol, gemaakt voor koude dagen.",
-     "herengeuren uit de familie Amber die bij de winter passen", _warm("heren")),
-    ("zachte-geuren-voor-kantoor", "Zachte geuren voor kantoor", "Dicht bij de huid, prettig voor wie naast je zit.",
-     "geuren die bij kantoor passen en dicht bij de huid blijven", lambda p, m: "kantoor" in p["moment"] and p["sillage"] in ("licht", "intiem")),
-]
+def _lijst(waarde):
+    return [x.strip().lower() for x in waarde.split(",") if x.strip()]
 
-LIJSTJES = []
-for _slug, _titel, _kort, _regel, _f in _REGELS:
-    _alle = [(p, m) for p, m in _TE_KOOP if _f(p, m)]
-    if len(_alle) >= 3:
-        LIJSTJES.append({"slug": _slug, "title": _titel, "kort": _kort, "regel": _regel, "gevonden": len(_alle), "parfums": _alle[:MAX]})
+
+def _of(woorden):
+    return woorden[0] if len(woorden) == 1 else ", ".join(woorden[:-1]) + " of " + woorden[-1]
+
+
+def _regel_uit_kop(kop, bestand):
+    """Leest de velden van de regel en geeft (filter, zin) terug."""
+    geslacht = kop.get("geslacht", "").lower()
+    if geslacht and geslacht not in _GESLACHT:
+        fout(bestand, f"'geslacht' is dames, heren of leeg, hier staat '{geslacht}'")
+    familie = kop.get("familie", "").strip()
+    seizoen = _lijst(kop.get("seizoen", ""))
+    moment = _lijst(kop.get("moment", ""))
+    sillage = _lijst(kop.get("sillage", ""))
+    for s in seizoen:
+        if s not in _SEIZOENEN:
+            fout(bestand, f"onbekend seizoen '{s}' (kies uit {', '.join(_SEIZOENEN)})")
+    for m in moment:
+        if m not in _MOMENTEN:
+            fout(bestand, f"onbekend moment '{m}' (kies uit {', '.join(_MOMENTEN)})")
+    for s in sillage:
+        if s not in _SILLAGES:
+            fout(bestand, f"onbekende sillage '{s}' (kies uit {', '.join(_SILLAGES)})")
+    prijs = kop.get("max_prijs", "").strip()
+    max_prijs = None
+    if prijs:
+        try:
+            max_prijs = float(prijs.replace(",", "."))
+        except ValueError:
+            fout(bestand, f"'max_prijs' moet een getal zijn, hier staat '{prijs}'")
+    if not (geslacht or familie or seizoen or moment or sillage or max_prijs):
+        fout(bestand, "de regel is leeg: vul minstens een van geslacht, familie, seizoen, moment, sillage of max_prijs in")
+
+    def filter_(p, m):
+        return ((not geslacht or p["geslacht"] == geslacht)
+                and (not familie or p["familie_hoofd"].lower() == familie.lower())
+                and (not seizoen or any(s in p["seizoen"] for s in seizoen))
+                and (not moment or any(x in p["moment"] for x in moment))
+                and (not sillage or p["sillage"] in sillage)
+                and (max_prijs is None or m["prijs"] <= max_prijs))
+
+    zin = _GESLACHT.get(geslacht, "geuren" if (familie or seizoen or moment or sillage) else "parfums")
+    if familie:
+        zin += f" uit de familie {familie}"
+    stukken = []
+    passen = []
+    if seizoen:
+        passen.append("bij " + _of([f"de {s}" for s in seizoen]))
+    if moment:
+        passen.append(_of([_MOMENTEN[x] for x in moment]))
+    if passen:
+        stukken.append(" en ".join(passen) + " passen")
+    if sillage:
+        zinnen = {_SILLAGE_ZIN[s] for s in sillage}
+        stukken.append(zinnen.pop() if len(zinnen) == 1 else "een zachte tot sterke geurwolk hebben")
+    if max_prijs is not None:
+        getal = str(int(max_prijs)) if max_prijs == int(max_prijs) else str(max_prijs).replace(".", ",")
+        stukken.append(f"nu te koop zijn voor hooguit € {getal}")
+    if stukken:
+        zin += " die " + (stukken[0] if len(stukken) == 1 else ", ".join(stukken[:-1]) + " en " + stukken[-1])
+    return filter_, zin
+
+
+def _laad_lijstje(pad):
+    bestand = os.path.relpath(pad, _HIER).replace("\\", "/")
+    slug = os.path.splitext(os.path.basename(pad))[0]
+    with open(pad, encoding="utf-8") as f:
+        kop, tekst = lees_kop(f.read(), bestand)
+    for veld in ("titel", "kort"):
+        if not kop.get(veld):
+            fout(bestand, f"in de kop ontbreekt '{veld}'")
+    filter_, zin = _regel_uit_kop(kop, bestand)
+    alle = [(p, m) for p, m in _TE_KOOP if filter_(p, m)]
+    return {
+        "slug": slug, "title": kop["titel"], "kort": kop["kort"], "regel": zin,
+        "gevonden": len(alle), "parfums": alle[:MAX],
+        "inleiding": markdown_naar_html(tekst, bestand), "foto": kop.get("foto", ""),
+    }
+
+
+def _laad_alle():
+    if not os.path.isdir(MAP):
+        return []
+    namen = sorted(n for n in os.listdir(MAP) if n.lower().endswith(".md") and not n.startswith(("_", ".")))
+    lijst = [_laad_lijstje(os.path.join(MAP, n)) for n in namen]
+    return [l for l in lijst if l["gevonden"] >= MIN]
+
+
+LIJSTJES = _laad_alle()

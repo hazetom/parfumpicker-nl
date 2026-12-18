@@ -1,7 +1,6 @@
 /* ParfumEngine: de matching-logica van ParfumPicker. Pure functies, geen DOM,
    geen globale state. Data en antwoorden gaan als parameters naar binnen.
-   `a` (antwoorden) heeft de vorm van de wizard-state: geslacht, bekendeGeur,
-   persoonlijkheid[], sillage, moment[], seizoen[], budget, bekendeGeurId.
+   Hoofdfunctie: explain(bronnen, antwoorden), zie docs/engine-contract.md.
    Browser: window.ParfumEngine. Node: require("./engine.js"). */
 (function(root, factory){
   var api = factory();
@@ -9,38 +8,6 @@
   else root.ParfumEngine = api;
 })(typeof window !== "undefined" ? window : this, function(){
   "use strict";
-
-  // LET OP: alles tot aan het blok "Engine v2" hieronder is de v1-engine die de wizard nog gebruikt.
-  // Die functies verdwijnen in fase 5, als de wizard op explain() overgaat.
-
-  var PRICE_RANK = {"€":1,"€€":2,"€€€":3,"€€€€":4};
-  var SILLAGE_OPTIONS = [
-    {v:"subtiel", l:"Liever subtiel", match:["licht","intiem"]},
-    {v:"gemiddeld", l:"Gemiddeld, hoeft niet op te vallen", match:["gemiddeld"]},
-    {v:"opvallend", l:"Mag goed opvallen", match:["sterk","zeer sterk"]},
-    {v:"geen_voorkeur", l:"Maakt me niet uit", match:null}
-  ];
-  var SEIZOEN_OPTIONS = [
-    {v:"lente_zomer", l:"Lente / Zomer", match:["lente","zomer"]},
-    {v:"herfst_winter", l:"Herfst / Winter", match:["herfst","winter"]}
-  ];
-  // Scoregewichten (punten per overeenkomst).
-  var W_PERSOONLIJKHEID = 2, W_SILLAGE = 2, W_MOMENT = 1, W_SEIZOEN = 1, W_ACCORD = 1.2, W_LIJKT_OP = 4;
-  // Ondergrens van de teller en ondergrens van het percentage (bestaand gedrag).
-  var COUNTER_FLOOR = 6, PCT_FLOOR = 45, PCT_CEIL = 100, PCT_NO_TOP = 60;
-
-  function sillageBucket(a){
-    return SILLAGE_OPTIONS.filter(function(o){ return o.v === a.sillage; })[0] || null;
-  }
-
-  function seizoenOverlapCount(a, item){
-    var n = 0;
-    (a.seizoen || []).forEach(function(sKey){
-      var bucket = SEIZOEN_OPTIONS.filter(function(o){ return o.v === sKey; })[0];
-      if (bucket && item.seizoen.some(function(s){ return bucket.match.indexOf(s) > -1; })) n += W_SEIZOEN;
-    });
-    return n;
-  }
 
   function genderPool(data, a){
     if (!a.geslacht || a.geslacht === "unisex") return data;
@@ -99,84 +66,6 @@
     var pool = autocompletePool(data, a);
     for (var i = 0; i < pool.length; i++) if (pool[i].id === a.bekendeGeurId) return pool[i];
     return null;
-  }
-
-  function scoreItem(a, item, ref){
-    var score = 0;
-    (a.persoonlijkheid || []).forEach(function(t){ if (item.persoonlijkheid.indexOf(t) > -1) score += W_PERSOONLIJKHEID; });
-    var bucket = sillageBucket(a);
-    if (bucket && bucket.match && bucket.match.indexOf(item.sillage) > -1) score += W_SILLAGE;
-    (a.moment || []).forEach(function(m){ if (item.moment.indexOf(m) > -1) score += W_MOMENT; });
-    score += seizoenOverlapCount(a, item);
-    if (ref && ref.id !== item.id) {
-      var overlap = item.accords.filter(function(x){ return ref.accords.indexOf(x) > -1; }).length;
-      score += overlap * W_ACCORD;
-      if ((item.lijkt_op||[]).some(function(n){ return n.toLowerCase().indexOf(ref.naam.toLowerCase())>-1; })) score += W_LIJKT_OP;
-    }
-    return score;
-  }
-
-  // Elk criterium is een harde AND-filter (meerdere keuzes binnen een criterium
-  // tellen als OR). De bekende geur telt hier bewust niet mee.
-  function itemMatchesCriteria(a, item){
-    var pers = a.persoonlijkheid || [], mom = a.moment || [], sz = a.seizoen || [];
-    if (pers.length && !pers.some(function(t){ return item.persoonlijkheid.indexOf(t) > -1; })) return false;
-    if (a.sillage && a.sillage !== "geen_voorkeur") {
-      var bucket = sillageBucket(a);
-      if (bucket && bucket.match && bucket.match.indexOf(item.sillage) === -1) return false;
-    }
-    if (mom.length && !mom.some(function(m){ return item.moment.indexOf(m) > -1; })) return false;
-    if (sz.length && seizoenOverlapCount(a, item) === 0) return false;
-    return true;
-  }
-
-  function liveMatchCount(data, a){
-    var pool = genderPool(data, a);
-    if (a.budget) {
-      var budgetRank = PRICE_RANK[a.budget] || 4;
-      pool = pool.filter(function(p){ return PRICE_RANK[p.prijsklasse] <= budgetRank; });
-    }
-    var count = 0;
-    for (var i = 0; i < pool.length; i++) {
-      if (itemMatchesCriteria(a, pool[i])) count++;
-    }
-    return Math.max(count, Math.min(COUNTER_FLOOR, pool.length));
-  }
-
-  // Gesorteerde lijst parfums (hoogste score eerst; gelijke score houdt bestandsvolgorde).
-  function rankedList(data, a){
-    var budgetRank = PRICE_RANK[a.budget] || 4;
-    var ref = findRef(data, a);
-    var pool = genderPool(data, a).filter(function(p){ return PRICE_RANK[p.prijsklasse] <= budgetRank; });
-    pool = pool.map(function(p){ return {p:p, s: scoreItem(a, p, ref)}; });
-    pool.sort(function(x,y){ return y.s - x.s; });
-    return pool.map(function(x){ return x.p; });
-  }
-
-  // Percentage t.o.v. de topscore.
-  function pctFor(score, topScore){
-    return topScore > 0 ? Math.max(PCT_FLOOR, Math.min(PCT_CEIL, Math.round((score/topScore)*100))) : PCT_NO_TOP;
-  }
-
-  // Score en percentage per parfum in een gerangschikte lijst.
-  function percentages(a, all, ref){
-    var topScore = all.length ? scoreItem(a, all[0], ref) : 0;
-    return all.map(function(p){
-      var s = scoreItem(a, p, ref);
-      return {id: p.id, score: s, pct: pctFor(s, topScore)};
-    });
-  }
-
-  function matchChecklist(a, p){
-    var bucket = sillageBucket(a);
-    var overlap = (a.persoonlijkheid || []).filter(function(t){ return p.persoonlijkheid.indexOf(t)>-1; });
-    var momentOverlap = (a.moment || []).filter(function(m){ return p.moment.indexOf(m)>-1; });
-    return [
-      {label: overlap.length ? "sluit aan bij " + overlap.join(", ") : "past bij je persoonlijkheid", on: overlap.length > 0},
-      {label: "heeft de sterkte die je zocht", on: !!(bucket && bucket.match && bucket.match.indexOf(p.sillage) > -1)},
-      {label: "past bij hoe je 'm wil dragen", on: momentOverlap.length > 0},
-      {label: "past bij het seizoen dat je koos", on: seizoenOverlapCount(a, p) > 0}
-    ];
   }
 
   /* ====================================================================================
@@ -491,6 +380,350 @@
     });
   }
 
+  /* ====================================================================================
+     Ronde 3: zinnen, keuzes en tips. Alle tekst volgt docs/stem.md: spreektaal, geen
+     getallen of punten, geen em-dash. Zie "Uitbreiding ronde 3" in docs/engine-contract.md.
+     ==================================================================================== */
+
+  // Budgetstappen van de wizard (euro). "Maakt niet uit" is null en staat er niet bij.
+  var BUDGET_STAPPEN = [60, 80, 100];
+
+  // Zet een oud budget (40, 150, "80") om naar de dichtstbijzijnde stap. Boven de hoogste stap
+  // (en leeg of onbekend) is "maakt niet uit", dus null.
+  function budgetNaarStap(budget){
+    if (budget == null || budget === "") return null;
+    var b = Number(budget);
+    if (!isFinite(b) || b <= 0) return null;
+    var hoogste = BUDGET_STAPPEN[BUDGET_STAPPEN.length - 1];
+    if (b > hoogste) return null;
+    var beste = BUDGET_STAPPEN[0];
+    BUDGET_STAPPEN.forEach(function(s){ if (Math.abs(s - b) < Math.abs(beste - b)) beste = s; });
+    return beste;
+  }
+
+  // Bijvoeglijke woorden per geurgroep uit accord-map.json: p = los ("fris"), a = voor een zelfstandig naamwoord ("frisse").
+  var GROEP_BIJV = {
+    citrus: {p: "fris", a: "frisse"}, aromatisch: {p: "fris", a: "frisse"}, waterig: {p: "zilt", a: "zilte"},
+    groen: {p: "groen", a: "groene"}, bloemig: {p: "bloemig", a: "bloemige"}, fruitig: {p: "fruitig", a: "fruitige"},
+    zoet: {p: "zoet", a: "zoete"}, kruidig: {p: "kruidig", a: "kruidige"}, houtig: {p: "houtig", a: "houtige"},
+    amber: {p: "warm", a: "warme"}, muskus: {p: "poederig", a: "poederige"}, leer: {p: "leerachtig", a: "leerachtige"},
+    mos: {p: "aards", a: "aardse"}
+  };
+  // Eigenschappen die de bezoeker koos (persoonlijkheid), met de vorm voor "het ...".
+  var KARAKTER_A = {
+    gedurfd: "gedurfde", zelfverzekerd: "zelfverzekerde", stoer: "stoere", warm: "warme", fris: "frisse",
+    klassiek: "klassieke", modern: "moderne", elegant: "elegante", verfijnd: "verfijnde",
+    mysterieus: "mysterieuze", sportief: "sportieve", speels: "speelse"
+  };
+  var RICHTING_TEKST = {fris: {p: "fris", a: "frisse"}, bloemig: {p: "bloemig", a: "bloemige"}, warm: {p: "warm", a: "warme"}, houtig: {p: "houtig", a: "houtige"}};
+  var MOMENT_ZIN = {dagelijks: "een gewone dag", kantoor: "een werkdag", avond: "een avond", uitgaan: "een avond uit"};
+  var SEIZOEN_ZIN = {lente_zomer: "als het buiten warm is", herfst_winter: "als het buiten koud is"};
+  var STERKTE_NAAM = ["subtiel", "gemiddeld", "opvallend"];
+  var FAMILIE_LABEL = {Fris: "Iets frisser", Bloemig: "Iets bloemiger", Amber: "Iets warmer", Houtachtig: "Iets houtiger"};
+
+  function hoofdletter(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  // Een naam in een zin: geen losse streepjes als leesteken.
+  function zinNaam(t){ return String(t).replace(/\s+[-–—]+\s+/g, ": ").replace(/[–—]/g, ","); }
+
+  // Naam van een bekende geur zoals je hem uitspreekt: zonder concentratiewoorden aan het eind.
+  function sprekNaam(naam){
+    var t = zinNaam(naam).trim(), klaar = false;
+    while (!klaar) {
+      klaar = true;
+      for (var i = 0; i < CONC_EIND.length; i++) {
+        var c = CONC_EIND[i], lc = t.toLowerCase();
+        if (t.length > c.length && lc.slice(-(c.length + 1)) === " " + c) { t = t.slice(0, -(c.length + 1)).trim(); klaar = false; break; }
+      }
+    }
+    return t;
+  }
+
+  function hash(t){
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  // Deterministische keuze: zelfde parfum en criterium geven altijd dezelfde zin.
+  function kies(vormen, id, sleutel){ return vormen[hash(id + "|" + sleutel) % vormen.length]; }
+
+  // Voornaamwoorden. s = onderwerp, z = bezittelijk.
+  function voornaamwoorden(a){
+    if (a.cadeau === false) return {s: "je", z: "je"};
+    if (a.voorWie === "heren") return {s: "hij", z: "zijn"};
+    if (a.voorWie === "dames") return {s: "zij", z: "haar"};
+    return {s: "diegene", z: "diens"};
+  }
+
+  function geurBijvoeglijk(idx, p, refId){
+    var inRef = {}, uit = [], gezien = {};
+    idx.profielen[refId].groepen.forEach(function(g){ inRef[g] = true; });
+    idx.profielen[p.id].groepen.forEach(function(g){
+      if (!inRef[g] || !GROEP_BIJV[g] || gezien[GROEP_BIJV[g].p]) return;
+      gezien[GROEP_BIJV[g].p] = true;
+      uit.push(GROEP_BIJV[g]);
+    });
+    return uit.slice(0, 2);
+  }
+  function metEn(lijst, sleutel){ return opsomming(lijst.map(function(x){ return x[sleutel]; })); }
+
+  function eigenschappen(lijst){
+    // "gedurfds en klassieks": iets + eigenschap met een s erachter.
+    return opsomming(lijst.map(function(k){ return /s$/.test(k) ? k : k + "s"; }));
+  }
+  function eigenschappenAttr(lijst){ return opsomming(lijst.map(function(k){ return KARAKTER_A[k] || k + "e"; })); }
+
+  function zinGelijkenis(c, ctx){
+    var ref = ctx.perId[c.met], N = sprekNaam(ref.naam), S = ctx.v.s;
+    var bij = geurBijvoeglijk(ctx.idx, ctx.p, c.met);
+    var heeft = bij.length > 0, A = heeft ? metEn(bij, "a") : "", Ap = heeft ? metEn(bij, "p") : "";
+    var vormen;
+    if (c.niveau === "sterk") {
+      vormen = heeft ? [
+        hoofdletter(S) + " draagt " + N + ", en deze heeft datzelfde " + A + ".",
+        "Dit komt dicht bij " + N + ", met datzelfde " + A + ".",
+        "Wie " + N + " kent, ruikt hier het " + A + " terug.",
+        "Zit je op " + N + ", dan herken je hier meteen het " + A + ".",
+        "Bijna dezelfde kant op als " + N + ": " + Ap + ", en dat voel je direct.",
+        "Staat " + N + " al in de kast, dan klopt dit: ook " + Ap + "."
+      ] : [
+        hoofdletter(S) + " draagt " + N + ", en deze zit er heel dicht bij.",
+        "Dit komt dicht bij " + N + ".",
+        "Wie " + N + " kent, herkent hier veel in.",
+        "Dit ligt dicht tegen " + N + " aan.",
+        "Houd je van " + N + ", dan voelt dit meteen vertrouwd.",
+        "Een geur in de lijn van " + N + ", maar dan een andere."
+      ];
+    } else {
+      vormen = heeft ? [
+        "Net als " + N + " heeft deze een " + A + " kant, maar hij slaat zijn eigen weg in.",
+        "Er zit iets van " + N + " in: " + Ap + ", in een eigen jasje.",
+        "Deze heeft iets van " + N + ", ook " + Ap + ", maar niet hetzelfde.",
+        "Een neef van " + N + ": ook " + Ap + ", maar met een eigen karakter.",
+        "Je herkent " + N + " in het " + A + ", al gaat deze net een andere kant op.",
+        "Dat " + Ap + " ken je van " + N + ", hier in een andere verpakking."
+      ] : [
+        "Deze heeft iets van " + N + ", maar slaat zijn eigen weg in.",
+        "Er zit iets van " + N + " in, in een eigen jasje.",
+        "Deze zit in de buurt van " + N + ", maar is niet hetzelfde.",
+        "Een verre neef van " + N + ", met een eigen smoel.",
+        "Je kunt " + N + " er een beetje in terugvinden, maar het blijft een andere geur."
+      ];
+    }
+    return kies(vormen, ctx.p.id, "gelijkenis");
+  }
+
+  function zinKarakter(c, ctx){
+    var vormen;
+    if (c.score >= 1) {
+      var X = eigenschappen(c.raak), Xp = opsomming(c.raak);
+      vormen = [
+        "Je zocht iets " + X + ". Dat is deze.",
+        hoofdletter(Xp) + ": dat zocht je, en dat krijg je hier.",
+        "Je vroeg om iets " + X + ", en dat is precies wat deze doet.",
+        "Dit is wat je beschreef: " + Xp + ".",
+        "Iets " + X + " dus. Hier zit het.",
+        "Als je " + Xp + " in een flesje vraagt, kom je hier uit."
+      ];
+    } else {
+      var Aa = eigenschappenAttr(c.raak);
+      vormen = [
+        "Deze heeft het " + Aa + " dat je zocht.",
+        "Het " + Aa + " dat je zocht zit er in.",
+        "Het " + Aa + " krijg je hier, de rest iets minder.",
+        "Voor het " + Aa + " ben je hier aan het goede adres.",
+        "Je ruikt er het " + Aa + " in, precies waar je om vroeg.",
+        "Het " + Aa + " zit erin, al is het niet alles wat je noemde."
+      ];
+    }
+    return kies(vormen, ctx.p.id, "karakter");
+  }
+
+  function zinSterkte(c, ctx){
+    var vormen = {
+      opvallend: [
+        hoofdletter(ctx.v.s) + " mag gezien worden, en deze valt op.",
+        "Deze valt op, en dat zocht je.",
+        "Deze loopt voor je uit de kamer in.",
+        "Dit is een geur waar mensen naar omkijken.",
+        "Wie naast je staat, merkt dat je er bent. Dat wilde je.",
+        "Hij laat zich ruiken, ook op een paar stappen afstand."
+      ],
+      gemiddeld: [
+        "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
+        "Deze is er, maar neemt de ruimte niet over.",
+        "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+        "Je merkt hem, zonder dat hij zich opdringt.",
+        "Een geur die meedoet, maar niet de hoofdrol wil.",
+        "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
+      ],
+      subtiel: [
+        "Deze blijft dicht bij de huid, zoals je wilde.",
+        "Heel rustig: alleen wie dichtbij staat ruikt hem.",
+        "Deze fluistert meer dan hij roept, precies wat je zocht.",
+        "Een geur voor jezelf en voor wie vlak naast je staat.",
+        "Hij blijft op de achtergrond, zoals je vroeg.",
+        "Zacht genoeg dat niemand erover begint, en toch fijn dichtbij."
+      ]
+    }[c.sterkte];
+    return kies(vormen, ctx.p.id, "sterkte");
+  }
+
+  function zinRichting(c, ctx){
+    var r = RICHTING_TEKST[c.richting], vormen;
+    if (c.score >= 1) {
+      vormen = [
+        "Een echte " + r.a + " geur, zoals je vroeg.",
+        "Je vroeg om iets " + r.p + ", en dit is " + r.p + " van begin tot eind.",
+        "Deze is door en door " + r.p + ", precies de richting die je koos.",
+        "Dit is " + r.p + " zoals je het bedoelde.",
+        "Zit je op " + r.p + ", dan zit je hier goed.",
+        "Van het begin tot het eind een " + r.a + " geur."
+      ];
+    } else {
+      vormen = [
+        "Heeft ook een " + r.a + " kant, zoals je vroeg.",
+        "Een deel van de geur is " + r.p + ", in de richting die je koos.",
+        "Er zit een " + r.a + " kant in, passend bij wat je vroeg.",
+        "De " + r.a + " kant zit er ook in, naast iets anders.",
+        "Niet alleen " + r.p + ", maar dat deel is er zeker."
+      ];
+    }
+    return kies(vormen, ctx.p.id, "richting");
+  }
+
+  // Moment en seizoen samen in één zin waar dat kan.
+  function zinMomentSeizoen(m, s, ctx){
+    var M = m ? m.raak.map(function(x){ return MOMENT_ZIN[x] || x; }).join(" of ") : "";
+    var Sx = "";
+    if (s) Sx = s.raak.length > 1 ? "het hele jaar door" : SEIZOEN_ZIN[s.raak[0]];
+    var vormen;
+    if (m && s) vormen = [
+      "Op zijn best op " + M + " " + Sx + ".",
+      "Doet het goed op " + M + " " + Sx + ".",
+      "Een geur voor " + M + " " + Sx + ".",
+      "Pak hem voor " + M + " " + Sx + ", dan komt hij het best tot zijn recht.",
+      "Past bij " + M + ", zeker " + Sx + "."
+    ];
+    else if (m) vormen = [
+      "Op zijn best op " + M + ".",
+      "Doet het goed op " + M + ", zoals je zocht.",
+      "Een geur voor " + M + ".",
+      "Pak hem voor " + M + ", dan zit je goed.",
+      "Past bij " + M + ", dat merk je meteen."
+    ];
+    else vormen = [
+      "Doet het goed " + Sx + ".",
+      "Een geur voor " + Sx + ".",
+      "Op zijn best " + Sx + ".",
+      "Pak hem " + Sx + ", dan klopt hij het meest.",
+      "Past bij de tijd van het jaar die je koos."
+    ];
+    return kies(vormen, ctx.p.id, "momentseizoen");
+  }
+
+  function maakRedenen(criteria, ctx){
+    var perSleutel = {};
+    criteria.forEach(function(c){ perSleutel[c.sleutel] = c; });
+    var zinnen = [];
+    function voeg(punten, volgorde, tekst){ zinnen.push({punten: punten, volgorde: volgorde, tekst: tekst}); }
+    criteria.forEach(function(c, i){
+      if (c.sleutel === "moment" || c.sleutel === "seizoen" || c.score < 0.5) return;
+      if (c.sleutel === "gelijkenis") { if (c.niveau === "sterk" || c.niveau === "verwant") voeg(c.punten, i, zinGelijkenis(c, ctx)); }
+      else if (c.sleutel === "karakter") voeg(c.punten, i, zinKarakter(c, ctx));
+      else if (c.sleutel === "sterkte") { if (c.score >= 1) voeg(c.punten, i, zinSterkte(c, ctx)); }
+      else if (c.sleutel === "richting") voeg(c.punten, i, zinRichting(c, ctx));
+    });
+    var m = perSleutel.moment && perSleutel.moment.score >= 0.5 ? perSleutel.moment : null;
+    var s = perSleutel.seizoen && perSleutel.seizoen.score >= 0.5 ? perSleutel.seizoen : null;
+    if (m || s) voeg((m ? m.punten : 0) + (s ? s.punten : 0), 99, zinMomentSeizoen(m, s, ctx));
+    zinnen.sort(function(x, y){ return y.punten !== x.punten ? y.punten - x.punten : x.volgorde - y.volgorde; });
+    return zinnen.slice(0, 3).map(function(z){ return z.tekst; });
+  }
+
+  // Eén zin die de aankoop raakt, of null. Volgorde: sterkte, seizoen, naam die op de bekende geur lijkt.
+  function maakGoedOmTeWeten(criteria, ctx){
+    var i, c;
+    for (i = 0; i < criteria.length; i++) {
+      c = criteria[i];
+      if (c.sleutel === "sterkte" && c.score === 0.5) {
+        var eigen = STERKTE_NAAM.indexOf(c.klasse), gekozen = STERKTE_NAAM.indexOf(c.sterkte);
+        return eigen > gekozen ? "Deze is wat steviger dan je vroeg. Eén spray is genoeg." : "Deze is wat zachter dan je vroeg. Spray gerust wat extra.";
+      }
+    }
+    for (i = 0; i < criteria.length; i++) {
+      c = criteria[i];
+      if (c.sleutel === "seizoen" && c.score === 0 && (ctx.p.seizoen || []).length) {
+        var koud = ctx.p.seizoen.some(function(n){ return n === "herfst" || n === "winter"; });
+        var warm = ctx.p.seizoen.some(function(n){ return n === "lente" || n === "zomer"; });
+        if (koud && !warm) return "Deze is op zijn best in de kou, op een warme zomerdag is hij wat zwaar.";
+        if (warm && !koud) return "Deze is op zijn best als het warm is, in de kou is hij wat licht.";
+      }
+    }
+    var eigenBasis = ctx.p.merk + "|" + basisNaam(ctx.p.naam);
+    for (i = 0; i < ctx.refs.length; i++) {
+      var r = ctx.refs[i];
+      if (r.merk !== ctx.p.merk) continue;
+      var pb = basisNaam(ctx.p.naam), rb = basisNaam(r.naam);
+      if (eigenBasis !== r.merk + "|" + rb && (pb.indexOf(rb + " ") === 0 || rb.indexOf(pb + " ") === 0)) {
+        return "Niet te verwarren met " + sprekNaam(r.naam) + ": dit is een andere geur, ook al lijkt de naam erop.";
+      }
+    }
+    return null;
+  }
+
+  function sterkteKlasseVan(p){ return klasseVan(p.sillage); }
+
+  function gelijkenisVan(item){
+    for (var i = 0; i < item.criteria.length; i++) if (item.criteria[i].sleutel === "gelijkenis") return item.criteria[i];
+    return null;
+  }
+
+  // De eerste keuze en twee of drie echt andere opties, elk met een label.
+  function maakKeuzes(top, ctx){
+    var gekozenKlasse = ctx.sterkte ? klasseNummer(ctx.sterkte) : -1;
+    var richtingFamilie = ctx.richting && RICHTING[ctx.richting] ? RICHTING[ctx.richting].familie : null;
+    if (!top.length) return {eerste: null, anderen: []};
+    var eerste = top[0], pe = ctx.perId[eerste.id];
+    var geEerste = gelijkenisVan(eerste);
+    var basisEerste = pe.merk + "|" + basisNaam(pe.naam);
+    var gebruikt = {}, gebruikteBasis = {}, anderen = [];
+    gebruikteBasis[basisEerste] = true;
+    var kandidaten = top.slice(1, 10).filter(function(it){
+      var p = ctx.perId[it.id];
+      return !!it.koop && p.merk + "|" + basisNaam(p.naam) !== basisEerste;
+    });
+    function label(it){
+      var p = ctx.perId[it.id], vrij = function(l){ return l && !gebruikt[l]; };
+      var opties = [], g = gelijkenisVan(it);
+      if (g && geEerste && g.score - geEerste.score >= 0.15) opties.push("Lijkt meer op " + sprekNaam(ctx.perId[g.met].naam));
+      if (p.familie_hoofd !== pe.familie_hoofd && FAMILIE_LABEL[p.familie_hoofd] && (!richtingFamilie || p.familie_hoofd === richtingFamilie)) opties.push(FAMILIE_LABEL[p.familie_hoofd]);
+      var k1 = sterkteKlasseVan(p), k0 = sterkteKlasseVan(pe);
+      if (k1 > -1 && k0 > -1 && k1 !== k0 && (gekozenKlasse < 0 || Math.abs(k1 - gekozenKlasse) <= Math.abs(k0 - gekozenKlasse))) opties.push(k1 < k0 ? "Iets zachter" : "Iets steviger");
+      if (it.koop.vanaf <= eerste.koop.vanaf * 0.85) opties.push("Voordeliger");
+      for (var i = 0; i < opties.length; i++) if (vrij(opties[i])) return opties[i];
+      return null;
+    }
+    kandidaten.forEach(function(it){
+      if (anderen.length >= 3) return;
+      var p = ctx.perId[it.id], b = p.merk + "|" + basisNaam(p.naam);
+      if (gebruikteBasis[b]) return;
+      var l = label(it);
+      if (!l) return;
+      gebruikt[l] = true; gebruikteBasis[b] = true;
+      anderen.push({id: it.id, label: l});
+    });
+    var aanvul = ["Ook mooi", "Ook een goede optie"], vulling = 0;
+    kandidaten.forEach(function(it){
+      if (anderen.length >= 2) return;
+      var p = ctx.perId[it.id], b = p.merk + "|" + basisNaam(p.naam);
+      if (gebruikteBasis[b]) return;
+      gebruikteBasis[b] = true;
+      anderen.push({id: it.id, label: aanvul[vulling++]});
+    });
+    return {eerste: eerste.id, anderen: anderen};
+  }
+
   // opties.leden: geef ook per trechterstap de id's mee (voor een beeld waarin elk parfum een punt is).
   function explain(bronnen, antwoorden, opties){
     var a = antwoorden || {};
@@ -509,6 +742,7 @@
     var seizoenen = (a.seizoen || []).filter(function(s){ return SEIZOEN_GROEPEN[s]; });
     var sterkte = a.sterkte && klasseNummer(a.sterkte) > -1 ? a.sterkte : null;
     var richting = a.richting && RICHTING[a.richting] ? a.richting : null;
+    var v = voornaamwoorden(a);
     var maximum = 0;
     if (refs.length) maximum += GEWICHT.gelijkenis;
     if (richting) maximum += GEWICHT.richting;
@@ -518,7 +752,10 @@
     if (seizoenen.length) maximum += GEWICHT.seizoen;
 
     // 1. Pool. Eerst voor wie, dan wat apart gezet wordt, dan het budget.
-    var voorWieLijst = parfums.filter(function(p){ return voorWie === "alle" || p.geslacht === voorWie || p.geslacht === "unisex"; });
+    // Bij "alle" met bekende geuren van één geslacht (geen unisex) bepaalt dat geslacht de pool. Het voornaamwoord blijft.
+    var poolGeslacht = voorWie;
+    if (voorWie === "alle" && refs.length && refs.every(function(r){ return r.geslacht === refs[0].geslacht && r.geslacht !== "unisex"; })) poolGeslacht = refs[0].geslacht;
+    var voorWieLijst = parfums.filter(function(p){ return poolGeslacht === "alle" || p.geslacht === poolGeslacht || p.geslacht === "unisex"; });
     var refBasis = {};
     refs.forEach(function(r){ refBasis[r.merk + "|" + basisNaam(r.naam)] = true; });
     var zelfdeGeurLijst = [], alternatieven = [], pool = [];
@@ -553,7 +790,9 @@
       // dat getal, zodat iedereen het kan narekenen (10,6 van 12 is 88%).
       var puntenTonen = Math.floor(punten * 10 + 1e-6) / 10;
       var percentage = maximum > 0 ? Math.floor(puntenTonen / maximum * 100 + 1e-9) : null;
-      var item = {id: p.id, punten: punten, puntenTonen: puntenTonen, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null};
+      var ctx = {p: p, idx: idx, perId: idx.perId, refs: refs, v: v};
+      var item = {id: p.id, punten: punten, puntenTonen: puntenTonen, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null,
+        redenen: maakRedenen(criteria, ctx), goedOmTeWeten: maakGoedOmTeWeten(criteria, ctx)};
       return {p: p, item: item, pk: Math.round(punten * 1e6), rk: Math.round(ruw * 1e6),
         enen: criteria.filter(function(c){ return c.score === 1; }).length};
     }
@@ -582,6 +821,25 @@
     [top, zonder, tips].forEach(function(l){ l.sort(vergelijkVolgorde); markeerGelijk(l); });
     top.forEach(function(x){ x.item.koop = koopInfo(idx, x.p, budgetMax); });
     tips.forEach(function(x){ if (idx.teKoop[x.p.id]) x.item.koop = koopInfo(idx, x.p, budgetMax); });
+    // Een tip net boven het budget: lijkt duidelijk meer op de bekende geur dan de eerste keuze.
+    var tipBovenBudget = null;
+    if (budgetMax != null && refs.length) {
+      var eersteGel = top.length ? top[0].item.criteria[0].score : 0, besteTip = null;
+      pool.forEach(function(p){
+        var maten = idx.teKoop[p.id];
+        if (!maten || inBudget(p)) return;
+        var vanaf = Math.min.apply(null, maten.map(function(m){ return m.prijs; }));
+        if (vanaf <= budgetMax || vanaf > budgetMax * 1.6) return;
+        var rec = maakRecord(p), g = rec.item.criteria[0];
+        if (g.score < NIVEAU_STERK || g.score < eersteGel + 0.25) return;
+        if (!besteTip || g.score > besteTip.g.score || (g.score === besteTip.g.score && vergelijkVolgorde(rec, besteTip.rec) < 0)) besteTip = {rec: rec, g: g};
+      });
+      if (besteTip) {
+        tipBovenBudget = besteTip.rec.item;
+        tipBovenBudget.koop = koopInfo(idx, besteTip.rec.p, budgetMax);
+        tipBovenBudget.tekst = "Mag het iets meer zijn? " + zinNaam(besteTip.rec.p.merk + " " + besteTip.rec.p.naam) + " lijkt het meest op wat " + (v.s === "je" ? "je" : v.s) + " al draagt.";
+      }
+    }
     var zelfdeGeur = zelfdeGeurLijst.map(function(p){
       return {id: p.id, naam: p.naam, merk: p.merk, concentratie: p.concentratie, koop: idx.teKoop[p.id] ? koopInfo(idx, p, budgetMax) : null};
     }).sort(function(x, y){
@@ -602,7 +860,10 @@
       top: top.slice(0, TOP_MAX).map(function(x){ return x.item; }),
       zonderPrijs: zonder.slice(0, ZONDER_PRIJS_MAX).map(function(x){ return x.item; }),
       tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; }),
-      zelfdeGeur: zelfdeGeur
+      zelfdeGeur: zelfdeGeur,
+      keuzes: maakKeuzes(top.slice(0, TOP_MAX).map(function(x){ return x.item; }), {perId: idx.perId, sterkte: sterkte, richting: richting}),
+      tipBovenBudget: tipBovenBudget,
+      bekend: maakBekend(bronnen.top10, voorWie, idx, refIds, inBudget, budgetMax, top)
     };
     if (opties && opties.leden) {
       var id = function(p){ return p.id; };
@@ -615,20 +876,35 @@
     return uit;
   }
 
+  // Bekende geuren voor wie (bijna) niets invult: 4 tot 6 uit top10.json, te koop en binnen budget.
+  function maakBekend(top10, voorWie, idx, refIds, inBudget, budgetMax, top){
+    var uit = [], gezien = {};
+    function voeg(p){
+      if (!p || gezien[p.id] || refIds[p.id] || !idx.teKoop[p.id] || !inBudget(p)) return;
+      gezien[p.id] = true;
+      uit.push({id: p.id, naam: p.naam, merk: p.merk, concentratie: p.concentratie, koop: koopInfo(idx, p, budgetMax)});
+    }
+    if (top10) {
+      var heren = top10.ids || [], dames = top10.ids_dames || [], lijst = [];
+      if (voorWie === "heren") lijst = heren;
+      else if (voorWie === "dames") lijst = dames;
+      else for (var i = 0; i < Math.max(heren.length, dames.length); i++) { if (i < heren.length) lijst.push(heren[i]); if (i < dames.length) lijst.push(dames[i]); }
+      lijst.forEach(function(id){ if (uit.length < 6) voeg(idx.perId[id]); });
+    }
+    // Te weinig over (strak budget)? Vul aan met wat bovenaan de gewone lijst staat.
+    if (top10 && uit.length < 4) top.forEach(function(x){ if (uit.length < 4) voeg(x.p); });
+    return uit;
+  }
+
   function klasseNummer(v){
     for (var i = 0; i < STERKTE_KLASSEN.length; i++) if (STERKTE_KLASSEN[i].v === v) return i;
     return -1;
   }
 
   return {
-    PRICE_RANK: PRICE_RANK, SILLAGE_OPTIONS: SILLAGE_OPTIONS, SEIZOEN_OPTIONS: SEIZOEN_OPTIONS,
-    COUNTER_FLOOR: COUNTER_FLOOR, PCT_FLOOR: PCT_FLOOR, PCT_CEIL: PCT_CEIL, PCT_NO_TOP: PCT_NO_TOP,
     genderPool: genderPool, autocompletePool: autocompletePool, normalize: normalize, findMatches: findMatches, exactMatch: exactMatch, findRef: findRef,
-    scoreItem: scoreItem, itemMatchesCriteria: itemMatchesCriteria, liveMatchCount: liveMatchCount,
-    rankedList: rankedList, pctFor: pctFor, percentages: percentages, matchChecklist: matchChecklist,
-    seizoenOverlapCount: seizoenOverlapCount, sillageBucket: sillageBucket,
     // Engine v2
-    explain: explain, maakIndex: maakIndex, maakProfiel: maakProfiel, ruweGelijkenis: ruweGelijkenis, gelijkenisScore: gelijkenisScore, niveauVoorScore: niveauVoorScore, basisNaam: basisNaam,
+    explain: explain, BUDGET_STAPPEN: BUDGET_STAPPEN, budgetNaarStap: budgetNaarStap, maakIndex: maakIndex, maakProfiel: maakProfiel, ruweGelijkenis: ruweGelijkenis, gelijkenisScore: gelijkenisScore, niveauVoorScore: niveauVoorScore, basisNaam: basisNaam,
     GEWICHT: GEWICHT, RUW_ONDER: RUW_ONDER, RUW_BOVEN: RUW_BOVEN, NIVEAU_STERK: NIVEAU_STERK, NIVEAU_VERWANT: NIVEAU_VERWANT,
     NIVEAU_OVERLAP: NIVEAU_OVERLAP, TIP_MIN_SCORE: TIP_MIN_SCORE, TOP_MAX: TOP_MAX, ZONDER_PRIJS_MAX: ZONDER_PRIJS_MAX, TIPS_MAX: TIPS_MAX
   };

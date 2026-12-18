@@ -119,6 +119,12 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Dit is wat je beschreef: speels en fris.",
+     "Een geur die meedoet, maar niet de hoofdrol wil.",
+     "Doet het goed op een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": null,
     "gelijkeStand": false
    },
    {
@@ -196,6 +202,11 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Dit is wat je beschreef: speels en fris.",
+     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "gelijkeStand": true
    },
    {
@@ -273,6 +284,11 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Je vroeg om iets speels en fris, en dat is precies wat deze doet.",
+     "Doet het goed op een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "gelijkeStand": true
    },
    {
@@ -351,6 +367,12 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Past bij een gewone dag, zeker als het buiten warm is.",
+     "Voor het frisse ben je hier aan het goede adres."
+    ],
+    "goedOmTeWeten": null,
     "gelijkeStand": false
    },
    {
@@ -433,6 +455,10 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Een geur die meedoet, maar niet de hoofdrol wil."
+    ],
+    "goedOmTeWeten": "Deze is op zijn best in de kou, op een warme zomerdag is hij wat zwaar.",
     "gelijkeStand": true
    },
    {
@@ -520,6 +546,10 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Doet het goed op een gewone dag, zoals je zocht."
+    ],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
     "gelijkeStand": true
    }
   ],
@@ -576,6 +606,12 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Als je speels en fris in een flesje vraagt, kom je hier uit.",
+     "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
+     "Past bij een gewone dag, zeker als het buiten warm is."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -631,6 +667,12 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Iets speels en fris dus. Hier zit het.",
+     "Deze is er, maar neemt de ruimte niet over.",
+     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -686,6 +728,12 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Dit is wat je beschreef: speels en fris.",
+     "Een geur die meedoet, maar niet de hoofdrol wil.",
+     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -741,6 +789,12 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Dit is wat je beschreef: speels en fris.",
+     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Een geur voor een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -796,6 +850,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Speels en fris: dat zocht je, en dat krijg je hier.",
+     "Doet het goed op een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -851,6 +910,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Dit is wat je beschreef: speels en fris.",
+     "Doet het goed op een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -906,6 +970,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Speels en fris: dat zocht je, en dat krijg je hier.",
+     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -961,6 +1030,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Je zocht iets speels en fris. Dat is deze.",
+     "Doet het goed op een gewone dag als het buiten warm is."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1016,6 +1090,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Je zocht iets speels en fris. Dat is deze.",
+     "Past bij een gewone dag, zeker als het buiten warm is."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1071,12 +1150,168 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Speels en fris: dat zocht je, en dat krijg je hier.",
+     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    }
   ],
   "tips": [],
   "zelfdeGeur": [],
+  "keuzes": {
+   "eerste": "cacharel-amor-amor",
+   "anderen": [
+    {
+     "id": "calvin-klein-ck-one",
+     "label": "Iets frisser"
+    },
+    {
+     "id": "vr-flowerbomb",
+     "label": "Voordeliger"
+    }
+   ]
+  },
+  "tipBovenBudget": null,
+  "bekend": [
+   {
+    "id": "vr-flowerbomb",
+    "naam": "Flowerbomb",
+    "merk": "Viktor & Rolf",
+    "concentratie": "EDP",
+    "koop": {
+     "vanaf": 29.99,
+     "vanafMl": 20,
+     "maat": {
+      "ml": 20,
+      "prijs": 29.99,
+      "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "cacharel-amor-amor",
+    "naam": "Amor Amor",
+    "merk": "Cacharel",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 39.2,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 39.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448159&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404448155&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "calvin-klein-ck-one",
+    "naam": "CK One",
+    "merk": "Calvin Klein",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 39.99,
+     "vanafMl": 200,
+     "maat": {
+      "ml": 200,
+      "prijs": 39.99,
+      "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 51.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "davidoff-cool-water-woman",
+    "naam": "Cool Water Woman",
+    "merk": "Davidoff",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 36.8,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 36.8,
+      "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 36.8,
+       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 72,
+       "url": "https://www.awin1.com/pclick.php?p=23404447047&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
   "trechterLeden": {
    "voorWie": [
     "chanel-no5-edp",

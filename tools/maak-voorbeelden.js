@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const parfums = fs.readFileSync(path.join(root, 'data', 'parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const aanbod = json('aanbod.json');
-const bronnen = { parfums, aanbod, accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json') };
+const bronnen = { parfums, aanbod, accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json'), top10: json('top10.json') };
 const perId = Object.fromEntries(parfums.map(p => [p.id, p]));
 
 const uitmap = path.join(root, 'prototypes', 'voorbeeld');
@@ -19,7 +19,8 @@ fs.mkdirSync(uitmap, { recursive: true });
 for (const sc of SCENARIOS) {
   const uitvoer = E.explain(bronnen, sc.a, { leden: true });
   const ids = new Set(uitvoer.referenties.map(r => r.id));
-  for (const lijst of [uitvoer.top, uitvoer.zonderPrijs, uitvoer.tips, uitvoer.zelfdeGeur]) for (const x of lijst) ids.add(x.id);
+  for (const lijst of [uitvoer.top, uitvoer.zonderPrijs, uitvoer.tips, uitvoer.zelfdeGeur, uitvoer.bekend]) for (const x of lijst) ids.add(x.id);
+  if (uitvoer.tipBovenBudget) ids.add(uitvoer.tipBovenBudget.id);
   const parfumsInfo = {};
   for (const id of ids) {
     const p = perId[id];

@@ -63,6 +63,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -96,6 +98,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -129,6 +133,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -162,6 +168,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -200,6 +208,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -243,6 +253,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -271,6 +283,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -304,6 +318,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -337,6 +353,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -375,6 +393,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    }
   ],
@@ -387,6 +407,8 @@
     "gelijkMetVorige": false,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€€€",
     "gelijkeStand": true
    },
@@ -398,6 +420,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -409,6 +433,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -420,6 +446,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -431,6 +459,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -442,6 +472,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -453,6 +485,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -464,6 +498,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -475,6 +511,8 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -486,12 +524,249 @@
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    }
   ],
   "tips": [],
   "zelfdeGeur": [],
+  "keuzes": {
+   "eerste": "azzaro-chrome",
+   "anderen": [
+    {
+     "id": "azzaro-the-most-wanted",
+     "label": "Iets warmer"
+    },
+    {
+     "id": "azzaro-wanted",
+     "label": "Iets steviger"
+    },
+    {
+     "id": "burberry-hero",
+     "label": "Iets houtiger"
+    }
+   ]
+  },
+  "tipBovenBudget": null,
+  "bekend": [
+   {
+    "id": "dior-sauvage-edt",
+    "naam": "Sauvage",
+    "merk": "Dior",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 67.16,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 67.16,
+      "url": "https://www.awin1.com/pclick.php?p=35006508699&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 67.16,
+       "url": "https://www.awin1.com/pclick.php?p=35006508699&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 79.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404454443&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108.48,
+       "url": "https://www.awin1.com/pclick.php?p=23404454441&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 162.68,
+       "url": "https://www.awin1.com/pclick.php?p=23404454439&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "paco-1million",
+    "naam": "1 Million",
+    "merk": "Paco Rabanne",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 53.07,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 53.07,
+      "url": "https://www.awin1.com/pclick.php?p=46263501176&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 53.07,
+       "url": "https://www.awin1.com/pclick.php?p=46263501176&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 74.04,
+       "url": "https://www.awin1.com/pclick.php?p=23404449269&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 98.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404449271&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 99.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404449267&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "ysl-y-edp",
+    "naam": "Y Eau de Parfum",
+    "merk": "Yves Saint Laurent",
+    "concentratie": "EDP",
+    "koop": {
+     "vanaf": 95.2,
+     "vanafMl": 60,
+     "maat": {
+      "ml": 60,
+      "prijs": 95.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404468721&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 60,
+       "prijs": 95.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404468721&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 128.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404468723&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "boss-bottled",
+    "naam": "Boss Bottled",
+    "merk": "Hugo Boss",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 56,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 56,
+      "url": "https://www.awin1.com/pclick.php?p=23404456461&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 56,
+       "url": "https://www.awin1.com/pclick.php?p=23404456461&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 72.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404456467&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 58.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404456463&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 130.4,
+       "url": "https://www.awin1.com/pclick.php?p=33505406347&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "versace-eros-edt",
+    "naam": "Eros",
+    "merk": "Versace",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 52,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 52,
+      "url": "https://www.awin1.com/pclick.php?p=23901715159&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 52,
+       "url": "https://www.awin1.com/pclick.php?p=23901715159&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 68,
+       "url": "https://www.awin1.com/pclick.php?p=23901715157&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 88,
+       "url": "https://www.awin1.com/pclick.php?p=23404451065&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 83.99,
+       "url": "https://www.awin1.com/pclick.php?p=38929834164&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "joop-homme",
+    "naam": "Homme",
+    "merk": "Joop!",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 53.6,
+     "vanafMl": 75,
+     "maat": {
+      "ml": 75,
+      "prijs": 53.6,
+      "url": "https://www.awin1.com/pclick.php?p=41810609794&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 75,
+       "prijs": 53.6,
+       "url": "https://www.awin1.com/pclick.php?p=41810609794&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
   "trechterLeden": {
    "voorWie": [
     "dior-sauvage-edt",
@@ -1833,6 +2108,54 @@
    "beschrijving": "Verfijnde combinatie van roos en patchouli met een subtiele oud-ondertoon, geschikt voor formele avonden.",
    "familie_hoofd": "Houtachtig",
    "foto": null
+  },
+  "dior-sauvage-edt": {
+   "naam": "Sauvage",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "beschrijving": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh"
+  },
+  "paco-1million": {
+   "naam": "1 Million",
+   "merk": "Paco Rabanne",
+   "concentratie": "EDT",
+   "beschrijving": "Zoet, gedurfd en direct herkenbaar - een populair, opvallend cadeau voor de jongere, extraverte man.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw"
+  },
+  "ysl-y-edp": {
+   "naam": "Y Eau de Parfum",
+   "merk": "Yves Saint Laurent",
+   "concentratie": "EDP",
+   "beschrijving": "Een fris-houtige geur met een 'succesvolle man'-imago - goed cadeau voor een ambitieuze ontvanger.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw"
+  },
+  "boss-bottled": {
+   "naam": "Boss Bottled",
+   "merk": "Hugo Boss",
+   "concentratie": "EDT",
+   "beschrijving": "Een warme, toegankelijke klassieker met appel en kaneel - een vaste waarde als cadeau.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ"
+  },
+  "versace-eros-edt": {
+   "naam": "Eros",
+   "merk": "Versace",
+   "concentratie": "EDT",
+   "beschrijving": "Een krachtige, zoet-frisse geur die opvalt zonder ingewikkeld te zijn - populair bij een jonger publiek.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg"
+  },
+  "joop-homme": {
+   "naam": "Homme",
+   "merk": "Joop!",
+   "concentratie": "EDT",
+   "beschrijving": "Een iconische, zoet-warme geur uit de jaren '80 met een herkenbaar flesje - populair cadeau-idee.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-11260-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzAyOTkzfGltYWdlL2pwZWd8YURVekwyZzRPQzh4TURVNE5USTBOalF3TURVME1pOXdjbVF0Wm5KdmJuUXRNVEV5TmpCZk9UVTBlREV4T1RJdWFuQm58MTY3MjEyMTQ5MDYzYTI4Nzk0NzIwYWMxYjgyM2U4MTQ2Y2ZmOThjYjAwNWQwMGU3NTdjMGRkZWMwOTQ0NzdhMA"
   }
  },
  "families": {

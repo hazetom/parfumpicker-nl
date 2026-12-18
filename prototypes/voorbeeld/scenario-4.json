@@ -86,6 +86,11 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Deze blijft dicht bij de huid, zoals je wilde.",
+     "Pak hem voor een werkdag, dan zit je goed."
+    ],
+    "goedOmTeWeten": null,
     "gelijkeStand": false
    },
    {
@@ -140,6 +145,10 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Past bij een werkdag, dat merk je meteen."
+    ],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -194,6 +203,10 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [
+     "Een geur voor jezelf en voor wie vlak naast je staat."
+    ],
+    "goedOmTeWeten": null,
     "gelijkeStand": true
    },
    {
@@ -253,6 +266,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -312,6 +327,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -376,6 +393,8 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
+    "redenen": [],
+    "goedOmTeWeten": null,
     "gelijkeStand": false
    }
   ],
@@ -409,6 +428,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Deze fluistert meer dan hij roept, precies wat je zocht.",
+     "Pak hem voor een werkdag, dan zit je goed."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -441,6 +465,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Hij blijft op de achtergrond, zoals je vroeg.",
+     "Doet het goed op een werkdag, zoals je zocht."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -473,6 +502,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Deze blijft dicht bij de huid, zoals je wilde.",
+     "Op zijn best op een werkdag."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -505,6 +539,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Een geur voor jezelf en voor wie vlak naast je staat.",
+     "Doet het goed op een werkdag, zoals je zocht."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -537,6 +576,11 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Deze fluistert meer dan hij roept, precies wat je zocht.",
+     "Past bij een werkdag, dat merk je meteen."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -569,6 +613,10 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Deze fluistert meer dan hij roept, precies wat je zocht."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -601,6 +649,10 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Hij blijft op de achtergrond, zoals je vroeg."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -633,6 +685,10 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Zacht genoeg dat niemand erover begint, en toch fijn dichtbij."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -665,6 +721,10 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Doet het goed op een werkdag, zoals je zocht."
+    ],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -697,12 +757,162 @@
      }
     ],
     "koop": null,
+    "redenen": [
+     "Heel rustig: alleen wie dichtbij staat ruikt hem."
+    ],
+    "goedOmTeWeten": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    }
   ],
   "tips": [],
   "zelfdeGeur": [],
+  "keuzes": {
+   "eerste": "calvin-klein-ck-one",
+   "anderen": [
+    {
+     "id": "cacharel-anais-anais",
+     "label": "Iets bloemiger"
+    },
+    {
+     "id": "vr-flowerbomb",
+     "label": "Voordeliger"
+    }
+   ]
+  },
+  "tipBovenBudget": null,
+  "bekend": [
+   {
+    "id": "vr-flowerbomb",
+    "naam": "Flowerbomb",
+    "merk": "Viktor & Rolf",
+    "concentratie": "EDP",
+    "koop": {
+     "vanaf": 29.99,
+     "vanafMl": 20,
+     "maat": {
+      "ml": 20,
+      "prijs": 29.99,
+      "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 20,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+      },
+      {
+       "ml": 30,
+       "prijs": 75.2,
+       "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 108.84,
+       "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 147.24,
+       "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "calvin-klein-ck-one",
+    "naam": "CK One",
+    "merk": "Calvin Klein",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 39.99,
+     "vanafMl": 200,
+     "maat": {
+      "ml": 200,
+      "prijs": 39.99,
+      "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 51.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 39.99,
+       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "cacharel-anais-anais",
+    "naam": "Anaïs Anaïs",
+    "merk": "Cacharel",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 39.2,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 39.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404448511&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 60,
+       "url": "https://www.awin1.com/pclick.php?p=23404448509&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   },
+   {
+    "id": "davidoff-cool-water-woman",
+    "naam": "Cool Water Woman",
+    "merk": "Davidoff",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 36.8,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 36.8,
+      "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 36.8,
+       "url": "https://www.awin1.com/pclick.php?p=34121153349&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 72,
+       "url": "https://www.awin1.com/pclick.php?p=23404447047&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
+   }
+  ],
   "trechterLeden": {
    "voorWie": [
     "chanel-no5-edp",
