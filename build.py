@@ -1084,6 +1084,7 @@ def past_bij_zin(p):
 
 def lijst_kaart_html(p, base):
     """Een parfum in een lijstje: grote productfoto, merk, naam, waarom hij erin staat en de prijs vanaf."""
+    p = BY_ID.get(p["id"], p)  # lijstjes.py leest de ruwe gegevens, zonder productfoto
     k = koop_info(p["id"])
     wie = {"dames": "voor haar", "heren": "voor hem"}.get(p["geslacht"], "voor haar en hem")
     prijs = f'<span class="lk-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</span>' if k else ""
