@@ -1,6 +1,6 @@
 # Product
 
-Herschreven op 16 december 2026 (ronde 3, fase 0). Volgt `docs/plan-v3.md`. De vorige versie stuurde op "het rekenwerk is de boodschap"; Tom keurde dat af.
+Herschreven op 16 december 2026 (ronde 3, fase 0), bijgewerkt op 20 december 2026 naar huisstijl F (inkt en goud). Volgt `docs/plan-v3.md` en `docs/plan-livegang.md`. De vorige versie stuurde op "het rekenwerk is de boodschap"; Tom keurde dat af.
 
 ## Register
 
@@ -51,7 +51,18 @@ Eerlijk is niet hetzelfde als alles laten zien. Iets weglaten is niet oneerlijk.
 - Geen nepgetallen, verzonnen reviews, valse schaarste of "perfecte match".
 - Commissie heeft geen invloed op de volgorde. Eén korte regel bij de koopknop zegt dat.
 - De wizard staat in het vak op Home, met de site eromheen.
-- Blijvend: het logo, teal als merkkleur, de vier geurkleuren (bloemig, amber, fris, houtachtig).
+- Blijvend: het logo (inktblauw blok met PP en gouden golfjes), de vier geurkleuren (bloemig, amber, fris, houtachtig) voor het flesje en de kleurstippen.
+- Taal: het stemblad `docs/stem.md` en de woordenlijst `docs/woordenlijst.md`. De keuzehulp heet overal "de keuzehulp", de artikelen heten "gidsen".
+
+## Huisstijl
+
+Sinds 19 december 2026 geldt huisstijl F, "inkt en goud" (opdracht in `docs/design/wizard-f.md`, tokens bovenin `src/assets/css/style.css`).
+
+- Kleur: inktblauw `#1B2340` voor koppen, tekst en knoppen; goud `#A06B1C` als accent (alleen grote tekst en iconen), `#74500F` voor kleine gouden tekst, `#EBCB8B` voor goud op donker. Crème `#FCFAF6` als papier, zand `#F4ECDC` voor banden.
+- Letters: Instrument Serif alleen voor de grote koppen (de kop op Home, paginatitels), Plus Jakarta Sans voor al het andere. Eigen woff2-bestanden, geen Google Fonts van buiten.
+- Vorm: ronde knoppen en keuzepillen, kaarten met ruime hoeken, Lucide-iconen.
+- Beeld: eigen foto's (`data/fotos.json`) en productfoto's van de winkel. Geen stockfoto's met lachende modellen.
+- Teal (de oude merkkleur van ronde 1 en 2) is weg. Libre Caslon en Albert Sans (ontwerp A) ook.
 - Rustig, vriendelijk Nederlands. Nooit em-dashes.
 
 ## Accessibility & Inclusion

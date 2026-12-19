@@ -1,5 +1,7 @@
 # Ronde 3: voortgang
 
+> **Historisch document.** Stand op 17 december 2026, voor de livegang. Sindsdien is er veel veranderd: de site staat live sinds 18 december, en sinds 19 december geldt huisstijl F, "inkt en goud" (`docs/design/wizard-f.md`): inktblauw `#1B2340` met goud, Instrument Serif voor grote koppen en Plus Jakarta Sans voor de rest. De letters en kleuren van ontwerp A hieronder (Libre Caslon, Albert Sans, teal) gelden niet meer. Op Home staat sinds 19 december de uitlegvideo in plaats van de ring. Wat er daarna gebeurde staat in `docs/nacht/ochtendrapport.md` en in de git-geschiedenis.
+
 Stand op 17 december 2026. Dit vult `docs/plan-v3.md` aan: het plan blijft leidend, dit bestand zegt wat er al gedaan en besloten is.
 
 ## Kort

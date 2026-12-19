@@ -6,11 +6,13 @@ Nederlandse parfum-matchingsite. Een korte wizard beveelt een parfum aan, vooral
 
 - **`docs/plan-livegang.md`: scan en plan van 18 december 2026 om smal live te gaan.** Waar het smaller is dan plan-v3, geldt het livegangplan. Bevat ook hoe Iris (Superblaze) de site daarna overneemt.
 - **`docs/plan-v3.md`: het lopende plan (ronde 3: van prototype naar website). Dit gaat voor alles hieronder.** Het bevat Toms feedback van 16 december 2026, het nieuwe kompas, de fases en het eerste bericht voor een nieuwe chat.
-- **`docs/ronde3-voortgang.md`: wat er in ronde 3 al gedaan en besloten is** (Toms keuzes, schets 6, wat nog open staat). Lees dit direct na het plan.
+- `docs/ronde3-voortgang.md`: wat er in ronde 3 gedaan en besloten is (historisch: letters en kleuren daarin zijn vervangen door huisstijl F, zie `docs/design/wizard-f.md`).
+- `docs/stem.md` en `docs/woordenlijst.md`: hoe we schrijven en welke parfumwoorden we wel en niet gebruiken.
+- `docs/plan-indeling.md`: wat er per pagina staat, van boven naar beneden (20 december 2026).
 - `docs/engine-contract.md`: het rekenmodel en de vorm van `explain()`. Engine en interface praten alleen via die vorm.
 - `docs/scenarios.md`: de cadeau-scenario's waarmee we testen.
 - Alleen als naslag: `docs/plan-v2.md` (ronde 2, afgesloten) en `docs/audit-v2.md`.
-- **Verouderd tot fase 0 en 2 van ronde 3 klaar zijn:** `PRODUCT.md`, `DESIGN.md` en de agents in `.claude/agents/`. Ze sturen op "het rekenwerk is de boodschap", en dat keurde Tom af. Geef ze niet mee aan ontwerpers of Reviewers.
+- `PRODUCT.md` (bijgewerkt op 20 december 2026) en `DESIGN.md` (huisstijl F) beschrijven de huidige stijl. **Nog verouderd:** de agents in `.claude/agents/`. Ze sturen op "het rekenwerk is de boodschap", en dat keurde Tom af. Geef ze niet mee aan ontwerpers of Reviewers.
 
 ## Stand van zaken
 
