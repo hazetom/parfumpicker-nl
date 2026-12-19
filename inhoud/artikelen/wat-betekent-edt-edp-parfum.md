@@ -24,11 +24,11 @@ Hoe lang een geur blijft, hangt niet alleen van die getallen af. Een frisse citr
 
 ## Dezelfde naam, een andere geur
 
-Veel mensen denken dat de EDP gewoon een sterkere EDT is. Soms klopt dat ongeveer, maar vaak heeft het merk ook de geur zelf aangepast. De naam blijft, maar je ruikt iets anders.
+Veel mensen denken dat de eau de parfum gewoon een sterkere eau de toilette is. Soms klopt dat ongeveer, maar vaak heeft het merk ook de geur zelf aangepast. De naam blijft, maar je ruikt iets anders.
 
-Sauvage van Dior laat dat goed zien. De [Sauvage Eau de Toilette](parfum:dior-sauvage-edt) is fris en peperig, met bergamot en lavendel, en eindigt droog op cederhout. De [Sauvage Eau de Parfum](parfum:dior-sauvage-eau-de-parfum) begint ook met bergamot en peper, maar heeft vanille onderin en ruikt daardoor ronder en zoeter. De [Sauvage Elixir](parfum:dior-sauvage-elixir) gaat nog verder, met kaneel, kardemom, lavendel en sandelhout. Dat is een warme geur voor een winteravond, geen frisse geur voor overdag.
+Sauvage van Dior laat dat goed zien. De [Sauvage Eau de Toilette](parfum:dior-sauvage-edt) is fris en peperig, met bergamot en lavendel, en eindigt droog op cederhout. De [Sauvage Eau de Parfum](parfum:dior-sauvage-eau-de-parfum) begint ook met bergamot en peper, maar daarna komt er vanille bij, en daardoor ruikt hij ronder en zoeter. De [Sauvage Elixir](parfum:dior-sauvage-elixir) gaat nog verder, met kaneel, kardemom, lavendel en sandelhout. Dat is een warme geur voor een winteravond, geen frisse geur voor overdag.
 
-Bij J'adore van Dior is het verschil kleiner, maar je ruikt het wel. De [J'adore Eau de Parfum](parfum:dior-jadore-edp) begint met perzik en meloen en heeft vanille in de basis. De [J'adore Eau de Toilette](parfum:dior-jadore-edt) begint met bergamot en mandarijn, heeft geen vanille, en je ruikt hem minder van een afstand. Lichter en minder zoet, en daardoor prettig voor overdag en op kantoor.
+Bij J'adore van Dior is het verschil kleiner, maar je ruikt het wel. De [J'adore Eau de Parfum](parfum:dior-jadore-edp) begint met perzik en meloen, en aan het eind ruik je vanille. De [J'adore Eau de Toilette](parfum:dior-jadore-edt) begint met bergamot en mandarijn, heeft geen vanille, en je ruikt hem minder van een afstand. Lichter en minder zoet, en daardoor prettig voor overdag en op kantoor.
 
 Ook [Acqua di Giò Eau de Parfum](parfum:giorgio-armani-acqua-di-gio-eau-de-parfum) ruikt echt anders dan de bekende versie. De bekende eau de toilette draait om citroen, bergamot en zee. De eau de parfum heeft er salie, lavendel en vetiver bij. Je ruikt de zee nog steeds, maar de geur is donkerder en droger.
 
@@ -42,11 +42,11 @@ Fijn voor overdag, op kantoor en als het warm is. Frisse geuren met citrus, zee 
 
 ### Eau de parfum
 
-Een goede keuze als je wilt dat de geur de hele dag blijft. Het hout, de muskus, de vanille of de amber onderin ruik je beter en langer. Je hoeft meestal minder te spuiten, dus een fles gaat langer mee dan je denkt. In de zomer of in een kleine ruimte kan een warme eau de parfum wel veel zijn.
+Een goede keuze als je wilt dat de geur de hele dag blijft. Wat aan het eind overblijft, zoals hout, muskus of vanille, ruik je beter en langer. Je hoeft meestal minder te spuiten, dus een fles gaat langer mee dan je denkt. In de zomer of in een kleine ruimte kan een warme eau de parfum wel veel zijn.
 
 ### Parfum, extrait of elixir
 
-De sterkste soort, voor wie een volle geur wil die je tot 's avonds ruikt. Een of twee keer spuiten is vaak genoeg. Voor elke dag is het voor de meeste mensen te veel, maar voor een avond uit of een koude winterdag kan het heel mooi zijn.
+De sterkste soort, voor wie een volle geur wil die je tot 's avonds ruikt. Eén of twee keer spuiten is vaak genoeg. Voor elke dag is het voor de meeste mensen te veel, maar voor een avond uit of een koude winterdag kan het heel mooi zijn.
 
 ## En als je het cadeau geeft?
 

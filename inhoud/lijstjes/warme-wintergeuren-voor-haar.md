@@ -1,6 +1,6 @@
 ---
 titel: Warme wintergeuren voor haar
-kort: Amber, vanille en kruiden voor koude dagen.
+kort: Vanille, hars en kruiden voor koude dagen.
 foto: warm-vanille
 geslacht: dames
 familie: Amber
@@ -10,4 +10,4 @@ sillage:
 max_prijs:
 ---
 
-Als het buiten koud is, mag een geur warm en vol zijn. Deze damesgeuren hebben vanille, hars en kruiden, en zijn mooi in de winter. Ze zijn vaak sterk, dus begin met een of twee keer spuiten.
+Als het buiten koud is, mag een geur warm en vol zijn. In deze damesgeuren ruik je vanille, hars of kruiden. Ze zijn vaak sterk, dus één of twee keer spuiten is genoeg.

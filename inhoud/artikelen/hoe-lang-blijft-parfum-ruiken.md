@@ -17,7 +17,7 @@ In elk parfum zitten lichte en zware geurstoffen. De lichte, zoals citroen, berg
 
 Een geur met vooral lichte stoffen ruik je dus minder lang. [Light Blue Pour Homme](parfum:dg-light-blue-homme) van Dolce & Gabbana is zo'n geur, met frisse citrus, jeneverbes en een beetje muskus. Heerlijk op een zomerdag, maar na een paar uur ruik je hem alleen nog als je dichtbij komt. Bij [L'Eau par Kenzo pour Femme](parfum:kenzo-leau-par-kenzo) is dat net zo: mandarijn, pioenroos en lelie. Licht, en snel weer weg. Zo'n geur spuit je in de zomer gerust een keer bij.
 
-Aan de andere kant staan geuren met een zware, zoete basis. [Angel](parfum:mugler-angel) van Mugler, met patchouli, chocolade, vanille en karamel, blijft heel lang en ruik je van ver. Ook [La Vie Est Belle](parfum:lancome-la-vie-est-belle) van Lancôme, met iris, praline en vanille, ruik je aan het eind van de dag vaak nog.
+Aan de andere kant staan geuren die eindigen op iets zwaars en zoets. [Angel](parfum:mugler-angel) van Mugler, met patchouli, chocolade, vanille en karamel, blijft heel lang hangen en ruik je van ver. Ook [La Vie Est Belle](parfum:lancome-la-vie-est-belle) van Lancôme, met iris, praline en vanille, ruik je aan het eind van de dag vaak nog.
 
 Daartussen zitten geuren die fris beginnen en op hout eindigen. [Terre d'Hermès](parfum:hermes-terre-dhermes) begint met grapefruit en sinaasappel en eindigt op vetiver en cederhout. Het frisse is na een tijdje weg, het hout blijft.
 
@@ -55,6 +55,6 @@ Spuit dus niet meteen bij omdat je zelf niets meer ruikt. Vraag het liever aan i
 
 ## Op iedere huid anders
 
-Dezelfde geur kan bij de een uren blijven en bij de ander snel weg zijn. Hoe vet of droog je huid is speelt mee, en er spelen vast meer dingen mee, maar precies weet niemand het. Een teststrookje in de winkel zegt daarom weinig. Spuit een geur op je pols, loop er een paar uur mee rond en ruik af en toe. Dan weet je hoe lang hij op jouw huid blijft.
+Dezelfde geur kan bij de een uren blijven en bij de ander snel weg zijn. Hoe vet of droog je huid is, speelt mee. Er spelen vast meer dingen mee, maar precies weet niemand het. Een teststrookje in de winkel zegt daarom weinig. Spuit een geur op je pols, loop er een paar uur mee rond en ruik af en toe. Dan weet je hoe lang hij op jouw huid blijft.
 
 Zoek je een geur die van zichzelf lang blijft hangen? De [keuzehulp](home) vraagt hoe sterk de geur mag zijn en zoekt daar parfums bij. Draag je favoriet daarna een hele dag op je eigen huid voor je hem koopt.

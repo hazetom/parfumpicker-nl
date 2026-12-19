@@ -1,6 +1,6 @@
 ## Is ParfumPicker echt gratis?
 
-Ja, je betaalt niets. Koop je een parfum via de knop bij ICI Paris XL, dan krijgen wij een kleine commissie van de winkel. Dat kost jou niets extra, en het bepaalt nooit welk parfum we je als eerste laten zien. Op de pagina Zo werkt het staat precies hoe dat zit.
+Ja, je betaalt niets. Koop je een parfum via de knop bij ICI Paris XL, dan krijgen wij een kleine commissie van de winkel. Dat kost jou niets extra, en het bepaalt nooit welk parfum we je als eerste laten zien. Op de pagina [Zo werkt het](/hoe-het-werkt/) staat precies hoe dat zit.
 
 ## Moet ik een account maken of mijn e-mailadres achterlaten?
 
@@ -16,7 +16,7 @@ Nee, ParfumPicker is geen webshop. Je kiest bij ons, en koopt waar je wilt. Via 
 
 ## Waarom zie ik soms een parfum dat ik niet ken?
 
-Omdat de beste keuze niet altijd de bekendste is. Een minder bekende geur kan precies zijn wat je zoekt. We laten je ook niet alleen bestsellers zien.
+Omdat de beste keuze niet altijd de bekendste is. Een minder bekende geur kan precies zijn wat je zoekt. We kijken naar wat past, niet naar wat het meest verkocht wordt.
 
 ## Waar komen de prijzen vandaan?
 

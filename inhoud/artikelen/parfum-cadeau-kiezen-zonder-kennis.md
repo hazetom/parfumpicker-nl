@@ -7,7 +7,7 @@ foto: cadeau-pakjes
 datum: 2026-12-19
 ---
 
-Een kerstcadeau voor de collega met wie je weleens koffie drinkt. Iets voor de nieuwe vriendin van je broer. Een bedankje voor de buurvrouw die een week op je kat paste. Parfum voelt persoonlijker dan een cadeaubon en is feestelijker dan een fles wijn. Alleen weet je bijna niet wat ze lekker vinden.
+Een kerstcadeau voor de collega met wie je weleens koffie drinkt. Iets voor de nieuwe vriendin van je broer. Een bedankje voor de buurvrouw die een week op je kat paste. Parfum voelt persoonlijker dan een cadeaubon en is feestelijker dan een fles wijn. Alleen weet je eigenlijk niet wat ze lekker vinden.
 
 Toch kun je er prima uitkomen. Kies een geur die weinig mensen tegenstaat, en zorg dat de ontvanger kan ruilen als het niets is.
 
@@ -26,7 +26,7 @@ Deze laat je beter liggen:
 
 Voor een vrouw zit je met een lichte bloemengeur meestal goed. [Miss Dior Blooming Bouquet](parfum:dior-miss-dior-blooming-bouquet) draait om pioenroos en roos met wat mandarijn. Hij is zacht en niet opdringerig, dus ook fijn op kantoor. [Narciso Rodriguez For Her Eau de Toilette](parfum:narciso-rodriguez-for-her-eau-de-toilette) is net zo rustig, met perzik, roos en muskus. Wil je een naam die bijna iedereen kent, neem dan [J'adore Eau de Toilette](parfum:dior-jadore-edt). Dat is de lichtere J'adore, met bergamot en witte bloemen.
 
-Voor een man kom je met fris en een beetje hout een heel eind. [Acqua di Giò](parfum:armani-acqua-di-gio) van Armani ruikt naar citroen, zee en rozemarijn. Schoon en niet te zwaar. [L'Homme](parfum:ysl-lhomme) van Yves Saint Laurent is wat netter, met bergamot, gember en ceder. Geef je het cadeau in de winter, dan past [Boss Bottled](parfum:boss-bottled) goed: appel en kaneel bovenin, sandelhout en vanille eronder.
+Voor een man kom je met fris en een beetje hout een heel eind. [Acqua di Giò](parfum:armani-acqua-di-gio) van Armani ruikt naar citroen, zee en rozemarijn. Schoon en niet te zwaar. [L'Homme](parfum:ysl-lhomme) van Yves Saint Laurent is wat netter, met bergamot, gember en cederhout. Geef je het cadeau in de winter, dan past [Boss Bottled](parfum:boss-bottled) goed. Die begint met appel en kaneel, en daarna ruik je sandelhout en vanille.
 
 ## Eau de toilette of eau de parfum?
 
@@ -56,4 +56,4 @@ Ook als je iemand nauwelijks kent, weet je vaak wel iets.
 
 Met zulke aanwijzingen kun je ook bij onze [keuzehulp](home) terecht. Je beantwoordt zes korte vragen over degene die het cadeau krijgt, en je krijgt een paar parfums die passen. Neem dat lijstje mee naar de winkel. Dan weet je waar je moet ruiken en sta je niet verloren tussen honderden flessen.
 
-Bestel je online en kun je niet eerst ruiken? Kies dan iets lichts in plaats van iets opvallends, en lees vooraf de retourvoorwaarden van de webwinkel.
+Bestel je online en kun je niet eerst ruiken, kies dan iets lichts in plaats van iets opvallends. Lees ook vooraf de retourvoorwaarden van de webwinkel.

@@ -21,13 +21,13 @@ Wil je hem niet ruilen, spuit hem dan eens op je pols en draag hem een middag. R
 
 ## Ruilen in de winkel
 
-Is de fles nog dicht en zit het plastic nog om de doos, dan is ruilen meestal het makkelijkst. Veel parfumerieën nemen een fles die nog dicht is terug binnen een bepaalde tijd, als je een bon of ruilbon hebt. Hoe lang dat is en wat de voorwaarden zijn, verschilt per winkel. Kijk dus op de website of vraag het in de winkel.
+Is de fles nog dicht en zit het plastic nog om de doos, dan is ruilen meestal het makkelijkst. Veel parfumerieën nemen een dichte fles binnen een bepaalde tijd terug, als je een kassabon of ruilbon hebt. Hoe lang dat is en wat de voorwaarden zijn, verschilt per winkel. Kijk dus op de website of vraag het in de winkel.
 
 Is de fles al open, dan wordt het lastiger. Een geopende fles nemen veel winkels niet terug, net als bij make-up. Sommige zijn soepeler, dus vragen kan altijd.
 
 Weet je niet waar het cadeau gekocht is, dan zul je het aan de gever moeten vragen.
 
-## Het eerlijk zeggen
+## Eerlijk zijn tegen de gever
 
 Dat voelt misschien ongemakkelijk, maar het valt mee. Je kunt zeggen: wat lief dat je aan me dacht, alleen is deze geur niet helemaal mijn smaak, vind je het goed als ik hem ruil? De meeste mensen die parfum geven, weten dat het een gok is. Ze horen liever dat je iets anders hebt uitgezocht dan dat hun cadeau ongebruikt in de kast staat.
 
@@ -37,13 +37,13 @@ Wil je het echt niet zeggen, bijvoorbeeld omdat het van een oudere tante komt di
 
 Misschien heb je een vriendin, zus of collega die van zulke geuren houdt. Laat haar eens ruiken. Wat jij te zoet vindt, kan voor een ander precies goed zijn. Zeg eerlijk waar de fles vandaan komt en of je hem al hebt gebruikt, dan voelt niemand zich er raar over.
 
-## Verkopen
+## De fles verkopen
 
 Op Marktplaats worden veel parfums verkocht, ook flessen die al open zijn. Verkoop je via een andere site, kijk dan even naar de regels. Schrijf eerlijk hoeveel er nog in zit en of je de doos nog hebt. Een ongeopende fles in de doos verkoopt makkelijker dan een losse fles. Wat je ervoor krijgt, hangt af van de geur, hoe vol de fles is en hoeveel vraag ernaar is.
 
 ## Er iets anders mee doen
 
-Een geur die je op je huid te veel vindt, kan op stof heel anders ruiken. Een keer spuiten op een kussen, in je kledingkast of op een sjaal en je ruikt hem zacht als je langsloopt. Pas op met lichte stoffen, want sommige parfums geven vlekken. Probeer het eerst op een stukje stof dat niemand ziet.
+Een geur die je op je huid te veel vindt, kan op stof heel anders ruiken. Spuit een keer op een kussen, in je kledingkast of op een sjaal, en je ruikt hem zacht als je langsloopt. Pas op met lichte stoffen, want sommige parfums geven vlekken. Probeer het eerst op een stukje stof dat niemand ziet.
 
 ## Wat het je vertelt over je smaak
 
