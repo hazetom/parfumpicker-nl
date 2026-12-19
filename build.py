@@ -883,8 +883,8 @@ def build_hoe_het_werkt():
     path = "/hoe-het-werkt/"
     base = depth_base(path)
     stappen = [
-        ("Jij vertelt wat je weet", "Zes korte vragen. Voor wie je zoekt, of diegene al een geur draagt, hoe je diegene zou omschrijven, hoe opvallend het mag zijn, wanneer hij of zij hem draagt en wat het mag kosten. Weet je iets niet, dan sla je het over."),
-        ("Wij zoeken de geur die erbij past", "We leggen jouw antwoorden naast alle parfums die je nu kunt kopen. Draagt diegene al iets, dan zoeken we een geur die daar in de buurt komt, en laten we die zelf weg. Past iets niet bij je budget, dan zetten we het niet bovenaan."),
+        ("Jij vertelt wat je weet", "Zes korte vragen. Voor wie je zoekt, of de ander al een geur draagt, hoe je die persoon zou omschrijven, hoe opvallend het mag zijn, wanneer het gedragen wordt en wat het mag kosten. Weet je iets niet, dan sla je het over."),
+        ("Wij zoeken de geur die erbij past", "We leggen jouw antwoorden naast alle parfums die je nu kunt kopen. Draagt de ander al iets, dan zoeken we een geur die daar in de buurt komt, en laten we die zelf weg. Past iets niet bij je budget, dan zetten we het niet bovenaan."),
         ("Jij krijgt een keuze", "Eén parfum waar wij zelf voor zouden gaan, met in gewone woorden hoe hij ruikt en waarom hij past. Daarnaast een paar andere die ook kunnen. Bevalt het, dan bestel je bij ICI Paris XL. Ons advies is gratis en je hebt geen account nodig."),
     ]
     stap_html = "\n".join(
@@ -1069,7 +1069,7 @@ def build_over_ons():
 <div class="breed"><div class="leestekst leestekst--recht">{rest}</div></div>
 {slot_html(base, "Probeer het zelf", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies in gewone woorden, voor iedereen die geen parfumkenner is.", content, path)
+    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies op basis van gegevens over ruim 750 parfums, in gewone woorden.", content, path)
     write_page(path, html_out)
 
 def build_faq():

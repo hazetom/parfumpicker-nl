@@ -10,7 +10,7 @@ with open(_PAD, encoding="utf-8") as _f:
     U = json.load(_f)
 
 CRITERIA = [
-    ("gelijkenis", "Gelijkenis", "Ken je een parfum dat diegene draagt? Dan vergelijken we elk parfum daarmee, noot voor noot."),
+    ("gelijkenis", "Gelijkenis", "Ken je een parfum dat de ander draagt? Dan vergelijken we elk parfum daarmee, noot voor noot."),
     ("richting", "Geurrichting", "Ken je er geen, dan kies je een richting: fris, bloemig, warm of houtig."),
     ("karakter", "Karakter", "Elegant, stoer, speels: hoeveel van jouw woorden passen bij de geur?"),
     ("sterkte", "Sterkte", "Dicht op de huid of merkbaar in de kamer. Net ernaast telt half."),
