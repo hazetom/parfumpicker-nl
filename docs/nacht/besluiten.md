@@ -12,3 +12,5 @@ Keuzes die ik zonder Tom maakte, met één regel waarom.
 - **De geur is "het", de drager "hij" of "ze".** In 15 herenverhalen was "hij" zowel de man als het parfum. Nu als regel in stemblad en woordenlijst.
 - **Amber als noot mag,** met erbij wat je ruikt. De woordenlijst stond het alleen als familienaam toe, maar het staat in de data als noot en de regel "feiten blijven gelijk" weegt zwaarder.
 - **"Daarna" en "Eerst" blijven deels:** een geur beschrijf je nu eenmaal in de tijd. Doel was het sjabloon breken, niet het woord verbieden.
+- **Ambroxan in de notenlijst heet "ambergrijsgeur", niet "ambergrijs".** Ambroxan is een gemaakte stof die naar ambergrijs ruikt; "ambergrijs" zou zeggen dat het echte ambergrijs erin zit. Het vakwoord zelf vermijden we (woordenlijst).
+- **Van de schermtekstredacteur overgenomen:** "Goed om te weten" heet "Handig om te weten", de notenlabels "Eerst / Daarna / Aan het eind" (in plaats van top, hart, basis), "Geurfamilie" heet "Geurrichting". Past bij de woordenlijst (de geur verandert in de tijd) en bij de woorden van de keuzehulp.

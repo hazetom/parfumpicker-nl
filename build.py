@@ -861,7 +861,7 @@ print("homepage geschreven")
 RICHTING_WOORD = {"Bloemig": "Bloemig", "Amber": "Warm", "Fris": "Fris", "Houtachtig": "Houtig"}
 # Noten zoals we ze laten zien: de data volgt de winkels, op de site volgen we docs/woordenlijst.md.
 # De uitslag krijgt deze lijst mee via PP_CONFIG (nootWoord), zodat er maar één lijst is.
-NOOT_WOORD = {"musk": "muskus", "witte musk": "witte muskus", "tonka": "tonkaboon", "ambroxan": "ambergrijs", "ambrox": "ambergrijs",
+NOOT_WOORD = {"musk": "muskus", "witte musk": "witte muskus", "tonka": "tonkaboon", "ambroxan": "ambergrijsgeur", "ambrox": "ambergrijsgeur",
               "houtachtig": "hout", "houtachtige noten": "hout", "aquatische noten": "zeelucht", "opoponax": "zoete hars",
               "daisy-accord": "madeliefje", "zilte accord": "zout", "kaviaar-accord": "kaviaar", "fruitig accord": "fruit",
               "mineraal accord": "steen", "houtaccoorden": "hout"}
