@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-19-video"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-a3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -92,7 +92,7 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 def euro(v):
-    return "€ " + f"{v:.2f}".replace(".", ",")
+    return "€\u00a0" + f"{v:.2f}".replace(".", ",")   # vaste spatie: het euroteken blijft bij het bedrag
 
 def fmt_ml(v):
     return f"{v:g}".replace(".", ",")
@@ -367,7 +367,17 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 {js}</body>
 </html>'''
 
+# Vaste spaties (U+00A0), zodat een regel niet breekt tussen het euroteken en het bedrag, en tussen 's en avonds.
+# Eén nabewerking voor alle pagina's, ook voor tekst uit data en inhoud. De JavaScript doet hetzelfde (src/assets/js/tekst.js).
+_APOSTROF = r"(?:'|\u2019|&#x27;|&#39;|&rsquo;|&#8217;)"
+_DAGDEEL = re.compile(r"((?:^|[^A-Za-z0-9\u00c0-\u024f])" + _APOSTROF + r"s) (?=(?:avonds|ochtends|middags|nachts|winters|zomers|morgens)\b)", re.I)
+_EURO = re.compile(r"€ (?=\d)")
+
+def vaste_spaties(tekst):
+    return _EURO.sub("€\u00a0", _DAGDEEL.sub("\\1\u00a0", tekst))
+
 def write_page(rel_path, html_str):
+    html_str = vaste_spaties(html_str)
     if rel_path.endswith("/"):
         out = os.path.join(DIST, rel_path.lstrip("/"), "index.html")
     else:
@@ -760,7 +770,7 @@ window.PP_CONFIG = {cfg};
     html_out = base_page(
         title="ParfumPicker.nl: vind in één minuut het perfecte parfum",
         description="Vind in één minuut het perfecte parfum, voor een cadeau of voor jezelf. Zes korte vragen, gratis en zonder account. Je ziet welke geur we zouden nemen, en waarom.",
-        content=content, path=path, extra_head=extra_head, scripts=("adres.js", "fles.js", "wizard.js", "uitleg.js"),
+        content=content, path=path, extra_head=extra_head, scripts=("tekst.js", "adres.js", "fles.js", "wizard.js", "uitleg.js"),
         ld=[{"@context": "https://schema.org", **org_ld(True)},
             {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "name": ORG_NAAM, "url": SITE_URL + "/",
              "inLanguage": "nl-NL", "publisher": {"@id": SITE_URL + "/#organisatie"}}])
@@ -845,7 +855,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("adres.js", "fles.js", "maat.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "adres.js", "fles.js", "maat.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")

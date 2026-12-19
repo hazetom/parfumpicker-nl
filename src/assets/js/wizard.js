@@ -46,7 +46,7 @@
   const RICHTING_ZIN = { fris: 'fris', bloemig: 'bloemig', warm: 'warm', houtig: 'houtig' };
   const STERKTE = { subtiel: 'subtiel', gemiddeld: 'gemiddeld sterk', opvallend: 'opvallend' };
   const MOMENT = { dagelijks: 'elke dag', kantoor: 'op kantoor', avond: "'s avonds", uitgaan: 'om uit te gaan' };
-  const euro = n => '€ ' + n;
+  const euro = n => '€\u00a0' + n;   // vaste spatie, zoals tekst.js
   const groot = s => /^'s\s/.test(s) ? s.slice(0, 3) + s.charAt(3).toUpperCase() + s.slice(4) : s.charAt(0).toUpperCase() + s.slice(1);
   const opsomming = l => l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
   const CONC = { EDT: 'eau de toilette', EDP: 'eau de parfum', Parfum: 'parfum', 'Parfum Intense': 'parfum intense', 'Extrait de Parfum': 'extrait de parfum' };

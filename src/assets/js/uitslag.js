@@ -8,8 +8,9 @@
   if (!wortel) return;
 
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
-  var euro = function (v) { return '€ ' + Number(v).toFixed(2).replace('.', ','); };
+  var T = window.PPTekst;   // tekst.js: vaste spaties en bedragen
+  var esc = function (s) { return T.vast(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
+  var euro = T.euro;
   var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   var datumNl = function (iso) { var d = String(iso || '').split('-'); return d.length === 3 ? Number(d[2]) + ' ' + MAANDEN[Number(d[1]) - 1] : ''; };
   var parfumUrl = function (id) { return CFG.base + 'parfums/' + id + '/index.html'; };
@@ -33,7 +34,7 @@
   }
 
   /* ---------- de zin bovenaan: wat je ons vertelde ---------- */
-  var MOMENT = { dagelijks: 'elke dag', kantoor: 'op kantoor', avond: "'s avonds", uitgaan: 'om uit te gaan' };
+  var MOMENT = { dagelijks: 'elke dag', kantoor: 'op kantoor', avond: "'s\u00a0avonds", uitgaan: 'om uit te gaan' };
   var RICHTING_ZIN = { fris: 'Een frisse geur', bloemig: 'Een bloemige geur', warm: 'Een warme geur', houtig: 'Een houtige geur' };
   function samenvatting(s) {
     var delen = [], zin = [];
@@ -49,7 +50,7 @@
     if (s.moment && s.moment.length) delen.push(opsomming(s.moment.map(function (m) { return MOMENT[m]; }).filter(Boolean)));
     if (s.seizoen.length) delen.push(s.seizoen.length > 1 ? 'het hele jaar' : s.seizoen[0] === 'lente_zomer' ? 'in lente en zomer' : 'in herfst en winter');
     if (delen.length) zin.push(eerstHoofdletter(delen.join(', ')) + '.');
-    if (typeof s.budget === 'number') zin.push('Tot ' + euro(s.budget).replace(',00', '') + '.');
+    if (typeof s.budget === 'number') zin.push('Tot ' + T.euroHeel(s.budget) + '.');
     else if (s.budget === null) zin.push('Het budget maakt niet uit.');
     return zin.join(' ');
   }

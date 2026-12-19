@@ -38,6 +38,14 @@ def check_ld(inhoud):
     return fouten
 
 
+LOSSE_SPATIE = re.compile(r"€ \d|(?:'|\u2019|&#x27;|&#39;)s (?:avonds|ochtends|middags|nachts|winters|zomers|morgens)\b", re.I)
+
+
+def check_vaste_spaties(inhoud):
+    """Geen gewone spatie tussen het euroteken en het bedrag, of tussen 's en avonds (het moet een vaste spatie zijn, U+00A0)."""
+    return [f"gewone spatie waar een vaste hoort: ...{inhoud[max(0, m.start() - 25):m.end() + 10]!r}" for m in list(LOSSE_SPATIE.finditer(inhoud))[:3]]
+
+
 def check_parfumtitel(pad, inhoud):
     """De <title> van een parfumpagina is korter dan 60 tekens."""
     m = re.search(r"<title>(.*?)</title>", inhoud, re.S)
@@ -61,6 +69,7 @@ def check_file(path):
     except Exception as e:
         return [str(e)]
     checker.errors.extend(check_ld(content))
+    checker.errors.extend(check_vaste_spaties(content))
     if os.sep + "parfums" + os.sep in path:
         checker.errors.extend(check_parfumtitel(path, content))
     return checker.errors

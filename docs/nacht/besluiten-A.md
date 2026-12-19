@@ -21,3 +21,11 @@ Keuzes die ik zonder Tom maakte, met één regel waarom.
 - **Volgorde van inkorten:** "geur, noten en prijs", dan "noten en prijs", dan "prijs"; zonder prijs "geur en noten", dan "geur"; dan alleen merk, naam en concentratie; dan zonder concentratie.
 - **Concentratie als afkorting:** "Eau de Parfum" wordt EDP en "Eau de Toilette" EDT. Staat de concentratie al in de naam (Dior Homme Parfum, Y Eau de Parfum Intense), dan komt ze niet dubbel. Staat het merk al in de naam (Dior Homme van Dior), dan komt het merk niet dubbel.
 - `og:title` volgt vanzelf de `<title>` (zelfde waarde in `base_page`).
+
+## A3 Vaste spaties
+
+- **Eén nabewerking in `write_page()`** (`vaste_spaties()` in build.py) voor `€ ` plus cijfer en voor `'s`, `’s`, `&#x27;s` plus avonds, ochtends, middags, nachts, winters, zomers en morgens. Zo gaat het ook goed in tekst uit data en inhoud. `euro()` geeft zelf al de vaste spatie.
+- **Gedeelde JS-helper `src/assets/js/tekst.js`** (`PPTekst.vast`, `euro`, `euroHeel`), geladen op Home en de uitslag. `uitslag.js` haalt alle tekst door `esc()`, dus ook de geurverhalen uit `verhalen.json` en de tekst uit `explain()`. De bestanden `verhalen.json` en `bronnen.js` zelf laat ik ongemoeid.
+- **Bij een bezit blijft de spatie gewoon** ("Rob's avonds" bestaat niet, maar het patroon vereist dat er geen letter voor de apostrof staat) en bij een langer woord ("'s avondsdienst").
+- **Controle:** `check_html.py` faalt nu op een gewone spatie na het euroteken en in 's avonds. Test: `tests/tekst.test.js`.
+- `ASSET_VERSION` is opgehoogd (JS gewijzigd).
