@@ -176,7 +176,7 @@ test('percentage is punten gedeeld door het maximum van de beantwoorde criteria'
   assert.strictEqual(u.maximum, 5);
 });
 
-test('gelijkenis is glijdend: score uit ruw, gewicht 5, lijkt_op telt niet mee', () => {
+test('gelijkenis is glijdend: score uit ruw, gewicht 6, lijkt_op telt niet mee', () => {
   assert.strictEqual(E.gelijkenisScore(0.20), 0);
   assert.strictEqual(E.gelijkenisScore(0.10), 0);
   assert.strictEqual(E.gelijkenisScore(0.55), 1);
@@ -186,7 +186,7 @@ test('gelijkenis is glijdend: score uit ruw, gewicht 5, lijkt_op telt niet mee',
   const k = klein();
   const u = E.explain(k, { voorWie: 'dames', bekendeGeurIds: ['a-edp'], cadeau: false });
   const kloon = u.top.find(x => x.id === 'kloon').criteria[0];
-  assert.strictEqual(kloon.gewicht, 5);
+  assert.strictEqual(kloon.gewicht, 6);
   assert.ok(Math.abs(kloon.ruw - 0.65) < 1e-9, 'zelfde accords en groep en familie: 0,35 + 0,20 + 0,10');
   assert.strictEqual(kloon.score, 1);
   assert.strictEqual(kloon.niveau, 'sterk');

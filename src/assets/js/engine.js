@@ -28,7 +28,8 @@
      ==================================================================================== */
 
   // Gewichten per criterium (staan op "Hoe het werkt").
-  var GEWICHT = {gelijkenis: 5, richting: 3, karakter: 3, sterkte: 2, moment: 1, seizoen: 1};
+  // Seizoen telt sinds 20 december 2026 voor 3 (was 1): een wintergeur als eerste keuze voor de zomer viel te vaak (docs/nacht/seizoen-meting.md).
+  var GEWICHT = {gelijkenis: 6, richting: 3, karakter: 3, sterkte: 2, moment: 1, seizoen: 3};
   // Gelijkenis is glijdend: score = (ruw - ONDER) / (BOVEN - ONDER), begrensd tussen 0 en 1.
   // ONDER is de mediaan van `ruw` over alle paren, BOVEN ligt rond het hoogste procent.
   var RUW_ONDER = 0.20, RUW_BOVEN = 0.55;
@@ -46,6 +47,8 @@
   var WEINIG_INFO_MAX = 4;
   // Een percentage van minstens dit getal telt als "goed".
   var GOED_VANAF = 70;
+  // Hoeveel punten de eerste keuze lager mag staan dan de beste, als de beste met een antwoord botst (zie botsing()).
+  var MARGE_ZWAAR = 3, MARGE_LICHT = 0;
   // Geurrichting: familie_hoofd en geurgroepen per richting.
   var RICHTING = {
     fris:    {familie: "Fris",       groepen: ["citrus", "aromatisch", "waterig", "groen"], bijvoeglijk: "frisse"},
@@ -294,9 +297,17 @@
       return g && g.namen.some(function(n){ return (p.seizoen || []).indexOf(n) > -1; });
     });
     var mis = seizoenen.filter(function(s){ return raak.indexOf(s) === -1; });
+    // Glijdend: bij één gekozen seizoensgroep het aandeel van de eigen seizoenen van het parfum dat in die groep valt.
+    // Lente en zomer bij een vraag om de zomer is 1, herfst en lente is 0,5, herfst en winter is 0. Beide groepen gekozen: 1 als er een past.
+    var score = raak.length ? 1 : 0;
+    if (raak.length && seizoenen.length === 1) {
+      var eigen = (p.seizoen || []).filter(function(n){ return SEIZOEN_GROEPEN.lente_zomer.namen.indexOf(n) > -1 || SEIZOEN_GROEPEN.herfst_winter.namen.indexOf(n) > -1; });
+      var binnen = eigen.filter(function(n){ return SEIZOEN_GROEPEN[seizoenen[0]].namen.indexOf(n) > -1; }).length;
+      score = eigen.length ? r9(binnen / eigen.length) : 1;
+    }
     var tekst = raak.length ? "Past bij " + opsomming(raak.map(function(s){ return SEIZOEN_GROEPEN[s].tekst; })) :
       "Past niet bij " + opsomming(seizoenen.map(function(s){ return SEIZOEN_GROEPEN[s] ? SEIZOEN_GROEPEN[s].tekst : s; }));
-    return maakCriterium("seizoen", raak.length ? 1 : 0, {raak: raak, mis: mis, tekst: tekst});
+    return maakCriterium("seizoen", score, {raak: raak, mis: mis, tekst: tekst});
   }
 
   function koopInfo(idx, p, budgetMax){
@@ -590,7 +601,7 @@
       else if (c.sleutel === "richting") voeg(c.punten, i, zinRichting(c, ctx));
     });
     var m = perSleutel.moment && perSleutel.moment.score >= 0.5 ? perSleutel.moment : null;
-    var s = perSleutel.seizoen && perSleutel.seizoen.score >= 0.5 ? perSleutel.seizoen : null;
+    var s = perSleutel.seizoen && perSleutel.seizoen.score > 0.5 ? perSleutel.seizoen : null;   // half in het seizoen is geen reden
     if (m || s) voeg((m ? m.punten : 0) + (s ? s.punten : 0), 99, zinMomentSeizoen(m, s, ctx));
     zinnen.sort(function(x, y){ return y.punten !== x.punten ? y.punten - x.punten : x.volgorde - y.volgorde; });
     return zinnen.slice(0, 3).map(function(z){ return z.tekst; });
@@ -627,6 +638,66 @@
     return null;
   }
 
+  // Waar de zin van maakGoedOmTeWeten over gaat, in dezelfde volgorde: "sterkte" en "seizoen" gaan tegen een antwoord in,
+  // "naam" niet. Los gehouden van de zinnen zelf, zodat de teksten kunnen veranderen zonder dat deze regel verschuift.
+  function wetenSoort(criteria, ctx){
+    var i, c;
+    for (i = 0; i < criteria.length; i++) if (criteria[i].sleutel === "sterkte" && criteria[i].score === 0.5) return "sterkte";
+    for (i = 0; i < criteria.length; i++) {
+      c = criteria[i];
+      if (c.sleutel === "seizoen" && c.score === 0 && (ctx.p.seizoen || []).length) {
+        var koud = ctx.p.seizoen.some(function(n){ return n === "herfst" || n === "winter"; });
+        var warm = ctx.p.seizoen.some(function(n){ return n === "lente" || n === "zomer"; });
+        if (koud !== warm) return "seizoen";
+      }
+    }
+    return maakGoedOmTeWeten(criteria, ctx) ? "naam" : null;
+  }
+
+  // De antwoorden als korte labels, zoals in data/weten-tegen.json: "sterkte:subtiel", "moment:kantoor", "seizoen:lente_zomer".
+  // Seizoen alleen bij één gekozen groep: wie beide kiest, wil het hele jaar.
+  function antwoordLabels(sterkte, momenten, seizoenen){
+    var uit = {};
+    if (sterkte) uit["sterkte:" + sterkte] = true;
+    momenten.forEach(function(m){ uit["moment:" + m] = true; });
+    if (seizoenen.length === 1) uit["seizoen:" + seizoenen[0]] = true;
+    return uit;
+  }
+
+  // Botst dit parfum met een antwoord? Zwaar: het seizoen past helemaal niet, de sterkte zit twee stappen naast de wens, of het
+  // geurverhaal zegt zelf iets dat tegen een antwoord ingaat (data/weten-tegen.json). Licht: de sterkte zit één stap ernaast; de engine
+  // schrijft dan een "Goed om te weten" over de sterkte. Geeft {zwaar: label of null, licht: true of false}.
+  function botsing(item, criteria, ctx, labels, verhaalTegen){
+    var zwaar = null, licht = false, i;
+    for (i = 0; i < criteria.length; i++) {
+      var c = criteria[i];
+      if (c.sleutel === "seizoen" && c.score === 0 && (ctx.p.seizoen || []).length) zwaar = zwaar || "seizoen";
+      if (c.sleutel === "sterkte" && c.score === 0) zwaar = zwaar || "sterkte";
+      if (c.sleutel === "sterkte" && c.score === 0.5) licht = true;
+    }
+    var tegen = verhaalTegen && verhaalTegen[item.id] && verhaalTegen[item.id].tegen || [];
+    for (i = 0; i < tegen.length && !zwaar; i++) if (labels[tegen[i]]) zwaar = tegen[i];
+    return {zwaar: zwaar, licht: licht};
+  }
+
+  // Een eerste keuze die één stap naast de gekozen sterkte zit, krijgt geen zin dat hij "steviger dan je vroeg" is: een stap
+  // ernaast telt half en gaat niet tegen de wens in. Wel een tip over het spuiten, zodat hij uitkomt zoals gevraagd.
+  function sterkteTip(criteria, id){
+    for (var i = 0; i < criteria.length; i++) {
+      var c = criteria[i];
+      if (c.sleutel !== "sterkte" || c.score !== 0.5) continue;
+      var steviger = STERKTE_NAAM.indexOf(c.klasse) > STERKTE_NAAM.indexOf(c.sterkte);
+      return kies(steviger ? [
+        "Eén keer spuiten is genoeg: deze heeft niet veel nodig.",
+        "Begin met één keer spuiten. Meer heeft deze niet nodig."
+      ] : [
+        "Een keer extra spuiten mag gerust, dan ruik je hem beter.",
+        "Spuit gerust wat royaler, dan komt hij beter uit."
+      ], id, "sterktetip");
+    }
+    return null;
+  }
+
   function sterkteKlasseVan(p){ return klasseVan(p.sillage); }
 
   function gelijkenisVan(item){
@@ -648,6 +719,9 @@
       var p = ctx.perId[it.id];
       return !!it.koop && p.merk + "|" + basisNaam(p.naam) !== basisEerste;
     });
+    // Andere keuzes die zwaar met een antwoord botsen (seizoen, sterkte of hun eigen verhaal) komen pas aan bod als het zonder
+    // hen niet lukt om er twee te vinden. Verder blijft de volgorde van de ranking.
+    if (ctx.zwaar) kandidaten = kandidaten.filter(function(it){ return !ctx.zwaar[it.id]; }).concat(kandidaten.filter(function(it){ return ctx.zwaar[it.id]; }));
     function label(it){
       var p = ctx.perId[it.id], vrij = function(l){ return l && !gebruikt[l]; };
       var opties = [], g = gelijkenisVan(it);
@@ -726,6 +800,8 @@
       return (KLASSE_MAX[p.prijsklasse] == null ? Infinity : KLASSE_MAX[p.prijsklasse]) <= budgetMax;
     }
     var binnenBudget = pool.filter(inBudget);
+    var labels = antwoordLabels(sterkte, momenten, seizoenen);
+    var verhaalTegen = bronnen.wetenTegen && bronnen.wetenTegen.parfums;
 
     // 2. Criteria en 4. volgorde.
     function maakRecord(p){
@@ -747,9 +823,10 @@
       var percentage = maximum > 0 ? Math.floor(puntenTonen / maximum * 100 + 1e-9) : null;
       var ctx = {p: p, idx: idx, perId: idx.perId, refs: refs, v: v};
       var item = {id: p.id, punten: punten, puntenTonen: puntenTonen, percentage: percentage, gelijkMetVorige: false, criteria: criteria, koop: null,
-        redenen: maakRedenen(criteria, ctx), goedOmTeWeten: maakGoedOmTeWeten(criteria, ctx)};
+        redenen: maakRedenen(criteria, ctx), goedOmTeWeten: maakGoedOmTeWeten(criteria, ctx), wetenSoort: wetenSoort(criteria, ctx)};
       return {p: p, item: item, pk: Math.round(punten * 1e6), rk: Math.round(ruw * 1e6),
-        enen: criteria.filter(function(c){ return c.score === 1; }).length};
+        enen: criteria.filter(function(c){ return c.score === 1; }).length,
+        botsing: botsing(item, criteria, ctx, labels, verhaalTegen)};
     }
     var top = [], zonder = [], tips = [];
     binnenBudget.forEach(function(p){
@@ -774,6 +851,32 @@
       });
     }
     [top, zonder, tips].forEach(function(l){ l.sort(vergelijkVolgorde); markeerGelijk(l); });
+    // De eerste keuze gaat niet tegen een antwoord in (zie botsing() en docs/nacht/seizoen-meting.md). Botst de beste zwaar, dan wordt
+    // de hoogste zonder botsing de eerste keuze als die hooguit MARGE_ZWAAR punten lager staat, en anders de hoogste zonder zware
+    // botsing binnen die marge. Botst de beste licht, dan alleen een parfum zonder botsing dat hooguit MARGE_LICHT lager staat: zoveel
+    // kost een stap naast de sterkte. De rest van de lijst blijft op volgorde.
+    var verschoven = null;
+    function zoekEerste(mag, marge){
+      for (var vi = 1; vi < top.length; vi++) {
+        if (top[0].item.punten - top[vi].item.punten > marge + 1e-9) return -1;
+        if (mag(top[vi].botsing)) return vi;
+      }
+      return -1;
+    }
+    if (top.length && (top[0].botsing.zwaar || top[0].botsing.licht)) {
+      var b0 = top[0].botsing, schoon = function(b){ return !b.zwaar && !b.licht; };
+      var plek = zoekEerste(schoon, b0.zwaar ? MARGE_ZWAAR : MARGE_LICHT);
+      if (plek < 0 && b0.zwaar) plek = zoekEerste(function(b){ return !b.zwaar; }, MARGE_ZWAAR);
+      if (plek < 0 && b0.zwaar) plek = zoekEerste(function(b){ return !b.zwaar; }, Infinity);
+      if (plek > 0) {
+        verschoven = {id: top[plek].p.id, plaats: plek, minder: Math.max(0, r9(top[0].item.punten - top[plek].item.punten)), botsing: b0.zwaar || "sterkte half"};
+        top.unshift(top.splice(plek, 1)[0]);
+        markeerGelijk(top);
+      }
+    }
+    if (top.length && top[0].botsing.licht) { top[0].item.goedOmTeWeten = sterkteTip(top[0].item.criteria, top[0].p.id); top[0].item.wetenSoort = "sterktetip"; }
+    var zwaarBotsend = {};
+    top.forEach(function(x){ if (x.botsing.zwaar) zwaarBotsend[x.p.id] = true; });
     top.forEach(function(x){ x.item.koop = koopInfo(idx, x.p, budgetMax); });
     tips.forEach(function(x){ if (idx.teKoop[x.p.id]) x.item.koop = koopInfo(idx, x.p, budgetMax); });
     // Een tip net boven het budget: lijkt duidelijk meer op de bekende geur dan de eerste keuze.
@@ -816,8 +919,9 @@
       zonderPrijs: zonder.slice(0, ZONDER_PRIJS_MAX).map(function(x){ return x.item; }),
       tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; }),
       zelfdeGeur: zelfdeGeur,
-      keuzes: maakKeuzes(top.slice(0, TOP_MAX).map(function(x){ return x.item; }), {perId: idx.perId, sterkte: sterkte, richting: richting}),
+      keuzes: maakKeuzes(top.slice(0, TOP_MAX).map(function(x){ return x.item; }), {perId: idx.perId, sterkte: sterkte, richting: richting, zwaar: zwaarBotsend}),
       tipBovenBudget: tipBovenBudget,
+      eersteVerschoven: verschoven,
       bekend: maakBekend(bronnen.top10, voorWie, idx, refIds, inBudget, budgetMax, top)
     };
     // Lijkt een andere keuze of de tip meer op de bekende geur, zeg dan eerlijk waarom deze toch eerst staat.

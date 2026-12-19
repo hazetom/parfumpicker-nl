@@ -9,7 +9,7 @@ const data = (f) => path.join(__dirname, '..', '..', 'data', f);
 const json = (f) => JSON.parse(fs.readFileSync(data(f), 'utf8'));
 const parfums = fs.readFileSync(data('parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const perId = Object.fromEntries(parfums.map(p => [p.id, p]));
-const bronnen = { parfums, aanbod: json('aanbod.json'), accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json'), top10: json('top10.json') };
+const bronnen = { parfums, aanbod: json('aanbod.json'), accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json'), top10: json('top10.json'), wetenTegen: json('weten-tegen.json') };
 
 function a(extra) {
   return Object.assign({ voorWie: 'alle', bekendeGeurIds: [], richting: null, karakter: [], sterkte: null, moment: [], seizoen: [], budgetMax: null, cadeau: true }, extra);

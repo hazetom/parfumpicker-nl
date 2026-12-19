@@ -7,12 +7,12 @@
   "kenmerken": 6751
  },
  "gewicht": {
-  "gelijkenis": 5,
+  "gelijkenis": 6,
   "richting": 3,
   "karakter": 3,
   "sterkte": 2,
   "moment": 1,
-  "seizoen": 1
+  "seizoen": 3
  },
  "grenzen": {
   "onder": 20,
@@ -67,6 +67,6 @@
   ],
   "zelfdeFamilie": true,
   "overlap": 52,
-  "punten": 4.6
+  "punten": 5.5
  }
 }

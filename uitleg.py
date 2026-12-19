@@ -15,7 +15,7 @@ CRITERIA = [
     ("karakter", "Karakter", "Elegant, stoer, speels: hoeveel van jouw woorden passen bij de geur?"),
     ("sterkte", "Sterkte", "Dicht op de huid of merkbaar in de kamer. Net ernaast telt half."),
     ("moment", "Moment", "Voor elke dag, op kantoor, in de avond of om uit te gaan."),
-    ("seizoen", "Seizoen", "Een geur die bij de kou past, is in de zomer soms te zwaar."),
+    ("seizoen", "Seizoen", "Een geur die bij de kou past, is in de zomer soms te zwaar. Past hij maar half bij jouw seizoen, dan telt het half."),
 ]
 DEEL_NAAM = {
     "accords": ("Hoofdtonen", "Wat je als eerste in de geur herkent"),

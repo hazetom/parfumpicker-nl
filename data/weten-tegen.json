@@ -1,0 +1,469 @@
+{
+ "_uitleg": "Per geurverhaal met een 'goed om te weten' (data/verhalen.jsonl): tegen welk antwoord die zin ingaat. Met de hand gelezen op 20 december 2026. 'tekst' is de zin zoals hij toen was; verandert het verhaal, dan faalt tests/weten-tegen.test.js en moet je de regel opnieuw lezen. De engine kiest geen eerste keuze waarvan de zin tegen een antwoord ingaat (zie docs/engine-contract.md).",
+ "parfums": {
+  "armani-emporio-swy-absolutely": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Van alle Stronger With You-geuren is dit de zoetste en de sterkste, dus begin met één keer spuiten."
+  },
+  "armani-emporio-swy-intensely": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is zoeter en sterker dan de gewone Stronger With You, dus wees zuinig met spuiten."
+  },
+  "azzaro-chrome": {
+   "tegen": [],
+   "tekst": "Na een paar uur is hij weg, dus een klein flesje om bij te spuiten is handig."
+  },
+  "azzaro-the-most-wanted-parfum": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is heel sterk: twee keer spuiten is genoeg voor een hele nacht uit."
+  },
+  "boss-bottled": {
+   "tegen": ["moment:avond"],
+   "tekst": "Voor de avond is er ook Boss Bottled Elixir, die een stuk zwaarder is."
+  },
+  "boss-bottled-elixir": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Veel sterker dan de gewone Boss Bottled: met één of twee keer spuiten kom je de avond door."
+  },
+  "boss-bottled-tonic": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "De gewone Boss Bottled is warmer en zoeter, dus Tonic past beter bij de zomer."
+  },
+  "boss-the-scent-elixir": {
+   "tegen": ["sterkte:subtiel", "seizoen:lente_zomer"],
+   "tekst": "Hij is sterker en donkerder dan de gewone The Scent, en vooral iets voor de kou."
+  },
+  "burberry-hero": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "De Hero Parfum is donkerder en warmer, en past beter bij de winter."
+  },
+  "burberry-hero-parfum": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is zwaarder en blijft langer dan de gewone Hero, dus spuit niet te veel."
+  },
+  "bvlgari-omnia-coral": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Het is een zachte geur die ze vooral zelf ruikt."
+  },
+  "cacharel-noa": {
+   "tegen": [],
+   "tekst": "Na een paar uur is het weg, dus ze spuit 's middags gerust nog een keer."
+  },
+  "calvin-klein-ck-one": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Spuit gerust wat royaler, want hij is licht en na een paar uur weg."
+  },
+  "calvin-klein-obsession": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het is zo sterk dat de hele tafel het ruikt, dus één keer spuiten is genoeg."
+  },
+  "carolina-herrera-212": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Het blijft dicht bij de huid, dus niemand op kantoor heeft er last van."
+  },
+  "carolina-herrera-good-girl": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het is heel sterk, en de fles heeft de vorm van een naaldhak: leuk om cadeau te doen."
+  },
+  "chanel-allure-homme": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "Voor warme zomerdagen is Allure Homme Sport de frissere keus."
+  },
+  "chanel-allure-homme-sport-superleggera": {
+   "tegen": [],
+   "tekst": "Hij is wat droger en houtiger dan de gewone Allure Homme Sport."
+  },
+  "chanel-allure-sensuelle": {
+   "tegen": [],
+   "tekst": "Het is zoeter en warmer dan de gewone Allure Eau de Parfum."
+  },
+  "chanel-allure-sport": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "Voor de herfst is de gewone Allure Homme warmer."
+  },
+  "chanel-bleu-de-chanel-eau-de-parfum": {
+   "tegen": [],
+   "tekst": "Hij is warmer en sterker dan de Eau de Toilette, en de Parfum is nog wat zwaarder."
+  },
+  "chanel-bleu-edt": {
+   "tegen": [],
+   "tekst": "Wil hij dat het langer blijft, kijk dan naar de Eau de Parfum of de Parfum."
+  },
+  "chanel-bleu-parfum": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "Van de drie Bleu de Chanel-geuren is dit de zwaarste, dus voor de zomer is de Eau de Toilette fijner."
+  },
+  "chanel-chance-eau-fraiche": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Wil ze dat het meer opvalt, dan is de Chance Eau de Parfum voller."
+  },
+  "chanel-chance-eau-tendre": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Van de vier Chance-geuren is dit de zachtste."
+  },
+  "chanel-chance-edp": {
+   "tegen": [],
+   "tekst": "Voor iets lichters zijn er Chance Eau Fraîche, Eau Tendre en Eau Vive."
+  },
+  "chanel-coco": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het blijft uren in haar sjaal of jas hangen, dus wees zuinig met spuiten."
+  },
+  "chanel-egoiste": {
+   "tegen": ["moment:dagelijks", "moment:kantoor"],
+   "tekst": "Platinum Égoïste is lichter en beter voor overdag en op kantoor."
+  },
+  "chanel-platinum-egoiste": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "Voor winteravonden is de gewone Égoïste warmer en zwaarder."
+  },
+  "chloe-nomade": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het is vrij sterk: op kantoor ruiken collega's het al als ze langs haar bureau lopen."
+  },
+  "davidoff-cool-water-intense": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is een stuk sterker dan het origineel: twee keer spuiten is genoeg."
+  },
+  "davidoff-cool-water-woman": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Je ruikt het vooral van dichtbij, niet aan de andere kant van de kamer."
+  },
+  "dg-light-blue-homme": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Hij is licht en vervliegt snel, dus spuit 's middags gerust nog een keer."
+  },
+  "dg-the-one-men": {
+   "tegen": [],
+   "tekst": "Er is ook een Eau de Parfum van The One, die warmer is en langer blijft."
+  },
+  "dior-dior-homme-parfum": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Sterker en donkerder dan de gewone Dior Homme, en hij blijft veel langer."
+  },
+  "dior-diorissimo": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Anderen ruiken het alleen als ze dichtbij staan."
+  },
+  "dior-eau-sauvage": {
+   "tegen": [],
+   "tekst": "Ondanks de naam ruikt hij heel anders dan Sauvage: een stuk lichter en droger."
+  },
+  "dior-fahrenheit": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is sterk, dus op kantoor is één keer spuiten genoeg."
+  },
+  "dior-homme": {
+   "tegen": [],
+   "tekst": "Er is ook Dior Homme Intense, en daarin zit nog meer iris."
+  },
+  "dior-homme-cologne": {
+   "tegen": [],
+   "tekst": "Niet te verwarren met Dior Homme zelf, want dat is een heel andere geur."
+  },
+  "dior-homme-intense": {
+   "tegen": [],
+   "tekst": "Hij blijft heel lang hangen: doet hij hem om zeven uur op, dan ruik je hem na middernacht nog."
+  },
+  "dior-hypnotic-poison": {
+   "tegen": [],
+   "tekst": "Wil ze het minder zoet en meer bloemig, kijk dan ook naar Pure Poison van Dior."
+  },
+  "dior-jadore-edp": {
+   "tegen": ["moment:dagelijks"],
+   "tekst": "Voor overdag is de Eau de Toilette van J'adore lichter."
+  },
+  "dior-jadore-edt": {
+   "tegen": [],
+   "tekst": "De Eau de Parfum van J'adore is voller en blijft langer hangen."
+  },
+  "dior-jadore-lor": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het is een stuk zwaarder en zoeter dan de gewone J'adore, dus wees zuinig met spuiten."
+  },
+  "dior-miss-dior-blooming-bouquet": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "De Miss Dior Eau de Parfum is voller en blijft langer, als ze dit te licht vindt."
+  },
+  "dior-miss-dior-edp": {
+   "tegen": [],
+   "tekst": "Wil ze iets lichters, kijk dan ook naar Miss Dior Blooming Bouquet."
+  },
+  "dior-poison": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Je ruikt het door de hele kamer, ook als ze maar één keer spuit."
+  },
+  "dior-sauvage-eau-de-parfum": {
+   "tegen": [],
+   "tekst": "De Eau de Toilette is frisser, en de Parfum en de Elixir zijn zwaarder voor de winter."
+  },
+  "dior-sauvage-edt": {
+   "tegen": [],
+   "tekst": "Dit is de frisste Sauvage, en de Eau de Parfum en de Parfum ruiken warmer en voller."
+  },
+  "dior-sauvage-elixir": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het ruikt heel anders dan de gewone Sauvage: veel zwaarder en zoeter, en ook veel sterker."
+  },
+  "dior-sauvage-parfum": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "Wil hij iets frissers voor de zomer, dan is de Sauvage Eau de Toilette een betere keus."
+  },
+  "dolce-gabbana-3-limperatrice": {
+   "tegen": [],
+   "tekst": "Na een paar uur is het meeste weg, dus bijspuiten hoort erbij."
+  },
+  "dolce-gabbana-dolce": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Wie verder weg staat, ruikt er weinig van."
+  },
+  "dolce-gabbana-k-edp": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "De K Eau de Toilette is lichter en frisser, en fijner in de zomer."
+  },
+  "dolce-gabbana-k-edt": {
+   "tegen": [],
+   "tekst": "Wil hij iets vollers, kijk dan ook naar de K Eau de Parfum."
+  },
+  "elie-saab-girl-of-now-forever": {
+   "tegen": ["moment:dagelijks", "moment:kantoor"],
+   "tekst": "Voor overdag is de gewone Girl of Now een betere keus: fruitiger en wat lichter."
+  },
+  "emporio-armani-stronger-with-you-parfum": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is erg sterk, en de gewone Stronger With You is een stuk lichter."
+  },
+  "giorgio-armani-acqua-di-gioia": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Anderen ruiken het pas als ze dichtbij komen."
+  },
+  "giorgio-armani-code-eau-de-parfum": {
+   "tegen": [],
+   "tekst": "Hij is warmer en voller dan de gewone Code van Armani."
+  },
+  "giorgio-armani-si-passione-intense": {
+   "tegen": ["sterkte:subtiel", "seizoen:lente_zomer"],
+   "tekst": "Het is sterk en zwaar: op een zomerdag kun je beter iets lichters kiezen."
+  },
+  "givenchy-gentleman-boisee": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is heel sterk: in de auto of een warme kamer is één keer spuiten al veel."
+  },
+  "givenchy-linterdit": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Ze hoeft er niet veel van op te doen, want het is een sterke geur."
+  },
+  "givenchy-organza": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Begin met één keer spuiten, want het vult al snel de kamer."
+  },
+  "gucci-guilty-absolute-pour-femme": {
+   "tegen": [],
+   "tekst": "De gewone Guilty Pour Femme is lichter: deze is warmer en blijft langer hangen."
+  },
+  "gucci-guilty-pour-femme": {
+   "tegen": [],
+   "tekst": "Wil ze iets warmers dat langer blijft, kijk dan naar Guilty Absolute Pour Femme."
+  },
+  "guerlain-lhomme-ideal": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "Voor de winter is er ook L'Homme Idéal Extrême, die zwaarder is en langer blijft."
+  },
+  "guerlain-lhomme-ideal-extreme": {
+   "tegen": ["sterkte:subtiel", "moment:kantoor"],
+   "tekst": "Sterker en zoeter dan de gewone L'Homme Idéal, en op kantoor al snel te veel."
+  },
+  "guerlain-mitsouko": {
+   "tegen": [],
+   "tekst": "Niet iedereen houdt van zo'n droge, klassieke geur, dus vooral een cadeau voor wie Mitsouko al kent."
+  },
+  "guerlain-shalimar": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Een klein beetje is genoeg, want het is sterk."
+  },
+  "hermes-eau-des-merveilles": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Het is een zachte geur: wie verder weg staat, ruikt er weinig van."
+  },
+  "hermes-elixir-des-merveilles": {
+   "tegen": [],
+   "tekst": "Houdt ze niet zo van zoet, kijk dan naar de gewone Eau des Merveilles, die is lichter."
+  },
+  "jean-paul-gaultier-le-beau-le-parfum": {
+   "tegen": [],
+   "tekst": "Hij blijft een stuk langer hangen dan de gewone Le Beau."
+  },
+  "jean-paul-gaultier-le-male-le-parfum": {
+   "tegen": [],
+   "tekst": "Blijft veel langer hangen dan de gewone Le Male, dus 's avonds hoeft hij niet bij te spuiten."
+  },
+  "joop-homme": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is zoet en sterk, en in een warme kamer ruikt iedereen hem meteen."
+  },
+  "jpg-classique": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "Het is vrij zoet en blijft lang hangen, dus op een warme dag kan het te veel zijn."
+  },
+  "jpg-le-male": {
+   "tegen": [],
+   "tekst": "Wil hij het nog zoeter en zwaarder, dan is er ook Le Male Elixir."
+  },
+  "jpg-le-male-elixir": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Heel sterk: één keer spuiten is genoeg voor de hele avond."
+  },
+  "jpg-scandal": {
+   "tegen": [],
+   "tekst": "Het is heel zoet, dus vooral een cadeau voor wie van zoete geuren houdt."
+  },
+  "kenzo-leau-par-kenzo": {
+   "tegen": [],
+   "tekst": "Lekker licht, maar na een paar uur moet ze wel opnieuw spuiten."
+  },
+  "lancome-la-vie-est-belle": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Overdag is één keer spuiten genoeg, want het is zoet en blijft heel lang."
+  },
+  "marc-jacobs-daisy": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Anderen ruiken het pas als ze vlakbij staan."
+  },
+  "marc-jacobs-daisy-eau-so-fresh": {
+   "tegen": [],
+   "tekst": "Lichter en fruitiger dan de gewone Daisy: fijn als ze die te zwaar vindt."
+  },
+  "montblanc-legend-spirit": {
+   "tegen": [],
+   "tekst": "Na de lunch nog een keer spuiten kan geen kwaad."
+  },
+  "moschino-fresh-couture": {
+   "tegen": [],
+   "tekst": "Het blijft niet lang hangen, dus 's middags moet ze waarschijnlijk nog een keer spuiten."
+  },
+  "mugler-alien": {
+   "tegen": [],
+   "tekst": "Het blijft heel lang hangen: op een trui ruik je het een dag later nog."
+  },
+  "mugler-alien-goddess": {
+   "tegen": [],
+   "tekst": "De gewone Alien is een stuk zwaarder, dus voor overdag past deze beter."
+  },
+  "mugler-amen": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is heel sterk en vult snel een kamer, dus begin met één keer spuiten."
+  },
+  "mugler-angel": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Heel sterk: één keer spuiten vult al een lift."
+  },
+  "mugler-angel-nova": {
+   "tegen": [],
+   "tekst": "Eén of twee keer spuiten is genoeg, anders wordt het snel te zoet."
+  },
+  "narciso-rodriguez-for-her": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "Voor overdag in de zomer is de Eau de Toilette van For Her lichter."
+  },
+  "narciso-rodriguez-for-her-eau-de-toilette": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Wil ze wat meer, dan is de Eau de Parfum van For Her voller en blijft die langer."
+  },
+  "narciso-rodriguez-narciso-poudree": {
+   "tegen": [],
+   "tekst": "Het is zachter en poederiger dan de gewone Narciso."
+  },
+  "paco-1million": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is erg zoet en sterk: in een kleine ruimte, zoals de auto, ruikt iedereen mee."
+  },
+  "paco-invictus-victory": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "Wil hij iets zwaarders voor de winter, kijk dan naar Invictus Victory Elixir."
+  },
+  "paco-phantom": {
+   "tegen": [],
+   "tekst": "Met twee keer spuiten komt hij de hele werkdag door."
+  },
+  "paco-rabanne-1-million-elixir": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Nog zoeter en zwaarder dan de gewone 1 Million, dus spuit er zuinig mee."
+  },
+  "paco-rabanne-invictus-victory-elixir": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is veel zoeter en zwaarder dan de gewone Invictus, dus meer dan twee keer spuiten is te veel."
+  },
+  "paco-rabanne-lady-million": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het is erg zoet en sterk, en een beetje is al veel."
+  },
+  "paco-rabanne-olympea": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Wees zuinig met spuiten: het is sterk en blijft heel lang hangen."
+  },
+  "prada-luna-rossa-black": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Hij is sterk: wie naast hem aan tafel zit, ruikt hem de hele avond."
+  },
+  "prada-paradoxe": {
+   "tegen": [],
+   "tekst": "Wil ze het voller en warmer, dan is Paradoxe Intense de zwaardere variant."
+  },
+  "prada-paradoxe-intense": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Een stuk sterker dan de gewone Paradoxe: één of twee keer spuiten is genoeg."
+  },
+  "ralph-lauren-ralph": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Het is licht en na een paar uur grotendeels weg, dus een klein flesje in haar tas is handig."
+  },
+  "versace-bright-crystal-absolu": {
+   "tegen": ["seizoen:lente_zomer"],
+   "tekst": "De gewone Bright Crystal is lichter, en die past beter bij de zomer."
+  },
+  "versace-eros-edt": {
+   "tegen": ["seizoen:herfst_winter"],
+   "tekst": "Zoekt hij iets warmers voor de winter, dan is Eros Flame kruidiger."
+  },
+  "versace-eros-flame": {
+   "tegen": [],
+   "tekst": "Hij is warmer en kruidiger dan de gewone Eros, en een stuk minder fris."
+  },
+  "versace-man-eau-fraiche": {
+   "tegen": ["sterkte:opvallend"],
+   "tekst": "Anderen ruiken hem pas als ze vlakbij staan."
+  },
+  "versace-yellow-diamond": {
+   "tegen": [],
+   "tekst": "Na een paar uur ruik je het nauwelijks nog, dus overdag moet ze een keer bijspuiten."
+  },
+  "vr-flowerbomb": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Het vult snel een kamer en blijft heel lang hangen, dus spuit liever te weinig dan te veel."
+  },
+  "vr-flowerbomb-extreme": {
+   "tegen": ["sterkte:subtiel"],
+   "tekst": "Eén keer spuiten is ruim genoeg."
+  },
+  "ysl-black-opium": {
+   "tegen": ["sterkte:subtiel", "moment:kantoor"],
+   "tekst": "Op kantoor is het al snel te veel: de koffie en vanille vullen de hele kamer."
+  },
+  "ysl-myslf-le-parfum": {
+   "tegen": [],
+   "tekst": "Hij heeft meer peper dan de gewone MYSLF en blijft langer hangen."
+  },
+  "ysl-opium": {
+   "tegen": ["sterkte:subtiel", "moment:kantoor"],
+   "tekst": "Eén keer spuiten is genoeg voor een hele kamer, dus op kantoor is het te veel."
+  },
+  "ysl-y-edp": {
+   "tegen": [],
+   "tekst": "De Eau de Toilette is lichter, en de Intense juist voller."
+  },
+  "ysl-y-le-parfum": {
+   "tegen": ["moment:dagelijks", "moment:kantoor"],
+   "tekst": "Voor overdag is de gewone Y Eau de Parfum lichter en frisser."
+  }
+ }
+}

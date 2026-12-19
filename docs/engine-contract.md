@@ -58,12 +58,12 @@ Apart gezet, dus niet in de pool:
 
 | Criterium | Gewicht | Score |
 |---|---|---|
-| Gelijkenis met bekende geur | 5 | glijdend, zie hieronder |
+| Gelijkenis met bekende geur | 6 (was 5, sinds 20 december 2026) | glijdend, zie hieronder |
 | Geurrichting | 3 | 1 als de hoofdfamilie past, 0,5 als de richting als geurgroep in de accords voorkomt |
 | Karakter | 3 | aandeel gekozen kenmerken dat het parfum heeft |
 | Sterkte | 2 | 1 in de gekozen klasse, 0,5 in de klasse ernaast |
 | Moment | 1 | aandeel gekozen momenten dat past |
-| Seizoen | 1 | 1 als een gekozen seizoen past |
+| Seizoen | 3 (was 1, sinds 20 december 2026) | één gekozen groep: het aandeel van de eigen seizoenen van het parfum dat in die groep valt (lente en zomer bij zomer 1, herfst en lente 0,5, herfst en winter 0); beide groepen: 1 als er een past |
 
 **Gelijkenis** tussen parfum P en bekende geur R is alleen gemeten overlap:
 
@@ -223,3 +223,15 @@ Eén item of `null`. Alleen met een budget en een bekende geur. Kandidaat: te ko
 - Labels gaan niet tegen de wens in. "Iets zachter" en "Iets steviger" alleen zonder gekozen sterkte, of als de andere niet verder van de gekozen klasse ligt dan de eerste keuze. Familielabels bij een gekozen richting alleen als de andere in die richting valt. Valt een label af, dan probeert de kandidaat het volgende uit de volgorde.
 - Bij `voorWie: "alle"` met bekende geuren die allemaal hetzelfde geslacht hebben (heren of dames, geen unisex) bestaat de pool uit dat geslacht plus unisex. Het voornaamwoord blijft "diegene" (of "je").
 - Elk criterium heeft vijf of zes zinsvormen, zodat zinnen minder snel terugkomen.
+
+## Seizoen zwaarder en geen eerste keuze die tegen een antwoord ingaat (20 december 2026, voorstel op `nacht-voorstellen`)
+
+Gemeten met `node tools/audit/seizoen.js`; cijfers en afwegingen in `docs/nacht/seizoen-meting.md`.
+
+- **Gewichten.** Seizoen 3 (was 1) en glijdend (zie de tabel). Gelijkenis 6 (was 5), zodat de bekende geur ongeveer hetzelfde aandeel in het maximum houdt (6 van 15 tegen 5 van 12). Een seizoen dat maar half past (score 0,5 of lager) is geen reden in `redenen`.
+- **Botsing.** Per parfum in `top` bepaalt de engine of het met een antwoord botst. Zwaar: het seizoen past helemaal niet (score 0), de sterkte zit twee stappen naast de wens (score 0), of het "goed om te weten" uit het geurverhaal gaat tegen een antwoord in volgens `data/weten-tegen.json`. Licht: de sterkte zit één stap ernaast (score 0,5).
+- **Eerste keuze.** Botst `top[0]` zwaar, dan wordt de hoogste zonder botsing de eerste keuze als die hooguit 3 punten lager staat (`MARGE_ZWAAR`); anders de hoogste zonder zware botsing binnen 3 punten; anders de hoogste zonder zware botsing, hoe ver ook. Botst `top[0]` licht, dan alleen een parfum zonder botsing met evenveel punten (`MARGE_LICHT` 0). Het gekozen parfum gaat naar voren in `top`; de rest blijft op volgorde. `keuzes.eerste` blijft `top[0]`. `eersteVerschoven` is `null` of `{id, plaats, minder, botsing}`: van welke plaats hij kwam en hoeveel punten lager hij stond.
+- **Een stap naast de sterkte.** Blijft de eerste keuze één stap naast de gekozen sterkte, dan is zijn `goedOmTeWeten` een spuittip zonder "dan je vroeg" (een stap ernaast telt half en gaat niet tegen de wens in). Bij de andere items blijft de gewone zin.
+- **`wetenSoort`** op elk item: `"sterkte"`, `"seizoen"`, `"naam"`, `"sterktetip"` of `null`: waar `goedOmTeWeten` over gaat.
+- **Andere keuzes.** Kandidaten die zwaar botsen komen in `keuzes.anderen` pas aan bod als het zonder hen niet lukt.
+- **Bron.** `bronnen.wetenTegen` is `data/weten-tegen.json` (`build.py` geeft alleen de labels mee). Ontbreekt die, dan tellen de verhalen niet mee. `tests/engine-seizoen.test.js` faalt als een verhaal verandert zonder dat de regel opnieuw gelezen is.

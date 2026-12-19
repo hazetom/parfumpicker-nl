@@ -16,6 +16,10 @@ Bouw eerst de site: `python build.py`.
   `robots.txt` en `sitemap.xml` zijn bereikbaar. `node tools/audit/livecheck.js [adres]` (standaard https://parfumpicker.nl).
 - `gevoeligheid.js`: meet per vraag hoeveel de top 3 verandert als je het antwoord weglaat. Gebruikt de echte engine
   (`src/assets/js/engine.js`). `node tools/audit/gevoeligheid.js data/parfums.jsonl`.
+- `seizoen.js`: draait de engine over 4000 vaste zoekopdrachten en meet hoe vaak de eerste keuze (en de andere keuzes) buiten
+  het gekozen seizoen valt, hoe vaak de eerste keuze een "Goed om te weten" heeft dat tegen een antwoord ingaat, de spreiding van
+  de eerste keuzes, de gelijkenis met de bekende geur en hoe vaak een unisexgeur in de eerste drie staat. `--engine` voor een oude
+  versie, `--bewaar` en `--vorige` voor een voor-en-na. Zie `docs/nacht/seizoen-meting.md`.
 - `uitslagverdeling.js`, `ruw-verdeling.js`, `keuring.js`: losse metingen op de engine (hoe hoog uitslagen uitvallen en dergelijke).
 
 De cadeau-scenario's voor de engine staan in `tests/fixtures/` en worden gedeeld met de tests (`npm test`).
