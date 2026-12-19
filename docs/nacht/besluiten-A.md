@@ -1,0 +1,23 @@
+# Besluiten bouwer A (nacht 19 op 20 december 2026)
+
+Keuzes die ik zonder Tom maakte, met één regel waarom.
+
+## A1 Gestructureerde gegevens
+
+- **Product met meerdere maten:** een `AggregateOffer` (lowPrice, highPrice, offerCount) met daarin per maat een eigen `Offer`. Google leest zowel een los Offer als een AggregateOffer; deze vorm laat de laagste prijs zien en blijft toch kloppen per maat. Eén maat: een los `Offer`.
+- **gtin13:** per maat de EAN van die maat (elke maat heeft een eigen EAN, dus bij meer maten staat gtin13 op het Offer, niet op het Product). Bij één maat staat hij op het Product. Alleen met een kloppend controlecijfer.
+- **EAN zonder voorloopnul:** 22 EAN's uit de feed hadden elf of twaalf cijfers (de voorloopnul was weg). Ik vul aan tot dertien en neem hem alleen over als het controlecijfer dan klopt; dat gold voor alle 22.
+- **Product-naam:** merk, naam en concentratie ("Dior Sauvage EDT"), want alleen "Sauvage" is niet uniek (EDT, EDP, Elixir).
+- **image bij Product:** de productfoto van de winkel (staat al op de pagina). Geen foto: geen `image`.
+- **Pagina's met aanbod maar zonder verhaal** (noindex) krijgen ook een Product; het blok hangt aan het aanbod, niet aan het verhaal.
+- **BreadcrumbList parfum:** Home, Voor haar of Voor hem, het parfum. Unisex en parfums zonder aanbod: Home, het parfum (er is geen overzichtspagina waar ze in staan). Niet op `/uitslag/`, `/404.html` en de doorverwijzingen: die zijn noindex.
+- **Lijstjes:** ItemList staat op de lijstjespagina zelf, niet op het overzicht.
+- **Article:** `dateModified` is gelijk aan `datePublished` (we houden geen wijzigingsdatum bij). Auteur en uitgever zijn Organization ParfumPicker; het logo is `apple-touch-icon.png` (180 px, PNG).
+- **lastmod in sitemap.xml:** gidsen de `datum` uit het bestand; alles wat van prijzen afhangt (Home, parfums, lijstjes, Voor haar, Voor hem) de datum van de feed (`bijgewerkt` in aanbod.json); tekstpagina's een vaste datum in `TEKSTPAGINA_GEWIJZIGD` in build.py. De bouwdatum zou elke dag alles als nieuw melden, en Google leert dan dat de datum niets zegt.
+
+## A2 Titels van parfumpagina's
+
+- **Geen achtervoegsel "| ParfumPicker.nl"** op parfumpagina's, ook niet als de titel kort genoeg is: het voorbeeld van Tom heeft het niet en Google kent de sitenaam uit de WebSite-gegevens.
+- **Volgorde van inkorten:** "geur, noten en prijs", dan "noten en prijs", dan "prijs"; zonder prijs "geur en noten", dan "geur"; dan alleen merk, naam en concentratie; dan zonder concentratie.
+- **Concentratie als afkorting:** "Eau de Parfum" wordt EDP en "Eau de Toilette" EDT. Staat de concentratie al in de naam (Dior Homme Parfum, Y Eau de Parfum Intense), dan komt ze niet dubbel. Staat het merk al in de naam (Dior Homme van Dior), dan komt het merk niet dubbel.
+- `og:title` volgt vanzelf de `<title>` (zelfde waarde in `base_page`).

@@ -1,8 +1,50 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Vlakke well-formedness check over alle dist/**/index.html-bestanden."""
+import html
+import json
 import os
+import re
 from html.parser import HTMLParser
+
+LD_BLOK = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+VERBODEN_LD = ("aggregaterating", "review")   # we hebben geen echte beoordelingen: geen sterren, geen reviews in de gegevens
+TITEL_MAX = 60                                  # een parfumtitel van 60 tekens of meer wordt in Google afgekapt
+
+
+def sleutels(obj):
+    """Alle sleutels in een JSON-structuur, ook diep verstopt."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k
+            yield from sleutels(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from sleutels(v)
+
+
+def check_ld(inhoud):
+    """Elk ld+json-blok is geldige JSON en bevat nergens aggregateRating of review."""
+    fouten = []
+    for i, m in enumerate(LD_BLOK.finditer(inhoud), 1):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError as e:
+            fouten.append(f"ld+json-blok {i} is geen geldige JSON: {e}")
+            continue
+        for k in sleutels(data):
+            if str(k).lower() in VERBODEN_LD:
+                fouten.append(f"ld+json-blok {i} bevat '{k}'; dat mag niet (geen echte beoordelingen)")
+    return fouten
+
+
+def check_parfumtitel(pad, inhoud):
+    """De <title> van een parfumpagina is korter dan 60 tekens."""
+    m = re.search(r"<title>(.*?)</title>", inhoud, re.S)
+    if not m:
+        return ["geen <title>"]
+    titel = html.unescape(m.group(1)).strip()
+    return [f"titel van {len(titel)} tekens (hooguit {TITEL_MAX - 1}): {titel}"] if len(titel) >= TITEL_MAX else []
 
 class Checker(HTMLParser):
     def __init__(self):
@@ -18,6 +60,9 @@ def check_file(path):
         checker.close()
     except Exception as e:
         return [str(e)]
+    checker.errors.extend(check_ld(content))
+    if os.sep + "parfums" + os.sep in path:
+        checker.errors.extend(check_parfumtitel(path, content))
     return checker.errors
 
 if __name__ == "__main__":

@@ -153,6 +153,43 @@ def koop_info(pid):
 def naam_kort(p):
     return re.sub(r" Eau de (Parfum|Toilette)$", "", p["naam"])
 
+def parfum_volnaam(p):
+    """Merk, naam en concentratie, kort: 'Dior Sauvage EDT'. Het merk staat niet dubbel (Dior Homme van Dior) en de concentratie ook niet
+    (Dior Homme Parfum, Y Eau de Parfum Intense). Eau de Parfum en Eau de Toilette worden EDP en EDT."""
+    naam = re.sub(r"(?<![A-Za-z'])Eau de (Parfum|Toilette)\b", lambda m: "EDP" if m.group(1) == "Parfum" else "EDT", p["naam"]).strip()
+    laag = naam.lower()
+    conc = p["concentratie"]
+    if conc in ("EDP", "EDT"):
+        extra = "" if conc.lower() in laag or ("eau de parfum" if conc == "EDP" else "eau de toilette") in laag else conc
+    elif conc == "Parfum":
+        extra = "" if "parfum" in laag or "extrait" in laag else "Parfum"
+    elif conc == "Parfum Intense":
+        extra = "" if "intense" in laag or "parfum" in laag else "Parfum Intense"
+    elif conc == "Extrait de Parfum":
+        extra = "" if "extrait" in laag or "parfum" in laag else "Extrait"
+    else:
+        extra = conc
+    merk = "" if laag.startswith(p["merk"].lower()) else p["merk"]
+    return " ".join(x for x in (merk, naam, extra) if x)
+
+TITEL_MAX = 59   # een titel van 60 tekens of meer wordt in Google afgekapt
+
+def parfum_titel(p, met_prijs):
+    """De <title> van een parfumpagina: merk vooraan, hooguit 59 tekens, zonder naam van de site erachter.
+    Te lang? Dan eerst de staart korter ('noten en prijs', 'prijs'), dan alleen merk, naam en concentratie, en als dat nog te lang is zonder concentratie."""
+    vol = parfum_volnaam(p)
+    staarten = ["geur, noten en prijs", "noten en prijs", "prijs"] if met_prijs else ["geur en noten", "geur"]
+    for st in staarten:
+        t = f"{vol}: {st}"
+        if len(t) <= TITEL_MAX:
+            return t
+    if len(vol) <= TITEL_MAX:
+        return vol
+    kaal = f'{p["merk"]} {p["naam"]}' if not p["naam"].lower().startswith(p["merk"].lower()) else p["naam"]
+    if len(kaal) <= TITEL_MAX:
+        return kaal
+    return re.sub(r"\s+\S*$", "", kaal[:TITEL_MAX + 1])[:TITEL_MAX].rstrip()
+
 def pack_html(p, lui=True):
     """De productfoto van de winkel op een linnen vlak. Laadt de foto niet (of is er geen), dan toont main.js
     een flesje met de naam (klasse geen-foto)."""
@@ -244,7 +281,44 @@ def footer_html(base):
   </div>
 </footer>'''
 
-def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head="", scripts=()):
+# ---------- gestructureerde gegevens (JSON-LD) ----------
+# Alleen wat op de pagina zelf klopt. Geen aggregateRating en geen review: we hebben geen echte beoordelingen (check_html.py bewaakt dit).
+ORG_NAAM = "ParfumPicker"
+ORG_LOGO = SITE_URL + "/assets/img/logo/apple-touch-icon.png"   # 180 x 180, PNG
+
+def org_ld(volledig=False):
+    """De organisatie. Volledig (met logo en contact) op Home; ingekort als auteur of uitgever van een gids."""
+    o = {"@type": "Organization", "name": ORG_NAAM, "url": SITE_URL + "/"}
+    if volledig:
+        o["@id"] = SITE_URL + "/#organisatie"
+        o["logo"] = ORG_LOGO
+        o["email"] = "hallo@parfumpicker.nl"
+    else:
+        o["logo"] = {"@type": "ImageObject", "url": ORG_LOGO}
+    return o
+
+def ld_script(obj):
+    """Eén <script type="application/ld+json">. '<' wordt \\u003c, zodat een tekst nooit het script kan sluiten."""
+    tekst = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return f'<script type="application/ld+json">{tekst}</script>'
+
+def breadcrumb_ld(*stappen):
+    """BreadcrumbList: Home, dan elke stap als (naam, pad). Een pad van None (de laatste) is de pagina zelf; geef dan wel het pad mee."""
+    items = [("Home", "/")] + list(stappen)
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": naam, "item": SITE_URL + pad} for i, (naam, pad) in enumerate(items, 1)]}
+
+def geldige_ean13(ean):
+    """EAN-13 met een kloppend controlecijfer, of None. In de feed zijn een paar EAN's zonder voorloopnul binnengekomen
+    (737052351001 in plaats van 0737052351001); dat vullen we aan tot dertien cijfers en we nemen het alleen over als het controlecijfer dan klopt."""
+    e = str(ean or "").strip()
+    if not re.fullmatch(r"\d{8,13}", e):
+        return None
+    e = e.zfill(13)
+    som = sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(e[:12]))
+    return e if (10 - som % 10) % 10 == int(e[12]) else None
+
+def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head="", scripts=(), ld=()):
     base = depth_base(path)
     canonical = SITE_URL + path
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
@@ -253,6 +327,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
         f'<link rel="preload" href="{rel("/assets/fonts/" + n, base)}" as="font" type="font/woff2" crossorigin>\n'
         for n in ("PlusJakartaSans-var.woff2", "InstrumentSerif-Regular.woff2"))
     js = "".join(f'<script src="{rel("/assets/js/" + n, base)}?v={v}" defer></script>\n' for n in (*scripts, "main.js"))
+    ld_html = "".join(ld_script(o) + "\n" for o in ld)
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -280,7 +355,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta name="twitter:image" content="{DEEL_BEELD}">
 {TELLER_TAG}
 {extra_head}
-</head>
+{ld_html}</head>
 <body>
 <a class="overslaan" href="#inhoud">Naar de inhoud</a>
 {SPRITE}
@@ -685,7 +760,10 @@ window.PP_CONFIG = {cfg};
     html_out = base_page(
         title="ParfumPicker.nl: vind in één minuut het perfecte parfum",
         description="Vind in één minuut het perfecte parfum, voor een cadeau of voor jezelf. Zes korte vragen, gratis en zonder account. Je ziet welke geur we zouden nemen, en waarom.",
-        content=content, path=path, extra_head=extra_head, scripts=("adres.js", "fles.js", "wizard.js", "uitleg.js"))
+        content=content, path=path, extra_head=extra_head, scripts=("adres.js", "fles.js", "wizard.js", "uitleg.js"),
+        ld=[{"@context": "https://schema.org", **org_ld(True)},
+            {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "name": ORG_NAAM, "url": SITE_URL + "/",
+             "inLanguage": "nl-NL", "publisher": {"@id": SITE_URL + "/#organisatie"}}])
     write_page(path, html_out)
 
 # De uitlegvideo op Home (20 seconden). uitleg.js laat hem zonder geluid spelen zodra hij in beeld is;
@@ -789,7 +867,8 @@ def build_voor(wie):
 </section>
 {slot_html(base, "Liever dat wij kiezen?", "Zes vragen, daarna zie je welk parfum past en waarom.")}
 '''
-    write_page(path, base_page(f"Parfums voor {wie} | ParfumPicker.nl", f"Alle {len(lijst)} parfums voor {wie} die nu te koop zijn, met foto en prijs, op naam gesorteerd.", content, path, active_nav=f"voor-{wie}"))
+    write_page(path, base_page(f"Parfums voor {wie} | ParfumPicker.nl", f"Alle {len(lijst)} parfums voor {wie} die nu te koop zijn, met foto en prijs, op naam gesorteerd.", content, path, active_nav=f"voor-{wie}",
+                                  ld=[breadcrumb_ld((f"Voor {wie}", path))]))
 
 # ---------- parfumpagina's ----------
 # Zelfde verhaal als de uitslag, met meer ruimte. Een parfum met verhaal (209, alle te koop) is een gewone pagina. De overige 543 blijven bestaan
@@ -842,6 +921,43 @@ def koopblok_html(p, base):
             f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="parfumpagina" href="{esc(gekozen["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
             f'<p class="koop-klein">{lever}Prijs van {datum_nl(k["datum"])}.</p>'
             f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
+
+def product_ld(p, naam, beschrijving, path):
+    """Product met aanbod, alleen voor een parfum dat nu te koop is (anders None). Geen beoordelingen, geen sterren.
+    Eén maat: een Offer. Meer maten: een AggregateOffer met per maat een Offer (elke maat heeft een eigen EAN)."""
+    maten = koop_maten(p["id"])
+    if not maten:
+        return None
+    url = SITE_URL + path
+    verkoper = {"@type": "Organization", "name": _AANBOD.get("winkel", "")}
+    def offer(m):
+        o = {"@type": "Offer", "price": f'{m["prijs"]:.2f}', "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": url, "seller": verkoper}
+        if len(maten) > 1:
+            o["name"] = f'{fmt_ml(m["ml"])} ml'
+            if geldige_ean13(m.get("ean")):
+                o["gtin13"] = geldige_ean13(m["ean"])
+        return o
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": parfum_volnaam(p), "url": url,
+            "brand": {"@type": "Brand", "name": p["merk"]}, "description": beschrijving}
+    if p.get("afbeelding_url"):
+        prod["image"] = p["afbeelding_url"]
+    if len(maten) == 1:
+        if geldige_ean13(maten[0].get("ean")):
+            prod["gtin13"] = geldige_ean13(maten[0]["ean"])
+        prod["offers"] = offer(maten[0])
+    else:
+        prijzen = [m["prijs"] for m in maten]
+        prod["offers"] = {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{min(prijzen):.2f}", "highPrice": f"{max(prijzen):.2f}",
+                          "offerCount": len(maten), "offers": [offer(m) for m in maten]}
+    return prod
+
+def parfum_kruimel(p, naam, path):
+    """Home > Voor haar of Voor hem > het parfum. Unisex en parfums die niet in een overzicht staan: Home > het parfum."""
+    tussen = []
+    if koop_info(p["id"]) and p["geslacht"] in ("dames", "heren"):
+        wie = "haar" if p["geslacht"] == "dames" else "hem"
+        tussen = [(f"Voor {wie}", f"/voor-{wie}/")]
+    return breadcrumb_ld(*tussen, (parfum_volnaam(p), path))
 
 def build_perfume_page(p):
     path = f'/parfums/{p["id"]}/'
@@ -904,14 +1020,15 @@ def build_perfume_page(p):
 {slot_html(base, "Twijfel je nog?", "Doe de gratis keuzehulp en krijg een advies op maat.")}
 """
     if v:
-        title = f'{naam} van {p["merk"]}: zo ruikt hij, noten en prijs | ParfumPicker.nl'
+        title = parfum_titel(p, bool(k))
         desc = f'{_eerste_zin(v["z"])} {naam} van {p["merk"]}, met noten, maten en prijs.'
         extra = ""
     else:
-        title = f'{naam} van {p["merk"]}: noten en geurfamilie | ParfumPicker.nl'
+        title = parfum_titel(p, bool(k))
         desc = f'{naam} van {p["merk"]}: noten, geurfamilie en geuren die erop lijken.'
         extra = '<meta name="robots" content="noindex">'
-    write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra, scripts=("maat.js",)))
+    ld = [x for x in (product_ld(p, naam, desc, path), parfum_kruimel(p, naam, path)) if x]
+    write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra, scripts=("maat.js",), ld=ld))
 
 # ---------- subpagina's ----------
 def pagina_kop(titel, lead="", boven="", foto=""):
@@ -977,7 +1094,8 @@ def build_hoe_het_werkt():
 </section>
 {slot_html(base, "Klaar om het te proberen?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    html_out = base_page("Zo werkt het | ParfumPicker.nl", "Zo werkt ParfumPicker: je vertelt wat je weet, wij zoeken de geur die past. Gratis, zonder account, en je leest ook hoe we rekenen en verdienen.", content, path, active_nav="zo-werkt-het")
+    html_out = base_page("Zo werkt het | ParfumPicker.nl", "Zo werkt ParfumPicker: je vertelt wat je weet, wij zoeken de geur die past. Gratis, zonder account, en je leest ook hoe we rekenen en verdienen.", content, path, active_nav="zo-werkt-het",
+                          ld=[breadcrumb_ld(("Zo werkt het", path))])
     write_page(path, html_out)
 
 def build_privacy():
@@ -1012,7 +1130,7 @@ def build_privacy():
 </div></div>
 {slot_html(base, "Terug naar het zoeken", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en je antwoorden slaan we niet op.", content, path))
+    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en je antwoorden slaan we niet op.", content, path, ld=[breadcrumb_ld(("Privacy", path))]))
 
 def build_404():
     """Eigen foutpagina in dezelfde stijl. GitHub Pages toont dit bestand op elk onbekend adres, op elke diepte.
@@ -1122,7 +1240,7 @@ def build_over_ons():
 <div class="breed"><div class="leestekst leestekst--recht">{rest}</div></div>
 {slot_html(base, "Probeer het zelf", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies op basis van gegevens over ruim 750 parfums, in gewone woorden.", content, path)
+    html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies op basis van gegevens over ruim 750 parfums, in gewone woorden.", content, path, ld=[breadcrumb_ld(("Over ons", path))])
     write_page(path, html_out)
 
 def build_faq():
@@ -1136,7 +1254,7 @@ def build_faq():
 </div></div>
 {slot_html(base, "Nog iets anders?", "Stuur een mailtje naar hallo@parfumpicker.nl, of probeer de keuzehulp.")}
 '''
-    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen en waar de prijzen vandaan komen.", content, path)
+    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen en waar de prijzen vandaan komen.", content, path, ld=[breadcrumb_ld(("Veelgestelde vragen", path))])
     write_page(path, html_out)
 
 ARTICLES = artikelen.ARTIKELEN
@@ -1188,7 +1306,7 @@ def build_lijstjes():
 </section>
 {slot_html(base, "Liever op maat?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-    write_page(path, base_page("Lijstjes | ParfumPicker.nl", "Kant-en-klare parfumlijstjes met foto en prijs, bijvoorbeeld warme wintergeuren of parfum tot 50 euro.", content, path, active_nav="lijstjes"))
+    write_page(path, base_page("Lijstjes | ParfumPicker.nl", "Kant-en-klare parfumlijstjes met foto en prijs, bijvoorbeeld warme wintergeuren of parfum tot 50 euro.", content, path, active_nav="lijstjes", ld=[breadcrumb_ld(("Lijstjes", path))]))
 
     # Elk lijstje
     for l in lijstjes.LIJSTJES:
@@ -1208,7 +1326,10 @@ def build_lijstjes():
 </section>
 {slot_html(base, "Liever op maat?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-        write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} {n} parfums met foto en de prijs van de winkel.', content, path, active_nav="lijstjes"))
+        lijst_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": l["title"], "numberOfItems": n, "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                    "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + f'/parfums/{pp["id"]}/', "name": parfum_volnaam(pp)} for i, (pp, _m) in enumerate(l["parfums"], 1)]}
+        write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} {n} parfums met foto en de prijs van de winkel.', content, path, active_nav="lijstjes",
+                                   ld=[breadcrumb_ld(("Lijstjes", "/lijstjes/"), (l["title"], path)), lijst_ld]))
 
 # ---------- artikelen ----------
 def build_cadeau_inspiratie():
@@ -1233,7 +1354,7 @@ def build_cadeau_inspiratie():
 </section>
 {slot_link_html(base, "Liever een kant-en-klaar lijstje?", "Bij de lijstjes zie je meteen wat er te koop is, met foto en prijs.", "/lijstjes/", "Naar de lijstjes")}
 '''
-    write_page(path, base_page("Lezen voor je kiest | ParfumPicker.nl", "Korte gidsen over parfum kiezen, geven en dragen: wat EDT en EDP betekenen, hoe lang een geur blijft en wat je doet met een cadeau dat je niet lekker vindt.", content, path, active_nav="artikelen"))
+    write_page(path, base_page("Lezen voor je kiest | ParfumPicker.nl", "Korte gidsen over parfum kiezen, geven en dragen: wat EDT en EDP betekenen, hoe lang een geur blijft en wat je doet met een cadeau dat je niet lekker vindt.", content, path, active_nav="artikelen", ld=[breadcrumb_ld(("Artikelen", path))]))
 
     for i, a in enumerate(ARTICLES):
         apath = f'/cadeau-inspiratie/{a["slug"]}/'
@@ -1271,7 +1392,14 @@ def build_cadeau_inspiratie():
 {lees_ook}
 {slot_html(abase, "Zelf proberen?", "Zes vragen, daarna weet je welk parfum past.")}
 '''
-        write_page(apath, base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="artikelen"))
+        artikel_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["excerpt"],
+                      "datePublished": a["datum"], "dateModified": a["datum"], "inLanguage": "nl-NL",
+                      "mainEntityOfPage": {"@type": "WebPage", "@id": SITE_URL + apath},
+                      "author": org_ld(), "publisher": org_ld()}
+        if a.get("foto"):
+            artikel_ld["image"] = [f'{SITE_URL}/assets/foto/{a["foto"]}-{max(FOTOS[a["foto"]]["breedtes"])}.jpg']
+        write_page(apath, base_page(f'{a["title"]} | ParfumPicker.nl', a["excerpt"], acontent, apath, active_nav="artikelen",
+                                    ld=[breadcrumb_ld(("Artikelen", "/cadeau-inspiratie/"), (a["title"], apath)), artikel_ld]))
 
 
 build_hoe_het_werkt()
@@ -1282,13 +1410,29 @@ build_cadeau_inspiratie()
 print("subpaginas geschreven")
 
 # ---------- sitemap & robots (blijven absolute site-URLs, dit is voor Google, niet voor lokaal bekijken) ----------
+# Wanneer een pagina voor het laatst echt veranderde (voor <lastmod> in sitemap.xml). Het bouwmoment zou elke dag alles
+# "nieuw" noemen, en Google leert dan dat de datum niets zegt. Dus:
+#  - gidsen: de datum uit de kop van het bestand
+#  - alles wat van de prijzen afhangt (Home, parfums, lijstjes, Voor haar en Voor hem): de datum van de feed (aanbod.json, "bijgewerkt")
+#  - tekstpagina's: hieronder; pas de datum aan als je de tekst echt verandert
+TEKSTPAGINA_GEWIJZIGD = {"/hoe-het-werkt/": "2026-12-19", "/over-ons/": "2026-12-19", "/faq/": "2026-12-19", "/privacy/": "2026-12-20"}
+
 def build_sitemap():
+    feed = _lees_json("aanbod.json")["bijgewerkt"]
+    nieuwste_gids = max((a["datum"] for a in ARTICLES), default=feed)
     static_paths = ["/", "/voor-haar/", "/voor-hem/", "/hoe-het-werkt/", "/over-ons/", "/faq/", "/privacy/", "/cadeau-inspiratie/", "/lijstjes/"]
     static_paths += [f'/cadeau-inspiratie/{a["slug"]}/' for a in ARTICLES]
     static_paths += [f'/lijstjes/{l["slug"]}/' for l in lijstjes.LIJSTJES]
     perfume_paths = [f'/parfums/{p["id"]}/' for p in PERFUMES if p["id"] in VERHALEN]   # zonder verhaal: noindex en niet in de sitemap
     all_paths = static_paths + perfume_paths
-    urls = "\n".join(f'  <url><loc>{SITE_URL}{p}</loc></url>' for p in all_paths)
+    gids_datum = {f'/cadeau-inspiratie/{a["slug"]}/': a["datum"] for a in ARTICLES}
+    def lastmod(pad):
+        if pad in gids_datum:
+            return gids_datum[pad]
+        if pad == "/cadeau-inspiratie/":
+            return nieuwste_gids
+        return TEKSTPAGINA_GEWIJZIGD.get(pad, feed)
+    urls = "\n".join(f'  <url><loc>{SITE_URL}{p}</loc><lastmod>{lastmod(p)}</lastmod></url>' for p in all_paths)
     xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
