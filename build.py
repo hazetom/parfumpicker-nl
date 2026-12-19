@@ -955,7 +955,7 @@ def build_privacy():
   <p>De site draait op GitHub Pages. Een bezoek loopt dus langs GitHub, en dat kan IP-adressen vastleggen om de dienst te beveiligen. Ook het adres van de pagina, met je antwoorden erin, gaat dan mee, net als bij elke website. Wij gebruiken die gegevens niet.</p>
   <h2>Vragen</h2>
   <p>Stuur een bericht naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>. We gebruiken je e-mailadres alleen om je te antwoorden.</p>
-  <p class="bijgewerkt">Bijgewerkt op 18 december 2026.</p>
+  <p class="bijgewerkt">Bijgewerkt op 19 december 2026.</p>
 </div></div>
 {slot_html(base, "Terug naar het zoeken", "Zes vragen, daarna weet je welk parfum past.")}
 '''
