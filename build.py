@@ -13,12 +13,15 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-19-ontwerp-f"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-19-logo"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
 shutil.rmtree(os.path.join(DIST, "assets"), ignore_errors=True)
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
+# browsers en telefoons vragen deze twee ook zonder link op in de root (logo: zie scripts/logo.py)
+for _naam in ("favicon.ico", "apple-touch-icon.png"):
+    shutil.copy2(os.path.join(ROOT, "src", "assets", "img", "logo", _naam), os.path.join(DIST, _naam))
 
 def load_data():
     items = []
@@ -189,7 +192,7 @@ def header_html(base, active=""):
     logo = rel("/assets/img/logo.svg", base)
     return f'''<header class="kop">
   <div class="kop-in">
-    <a class="merk" href="{rel("/", base)}"><img src="{logo}" width="36" height="36" alt=""><span>ParfumPicker</span></a>
+    <a class="merk" href="{rel("/", base)}"><img src="{logo}" width="40" height="40" alt=""><span>ParfumPicker</span></a>
     <nav class="menu" aria-label="Hoofdmenu">
       {links}
     </nav>
@@ -199,7 +202,7 @@ def header_html(base, active=""):
 </header>
 <div class="menu-scherm" id="menu-scherm" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-scherm-kop">
-    <a class="merk" href="{rel("/", base)}"><img src="{logo}" width="36" height="36" alt=""><span>ParfumPicker</span></a>
+    <a class="merk" href="{rel("/", base)}"><img src="{logo}" width="40" height="40" alt=""><span>ParfumPicker</span></a>
     <button class="menu-dicht" type="button">Sluiten <span aria-hidden="true" class="kruis"></span></button>
   </div>
   <nav class="menu-groot" aria-label="Hoofdmenu">
@@ -210,11 +213,11 @@ def header_html(base, active=""):
 </div>'''
 
 def footer_html(base):
-    logo = rel("/assets/img/logo.svg", base)
+    logo = rel("/assets/img/logo/logo-icoon-donker.svg", base)
     return f'''<footer class="voet">
   <div class="breed voet-in">
     <div class="voet-merk">
-      <a class="merk merk-licht" href="{rel("/", base)}"><img src="{logo}" width="40" height="40" alt=""><span>ParfumPicker</span></a>
+      <a class="merk merk-licht" href="{rel("/", base)}"><img src="{logo}" width="47" height="47" alt=""><span>ParfumPicker</span></a>
       <p>Gratis parfumadvies, zonder account. Koop je via onze links, dan krijgen we een klein bedrag van de winkel. Dat verandert niets aan ons advies.</p>
     </div>
     <nav class="voet-kolom" aria-labelledby="voet-ontdekken">
@@ -260,7 +263,10 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
 {robots}
-<link rel="icon" href="{rel("/assets/img/logo.svg", base)}" type="image/svg+xml">
+<link rel="icon" href="{rel("/assets/img/logo/favicon.ico", base)}" sizes="48x48">
+<link rel="icon" href="{rel("/assets/img/logo/favicon.svg", base)}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{rel("/assets/img/logo/apple-touch-icon.png", base)}">
+<link rel="manifest" href="{rel("/assets/img/logo/site.webmanifest", base)}">
 {fonts}<link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={v}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -396,8 +402,12 @@ KARAKTER_ICOON = {"zelfverzekerd": "star", "elegant": "heart", "fris": "leaf", "
                   "verfijnd": "gem", "speels": "smile", "klassiek": "crown", "mysterieus": "moon", "sportief": "dumbbell", "stoer": "mountain"}
 MOMENT_ICOON = {"dagelijks": "calendar", "kantoor": "briefcase", "avond": "moon", "uitgaan": "wine"}
 SEIZOEN_ICOON = {"lente_zomer": "sun", "herfst_winter": "snowflake"}
-WZ_ICONEN = sorted({"sparkles", "gift", "user", "chevron-right", "chevron-left", "x", "check", "search", "pencil", "circle-question-mark",
+WZ_ICONEN = sorted({"gift", "user", "chevron-right", "chevron-left", "x", "check", "search", "pencil", "circle-question-mark",
                     *KARAKTER_ICOON.values(), *MOMENT_ICOON.values(), *SEIZOEN_ICOON.values()})
+
+# het logo zelf, inline in de kop van de wizard (zelfde bestand als in de kop van de site)
+WZ_LOGO = re.sub(r' role="img" aria-label="[^"]*"', '', open(os.path.join(ROOT, "src", "assets", "img", "logo.svg"), encoding="utf-8").read().strip()) \
+    .replace("<svg ", '<svg class="wz-merk-ico" aria-hidden="true" focusable="false" ', 1)
 
 def wz_ico(naam, klasse="wz-ico"):
     return f'<svg class="{klasse}" aria-hidden="true"><use href="#i-{naam}"/></svg>'
@@ -450,7 +460,7 @@ def wizard_venster(totaal, koop):
     <div class="wz-app" data-wz data-stap="1" role="region" aria-label="Keuzehulp">
       <span class="wz-glans" aria-hidden="true"></span>
       <div class="wz-app-kop">
-        <p class="wz-merk">{wz_ico("sparkles", "wz-merk-ico")}<b>ParfumPicker</b><i class="wz-goudstip" aria-hidden="true"></i><span class="wz-telling" data-wz-telling>Vraag <b data-wz-nr>1</b> van 6</span></p>
+        <p class="wz-merk">{WZ_LOGO}<b>ParfumPicker</b><i class="wz-goudstip" aria-hidden="true"></i><span class="wz-telling" data-wz-telling>Vraag <b data-wz-nr>1</b> van 6</span></p>
         <div class="wz-bediening" hidden>
           <span class="wz-balk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <button class="wz-sluit" type="button" aria-label="Sluiten">{wz_ico("x")}</button>

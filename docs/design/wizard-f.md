@@ -47,7 +47,7 @@ Algemeen
 - Vanaf vraag 2 staat de kaart zonder hero-tekst midden op de foto, met een scrim van `rgba(18,22,16,.42)`.
 
 Kop van de kaart
-- Stap 1: een witte pil met schaduw. Daarin het sparkles-icoon (ink), "ParfumPicker" (15px/800), een gouden stip van 4px en "Vraag 1 van 6" (14,5px/500, muted).
+- Stap 1: een witte pil met schaduw. Daarin het logo (sinds 19 december 2026, in plaats van het sparkles-icoon), "ParfumPicker" (15px/800), een gouden stip van 4px en "Vraag 1 van 6" (14,5px/500, muted).
 - Stap 2 tot 6: dezelfde merknaam, stip en "Vraag X van 6", met het cijfer vet in ink.
 - Daarnaast staat een voortgangsbalk van 6 segmenten: 5px hoog, 4px tussenruimte. Klaar is ink, nog niet gedaan is `rgba(20,24,50,.14)`.
 - Rechts staat een ronde witte sluitknop van 44px met schaduw en aria-label "Sluiten".

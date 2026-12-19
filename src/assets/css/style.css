@@ -124,7 +124,7 @@ button { font: inherit; color: inherit; }
 .kop { position: sticky; top: 0; z-index: 40; background: var(--cream); border-bottom: 1px solid var(--line); }
 .kop-in { max-width: var(--breed); margin: auto; padding: 0 var(--rand); height: var(--kop-h); display: flex; align-items: center; gap: 24px; }
 .merk { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); flex: none; }
-.merk img { width: 34px; height: 34px; }
+.merk img { width: 40px; height: 40px; margin-top: -6px; }  /* logo.svg: blok 64 + golfjes, viewBox 75 x 75 */
 .merk span { font: 800 20px/1 var(--sans); letter-spacing: -.02em; }
 .menu { display: none; }
 .kop-knop { display: none; }
@@ -137,7 +137,7 @@ button { font: inherit; color: inherit; }
 .menu-streep::before { content: ""; position: absolute; top: 7px; width: 15px; }
 
 @media (min-width: 1000px) {
-  .merk img { width: 38px; height: 38px; }
+  .merk img { width: 45px; height: 45px; margin-top: -7px; }
   .merk span { font-size: 21px; }
   .menu { display: flex; gap: 2px; margin-left: auto; }
   .menu a {
@@ -323,7 +323,7 @@ button { font: inherit; color: inherit; }
 .wz-bediening { display: contents; }
 .wz-merk { grid-area: merk; justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; font: 500 14.5px/1.2 var(--sans); color: var(--ink-muted); }
 .wz-merk b { font: 800 15px/1 var(--sans); letter-spacing: -.01em; color: var(--ink); }
-.wz-merk-ico { flex: none; width: 18px; height: 18px; color: var(--ink); }
+.wz-merk-ico { flex: none; width: 23px; height: 23px; margin-top: -4px; }  /* het logo: blok 64 + golfjes, viewBox 75 x 75 */
 .wz-goudstip { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 .wz-telling b { font-weight: 800; color: var(--ink); }
 .wz-app[data-stap="1"] .wz-merk, .wz-app[data-stap="7"] .wz-merk { padding: 10px 16px 10px 12px; border-radius: var(--r-pil); background: var(--white); box-shadow: var(--sch-rij); }

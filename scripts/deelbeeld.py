@@ -5,7 +5,7 @@ Links een crème vlak met logo, kop en de naam van de site, rechts een foto
 (hand-flesje, uit scripts/fotos.py). Huisstijl F: de kop in Instrument Serif met
 "één minuut" cursief in goud, de rest in Plus Jakarta Sans. De lettertypes komen uit
 src/assets/fonts (woff2, eenmalig naar ttf omgezet met fontTools in de tijdelijke map).
-Het logo zelf (teal) is ongewijzigd, net als logo.svg.
+Het logo komt uit src/assets/img/logo/logo-icoon-1024.png (zie scripts/logo.py).
 """
 import tempfile
 from pathlib import Path
@@ -21,8 +21,7 @@ CREAM = (252, 250, 246)   # --cream
 INK = (27, 35, 64)        # --ink
 INK_MUTED = (86, 91, 112) # --ink-muted
 GOLD = (160, 107, 28)     # --gold
-TEAL = (2, 95, 97)        # alleen het logo (zoals logo.svg)
-WIT = (253, 252, 251)
+LOGO = ROOT / "src" / "assets" / "img" / "logo" / "logo-icoon-1024.png"
 VLAK = 660  # breedte van het papiervlak
 # per regel: stukken (tekst, cursief)
 KOP = [[("Vind in ", False), ("één minuut", True)], [("het perfecte", False)], [("parfum.", False)]]
@@ -41,18 +40,10 @@ def lettertype(bestand, grootte, gewicht=None):
     return font
 
 
-def logo(maat):
-    """Het logo uit logo.svg, met Pillow getekend (64x64 viewBox, 4x supersampling)."""
-    s = 4 * maat / 64
-    im = Image.new("RGBA", (round(64 * s), round(64 * s)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([2 * s, 2 * s, 62 * s, 62 * s], radius=18 * s, fill=TEAL)
-    d.text((15 * s, 41 * s), "PP", font=lettertype("PlusJakartaSans-var", round(25 * s), 800), fill=WIT, anchor="ls")
-    for pts, w, a in (([(46, 14), (49, 15.5), (49.5, 19), (49, 21)], 2.4, 217),
-                      ([(51, 12), (55, 14), (56, 18), (55, 21.5)], 2.2, 140)):
-        d.line([(x * s, y * s) for x, y in pts], fill=WIT + (a,), width=round(w * s), joint="curve")
-    d.ellipse([47 * s, 8 * s, 51 * s, 12 * s], fill=WIT)
-    return im.resize((maat, maat), Image.LANCZOS)
+def logo(blok):
+    """Het logo (blok plus golfjes, 75 x 75 op een raster waarin het blok 64 is), zo groot dat het blok `blok` pixels is."""
+    maat = round(blok * 75 / 64)
+    return Image.open(LOGO).convert("RGBA").resize((maat, maat), Image.LANCZOS)
 
 
 def main():
@@ -68,9 +59,9 @@ def main():
 
     pad = 72
     bg = bg.convert("RGBA")
-    bg.alpha_composite(logo(56), (pad, pad))
+    bg.alpha_composite(logo(56), (pad, pad - round(11 * 56 / 64)))   # het blok begint op (pad, pad)
     d = ImageDraw.Draw(bg)
-    d.text((pad + 56 + 16, pad + 28), "ParfumPicker", font=lettertype("PlusJakartaSans-var", 30, 800), fill=INK, anchor="lm")
+    d.text((pad + 56 + 26, pad + 28), "ParfumPicker", font=lettertype("PlusJakartaSans-var", 30, 800), fill=INK, anchor="lm")
 
     recht = lettertype("InstrumentSerif-Regular", 78)
     schuin = lettertype("InstrumentSerif-Italic", 78)
