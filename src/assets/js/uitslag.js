@@ -39,7 +39,7 @@
   var RICHTING_ZIN = { fris: 'Een frisse geur', bloemig: 'Een bloemige geur', warm: 'Een warme geur', houtig: 'Een houtige geur' };
   function samenvatting(s) {
     var delen = [], zin = [];
-    var pron = s.voor === 'hem' ? 'Hij' : s.voor === 'haar' ? 'Zij' : null;
+    var pron = s.voor === 'hem' ? 'Hij' : s.voor === 'haar' ? 'Ze' : null;
     if (s.voor === 'haar') zin.push('Voor haar.');
     else if (s.voor === 'hem') zin.push('Voor hem.');
     else if (s.voor === 'zelf') zin.push(s.wie === 'dames' ? 'Voor jezelf, uit de damesgeuren.' : s.wie === 'heren' ? 'Voor jezelf, uit de herengeuren.' : 'Voor jezelf.');
@@ -73,7 +73,7 @@
   function bovenregel(r, p) {
     var tekst = samenvatting(r.s);
     var href = CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak';
-    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '">Aanpassen</a></div>';
+    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '" aria-label="Antwoorden aanpassen">Aanpassen</a></div>';
   }
 
   /* De plek van de koopknop, als AWIN-clickref en als eigenschap van het event koopknop. */
@@ -102,12 +102,21 @@
       klein.map(function (k) { return '<p class="koop-klein">' + esc(k) + '</p>'; }).join('') + '</div>';
   }
 
+  /* Noten zoals we ze laten zien ("musk" wordt "muskus"): de lijst NOOT_WOORD uit build.py, via PP_CONFIG. */
+  var NOOT_WOORD = CFG.nootWoord || {};
+  function uniekeNoten(lijst) {
+    var uit = [];
+    lijst.forEach(function (n) { var t = String(n).trim().toLowerCase(); t = NOOT_WOORD[t] || t; if (uit.indexOf(t) < 0) uit.push(t); });
+    return uit;
+  }
+
   function noten(p) {
-    var rij = [['Top', p.noten_top], ['Hart', p.noten_hart], ['Basis', p.noten_basis]].filter(function (x) { return x[1] && x[1].length; });
+    // Topnoten, hartnoten en basisnoten, in de woorden van docs/woordenlijst.md: wat je eerst ruikt, daarna en aan het eind.
+    var rij = [['Eerst', p.noten_top], ['Daarna', p.noten_hart], ['Aan het eind', p.noten_basis]].filter(function (x) { return x[1] && x[1].length; });
     if (!rij.length) return '';
     return '<section class="keus-deel keus-noten" aria-labelledby="noten-kop"><h2 id="noten-kop">Noten</h2><dl class="noten">' +
-      rij.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1].join(', ').toLowerCase()) + '</dd>'; }).join('') + '</dl>' +
-      '<a class="lees-link noten-link" href="' + esc(parfumUrl(p.id)) + '">Meer over ' + esc(kort(p.naam)) + ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></section>';
+      rij.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(uniekeNoten(x[1]).join(', ')) + '</dd>'; }).join('') + '</dl>' +
+      '<a class="lees-link noten-link" href="' + esc(parfumUrl(p.id)) + '">Alles over ' + esc(kort(p.naam)) + ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></section>';
   }
 
   function naamKlasse(naam) { return naam.length > 24 ? ' keus-naam--lang' : naam.length > 14 ? ' keus-naam--midden' : ''; }
@@ -126,10 +135,10 @@
       return '<li class="ander"><a class="ander-foto" href="' + href + '" ' + ANDER + ' tabindex="-1" aria-hidden="true">' + pack(p) + '</a>' +
         '<p class="ander-label">' + esc(k.label) + '</p><h3><a href="' + href + '" ' + ANDER + '>' + esc(kort(p.naam)) + '</a></h3><p class="ander-merk">' + esc(p.merk) + '</p>' +
         (zin ? '<p class="ander-zin">' + esc(zin) + '</p>' : '') +
-        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b></p><a class="knop knop-stil" href="' + href + '" ' + ANDER + '>Bekijk</a></div></li>';
+        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b></p><a class="knop knop-stil" href="' + href + '" ' + ANDER + ' aria-label="Bekijk ' + esc(kort(p.naam)) + '">Bekijk</a></div></li>';
     }).filter(Boolean);
     if (!kaarten.length) return '';
-    return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere mooie keuzes</h2><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
+    return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere keuzes, elk net anders</h2><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
   }
 
   /* ---------- iets boven het budget ---------- */
@@ -151,12 +160,12 @@
     if (!t) return '';
     var p = perId[t.id], ref = (u.referenties || []).filter(function (r) { return r.id === t.alternatiefVoor; })[0];
     return '<p class="kloon-regel">Liever iets voordeliger? <a href="' + esc(parfumUrl(t.id)) + '">' + esc(kort(p.naam)) + ' van ' + esc(p.merk) + '</a> gaat dezelfde kant op' +
-      (ref ? ' als ' + esc(ref.naam) : '') + ', vanaf ' + euro(t.koop.vanaf) + '.</p>';
+      (ref ? ' als ' + esc(kort(ref.naam)) : '') + ', vanaf ' + euro(t.koop.vanaf) + '.</p>';
   }
 
   function onderkant(u, r, winkelNaam) {
     var zonder = (u.zonderPrijs || []).filter(function (x) { return perId[x.id]; }).slice(0, 4);
-    var details = zonder.length ? '<details><summary>Ook mooi, maar nu nergens te koop</summary><ul role="list">' + zonder.map(function (x) {
+    var details = zonder.length ? '<details><summary>Passen ook, maar zijn nu niet te koop</summary><ul role="list">' + zonder.map(function (x) {
       var p = perId[x.id]; return '<li><a href="' + esc(parfumUrl(x.id)) + '">' + esc(kort(p.naam)) + ' van ' + esc(p.merk) + '</a></li>';
     }).join('') + '</ul></details>' : '<span></span>';
     return '<footer class="blad-onder">' + details + '<p class="acties"><a href="' + esc(CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak') + '">Antwoorden aanpassen</a>' +
@@ -183,12 +192,13 @@
     var stap = r.s.geuren.length || r.s.geurWeetNiet && r.s.richting ? 3 : 2;
     var knop = CFG.home + '?' + A.naarQuery(r.s, geenMatch ? 6 : stap) + '#vak';
     wortel.innerHTML = bovenregel(r) +
-      '<div class="leeg"><p class="rubriek">Een paar bekende geuren</p><h1 id="uitslag-kop" class="leeg-kop" tabindex="-1">' + (geenMatch ? 'Hier vonden we nu <em>niets</em> voor' : 'Vertel ons nog één <em>ding</em>') + '</h1>' +
-      '<p class="lede">' + (geenMatch ? 'Daar is nu niets voor te koop. Pas een antwoord aan, of kijk eens naar deze bekende geuren.' :
-        'Eén ding is genoeg: een geur die je al kent, of een woord dat bij de sfeer past. Dan zoeken we gerichter. Tot dan: dit zijn geuren die veel mensen mooi vinden.') + '</p>' +
+      '<div class="leeg"><p class="rubriek">' + (geenMatch ? 'Geen geur gevonden' : 'Nog te weinig om te kiezen') + '</p><h1 id="uitslag-kop" class="leeg-kop" tabindex="-1">' + (geenMatch ? 'Daar is nu niets voor te <em>koop</em>' : 'Vertel ons nog één <em>ding</em>') + '</h1>' +
+      '<p class="lede">' + (geenMatch ? 'Met deze antwoorden vinden we geen geur die je nu kunt bestellen. Vaak helpt een ruimer budget.' + (kaarten ? ' Of kijk naar deze bekende namen.' : '') :
+        'Eén ding is genoeg: een geur die je al kent, of een paar woorden die erbij passen. Dan kunnen we echt kiezen.' + (kaarten ? ' Tot die tijd: een paar bekende namen, die je in bijna elke parfumerie ziet.' : '')) + '</p>' +
       (kaarten ? '<ul class="flessen flessen--raster" role="list">' + kaarten + '</ul>' : '') +
       '<p class="leeg-knop"><a class="knop knop-groot" href="' + esc(knop) + '">' + (geenMatch ? 'Antwoorden aanpassen' : 'Vertel nog één ding') + ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></p></div>';
-    zetKop('Een paar bekende geuren', 'Vertel ons nog één ding, dan zoeken we gerichter naar het parfum dat past.');
+    if (geenMatch) zetKop('Daar is nu niets voor te koop', 'Met deze antwoorden vinden we geen geur die je nu kunt bestellen.');
+    else zetKop('Vertel ons nog één ding', 'Vertel ons nog één ding, dan kunnen we een parfum voor je kiezen.');
   }
 
   function toon(r, u) {
@@ -201,9 +211,9 @@
     var naam = kort(p.naam);
     var redenen = (eerste.redenen || []).length ? '<section class="keus-deel keus-waarom" aria-labelledby="waarom-kop"><h2 id="waarom-kop">Waarom deze bij ' + waarBij + ' past</h2><ul class="redenen" role="list">' +
       eerste.redenen.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></section>' : '';
-    var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt hij</h2><p>' + esc(v.z) + '</p></section>' : '';
+    var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>' + esc(v.z) + '</p></section>' : '';
     var weten = eerste.goedOmTeWeten || (v && v.g) || '';
-    var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Goed om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
+    var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
@@ -247,6 +257,6 @@
     if (kop) kop.focus({ preventScroll: true });
   }).catch(function () {
     var laden = wortel.querySelector('[data-uitslag-laden]');
-    if (laden) laden.textContent = 'De uitslag kon niet laden. Controleer je verbinding en ververs de pagina.';
+    if (laden) laden.textContent = 'De uitslag kon niet laden. Kijk of je internet hebt en ververs de pagina.';
   });
 })();
