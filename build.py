@@ -13,7 +13,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-18-live"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-19-ontwerp-f"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -721,7 +721,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("adres.js", "maat.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("adres.js", "fles.js", "maat.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")

@@ -47,6 +47,8 @@ components:
     shape: "pill (999px)"
 ---
 
+> **Verouderd (19 december 2026).** De huisstijl is nu ontwerp F, "inkt en goud": zie `docs/design/wizard-f.md` en de tokens bovenin `src/assets/css/style.css`. Wat hieronder over teal, matglas en Libre Caslon staat, geldt niet meer. Alleen het logo en de favicon zijn nog teal.
+
 > **Verouderd sinds 16 december 2026.** Tom keurde de richting hieronder af. Volg `docs/plan-v3.md`. Geef dit bestand niet aan ontwerpers of Reviewers. In fase 2 komt er een nieuwe `DESIGN.md`, afgeleid van het ontwerp dat Tom kiest.
 
 ## Overview

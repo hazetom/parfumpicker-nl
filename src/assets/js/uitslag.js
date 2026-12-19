@@ -54,10 +54,24 @@
     return zin.join(' ');
   }
 
-  function bovenregel(r) {
+  /* Het flesje uit de keuzehulp, in de kleur van de geurfamilie van de eerste keuze. Alleen beeld. */
+  var FAMILIE_MIX = { Fris: { fris: 1 }, Bloemig: { bloemig: 1 }, Amber: { warm: 1 }, Houtachtig: { hout: 1 } };
+  function flesje(p) {
+    var F = window.PPFles;
+    if (!F) return '';
+    var mix = p && FAMILIE_MIX[p.familie_hoofd] || { fris: 1, bloemig: 1, warm: 1, hout: 1 };
+    try { return '<span class="samenvatting-fles" aria-hidden="true">' + F.svg({ mix: mix, vulling: .9 }) + '</span>'; } catch (e) { return ''; }
+  }
+  /* Het laatste woord van een titel in goud, zoals "één minuut" in de keuzehulp. */
+  function accent(tekst) {
+    var m = /^(.*\s)?(\S+)$/.exec(String(tekst));
+    return m ? esc(m[1] || '') + '<em>' + esc(m[2]) + '</em>' : esc(tekst);
+  }
+
+  function bovenregel(r, p) {
     var tekst = samenvatting(r.s);
     var href = CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak';
-    return '<div class="samenvatting">' + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '">Aanpassen</a></div>';
+    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '">Aanpassen</a></div>';
   }
 
   /* ---------- koopblok: maten om uit te kiezen, de knop volgt de gekozen maat ---------- */
@@ -162,7 +176,7 @@
     var stap = r.s.geuren.length || r.s.geurWeetNiet && r.s.richting ? 3 : 2;
     var knop = CFG.home + '?' + A.naarQuery(r.s, geenMatch ? 6 : stap) + '#vak';
     wortel.innerHTML = bovenregel(r) +
-      '<div class="leeg"><p class="rubriek">Een paar bekende geuren</p><h1 id="uitslag-kop" class="leeg-kop" tabindex="-1">' + (geenMatch ? 'Hier vonden we nu niets voor' : 'Vertel ons nog één ding') + '</h1>' +
+      '<div class="leeg"><p class="rubriek">Een paar bekende geuren</p><h1 id="uitslag-kop" class="leeg-kop" tabindex="-1">' + (geenMatch ? 'Hier vonden we nu <em>niets</em> voor' : 'Vertel ons nog één <em>ding</em>') + '</h1>' +
       '<p class="lede">' + (geenMatch ? 'Daar is nu niets voor te koop. Pas een antwoord aan, of kijk eens naar deze bekende geuren.' :
         'Eén ding is genoeg: een geur die je al kent, of een woord dat bij de sfeer past. Dan zoeken we gerichter. Tot dan: dit zijn geuren die veel mensen mooi vinden.') + '</p>' +
       (kaarten ? '<ul class="flessen flessen--raster" role="list">' + kaarten + '</ul>' : '') +
@@ -183,9 +197,9 @@
     var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt hij</h2><p>' + esc(v.z) + '</p></section>' : '';
     var weten = eerste.goedOmTeWeten || (v && v.g) || '';
     var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Goed om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
-    wortel.innerHTML = bovenregel(r) +
+    wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
-      '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + esc(naam) + '</h1>' +
+      '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
       '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + onderkant(u, r);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
