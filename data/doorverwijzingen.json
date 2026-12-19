@@ -1,0 +1,6 @@
+{
+ "_uitleg": "Oud adres naar nieuw adres, allebei als pad op de site (met een / aan het eind voor een map, of met een bestandsnaam). build.py maakt op het oude adres een kleine pagina die doorstuurt (meta refresh, canonical naar het nieuwe adres, noindex). De oude pagina staat niet in de sitemap. Staat het oude adres ook als echte pagina in de site, of bestaat het nieuwe adres niet, dan stopt de bouw met een foutmelding. Een parfum dat naar een ander parfum gaat (/parfums/oud/ naar /parfums/nieuw/) werkt ook in oude gedeelde links van de keuzehulp (?geur=oud).",
+ "doorverwijzingen": {
+  "/parfums/ck-one/": "/parfums/calvin-klein-ck-one/"
+ }
+}

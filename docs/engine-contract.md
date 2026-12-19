@@ -10,7 +10,7 @@ Vastgelegd door de dirigent, 9 december 2026. Versie 2, bijgesteld na de eerste 
 
 ## Gegevens
 
-- `data/parfums.jsonl`: de feiten per parfum (752). Bron voor kennis.
+- `data/parfums.jsonl`: de feiten per parfum (751). Bron voor kennis.
 - `data/accord-map.json`: opgeschoonde woordenlijst. Elk accord krijgt een `kern` (vaste schrijfwijze, 127 stuks) en een `groep` (13 geurgroepen). Noten gebruiken dezelfde lijst waar de term erin staat.
 - `data/kloonmerken.json`: merken die geuren maken naar het voorbeeld van bekende parfums.
 - `data/koppelingen.json`: handmatige beslissingen van de dirigent over welk feedproduct bij welk parfum hoort (`goedgekeurd`) en welke niet (`afgewezen`).
@@ -34,7 +34,7 @@ Vastgelegd door de dirigent, 9 december 2026. Versie 2, bijgesteld na de eerste 
 
 ```js
 { voorWie: "dames" | "heren" | "alle",
-  bekendeGeurIds: ["chanel-coco-mademoiselle-edp"],   // 0 tot 2, uit alle 752
+  bekendeGeurIds: ["chanel-coco-mademoiselle-edp"],   // 0 tot 2, uit alle 751
   richting: "fris" | "bloemig" | "warm" | "houtig" | null,   // alleen gevraagd zonder bekende geur
   karakter: ["elegant", "klassiek"],                   // 0 tot 3
   sterkte: "subtiel" | "gemiddeld" | "opvallend" | null,
@@ -87,7 +87,7 @@ J is de overlap gedeeld door de vereniging. De ondergrens 0,20 is de mediaan ove
 - `zelfdeGeur`: de bekende geur in andere concentraties, met `koop` als die te koop is.
 
 **6. Trechter en teller.** Dezelfde getallen voor de live teller en het rekenmoment:
-- `totaal`: alle parfums (752).
+- `totaal`: alle parfums (751).
 - `voorWie`: van het gekozen geslacht.
 - `kandidaten`: `voorWie` min de bekende geur en wat apart gezet is. Zo telt elke stap zichtbaar op.
 - `binnenBudget`: de kandidaten binnen budget. Dit is de pool.

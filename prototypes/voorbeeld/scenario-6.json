@@ -24,7 +24,7 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 370,
    "kandidaten": 335,
    "binnenBudget": 42,
@@ -121,7 +121,7 @@
     },
     "redenen": [
      "Dit is wat je beschreef: speels en fris.",
-     "Een geur die meedoet, maar niet de hoofdrol wil.",
+     "Aanwezig, maar nooit te veel.",
      "Doet het goed op een gewone dag als het buiten warm is."
     ],
     "goedOmTeWeten": null,
@@ -204,9 +204,9 @@
     },
     "redenen": [
      "Dit is wat je beschreef: speels en fris.",
-     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+     "Mooi voor een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": true
    },
    {
@@ -288,7 +288,7 @@
      "Je vroeg om iets speels en fris, en dat is precies wat deze doet.",
      "Doet het goed op een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": true
    },
    {
@@ -370,7 +370,7 @@
     "redenen": [
      "Dichtbij ruik je hem goed, verderop wordt het stiller.",
      "Past bij een gewone dag, zeker als het buiten warm is.",
-     "Voor het frisse ben je hier aan het goede adres."
+     "Je noemde iets fris. Dat ruik je hier terug."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -456,7 +456,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil."
+     "Aanwezig, maar nooit te veel."
     ],
     "goedOmTeWeten": "Deze is op zijn best in de kou, op een warme zomerdag is hij wat zwaar.",
     "gelijkeStand": true
@@ -549,7 +549,7 @@
     "redenen": [
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": true
    }
   ],
@@ -608,7 +608,7 @@
     "koop": null,
     "redenen": [
      "Als je speels en fris in een flesje vraagt, kom je hier uit.",
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
+     "Niet te veel en niet te weinig, zoals je zocht.",
      "Past bij een gewone dag, zeker als het buiten warm is."
     ],
     "goedOmTeWeten": null,
@@ -668,9 +668,9 @@
     ],
     "koop": null,
     "redenen": [
-     "Iets speels en fris dus. Hier zit het.",
-     "Deze is er, maar neemt de ruimte niet over.",
-     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+     "Iets speels en fris, zei je. Dat is deze geur ten voeten uit.",
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Mooi voor een gewone dag als het buiten warm is."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -730,8 +730,8 @@
     "koop": null,
     "redenen": [
      "Dit is wat je beschreef: speels en fris.",
-     "Een geur die meedoet, maar niet de hoofdrol wil.",
-     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+     "Aanwezig, maar nooit te veel.",
+     "Mooi voor een gewone dag als het buiten warm is."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -854,7 +854,7 @@
      "Speels en fris: dat zocht je, en dat krijg je hier.",
      "Doet het goed op een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -914,7 +914,7 @@
      "Dit is wat je beschreef: speels en fris.",
      "Doet het goed op een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -972,9 +972,9 @@
     "koop": null,
     "redenen": [
      "Speels en fris: dat zocht je, en dat krijg je hier.",
-     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+     "Mooi voor een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1034,7 +1034,7 @@
      "Je zocht iets speels en fris. Dat is deze.",
      "Doet het goed op een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1094,7 +1094,7 @@
      "Je zocht iets speels en fris. Dat is deze.",
      "Past bij een gewone dag, zeker als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1152,9 +1152,9 @@
     "koop": null,
     "redenen": [
      "Speels en fris: dat zocht je, en dat krijg je hier.",
-     "Pak hem voor een gewone dag als het buiten warm is, dan komt hij het best tot zijn recht."
+     "Mooi voor een gewone dag als het buiten warm is."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": true
    }
@@ -2361,7 +2361,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

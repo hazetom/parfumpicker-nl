@@ -842,28 +842,6 @@
    "levertijd": "1 tot 2 werkdagen",
    "verzendkosten": 0.0
   },
-  "ck-one": {
-   "maten": [
-    {
-     "ml": 100,
-     "prijs": 51.2,
-     "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319",
-     "ean": "88300107407",
-     "voorraad": 618
-    },
-    {
-     "ml": 200,
-     "prijs": 39.99,
-     "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319",
-     "ean": "88300107438",
-     "voorraad": 1462
-    }
-   ],
-   "vanaf": 39.99,
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl",
-   "levertijd": "1 tot 2 werkdagen",
-   "verzendkosten": 0.0
-  },
   "davidoff-cool-water": {
    "maten": [
     {

@@ -8,7 +8,7 @@ const E = require('../src/assets/js/engine.js');
 const DATA = fs.readFileSync(path.join(__dirname, '..', 'data', 'parfums.jsonl'), 'utf8')
   .split('\n').filter(Boolean).map(l => JSON.parse(l));
 
-test('dataset heeft 752 parfums', () => assert.strictEqual(DATA.length, 752));
+test('dataset heeft 751 parfums', () => assert.strictEqual(DATA.length, 751));
 
 test('normalize', () => {
   assert.strictEqual(E.normalize("  Terre d’Hermès "), 'terre d hermes');

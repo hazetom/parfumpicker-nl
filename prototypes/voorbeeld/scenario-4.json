@@ -19,7 +19,7 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 370,
    "kandidaten": 335,
    "binnenBudget": 42,
@@ -88,7 +88,7 @@
     },
     "redenen": [
      "Deze blijft dicht bij de huid, zoals je wilde.",
-     "Pak hem voor een werkdag, dan zit je goed."
+     "Mooi voor een werkdag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -146,9 +146,9 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Past bij een werkdag, dat merk je meteen."
+     "Past goed bij een werkdag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -204,7 +204,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur voor jezelf en voor wie vlak naast je staat."
+     "Alleen wie vlakbij komt, ruikt hem."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -267,7 +267,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -328,7 +328,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": true
    },
    {
@@ -429,8 +429,8 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze fluistert meer dan hij roept, precies wat je zocht.",
-     "Pak hem voor een werkdag, dan zit je goed."
+     "Rustig en dichtbij, precies wat je zocht.",
+     "Mooi voor een werkdag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -540,7 +540,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Een geur voor jezelf en voor wie vlak naast je staat.",
+     "Alleen wie vlakbij komt, ruikt hem.",
      "Doet het goed op een werkdag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
@@ -577,8 +577,8 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze fluistert meer dan hij roept, precies wat je zocht.",
-     "Past bij een werkdag, dat merk je meteen."
+     "Rustig en dichtbij, precies wat je zocht.",
+     "Past goed bij een werkdag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -614,7 +614,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze fluistert meer dan hij roept, precies wat je zocht."
+     "Rustig en dichtbij, precies wat je zocht."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -686,7 +686,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Zacht genoeg dat niemand erover begint, en toch fijn dichtbij."
+     "Zacht, en fijn van dichtbij."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -724,7 +724,7 @@
     "redenen": [
      "Doet het goed op een werkdag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -1959,7 +1959,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

@@ -17,7 +17,7 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 382,
    "kandidaten": 344,
    "binnenBudget": 344,
@@ -258,37 +258,7 @@
     "gelijkeStand": true
    },
    {
-    "id": "ck-eternity",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 74.4,
-     "vanafMl": 100,
-     "maat": {
-      "ml": 100,
-      "prijs": 74.4,
-      "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 100,
-       "prijs": 74.4,
-       "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "ck-one",
+    "id": "calvin-klein-ck-one",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
@@ -312,6 +282,36 @@
        "ml": 200,
        "prijs": 39.99,
        "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [],
+    "goedOmTeWeten": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "ck-eternity",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 74.4,
+     "vanafMl": 100,
+     "maat": {
+      "ml": 100,
+      "prijs": 74.4,
+      "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 74.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
@@ -917,7 +917,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -926,6 +925,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1298,7 +1298,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -1307,6 +1306,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1644,7 +1644,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -1653,6 +1652,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1851,8 +1851,8 @@
     "azzaro-wanted",
     "burberry-hero",
     "burberry-hero-parfum",
+    "calvin-klein-ck-one",
     "ck-eternity",
-    "ck-one",
     "ch-212-men",
     "davidoff-cool-water",
     "davidoff-cool-water-intense",
@@ -1997,6 +1997,14 @@
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1299101-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAyMzAzfGltYWdlL2pwZWd8YUdNNEwyZzVOQzh4TURnMU1UVXdNelEzTWpZM01DOXdjbVF0Wm5KdmJuUXRNVEk1T1RFd01WODVOVFI0TVRFNU1pNXFjR2N8YTFhNDhjZDEwN2YzODlhMGEwYWI1YjljNzc5YzhmNGEzM2E3NjBjOGQyYTRmOTc4Yzk1NzY3OWI5ODk0Y2VhMw"
   },
+  "calvin-klein-ck-one": {
+   "naam": "CK One",
+   "merk": "Calvin Klein",
+   "concentratie": "EDT",
+   "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+  },
   "ck-eternity": {
    "naam": "Eternity for Men",
    "merk": "Calvin Klein",
@@ -2004,14 +2012,6 @@
    "beschrijving": "Een tijdloze, romantisch bedoelde klassieker - vaak gekozen als 'liefde en trouw'-cadeau.",
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-13551-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw"
-  },
-  "ck-one": {
-   "naam": "One",
-   "merk": "Calvin Klein",
-   "concentratie": "EDT",
-   "beschrijving": "Het genderneutrale flesje dat in de jaren negentig een hele generatie op frisse citrus zette - simpel, licht en nog altijd relevant.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
   },
   "ch-212-men": {
    "naam": "212 Men",
@@ -2307,7 +2307,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

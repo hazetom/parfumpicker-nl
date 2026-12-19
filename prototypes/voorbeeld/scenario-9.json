@@ -31,7 +31,7 @@
    }
   ],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 370,
    "kandidaten": 332,
    "binnenBudget": 210,
@@ -135,7 +135,7 @@
      "Wie No 5 kent, ruikt hier het bloemige en houtige terug.",
      "Je vroeg om iets klassieks, elegants en verfijnds, en dat is precies wat deze doet."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -231,10 +231,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets klassieks, elegants en verfijnds dus. Hier zit het.",
+     "Iets klassieks, elegants en verfijnds, zei je. Dat is deze geur ten voeten uit.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -320,9 +320,9 @@
     },
     "redenen": [
      "Je vroeg om iets klassieks, elegants en verfijnds, en dat is precies wat deze doet.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -408,8 +408,8 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je herkent No 5 in het bloemige en zoete, al gaat deze net een andere kant op.",
-     "Zacht genoeg dat niemand erover begint, en toch fijn dichtbij.",
+     "Je herkent No 5 in het poederige, al gaat deze net een andere kant op.",
+     "Zacht, en fijn van dichtbij.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
@@ -509,7 +509,7 @@
      "Dit is wat je beschreef: klassiek, elegant en verfijnd.",
      "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -592,7 +592,7 @@
      "Zij draagt No 5, en deze heeft datzelfde bloemige en houtige.",
      "Op zijn best op een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -682,7 +682,7 @@
     "redenen": [
      "Klassiek, elegant en verfijnd: dat zocht je, en dat krijg je hier."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -772,8 +772,8 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur voor jezelf en voor wie vlak naast je staat.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Alleen wie vlakbij komt, ruikt hem.",
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -873,7 +873,7 @@
      "Deze heeft het elegante en verfijnde dat je zocht.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -962,9 +962,9 @@
     },
     "redenen": [
      "Dit is wat je beschreef: klassiek, elegant en verfijnd.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": true
    }
   ],
@@ -1033,7 +1033,7 @@
      "Wie No 5 kent, ruikt hier het poederige en bloemige terug.",
      "Je zocht iets klassieks, elegants en verfijnds. Dat is deze."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1101,7 +1101,7 @@
      "Staat No 5 al in de kast, dan klopt dit: ook poederig en bloemig.",
      "Klassiek, elegant en verfijnd: dat zocht je, en dat krijg je hier."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1165,9 +1165,9 @@
     ],
     "koop": null,
     "redenen": [
-     "Iets klassieks, elegants en verfijnds dus. Hier zit het.",
-     "Deze heeft iets van No 5, ook poederig en bloemig, maar niet hetzelfde.",
-     "Een geur voor jezelf en voor wie vlak naast je staat."
+     "Iets klassieks, elegants en verfijnds, zei je. Dat is deze geur ten voeten uit.",
+     "Deze heeft iets van No 5, ook poederig, maar niet hetzelfde.",
+     "Alleen wie vlakbij komt, ruikt hem."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -1236,10 +1236,10 @@
     "koop": null,
     "redenen": [
      "Dit komt dicht bij No 5, met datzelfde bloemige en zoete.",
-     "Voor het klassieke en elegante ben je hier aan het goede adres.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Je noemde iets klassieks en elegants. Dat ruik je hier terug.",
+     "Past goed bij een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1304,9 +1304,9 @@
     "koop": null,
     "redenen": [
      "Staat No 5 al in de kast, dan klopt dit: ook poederig en bloemig.",
-     "Voor het elegante en verfijnde ben je hier aan het goede adres."
+     "Je noemde iets elegants en verfijnds. Dat ruik je hier terug."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1439,8 +1439,8 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat poederig en zoet ken je van No 5, hier in een andere verpakking.",
-     "Deze fluistert meer dan hij roept, precies wat je zocht.",
+     "Dat poederig ken je van No 5. Deze doet er iets eigens mee.",
+     "Rustig en dichtbij, precies wat je zocht.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
@@ -1576,10 +1576,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Zij draagt No 5, en deze heeft datzelfde bloemige en zoete.",
-     "Het elegante en verfijnde krijg je hier, de rest iets minder."
+     "Zij draagt No 5, en deze heeft datzelfde bloemige en houtige.",
+     "Het elegante en verfijnde dat je noemde, zit hier mooi in."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -3283,7 +3283,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

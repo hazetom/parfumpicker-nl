@@ -30,7 +30,7 @@
    }
   ],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 370,
    "kandidaten": 333,
    "binnenBudget": 210,
@@ -136,8 +136,8 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze heeft iets van Coco Mademoiselle, ook bloemig en houtig, maar niet hetzelfde.",
-     "Deze is er, maar neemt de ruimte niet over.",
+     "Er zijn geuren die meer op Coco Mademoiselle lijken, maar deze past het best bij al je andere antwoorden.",
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
      "Deze heeft het elegante dat je zocht."
     ],
     "goedOmTeWeten": null,
@@ -238,11 +238,11 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Net als Coco Mademoiselle heeft deze een bloemige en houtige kant, maar hij slaat zijn eigen weg in.",
-     "Het elegante krijg je hier, de rest iets minder.",
+     "Net als Coco Mademoiselle heeft deze een houtige kant, maar hij slaat zijn eigen weg in.",
+     "Het elegante dat je noemde, zit hier mooi in.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén spray is genoeg.",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
     "gelijkeStand": false
    },
    {
@@ -336,7 +336,7 @@
     },
     "redenen": [
      "Dit is wat je beschreef: elegant en klassiek.",
-     "Een geur die meedoet, maar niet de hoofdrol wil.",
+     "Aanwezig, maar nooit te veel.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": null,
@@ -425,7 +425,7 @@
     "redenen": [
      "Je vroeg om iets elegants en klassieks, en dat is precies wat deze doet.",
      "Je merkt hem, zonder dat hij zich opdringt.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -603,7 +603,7 @@
     "redenen": [
      "Je vroeg om iets elegants en klassieks, en dat is precies wat deze doet.",
      "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -687,8 +687,8 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets elegants en klassieks dus. Hier zit het.",
-     "Deze is er, maar neemt de ruimte niet over.",
+     "Iets elegants en klassieks, zei je. Dat is deze geur ten voeten uit.",
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
      "Op zijn best op een gewone dag."
     ],
     "goedOmTeWeten": null,
@@ -785,8 +785,8 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets elegants en klassieks dus. Hier zit het.",
-     "Deze is er, maar neemt de ruimte niet over.",
+     "Iets elegants en klassieks, zei je. Dat is deze geur ten voeten uit.",
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
@@ -876,8 +876,8 @@
     },
     "redenen": [
      "Dit is wat je beschreef: elegant en klassiek.",
-     "Een geur die meedoet, maar niet de hoofdrol wil.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Aanwezig, maar nooit te veel.",
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -969,9 +969,9 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Er zit iets van Coco Mademoiselle in: bloemig en poederig, in een eigen jasje.",
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Er zit iets van Coco Mademoiselle in: houtig, in een eigen jasje.",
+     "Niet te veel en niet te weinig, zoals je zocht.",
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -1038,7 +1038,7 @@
     "koop": null,
     "redenen": [
      "Je zocht iets elegants en klassieks. Dat is deze.",
-     "Deze is er, maar neemt de ruimte niet over.",
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": null,
@@ -1105,7 +1105,7 @@
     "redenen": [
      "Dit is wat je beschreef: elegant en klassiek.",
      "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -1170,7 +1170,7 @@
     "redenen": [
      "Dit is wat je beschreef: elegant en klassiek.",
      "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -1300,9 +1300,9 @@
     ],
     "koop": null,
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil.",
+     "Aanwezig, maar nooit te veel.",
      "Het elegante dat je zocht zit er in.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -1433,7 +1433,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat bloemig en houtig ken je van Coco Mademoiselle, hier in een andere verpakking.",
+     "Dat houtig ken je van Coco Mademoiselle. Deze doet er iets eigens mee.",
      "Dichtbij ruik je hem goed, verderop wordt het stiller.",
      "Op zijn best op een gewone dag."
     ],
@@ -1502,7 +1502,7 @@
      "Elegant en klassiek: dat zocht je, en dat krijg je hier.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1567,7 +1567,7 @@
      "Als je elegant en klassiek in een flesje vraagt, kom je hier uit.",
      "Op zijn best op een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
@@ -1630,7 +1630,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht.",
+     "Niet te veel en niet te weinig, zoals je zocht.",
      "Het elegante dat je zocht zit er in.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
@@ -2878,8 +2878,8 @@
     "jpg-scandal",
     "marc-jacobs-daisy",
     "dior-hypnotic-poison",
-    "calvin-klein-ck-one",
     "dolce-gabbana-the-only-one",
+    "calvin-klein-ck-one",
     "cacharel-noa",
     "moschino-fresh-couture",
     "versace-yellow-diamond",
@@ -3254,7 +3254,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

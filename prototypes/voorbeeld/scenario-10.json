@@ -32,7 +32,7 @@
    }
   ],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 382,
    "kandidaten": 341,
    "binnenBudget": 341,
@@ -139,7 +139,7 @@
      "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
      "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -232,7 +232,7 @@
      "Staat Sauvage al in de kast, dan klopt dit: ook fris en kruidig.",
      "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -321,11 +321,11 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze heeft iets van Sauvage, ook fris en poederig, maar niet hetzelfde.",
+     "Deze heeft iets van Sauvage, ook fris, maar niet hetzelfde.",
      "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -418,10 +418,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dat fris en kruidig ken je van Sauvage, hier in een andere verpakking.",
+     "Dat kruidig ken je van Sauvage. Deze doet er iets eigens mee.",
      "Op zijn best op een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -505,10 +505,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je herkent Sauvage in het frisse en kruidige, al gaat deze net een andere kant op.",
+     "Je herkent Sauvage in het frisse, al gaat deze net een andere kant op.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -601,10 +601,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je herkent Sauvage in het frisse en kruidige, al gaat deze net een andere kant op.",
+     "Je herkent Sauvage in het kruidige, al gaat deze net een andere kant op.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "gelijkeStand": false
    },
    {
@@ -688,7 +688,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Het stoere en moderne krijg je hier, de rest iets minder.",
+     "Het stoere en moderne dat je noemde, zit hier mooi in.",
      "Hij laat zich ruiken, ook op een paar stappen afstand.",
      "Op zijn best op een avond uit."
     ],
@@ -782,9 +782,9 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Het sportieve en stoere zit erin, al is het niet alles wat je noemde.",
+     "Vooral het sportieve en stoere dat je zocht, komt hier goed uit.",
      "Hij mag gezien worden, en deze valt op.",
-     "Pak hem voor een gewone dag of een avond uit, dan zit je goed."
+     "Mooi voor een gewone dag of een avond uit."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -965,7 +965,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze loopt voor je uit de kamer in."
+     "Als hij binnenkomt, ruiken ze het."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": false
@@ -1038,7 +1038,7 @@
      "Hij draagt Sauvage, en deze heeft datzelfde frisse en warme.",
      "Op zijn best op een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1104,11 +1104,11 @@
     ],
     "koop": null,
     "redenen": [
-     "Net als Sauvage heeft deze een frisse en kruidige kant, maar hij slaat zijn eigen weg in.",
+     "Net als Sauvage heeft deze een kruidige kant, maar hij slaat zijn eigen weg in.",
      "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Pak hem voor een gewone dag of een avond uit, dan zit je goed."
+     "Mooi voor een gewone dag of een avond uit."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
@@ -1176,11 +1176,11 @@
     ],
     "koop": null,
     "redenen": [
-     "Er zit iets van Sauvage in: fris en kruidig, in een eigen jasje.",
-     "Het sportieve en moderne zit erin, al is het niet alles wat je noemde.",
+     "Er zit iets van Sauvage in: fris, in een eigen jasje.",
+     "Vooral het sportieve en moderne dat je zocht, komt hier goed uit.",
      "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1251,7 +1251,7 @@
     "redenen": [
      "Hij draagt Sauvage, en deze heeft datzelfde frisse en poederige.",
      "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -1320,10 +1320,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Net als Sauvage heeft deze een frisse en kruidige kant, maar hij slaat zijn eigen weg in.",
+     "Net als Sauvage heeft deze een kruidige kant, maar hij slaat zijn eigen weg in.",
      "Doet het goed op een gewone dag of een avond uit, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
@@ -1390,11 +1390,11 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat fris en poederig ken je van Sauvage, hier in een andere verpakking.",
-     "Het sportieve en moderne zit erin, al is het niet alles wat je noemde.",
+     "Dat fris ken je van Sauvage. Deze doet er iets eigens mee.",
+     "Vooral het sportieve en moderne dat je zocht, komt hier goed uit.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
@@ -1462,9 +1462,9 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze heeft iets van Sauvage, ook fris en kruidig, maar niet hetzelfde.",
+     "Deze heeft iets van Sauvage, ook kruidig, maar niet hetzelfde.",
      "Deze heeft het sportieve en moderne dat je zocht.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -1534,11 +1534,11 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat fris en poederig ken je van Sauvage, hier in een andere verpakking.",
-     "Het sportieve en moderne zit erin, al is het niet alles wat je noemde.",
-     "Past bij een gewone dag, dat merk je meteen."
+     "Dat fris ken je van Sauvage. Deze doet er iets eigens mee.",
+     "Vooral het sportieve en moderne dat je zocht, komt hier goed uit.",
+     "Past goed bij een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
@@ -1604,9 +1604,9 @@
     "koop": null,
     "redenen": [
      "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Past bij een gewone dag of een avond uit, dat merk je meteen."
+     "Past goed bij een gewone dag of een avond uit."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spray gerust wat extra.",
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
@@ -1745,8 +1745,8 @@
     ],
     "koop": null,
     "redenen": [
-     "Er zit iets van Sauvage in: fris en warm, in een eigen jasje.",
-     "Wie naast je staat, merkt dat je er bent. Dat wilde je.",
+     "Er zit iets van Sauvage in: fris, in een eigen jasje.",
+     "Een geur die gemerkt wordt, zoals je wilde.",
      "Een geur voor een gewone dag of een avond uit."
     ],
     "goedOmTeWeten": null,
@@ -2208,7 +2208,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -2217,6 +2216,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -2587,7 +2587,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -2596,6 +2595,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
     "dior-dior-homme-parfum",
@@ -2930,7 +2930,6 @@
     "paco-invictus-aqua",
     "ck-obsession-men",
     "ck-eternity-intense",
-    "ck-one",
     "ck-man",
     "ck-free",
     "ck-in2u-him",
@@ -2939,6 +2938,7 @@
     "ch-bad-boy-extreme",
     "ch-men",
     "ch-herrera-for-men",
+    "calvin-klein-ck-one",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
     "dior-dior-homme-parfum",
@@ -3149,11 +3149,11 @@
     "ch-212-men",
     "ysl-y-edt",
     "versace-dylan-blue",
+    "calvin-klein-ck-one",
     "paco-phantom",
     "gucci-guilty-homme",
     "burberry-hero-parfum",
     "davidoff-cool-water",
-    "ck-one",
     "ysl-y-edp",
     "ysl-myslf-le-parfum",
     "montblanc-explorer",
@@ -3623,7 +3623,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

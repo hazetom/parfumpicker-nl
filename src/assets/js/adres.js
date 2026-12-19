@@ -25,7 +25,12 @@
     if (s.voor === 'zelf' && ['dames', 'heren', 'alle'].indexOf(q.get('wie')) > -1) s.wie = q.get('wie');
     var g = q.get('geur');
     if (g === 'weetniet') s.geurWeetNiet = true;
-    else if (g) s.geuren = g.split(',').filter(function (x) { return /^[a-z0-9-]+$/.test(x); }).slice(0, 2);
+    else if (g) {
+      // Een parfum dat een ander adres kreeg (data/doorverwijzingen.json) werkt ook in oude links: dezelfde geur onder het nieuwe id.
+      var alias = (window.PP_CONFIG && window.PP_CONFIG.idAlias) || {};
+      s.geuren = g.split(',').filter(function (x) { return /^[a-z0-9-]+$/.test(x); }).map(function (x) { return alias[x] || x; })
+        .filter(function (x, i, l) { return l.indexOf(x) === i; }).slice(0, 2);
+    }
     var r = q.get('richting');
     if (s.geurWeetNiet && RICHTINGEN.indexOf(r) > -1) s.richting = r;
     var k = q.get('karakter');

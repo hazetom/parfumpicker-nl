@@ -17,7 +17,7 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 752,
+   "totaal": 751,
    "voorWie": 370,
    "kandidaten": 335,
    "binnenBudget": 312,
@@ -126,7 +126,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil."
+     "Aanwezig, maar nooit te veel."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -215,7 +215,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze is er, maar neemt de ruimte niet over."
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -319,7 +319,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil."
+     "Aanwezig, maar nooit te veel."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -423,7 +423,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze is er, maar neemt de ruimte niet over."
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -480,7 +480,7 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze is er, maar neemt de ruimte niet over."
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
     ],
     "goedOmTeWeten": null,
     "gelijkeStand": true
@@ -583,7 +583,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht."
+     "Niet te veel en niet te weinig, zoals je zocht."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -608,7 +608,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht."
+     "Niet te veel en niet te weinig, zoals je zocht."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -633,7 +633,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil."
+     "Aanwezig, maar nooit te veel."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -658,7 +658,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht."
+     "Niet te veel en niet te weinig, zoals je zocht."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -683,7 +683,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Een geur die meedoet, maar niet de hoofdrol wil."
+     "Aanwezig, maar nooit te veel."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€",
@@ -708,7 +708,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig: precies de middenweg die je zocht."
+     "Niet te veel en niet te weinig, zoals je zocht."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -758,7 +758,7 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze is er, maar neemt de ruimte niet over."
+     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
     ],
     "goedOmTeWeten": null,
     "prijsklasse": "€€",
@@ -2583,7 +2583,6 @@
   "paco-invictus-aqua": "Fris",
   "ck-obsession-men": "Amber",
   "ck-eternity-intense": "Amber",
-  "ck-one": "Fris",
   "ck-man": "Houtachtig",
   "ck-free": "Fris",
   "ck-in2u-him": "Fris",

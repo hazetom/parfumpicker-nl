@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-20-nacht-a4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-a6"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -48,6 +48,19 @@ BY_ID = {p["id"]: p for p in PERFUMES}
 def _lees_json(naam):
     with open(os.path.join(ROOT, "data", naam), encoding="utf-8") as f:
         return json.load(f)
+
+# ---------- doorverwijzingen (data/doorverwijzingen.json): oud adres naar nieuw adres ----------
+DOORVERWIJZINGEN = _lees_json("doorverwijzingen.json").get("doorverwijzingen", {})
+# Een parfum dat naar een ander parfum gaat, werkt ook in oude gedeelde links van de keuzehulp (?geur=oud-id): zie adres.js.
+ID_ALIAS = {}
+for _oud, _nieuw in DOORVERWIJZINGEN.items():
+    _mo, _mn = re.fullmatch(r"/parfums/([a-z0-9-]+)/", _oud), re.fullmatch(r"/parfums/([a-z0-9-]+)/", _nieuw)
+    if _mo and _mn:
+        if _mn.group(1) not in BY_ID:
+            raise SystemExit(f"doorverwijzing {_oud} gaat naar {_nieuw}, maar dat parfum staat niet in data/parfums.jsonl")
+        if _mo.group(1) in BY_ID:
+            raise SystemExit(f"doorverwijzing {_oud}: dat parfum staat nog in data/parfums.jsonl, haal het daar weg of uit data/doorverwijzingen.json")
+        ID_ALIAS[_mo.group(1)] = _mn.group(1)
 
 # ---------- bezoekersteller (data/teller.json): leeg website_id = niets op de pagina's ----------
 TELLER = _lees_json("teller.json")
@@ -380,6 +393,8 @@ _EURO = re.compile(r"€ (?=\d)")
 def vaste_spaties(tekst):
     return _EURO.sub("€\u00a0", _DAGDEEL.sub("\\1\u00a0", tekst))
 
+GESCHREVEN = set()   # de pagina's die deze bouw heeft geschreven (een doorverwijzing mag er geen overschrijven)
+
 def write_page(rel_path, html_str):
     html_str = vaste_spaties(html_str)
     if rel_path.endswith("/"):
@@ -389,6 +404,7 @@ def write_page(rel_path, html_str):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(html_str)
+    GESCHREVEN.add(out)
     return out
 
 print("layout-functies geladen")
@@ -765,6 +781,7 @@ def build_homepage():
         "uitslagIndex": rel("/uitslag/", base),
         "engine": rel("/assets/js/engine.js", base) + "?v=" + v,
         "data": base + "assets/data/bronnen.js?v=" + BRONNEN_VERSIE,
+        "idAlias": ID_ALIAS,
     })
     # Staat er al een antwoord in het adres, dan houden we het venster onzichtbaar tot de wizard het goed heeft gezet.
     extra_head = f'''<script>
@@ -848,6 +865,7 @@ def build_uitslag():
         "data": base + "assets/data/bronnen.js?v=" + BRONNEN_VERSIE,
         "verhalen": base + "assets/data/verhalen.json?v=" + VERHALEN_VERSIE,
         "commissie": COMMISSIE,
+        "idAlias": ID_ALIAS,
     })
     content = f'''<section class="vak vak-uitslag" aria-label="Je uitslag">
   <figure class="vak-foto">{foto_html("amber-glas", "100vw", base, eager=True, alt="")}</figure>
@@ -1467,5 +1485,42 @@ def build_robots():
         f.write(txt)
     print("robots.txt geschreven")
 
+# ---------- doorverwijzingen: een kleine pagina op elk oud adres ----------
+def doorverwijs_html(oud, nieuw):
+    """Een pagina die doorstuurt: meta refresh (en een script dat ook de query en #-deel meeneemt), canonical naar het nieuwe adres,
+    noindex en een gewone link. Niet in de sitemap."""
+    base = depth_base(oud if oud.endswith("/") else oud.rsplit("/", 1)[0] + "/")
+    doel = rel(nieuw, base)
+    return f'''<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deze pagina is verhuisd | ParfumPicker.nl</title>
+<link rel="canonical" href="{SITE_URL}{nieuw}">
+<meta name="robots" content="noindex,follow">
+<script>location.replace({json.dumps(doel)} + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={doel}">
+</head>
+<body>
+<p>Deze pagina is verhuisd. Ga naar de <a href="{doel}">nieuwe pagina</a>.</p>
+</body>
+</html>'''
+
+def build_doorverwijzingen():
+    for oud, nieuw in DOORVERWIJZINGEN.items():
+        for pad in (oud, nieuw):
+            if not pad.startswith("/"):
+                raise SystemExit(f"doorverwijzing {oud} naar {nieuw}: een adres begint met /")
+        doel_bestand = os.path.join(DIST, nieuw.lstrip("/"), "index.html") if nieuw.endswith("/") else os.path.join(DIST, nieuw.lstrip("/"))
+        if not os.path.exists(doel_bestand):
+            raise SystemExit(f"doorverwijzing {oud} gaat naar {nieuw}, maar die pagina bestaat niet")
+        bestand = os.path.join(DIST, oud.lstrip("/"), "index.html") if oud.endswith("/") else os.path.join(DIST, oud.lstrip("/"))
+        if bestand in GESCHREVEN:
+            raise SystemExit(f"doorverwijzing {oud}: op dat adres staat al een echte pagina")
+        write_page(oud, doorverwijs_html(oud, nieuw))
+    print(f"{len(DOORVERWIJZINGEN)} doorverwijzing(en) geschreven")
+
+build_doorverwijzingen()
 build_sitemap()
 build_robots()
