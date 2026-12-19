@@ -18,6 +18,15 @@ ASSET_VERSION = "2026-12-20-nacht-a6"  # ophogen bij elke CSS/JS-wijziging om br
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
 shutil.rmtree(os.path.join(DIST, "assets"), ignore_errors=True)
 shutil.copytree(os.path.join(ROOT, "src", "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
+# Losse stijlbestanden naast style.css (bijv. css/overzicht.css) worden in vaste volgorde achter style.css geplakt.
+# Zo kan elk onderdeel zijn eigen bestand hebben en blijft het één stylesheet voor de bezoeker.
+_css_map = os.path.join(DIST, "assets", "css")
+_extra_css = sorted(n for n in os.listdir(_css_map) if n.endswith(".css") and n != "style.css")
+if _extra_css:
+    with open(os.path.join(_css_map, "style.css"), "a", encoding="utf-8") as _f:
+        for _n in _extra_css:
+            with open(os.path.join(_css_map, _n), encoding="utf-8") as _g:
+                _f.write(f"\n/* ---- {_n} ---- */\n" + _g.read())
 # browsers en telefoons vragen deze twee ook zonder link op in de root (logo: zie scripts/logo.py)
 for _naam in ("favicon.ico", "apple-touch-icon.png"):
     shutil.copy2(os.path.join(ROOT, "src", "assets", "img", "logo", _naam), os.path.join(DIST, _naam))
