@@ -249,7 +249,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
     v = ASSET_VERSION
     fonts = "".join(
         f'<link rel="preload" href="{rel("/assets/fonts/" + n, base)}" as="font" type="font/woff2" crossorigin>\n'
-        for n in ("AlbertSans-var.woff2", "LibreCaslonDisplay-Regular.woff2"))
+        for n in ("PlusJakartaSans-var.woff2", "InstrumentSerif-Regular.woff2"))
     js = "".join(f'<script src="{rel("/assets/js/" + n, base)}?v={v}" defer></script>\n' for n in (*scripts, "main.js"))
     return f'''<!doctype html>
 <html lang="nl">

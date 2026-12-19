@@ -1,39 +1,62 @@
-/* ParfumPicker.nl: warm papier, Libre Caslon voor koppen, Albert Sans voor tekst en in de wizard, teal als merkkleur.
-   Alle lettertypes staan op onze eigen site (src/assets/fonts, licentie OFL erbij). Mobiel eerst. */
-@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/AlbertSans-var.woff2") format("woff2"); }
-@font-face { font-family: "Libre Caslon Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/LibreCaslonDisplay-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/LibreCaslonText-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Libre Caslon Text"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/LibreCaslonText-Italic.woff2") format("woff2"); }
-@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/LibreCaslonText-Bold.woff2") format("woff2"); }
-
-
-
-
-
+/* ParfumPicker.nl, huisstijl F "inkt en goud": inkt (#1B2340) voor tekst en knoppen, goud als accent,
+   crème en zand als achtergrond. Instrument Serif alleen voor grote titels, Plus Jakarta Sans voor al het andere.
+   Alle lettertypes staan op onze eigen site (src/assets/fonts, licentie OFL erbij). Mobiel eerst.
+   Kleuren staan alleen hier, in :root. Zie docs/design/wizard-f.md. */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/PlusJakartaSans-var.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/InstrumentSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
 
 :root {
-  --papier: #FAF6F0;
-  --linnen: #F0E7DB;
-  --linnen-2: #E6D9C8;
-  --inkt: #241B16;
-  --inkt-2: #5B4E45;
-  --lijn: rgba(36, 27, 22, .15);
-  --lijn-sterk: rgba(36, 27, 22, .34);
-  --teal: #025F61;
-  --teal-d: #014446;
-  --teal-zacht: #E2ECE9;
-  --wijn: #4A1C23;
-  --wijn-2: #5E2730;
+  /* ---- huisstijl F ---- */
+  --ink: #1B2340;            /* koppen, tekst, primaire knoppen, gekozen keuzes, voortgang */
+  --ink-muted: #565B70;      /* secundaire tekst */
+  --gold: #A06B1C;           /* accent in koppen en iconen op licht; tekst alleen vanaf 20px of 18px vet */
+  --gold-dark: #74500F;      /* kleine gouden tekst */
+  --gold-light: #EBCB8B;     /* goud op donker, nooit op licht */
+  --cream: #FCFAF6;          /* kaarten en pagina */
+  --sand: #F4ECDC;           /* banden, labels, de flesjesbalk */
+  --line: #ECE5D8;           /* randen en scheidingslijnen */
+  --white: #FFFFFF;          /* optierijen, keuzepillen, invoervelden */
+  --disabled-bg: #E9E5DD;
+  --disabled-ink: #625E56;
+  --hero-ink: #FFFDF8;       /* de kop op de foto */
+  /* icoontegels bij vraag 1 */
+  --tegel-roze: #F9E3E3; --tegel-roze-ink: #AE4350;
+  --tegel-zand: #F6ECD8; --tegel-zand-ink: #8E6019;
+  --tegel-lei: #E5E8F3;  --tegel-lei-ink: #363F6B;
+  /* afgeleid van de kleuren hierboven (inkt of zwart met transparantie) */
+  --line-strong: rgba(27, 35, 64, .28);
+  --track: rgba(20, 24, 50, .14);
+  --glans-1: rgba(232, 196, 125, .55);
+  --glans-2: rgba(246, 226, 184, .6);
+  --scrim-start: linear-gradient(90deg, rgba(18, 22, 16, .66) 0%, rgba(18, 22, 16, .38) 46%, rgba(18, 22, 16, .14) 100%);
+  --scrim-vraag: rgba(18, 22, 16, .42);
 
+  /* vorm */
+  --r-kaart: 32px; --r-rij: 20px; --r-tegel: 16px; --r-pil: 999px;
+  --sch-kaart: 0 30px 80px rgba(10, 14, 30, .36);
+  --sch-rij: 0 2px 12px rgba(20, 24, 50, .06);
+  --sch-pil: 0 2px 8px rgba(20, 24, 50, .05);
+  --sch-pil-aan: 0 4px 14px rgba(20, 24, 50, .18);
+  --sch-knop: 0 8px 20px rgba(20, 24, 50, .18);
+  --snel: 150ms;
+
+  /* geurfamilies: alleen voor het flesje en de kleurstippen (data, geen huisstijl) */
   --bloemig-l: #FAD6E0; --bloemig: #EC9AB3; --bloemig-d: #C5567C;
   --amber-l: #FCE0A6;   --amber: #ECA846;   --amber-d: #B56E17;
   --fris-l: #CDF1E8;    --fris: #72CBB7;    --fris-d: #24907E;
   --hout-l: #EDC7A4;    --hout: #BD7D4E;    --hout-d: #7A4322;
-  --den: #3E6650;
 
-  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
-  --serif: "Libre Caslon Text", Georgia, serif;
-  --sans: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Instrument Serif", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* oude namen, tijdelijk naar de nieuwe kleuren (verdwijnen in stap 3) */
+  --papier: var(--cream); --linnen: var(--sand); --linnen-2: var(--line);
+  --inkt: var(--ink); --inkt-2: var(--ink-muted);
+  --lijn: var(--line); --lijn-sterk: var(--line-strong);
+  --teal: var(--ink); --teal-d: var(--ink); --teal-zacht: var(--sand);
+  --wijn: var(--ink); --wijn-2: var(--ink);
+  --serif: var(--sans);
 
   --breed: 1240px;
   --rand: 20px;
