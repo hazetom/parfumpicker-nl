@@ -42,7 +42,7 @@ Wat opviel: winkels schrijven een mengsel van Frans, Engels en reclametaal (akko
 > Hij is sterk. Twee keer spuiten is genoeg voor een avond.
 
 ### Geurfamilies
-**Zeg:** fris, bloemig, warm, houtig. Als familienaam in een artikel: amber, met één keer erbij dat het vroeger oriëntaals heette.
+**Zeg:** fris, bloemig, warm, houtig. Als familienaam in een artikel: amber, met één keer erbij dat het vroeger oriëntaals heette. Staat amber als noot in de data, dan mag het in een verhaal, met erbij wat je ruikt: warm, een beetje zoet, als hars.
 
 **Niet:** oriëntaals of oosters (behalve die ene uitleg), gourmand, chypre, fougère, aquatisch. Zeg wat je ruikt: zoet als een toetje, mos en hout, lavendel zoals bij de kapper, de zee.
 
@@ -127,7 +127,10 @@ Wat opviel: winkels schrijven een mengsel van Frans, Engels en reclametaal (akko
 
 **Niet:** EDT en EDP in lopende tekst (alleen als je uitlegt wat er op het etiket staat), extrait zonder uitleg.
 
-### Overig
+### Hij, ze en het
+De geur is altijd "het" (of "deze geur"), de drager "hij" of "ze". In een herengeur wordt "hij" anders zowel de man als het parfum: "je ruikt hem al als hij binnenkomt". Zeg: "je ruikt het al als hij binnenkomt".
+
+## Overig
 | Zeg | Niet |
 |---|---|
 | een proefje, een tester | een sample, een decant |
