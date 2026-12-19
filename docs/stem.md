@@ -12,7 +12,7 @@ Een vriend met verstand van parfum. Iemand die je appt met "ik zoek iets voor mi
 - **Concreet.** Je ruikt het, je ziet het moment voor je. Leer en sandelhout, niet "een rijke compositie".
 - **Eerlijk zonder te verantwoorden.** Wat we zeggen klopt. We hoeven niet te bewijzen dat het klopt.
 
-Je spreekt de bezoeker aan met "je". Over de ontvanger zeg je "hij", "zij" of "diegene". Korte zinnen, een komma waar je ademhaalt. Nooit een em-dash of een los streepje als leesteken: maak er een punt, komma of dubbele punt van.
+Je spreekt de bezoeker aan met "je". Over de ontvanger zeg je "hij" of "zij" als je dat weet. Weet je het niet, gebruik dan een rol ("je collega", "je partner", "de ontvanger") of draai de zin om. "Diegene" hooguit één keer per tekst, en nooit "hij of zij" of "zijn of haar". Korte zinnen, een komma waar je ademhaalt. Nooit een em-dash of een los streepje als leesteken: maak er een punt, komma of dubbele punt van.
 
 ## Goed en fout
 
@@ -32,6 +32,31 @@ Je spreekt de bezoeker aan met "je". Over de ontvanger zeg je "hij", "zij" of "d
 - Zinnen die op elk parfum passen ("een geur voor elk moment", "voor de moderne man").
 - Verzonnen citaten, reviews of mensen. Verzonnen feiten over een parfum.
 - Schaarste en haast: "nog maar", "snel", "voor het te laat is".
+
+## Zinnen die naar AI klinken
+
+Tom las de eerste gidsen en vond een op de vijf zinnen vreemd: "zo schrijft niemand en zo praat niemand". Dit zijn de patronen die we toen vonden. Ze staan ook in `scripts/check_stem.py`, maar het script vangt er maar een deel van.
+
+| Patroon | Fout | Goed |
+|---|---|---|
+| Engels, letterlijk vertaald | Dat haalt de druk weg voor jullie allebei. / Een goede gok. / In de goede zin. | Dan hoeft niemand zich ongemakkelijk te voelen. / Daar zit je meestal goed mee. |
+| Aankondiging vooraf | Het goede nieuws: ... / Het korte antwoord: ... / Let op: ... | Zeg het gewoon. |
+| Kop als slogan | Kleine moeite, groot verschil | Handig om te weten |
+| Tegenstelling als trucje | Dit is geen wetenschap, maar het werkt als kompas. / Het klinkt eenzijdig, maar ... | Eén keer per tekst mag. Vaker niet. |
+| Vraag met meteen het antwoord | Iets bekender? Dan is ... / Twijfel je echt? Dan ... | Hooguit één keer per tekst. |
+| Beeld dat niemand gebruikt | als wind op een boot / ruikt als een oude film / een avond donker inkleurt / draagt hij veel wol en tweed | Een beeld dat je in Nederland echt hoort: na het douchen, een boswandeling, een kerstmarkt. Of geen beeld. |
+| Schijnlogica met "dus" | Leer en viooltjesblad zijn eigenwijs, dus op een koude avond precies goed. | Warm en wat zwaar. Mooi voor een avond uit in de winter. |
+| Geur als persoon | een geur met een lange adem / die zich laat ruiken / die nooit verveelt | Je ruikt hem 's avonds nog. |
+| Twee bijvoeglijke naamwoorden als staartje | ..., luchtig en vriendelijk. / ..., zacht en zwoel. / ..., fris en zilt. | Kies het ene woord dat klopt, of laat het weg. |
+| Lijstje van drie voor de vorm | rijk, warm en omhullend | Wat je ruikt: vanille en hout. |
+| Vakwoord zonder uitleg | oud, opoponax, ambroxan, accord, sillage, musk | Laat het weg, of zeg wat je ruikt: een rokerige houtgeur, muskus. |
+| Slotzin die alles nog eens samenvat | En zo vind je toch een geur die past. | Stop als je klaar bent. |
+| Opening als formule | Mandarijn en roze peper, fris en een beetje pittig. | Het begint met mandarijn en roze peper, en dat prikt een beetje. |
+| Vaste stoplappen | nergens zwaar / een pittig randje / dat je niet verwacht / een grote bos bloemen / blijft dicht bij de huid (in elk tweede verhaal) | Zeg het één keer, op de plek waar het telt: je ruikt het alleen van dichtbij. |
+| Loze typering van de drager | voor een man met smaak / een actieve man / als ze graag gezien wordt / als hij er verzorgd uit wil zien | Zeg wanneer en waar: op kantoor, na het sporten, op een feest. |
+| Steeds dezelfde formule | Deze geur is sterk en blijft lang, dus één spray is genoeg. (bij twintig parfums) | Zeg per parfum wat er echt bijzonder aan is. |
+
+**Zo herschrijf je.** Ga zin voor zin. Een zin die goed is, blijft staan. Alleen wat vreemd klinkt of twijfelachtig is, schrijf je opnieuw. Feiten blijven gelijk. Laat daarna iemand anders de tekst lezen die het origineel niet kent.
 
 ## Toets
 

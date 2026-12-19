@@ -891,7 +891,7 @@ def build_hoe_het_werkt():
         f'    <li class="stap"><span class="stap-nr" aria-hidden="true">{i}</span><div><h2>{esc(t)}</h2><p>{esc(x)}</p></div></li>'
         for i, (t, x) in enumerate(stappen, 1))
     content = f'''
-{pagina_kop("Zo werkt ParfumPicker", "Jij vertelt wat je weet over diegene voor wie je zoekt. Wij zoeken de geur die erbij past, en zeggen erbij waarom.", foto=foto_html("cadeau-zonlicht", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
+{pagina_kop("Zo werkt ParfumPicker", "Jij vertelt wat je weet over de persoon voor wie je zoekt. Wij zoeken de geur die erbij past, en zeggen erbij waarom.", foto=foto_html("cadeau-zonlicht", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
 <section class="breed stappen" aria-label="In drie stappen">
   <ol class="stappen-lijst" role="list">
 {stap_html}
@@ -911,7 +911,7 @@ def build_hoe_het_werkt():
       <p>Bovenaan staat het parfum dat de meeste punten haalt van de geuren die je direct kunt kopen en die binnen je budget passen. Voor het budget kijken we naar de prijs van de goedkoopste fles bij de winkel.</p>
       <p>Zoek je een cadeau, dan zetten we voordelige alternatieven niet bovenaan maar apart als tip. De geur die iemand al heeft laten we weg.</p>
       <h3>Waarom vragen we niet gewoon welke geur je zelf lekker vindt?</h3>
-      <p>Omdat je vaak voor iemand anders zoekt. Dan ken je diens neus niet uit je hoofd. Daarom vragen we vooral wat jij wel weet: hoe je diegene omschrijft, hoe opvallend de geur mag zijn en wat het mag kosten.</p>
+      <p>Omdat je vaak voor iemand anders zoekt, en dan weet je niet wat die lekker vindt. Daarom vragen we vooral wat je wel weet: hoe je de ander zou omschrijven, hoe opvallend de geur mag zijn en wat het mag kosten.</p>
       <h3 id="zo-verdienen-we">Zo verdienen we</h3>
       <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar de winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
       <ul>

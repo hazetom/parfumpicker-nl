@@ -85,6 +85,6 @@ def meer_html():
     <p>Een beetje overlap zegt weinig, want vanille of bergamot zit in heel veel parfums. Daarom beginnen de punten pas boven {g["onder"]}%. Vanaf {g["boven"]}% krijgt een parfum alle punten. Zoveel hebben twee parfums zelden gemeen: minder dan 1 op de {g["zeldzaam"]} paren in onze lijst.</p>
     <h3>Daarna komt de rest erbij</h3>
     <p>De andere antwoorden tellen we erbij op. Wat je overslaat, telt niet mee. Pas daarna kijken we naar je budget en wat er te koop is. Wat wij verdienen speelt in de volgorde geen rol.</p>
-    <p>Smaak blijft persoonlijk, dus ruiken is altijd het beste bewijs. Maar je begint wel met een parfum dat ergens op gebaseerd is.</p>
+    <p>Smaak blijft persoonlijk, dus ruik altijd zelf. Maar je begint wel bij een parfum dat bij je antwoorden past.</p>
   </div>
 </details>'''

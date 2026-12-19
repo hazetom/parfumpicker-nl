@@ -10,4 +10,4 @@ sillage:
 max_prijs:
 ---
 
-Als het buiten koud is, mag een geur warm en vol zijn. Dit zijn damesgeuren uit de ambergroep die bij de winter passen, met de warmte van vanille, hars en kruiden. Begin met een spray of twee.
+Als het buiten koud is, mag een geur warm en vol zijn. Deze damesgeuren hebben vanille, hars en kruiden, en zijn mooi in de winter. Ze zijn vaak sterk, dus begin met een of twee keer spuiten.

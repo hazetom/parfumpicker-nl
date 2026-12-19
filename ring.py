@@ -21,8 +21,8 @@ RING_HTML = r'''<section class="letten l-ring" id="waar-we-op-letten" data-lette
         <span class="l-ring-kern" aria-hidden="true">één geur</span>
       </div>
       <ul class="l-ring-lijst" role="list">
-        <li class="l-ring-item l-ring-boven" style="--i:0"><span class="l-ring-nr" aria-hidden="true">1</span><span class="l-ring-tekst"><b>Het karakter</b><span>Stoer, speels, elegant. Jouw woorden voor diegene.</span></span></li>
-        <li class="l-ring-item l-ring-rechts l-ring-hoog" style="--i:1"><span class="l-ring-nr" aria-hidden="true">2</span><span class="l-ring-tekst"><b>De geur die diegene al draagt</b><span>Ken je die, dan zoeken we iets wat daarop lijkt.</span></span></li>
+        <li class="l-ring-item l-ring-boven" style="--i:0"><span class="l-ring-nr" aria-hidden="true">1</span><span class="l-ring-tekst"><b>Het karakter</b><span>Stoer, speels, elegant. Hoe jij de ander zou omschrijven.</span></span></li>
+        <li class="l-ring-item l-ring-rechts l-ring-hoog" style="--i:1"><span class="l-ring-nr" aria-hidden="true">2</span><span class="l-ring-tekst"><b>De geur die de ander al draagt</b><span>Ken je die, dan zoeken we iets wat daarop lijkt.</span></span></li>
         <li class="l-ring-item l-ring-rechts l-ring-laag" style="--i:2"><span class="l-ring-nr" aria-hidden="true">3</span><span class="l-ring-tekst"><b>Top, hart en basis</b><span>Wat je meteen ruikt, wat na een uur blijft, en wat er 's avonds nog is.</span></span></li>
         <li class="l-ring-item l-ring-onder" style="--i:3"><span class="l-ring-nr" aria-hidden="true">4</span><span class="l-ring-tekst"><b>Hoe aanwezig hij is</b><span>Dicht op de huid of merkbaar in de kamer.</span></span></li>
         <li class="l-ring-item l-ring-links l-ring-laag" style="--i:4"><span class="l-ring-nr" aria-hidden="true">5</span><span class="l-ring-tekst"><b>Het moment</b><span>Elke dag, op kantoor of voor een avond uit.</span></span></li>

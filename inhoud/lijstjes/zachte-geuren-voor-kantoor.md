@@ -10,4 +10,4 @@ sillage: licht, intiem
 max_prijs:
 ---
 
-Op kantoor wil je lekker ruiken zonder dat de hele afdeling het weet. Deze geuren blijven dicht bij de huid en passen bij een werkdag. Zo hindert je geur niemand die naast je zit.
+Op kantoor wil je lekker ruiken zonder dat de hele afdeling het weet. Deze geuren blijven dicht bij de huid en passen bij een werkdag. Wie naast je zit, heeft er geen last van.

@@ -1,6 +1,6 @@
 ---
 titel: Warme wintergeuren voor hem
-kort: Zoet, kruidig en vol, gemaakt voor koude dagen.
+kort: Zoet en kruidig, voor koude dagen.
 foto: hout-vuur
 geslacht: heren
 familie: Amber
@@ -10,4 +10,4 @@ sillage:
 max_prijs:
 ---
 
-In de winter past een geur met wat meer lichaam: zoet, kruidig en warm. Deze herengeuren zijn gemaakt voor koude dagen en lange avonden. Begin met een spray of twee.
+In de winter mag een geur wat voller zijn, zoeter en kruidiger. Deze herengeuren zijn mooi op koude dagen en lange avonden. Ze zijn vaak sterk, dus begin met een of twee keer spuiten.

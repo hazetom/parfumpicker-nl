@@ -54,7 +54,7 @@ Keuzes: `seizoen` is lente, zomer, herfst of winter. `moment` is dagelijks, kant
 
 ## Schrijfstijl
 
-Het stemblad `docs/stem.md` geldt voor elke tekst. Lees het eerst: er staan verboden woorden in, en we gebruiken geen streepje als leesteken.
+Het stemblad `docs/stem.md` geldt voor elke tekst. Lees het eerst: er staan verboden woorden in, we gebruiken geen streepje als leesteken, en er staat een tabel met zinnen die naar AI klinken. Goede voorbeelden van de toon: `artikelen/parfum-cadeau-kiezen-zonder-kennis.md` en `artikelen/parfum-gekregen-niet-lekker.md`.
 
 ## Daarna
 
@@ -63,7 +63,10 @@ Draai in de hoofdmap:
 ```
 python build.py
 python scripts/check_html.py
+python scripts/check_stem.py
 ```
+
+`check_stem.py` zoekt zinnen die naar AI klinken. Het vangt er maar een deel van: lees je tekst ook zelf hardop.
 
 Staat er een foutmelding, dan noemt die het bestand en wat er niet klopt.
 

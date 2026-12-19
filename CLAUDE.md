@@ -38,6 +38,7 @@ python scripts/validate_parfums.py
 python scripts/check_html.py
 python scripts/check_links.py
 python scripts/check_verhalen.py
+python scripts/check_stem.py                              (zinnen die naar AI klinken, zie docs/stem.md)
 npm test
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 node tools/audit/gevoeligheid.js data/parfums.jsonl

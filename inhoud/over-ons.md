@@ -1,8 +1,8 @@
 ## Over ParfumPicker
 
-Parfum kopen voor iemand anders is lastig als je zelf geen parfumkenner bent. Je staat voor een schap vol flessen met namen als "chypre" en "oriëntaals", en je wilt eigenlijk gewoon weten wat je moeder, je partner of je collega mooi gaat vinden.
+Parfum kopen voor iemand anders is lastig als je zelf geen parfumkenner bent. Je staat voor een schap vol flessen, de verkoper praat over "chypre" en "oriëntaals", en je wilt eigenlijk gewoon weten wat je moeder, je partner of je collega mooi gaat vinden.
 
-Daarom werkt ParfumPicker andersom. Je vertelt ons wat je weet over diegene. Wij zoeken de geur die erbij past en zeggen er in gewone woorden bij waarom.
+Daarom werkt ParfumPicker andersom. Je vertelt ons wat je weet over de persoon voor wie je zoekt. Wij zoeken de geur die erbij past en zeggen er in gewone woorden bij waarom.
 
 ## Zo werkt het
 

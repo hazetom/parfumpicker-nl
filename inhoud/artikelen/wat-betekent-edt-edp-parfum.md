@@ -1,57 +1,57 @@
 ---
 titel: Wat betekenen EDT, EDP en parfum op het etiket?
-kort: Eau de toilette, eau de parfum of extrait: wat die woorden zeggen over de geur, hoe lang hij blijft en welke versie je kiest, ook als cadeau.
+kort: Eau de toilette, eau de parfum of extrait: wat die woorden zeggen over de geur, hoe lang hij blijft en welke je kiest, ook als cadeau.
 minuten: 5
 uitgelicht: nee
 foto: hand-flesje
-datum: 2026-12-18
+datum: 2026-12-19
 ---
 
-Je staat in de parfumerie, je weet welke geur je wilt, en dan zijn er drie flessen van. Eau de toilette, eau de parfum en soms ook een parfum of elixir. Ze lijken op elkaar, maar ze ruiken niet altijd hetzelfde en ze kosten ook niet hetzelfde.
+Je staat in de parfumerie, je weet welke geur je wilt, en dan blijken er drie flessen van te zijn. Eau de toilette, eau de parfum en soms ook nog parfum of elixir. Ze lijken op elkaar, maar ze ruiken niet altijd hetzelfde en ze kosten ook niet hetzelfde.
 
-Het korte antwoord: die woorden zeggen hoeveel geurolie er ongeveer in de fles zit. De rest is vooral alcohol en een beetje water. Meer geurolie betekent meestal een geur die langer blijft en voller ruikt.
+Die woorden zeggen hoeveel geurolie er ongeveer in de fles zit. De rest is vooral alcohol en een beetje water. Meer geurolie betekent meestal dat een geur langer blijft en voller ruikt.
 
-## De gangbare aanduidingen
+## Wat er op het etiket staat
 
-Er is geen vaste regel voor de precieze percentages. Elk merk bepaalt dat zelf. Als grove richting:
+Er is geen vaste regel voor de precieze hoeveelheid. Elk merk bepaalt dat zelf. Grofweg:
 
 - **Eau de cologne (EDC):** ongeveer 2 tot 5 procent geurolie. Licht, fris en snel weer weg.
-- **Eau de toilette (EDT):** ongeveer 5 tot 15 procent. De klassieke dagversie van veel geuren.
-- **Eau de parfum (EDP):** ongeveer 15 tot 20 procent. Voller en meestal langer op de huid.
-- **Parfum of extrait:** ongeveer 20 procent of meer. De sterkste vorm, vaak met een paar sprays genoeg.
+- **Eau de toilette (EDT):** ongeveer 5 tot 15 procent. Bij veel geuren de gewone versie, voor overdag.
+- **Eau de parfum (EDP):** ongeveer 15 tot 20 procent. Voller, en meestal langer op de huid.
+- **Parfum of extrait:** ongeveer 20 procent of meer. De sterkste soort. Vaak heb je aan een paar keer spuiten genoeg.
 
-Hoe lang een geur blijft, hangt niet alleen van die percentages af. Een frisse citrusgeur vervliegt sneller dan een geur met veel hout, hars of vanille, ook bij dezelfde concentratie. Je huid, het weer en het aantal sprays doen ook mee.
+Hoe lang een geur blijft, hangt niet alleen van die getallen af. Een frisse citrusgeur is sneller weg dan een geur met veel hout, hars of vanille, ook als er evenveel geurolie in zit. Je huid, het weer en hoe vaak je spuit tellen ook mee.
 
 ## Dezelfde naam, een andere geur
 
-Veel mensen denken dat de EDP gewoon een sterkere EDT is. Soms klopt dat ongeveer, maar vaak heeft het merk ook het recept aangepast. De naam blijft, de geur schuift op.
+Veel mensen denken dat de EDP gewoon een sterkere EDT is. Soms klopt dat ongeveer, maar vaak heeft het merk ook de geur zelf aangepast. De naam blijft, maar je ruikt iets anders.
 
-Sauvage van Dior is een mooi voorbeeld. De [Sauvage Eau de Toilette](parfum:dior-sauvage-edt) is fris en peperig, met bergamot, lavendel en een basis van ambroxan en cederhout. De [Sauvage Eau de Parfum](parfum:dior-sauvage-eau-de-parfum) begint ook met bergamot en peper, maar krijgt vanille en patchouli in de basis en ruikt daardoor ronder en zoeter. De [Sauvage Elixir](parfum:dior-sauvage-elixir) gaat nog een stap verder, met kaneel, kardemom, tonkaboon en sandelhout. Dat is een warme avondgeur voor herfst en winter, geen frisse daggeur.
+Sauvage van Dior laat dat goed zien. De [Sauvage Eau de Toilette](parfum:dior-sauvage-edt) is fris en peperig, met bergamot en lavendel, en eindigt droog op cederhout. De [Sauvage Eau de Parfum](parfum:dior-sauvage-eau-de-parfum) begint ook met bergamot en peper, maar heeft vanille onderin en ruikt daardoor ronder en zoeter. De [Sauvage Elixir](parfum:dior-sauvage-elixir) gaat nog verder, met kaneel, kardemom, lavendel en sandelhout. Dat is een warme geur voor een winteravond, geen frisse geur voor overdag.
 
-Bij Chanel zie je het omgekeerde. De [Coco Mademoiselle Eau de Parfum](parfum:chanel-coco-mademoiselle-edp) is de bekende versie, met sinaasappel, roos en een warme basis van patchouli en vanille. De [Coco Mademoiselle Eau de Toilette](parfum:chanel-coco-mademoiselle-edt) laat de vanille weg en gebruikt witte muskus. Lichter en minder zoet, en daarom bij veel mensen favoriet voor overdag en op kantoor.
+Bij J'adore van Dior is het verschil kleiner, maar je ruikt het wel. De [J'adore Eau de Parfum](parfum:dior-jadore-edp) begint met perzik en meloen en heeft vanille in de basis. De [J'adore Eau de Toilette](parfum:dior-jadore-edt) begint met bergamot en mandarijn, heeft geen vanille, en je ruikt hem minder van een afstand. Lichter en minder zoet, en daardoor prettig voor overdag en op kantoor.
 
-Ook [Acqua di Giò Eau de Parfum](parfum:giorgio-armani-acqua-di-gio-eau-de-parfum) is een eigen geur. De bekende eau de toilette draait om citroen, bergamot en zeelucht. De EDP legt meer nadruk op salie, lavendel en vetiver. Je ruikt nog steeds de frisheid en de zee, maar met een iets donkerdere ondertoon.
+Ook [Acqua di Giò Eau de Parfum](parfum:giorgio-armani-acqua-di-gio-eau-de-parfum) ruikt echt anders dan de bekende versie. De bekende eau de toilette draait om citroen, bergamot en zee. De eau de parfum heeft er salie, lavendel en vetiver bij. Je ruikt de zee nog steeds, maar de geur is donkerder en droger.
 
-Vind je een eau de toilette prachtig en twijfel je over de eau de parfum? Ruik ze naast elkaar op je huid. De verschillen zijn soms groter dan je denkt.
+Vind je een eau de toilette prachtig en twijfel je over de eau de parfum? Spuit ze allebei op je huid en ruik ze naast elkaar. Het verschil is soms groter dan je verwacht.
 
 ## Wanneer kies je wat?
 
 ### Eau de toilette
 
-Fijn voor overdag, voor kantoor en voor warme dagen. Frisse geuren met citrus, zeelucht of groene kruiden komen in deze vorm vaak het best tot hun recht. Het nadeel: je moet soms in de loop van de dag bijspuiten, vooral bij een droge huid. Lichte geuren verdragen gerust wat meer sprays dan je gewend bent.
+Fijn voor overdag, op kantoor en als het warm is. Frisse geuren met citrus, zee of groene kruiden ruiken in deze vorm vaak het mooist. Soms moet je in de loop van de dag even bijspuiten, vooral met een droge huid. Van een lichte geur mag je gerust wat meer spuiten.
 
 ### Eau de parfum
 
-Een goede keuze als je wilt dat de geur de hele dag meegaat. De basis, zoals hout, muskus, vanille en amber, krijgt meer ruimte en blijft langer hangen. Je hebt meestal minder sprays nodig, dus een fles gaat langer mee dan je denkt. In de zomer of in een kleine ruimte kan een warme EDP wel aanwezig zijn.
+Een goede keuze als je wilt dat de geur de hele dag blijft. Het hout, de muskus, de vanille of de amber onderin ruik je beter en langer. Je hoeft meestal minder te spuiten, dus een fles gaat langer mee dan je denkt. In de zomer of in een kleine ruimte kan een warme eau de parfum wel veel zijn.
 
 ### Parfum, extrait of elixir
 
-De sterkste versies zijn voor wie diepte en een lange adem wil. Een of twee sprays is vaak genoeg. Voor elke dag is het voor de meeste mensen meer dan nodig, maar voor een avond uit of een koude winterdag kan het heel mooi zijn.
+De sterkste soort, voor wie een volle geur wil die je tot 's avonds ruikt. Een of twee keer spuiten is vaak genoeg. Voor elke dag is het voor de meeste mensen te veel, maar voor een avond uit of een koude winterdag kan het heel mooi zijn.
 
 ## En als je het cadeau geeft?
 
-Dan hangt het vooral af van de ontvanger. Draagt diegene al jaren parfum en houdt hij of zij van geuren die opvallen, dan voelt een eau de parfum luxer en gaat hij langer mee. Draagt iemand weinig parfum, of zit diegene de hele dag op kantoor, dan is een eau de toilette prettiger in gebruik.
+Dan hangt het af van de ontvanger. Draagt je moeder al jaren parfum en houdt ze van geuren die je ruikt als ze binnenkomt, dan voelt een eau de parfum luxer en doet ze er langer mee. Draagt iemand weinig parfum, of zit hij de hele dag op kantoor, dan is een eau de toilette makkelijker.
 
-Weet je het echt niet, ruik dan beide versies in de winkel en kies de versie die het best past bij hoe diegene zich kleedt en gedraagt. Of laat de [keuzehulp](home) eerst een richting geven, dan hoef je in de winkel alleen nog de versie te kiezen.
+Twijfel je, ruik ze dan in de winkel naast elkaar. Of laat de [keuzehulp](home) eerst een geur voorstellen, dan hoef je in de winkel alleen nog te kiezen tussen de eau de toilette en de eau de parfum.
 
-Kijk bij het vergelijken van prijzen ook naar de inhoud van de fles. Een EDP is per fles meestal wat duurder, maar omdat je er minder van nodig hebt, is het verschil in de praktijk kleiner dan het prijskaartje doet vermoeden.
+Kijk bij het vergelijken van prijzen ook naar het aantal milliliter. Een eau de parfum is per fles meestal duurder, maar je spuit er minder van. Het verschil is daardoor in de praktijk kleiner dan het prijskaartje doet denken.
