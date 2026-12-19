@@ -9,17 +9,6 @@
 })(typeof window !== "undefined" ? window : this, function(){
   "use strict";
 
-  function genderPool(data, a){
-    if (!a.geslacht || a.geslacht === "unisex") return data;
-    return data.filter(function(p){ return p.geslacht === a.geslacht; });
-  }
-
-  // Voor "ken je al een geur": mag ook unisex tonen naast het gekozen geslacht.
-  function autocompletePool(data, a){
-    if (!a.geslacht || a.geslacht === "unisex") return data;
-    return data.filter(function(p){ return p.geslacht === a.geslacht || p.geslacht === "unisex"; });
-  }
-
   // Zoektermen en namen vergelijkbaar maken: kleine letters, accenten weg, apostrofs,
   // streepjes en punten als spatie, "n°", "nr" en "no." als "no", dubbele spaties samen.
   function normalize(str){
@@ -30,42 +19,6 @@
     t = t.replace(/['\u2019\u2018\u02bc`\u00b4\u2032\u2010-\u2015\-._\u00b7]/g, " ");
     t = t.replace(/[\u00b0\u00ba]/g, " ");
     return t.replace(/\s+/g, " ").trim();
-  }
-
-  function matchesQuery(q, qNoSpace, p){
-    var naam = normalize(p.naam), vol = normalize(p.merk + " " + p.naam);
-    return naam.indexOf(q) > -1 || vol.indexOf(q) > -1 ||
-      naam.replace(/ /g, "").indexOf(qNoSpace) > -1 || vol.replace(/ /g, "").indexOf(qNoSpace) > -1;
-  }
-
-  function findMatches(query, limit, pool){
-    var q = normalize(query);
-    if (!q) return [];
-    var qNoSpace = q.replace(/ /g, "");
-    var out = [];
-    for (var i = 0; i < pool.length && out.length < limit; i++) {
-      if (matchesQuery(q, qNoSpace, pool[i])) out.push(pool[i]);
-    }
-    return out;
-  }
-
-  // Exacte (genormaliseerde) match op naam, of merk plus naam, binnen de autocomplete-pool.
-  function exactMatch(data, a, query){
-    var q = normalize(query);
-    if (!q) return null;
-    var pool = autocompletePool(data, a);
-    for (var i = 0; i < pool.length; i++) {
-      if (normalize(pool[i].naam) === q || normalize(pool[i].merk + " " + pool[i].naam) === q) return pool[i];
-    }
-    return null;
-  }
-
-  // De referentiegeur is alleen wat de bezoeker expliciet koos (a.bekendeGeurId); er wordt niet geraden.
-  function findRef(data, a){
-    if (!a.bekendeGeurId) return null;
-    var pool = autocompletePool(data, a);
-    for (var i = 0; i < pool.length; i++) if (pool[i].id === a.bekendeGeurId) return pool[i];
-    return null;
   }
 
   /* ====================================================================================
@@ -916,7 +869,7 @@
   }
 
   return {
-    genderPool: genderPool, autocompletePool: autocompletePool, normalize: normalize, findMatches: findMatches, exactMatch: exactMatch, findRef: findRef,
+    normalize: normalize,
     // Engine v2
     explain: explain, BUDGET_STAPPEN: BUDGET_STAPPEN, budgetNaarStap: budgetNaarStap, maakIndex: maakIndex, maakProfiel: maakProfiel, ruweGelijkenis: ruweGelijkenis, gelijkenisScore: gelijkenisScore, niveauVoorScore: niveauVoorScore, basisNaam: basisNaam,
     GEWICHT: GEWICHT, RUW_ONDER: RUW_ONDER, RUW_BOVEN: RUW_BOVEN, NIVEAU_STERK: NIVEAU_STERK, NIVEAU_VERWANT: NIVEAU_VERWANT,

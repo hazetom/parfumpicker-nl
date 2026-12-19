@@ -40,3 +40,11 @@ Keuzes die ik zonder Tom maakte, met één regel waarom.
 - **`video-afgespeeld`** telt ook de video die vanzelf begint (stil, als hij in beeld is), met de eigenschap `start` = `vanzelf` of `zelf`, zodat echte kijkers te onderscheiden zijn.
 - **Controle:** `check_html.py` faalt op een AWIN-link zonder precies één geldige clickref.
 - **Privacypagina:** tekst bijgewerkt (telt kliks, niets over jou; de winkellink noemt alleen de plek), datum 20 december. De datum in `TEKSTPAGINA_GEWIJZIGD` voor `/privacy/` klopt daarmee.
+
+## A5 Opruimen
+
+- **`beschrijving` uit `bronnen.js`:** weg (`BRON_WEG_PARFUM` in build.py). Gecontroleerd: engine.js en alle andere JS in `src/` lezen het niet. Het bestand is 88 kB kleiner (624 kB naar 536 kB). `lijstjes.py` en `build.py` lezen `beschrijving` nog wel uit `parfums.jsonl`, als terugval voor een lijstje zonder verhaal.
+- **v1 uit `engine.js`:** weg zijn `genderPool`, `autocompletePool`, `matchesQuery`, `findMatches`, `exactMatch` en `findRef`. De echte v1-rekenfuncties (`scoreItem` en dergelijke) waren al eerder verwijderd. Gebleven: `normalize` (de wizard zoekt ermee) en alles van v2. Per functie gezocht in `src/`, `tools/`, `tests/`, `scripts/` en `build.py`: alleen `tests/engine.test.js` riep ze aan.
+- **Tests:** in `tests/engine.test.js` zijn de tests van de zes functies weg (findMatches twee keer, genderPool en autocompletePool, findRef, exactMatch). Voor `normalize` staan nu de zoektermen uit die tests als losse controle erbij (Hermès, n°5, J'adore, enzovoort). Alle v2- en ronde 3-tests blijven.
+- **Tools:** geen enkele tool gebruikte v1; alleen v2 (`explain`, `maakIndex`, `maakProfiel`, `ruweGelijkenis`, `gelijkenisScore`, `niveauVoorScore`, `basisNaam`, `RUW_BOVEN`).
+- **`docs/engine-contract.md`** noemde die functies nog als "blijven"; die regel is bijgewerkt. `CLAUDE.md` zegt nog dat de v1-functies moeten weggaan; dat is niet aangeraakt (niet van mij).

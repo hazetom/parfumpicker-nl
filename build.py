@@ -401,7 +401,7 @@ TOP10_DAMES = TOP10.get("ids_dames", [])  # dames
 # Eén los, cachebaar bestand: dist/assets/data/bronnen.js met window.PP_BRONNEN = { parfums, aanbod,
 # accordMap, kloonmerken, top10 }, dezelfde vorm als tools/maak-voorbeelden.js aan de engine geeft (explain gebruikt
 # bronnen.top10 voor de lijst "bekend"). Velden die engine en uitslag niet lezen laten we weg.
-BRON_WEG_PARFUM = ("jaar", "familie_sub", "longevity", "cadeau_gelegenheid")
+BRON_WEG_PARFUM = ("jaar", "familie_sub", "longevity", "cadeau_gelegenheid", "beschrijving")
 BRON_WEG_MAAT = ("ean",)
 
 def write_bronnen():
