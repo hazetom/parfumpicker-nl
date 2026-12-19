@@ -18,6 +18,7 @@
   var zelfGepauzeerd = false;   // de bezoeker heeft zelf op pauze gedrukt: dan niet weer vanzelf starten
   var wijPauzeren = false;      // onze eigen pauze (uit beeld) telt niet als pauze van de bezoeker
   var inBeeld = false;
+  var vanzelf = false;          // het afspelen werd door ons gestart (de video kwam in beeld), niet door de bezoeker
 
   function toonGeluid() {
     geluid.hidden = false;
@@ -31,6 +32,7 @@
     if (metGeluid) v.muted = false;
     var p = v.play();
     if (p && p.catch) p.catch(function () {
+      vanzelf = false;
       // Afspelen geweigerd (bijvoorbeeld energiebesparing op een telefoon): dan de afspeelknop tonen.
       if (v.paused) { v.controls = false; speel.hidden = false; }
     });
@@ -50,7 +52,12 @@
     v.focus({ preventScroll: true });
   });
 
-  v.addEventListener('play', function () { zelfGepauzeerd = false; speel.hidden = true; v.controls = true; toonGeluid(); });
+  v.addEventListener('play', function () {
+    zelfGepauzeerd = false; speel.hidden = true; v.controls = true; toonGeluid();
+    // Meten: één keer per paginabezoek, en of de bezoeker zelf op afspelen drukte of de video vanzelf begon.
+    if (window.PPMeet) window.PPMeet.eenmaal('video-afgespeeld', { start: vanzelf ? 'vanzelf' : 'zelf' });
+    vanzelf = false;
+  });
   v.addEventListener('pause', function () {
     if (wijPauzeren) { wijPauzeren = false; return; }
     if (!v.ended) zelfGepauzeerd = true;
@@ -89,7 +96,7 @@
     var i = items[items.length - 1];
     if (i.intersectionRatio >= 0.5 && !inBeeld) {
       inBeeld = true;
-      if (v.paused && !v.ended && !zelfGepauzeerd && !wizardBezig()) start(false);
+      if (v.paused && !v.ended && !zelfGepauzeerd && !wizardBezig()) { vanzelf = true; start(false); }
     } else if (!i.isIntersecting && inBeeld) {
       inBeeld = false;
       if (!v.paused) { wijPauzeren = true; v.pause(); }

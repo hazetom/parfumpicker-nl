@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-20-nacht-a3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-a4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -202,11 +202,15 @@ def pack_html(p, lui=True):
     return (f'<span class="pack"><img src="{esc(url)}" width="954" height="1192" alt="{esc(p["naam"])} van {esc(p["merk"])}"'
             f'{laden} decoding="async" referrerpolicy="no-referrer">{terug}</span>')
 
-def fles_kaart_html(p, base, tag="li"):
-    """Een kaartje met productfoto, merk, naam en prijs vanaf (Home, Voor haar, Voor hem, vergelijkbare geuren)."""
+def meet_attr(event):
+    """Umami-event op een link: het klikken wordt geteld (naam in kleine letters met streepjes, zie docs/metingen.md)."""
+    return f' data-umami-event="{event}"' if event else ""
+
+def fles_kaart_html(p, base, tag="li", event=None):
+    """Een kaartje met productfoto, merk, naam en prijs vanaf (Home, Voor haar, Voor hem, vergelijkbare geuren, gidsen)."""
     k = koop_info(p["id"])
     prijs = f'<span class="fles-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} <span class="fles-ml">voor {fmt_ml(k["maat"]["ml"])} ml</span></span>' if k else '<span class="fles-prijs fles-prijs--geen">Nu niet te koop</span>'
-    kaart = (f'<a class="fles" href="{rel("/parfums/" + p["id"] + "/", base)}">{pack_html(p)}'
+    kaart = (f'<a class="fles" href="{rel("/parfums/" + p["id"] + "/", base)}"{meet_attr(event)}>{pack_html(p)}'
              f'<span class="fles-merk">{esc(p["merk"])}</span><span class="fles-naam">{esc(p["naam"])}</span>{prijs}</a>')
     return f"<li>{kaart}</li>" if tag == "li" else kaart
 
@@ -770,7 +774,7 @@ window.PP_CONFIG = {cfg};
     html_out = base_page(
         title="ParfumPicker.nl: vind in één minuut het perfecte parfum",
         description="Vind in één minuut het perfecte parfum, voor een cadeau of voor jezelf. Zes korte vragen, gratis en zonder account. Je ziet welke geur we zouden nemen, en waarom.",
-        content=content, path=path, extra_head=extra_head, scripts=("tekst.js", "adres.js", "fles.js", "wizard.js", "uitleg.js"),
+        content=content, path=path, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "wizard.js", "uitleg.js"),
         ld=[{"@context": "https://schema.org", **org_ld(True)},
             {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "name": ORG_NAAM, "url": SITE_URL + "/",
              "inLanguage": "nl-NL", "publisher": {"@id": SITE_URL + "/#organisatie"}}])
@@ -855,7 +859,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "adres.js", "fles.js", "maat.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we voor je zouden nemen.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")
@@ -898,6 +902,14 @@ def _eerste_zin(tekst, max_len=160):
         zin = re.sub(r"\s+\S*$", "", zin[:max_len - 3]) + "..."
     return zin
 
+def winkel_link(url, plek):
+    """Zet de plek op een winkellink als AWIN-clickref (&clickref=parfum). Alleen de plek op onze site, nooit iets over de bezoeker.
+    AWIN: kleine letters, hooguit 50 tekens, geen # + " ; & | '. Een clickref die er al in staat wordt vervangen.
+    Hetzelfde doet winkelLink() in src/assets/js/meet.js voor links die de browser maakt."""
+    plek = re.sub(r"[^a-z0-9-]", "", plek.lower())[:50]
+    url = re.sub(r"([?&])clickref=[^&#]*&?", r"\1", url).rstrip("?&")
+    return url + ("&" if "?" in url else "?") + "clickref=" + plek
+
 def koop_maten(pid):
     """Alle maten op voorraad met een prijs, op grootte. Zelfde regel als koop_info en de engine."""
     koop_info(pid)
@@ -922,13 +934,13 @@ def koopblok_html(p, base):
     radios = ""
     if len(maten) > 1:
         radios = ('<fieldset class="maten"><legend>Kies een maat</legend><div class="maten-rij">' + "".join(
-            f'<label class="maat"><input type="radio" name="maat" value="{m["ml"]}" data-ml="{m["ml"]}" data-prijs="{euro(m["prijs"])}" data-url="{esc(m["url"])}"'
+            f'<label class="maat"><input type="radio" name="maat" value="{m["ml"]}" data-ml="{m["ml"]}" data-prijs="{euro(m["prijs"])}" data-url="{esc(winkel_link(m["url"], "parfum"))}"'
             f'{" checked" if m["ml"] == gekozen["ml"] else ""}><span><b>{m["ml"]} ml</b><em>{euro(m["prijs"])}</em></span></label>' for m in maten)
             + '</div></fieldset>')
     lever = f'Levertijd {esc(k["levertijd"])}. ' if k.get("levertijd") else ""
     return (f'<div class="koop keus-koop" data-koop>{radios}'
             f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{gekozen["ml"]} ml</small></p>'
-            f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="parfumpagina" href="{esc(gekozen["url"])}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
+            f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="parfum" href="{esc(winkel_link(gekozen["url"], "parfum"))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
             f'<p class="koop-klein">{lever}Prijs van {datum_nl(k["datum"])}.</p>'
             f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
 
@@ -1013,7 +1025,7 @@ def build_perfume_page(p):
 </section>"""
 
     # Vergelijkbare geuren: de 4 meest gelijkende die te koop zijn (data/vergelijkbaar.json).
-    kaarten = "".join(fles_kaart_html(BY_ID[i], base) for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID)
+    kaarten = "".join(fles_kaart_html(BY_ID[i], base, event="vergelijkbaar") for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID)
     vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen" aria-labelledby="vergelijk-kop"><div class="breed"><div class="sectie-kop"><h2 id="vergelijk-kop">Vergelijkbare geuren</h2></div>'
                      f'<ul class="flessen" role="list">{kaarten}</ul></div></section>') if kaarten else ""
 
@@ -1113,8 +1125,8 @@ def build_privacy():
     base = depth_base(path)
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we bezoeken, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
-  <p>We zien hoeveel mensen een pagina bekijken, hoeveel mensen de keuzehulp afmaken en hoeveel mensen op een koopknop klikken. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
+  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Bijvoorbeeld hoeveel mensen de keuzehulp beginnen, bij welke vraag ze doorgaan, of ze op een koopknop of een kaartje klikken, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren. Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
         antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
     else:
         antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."
@@ -1132,11 +1144,12 @@ def build_privacy():
   <p>Alleen de productfoto's komen rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
   <h2>Klik je op een koopknop?</h2>
   <p>Dan ga je via AWIN naar ICI Paris XL. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen. AWIN en ICI Paris XL zetten daarbij hun eigen cookies. Vanaf dat moment gelden hun privacyregels, niet de onze.</p>
+  <p>In die link zit één ding van ons: op welke plek van onze site je klikte, bijvoorbeeld op je uitslag of op een parfumpagina. Zo zien wij welke plek werkt. Er staat niets over jou in.</p>
   <h2>Waar de site staat</h2>
   <p>De site draait op GitHub Pages. Een bezoek loopt dus langs GitHub, en dat kan IP-adressen vastleggen om de dienst te beveiligen. Ook het adres van de pagina, met je antwoorden erin, gaat dan mee, net als bij elke website. Wij gebruiken die gegevens niet.</p>
   <h2>Vragen</h2>
   <p>Stuur een bericht naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>. We gebruiken je e-mailadres alleen om je te antwoorden.</p>
-  <p class="bijgewerkt">Bijgewerkt op 19 december 2026.</p>
+  <p class="bijgewerkt">Bijgewerkt op 20 december 2026.</p>
 </div></div>
 {slot_html(base, "Terug naar het zoeken", "Zes vragen, daarna weet je welk parfum past.")}
 '''
@@ -1297,7 +1310,7 @@ def lijst_kaart_html(p, base):
     k = koop_info(p["id"])
     wie = {"dames": "voor haar", "heren": "voor hem"}.get(p["geslacht"], "voor haar en hem")
     prijs = f'<span class="lk-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</span>' if k else ""
-    return f'''    <li><a class="lk" href="{rel("/parfums/" + p["id"] + "/", base)}">
+    return f'''    <li><a class="lk" href="{rel("/parfums/" + p["id"] + "/", base)}"{meet_attr("kaart-lijstje")}>
       <span class="lk-foto">{pack_html(p)}</span>
       <span class="lk-tekst"><span class="fles-merk">{esc(p["merk"])} &middot; {wie}</span><span class="lk-naam">{esc(p["naam"])}</span><span class="lk-zin">{esc(past_bij_zin(p))}</span>{prijs}</span>
     </a></li>'''
@@ -1378,7 +1391,7 @@ def build_cadeau_inspiratie():
                 ids.append(pid)
         genoemd = ""
         if ids:
-            kaartjes = "\n".join(fles_kaart_html(BY_ID[pid], abase) for pid in ids[:6])
+            kaartjes = "\n".join(fles_kaart_html(BY_ID[pid], abase, event="kaart-gids") for pid in ids[:6])
             genoemd = f'''<section class="genoemd" aria-labelledby="genoemd-kop">
   <div class="breed">
     <h2 id="genoemd-kop" class="genoemd-kop">Genoemd in dit artikel</h2>

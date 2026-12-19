@@ -12,6 +12,10 @@
   const A = window.PPAdres;
   const CFG = window.PP_CONFIG || {};
   const Fles = window.PPFles;
+  const M = window.PPMeet;   // meet.js: anonieme tellingen (Umami), zie docs/metingen.md
+  // wizard-gestart: één keer per paginabezoek, bij het eerste antwoord. wizard-verder: een vraag is beantwoord en we gaan door
+  // (vraag = het nummer van die vraag, 1 tot 6). Alleen als de bezoeker zelf doorgaat, niet bij terug of een gedeelde link.
+  const meetVerder = vraag => { M.eenmaal('wizard-gestart'); M.event('wizard-verder', { vraag }); };
   const $ = (s, el = app) => el.querySelector(s);
   const $$ = (s, el = app) => [...el.querySelectorAll(s)];
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -304,6 +308,7 @@
   function tekenVoor() { tegels.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.voor === S.voor))); }
   tegels.forEach(t => t.addEventListener('click', () => {
     laadRekenaar().catch(() => {});
+    M.eenmaal('wizard-gestart');
     const voor = t.dataset.voor;
     if (S.voor && S.voor !== voor) { zetLeeg(); }
     S.voor = voor;
@@ -312,7 +317,7 @@
     tekenAlles(); vulVraagTeksten();
     werkBij();
     zetAdres(false);
-    setTimeout(() => { if (huidig === 1 && S.voor === voor) gaNaar(2); }, stil() ? 0 : 420);
+    setTimeout(() => { if (huidig === 1 && S.voor === voor) { meetVerder(1); gaNaar(2); } }, stil() ? 0 : 420);
   }));
 
   /* ---------- vraag 2: zoeken in de echte lijst, of een bekende kiezen ---------- */
@@ -483,7 +488,7 @@
   function kiesSterkte(w) {
     S.sterkte = w; laatst = w === 'weetniet' ? null : 'sterkte';
     tekenSterkte(); werkBij(); zetVerder(); zetAdres(false);
-    setTimeout(() => { if (huidig === 4 && S.sterkte === w) gaNaar(5); }, stil() ? 0 : 420);
+    setTimeout(() => { if (huidig === 4 && S.sterkte === w) { meetVerder(4); gaNaar(5); } }, stil() ? 0 : 420);
   }
   sterktes.forEach(b => b.addEventListener('click', () => kiesSterkte(b.dataset.sterkte)));
   weetSterkte.addEventListener('click', () => kiesSterkte('weetniet'));
@@ -575,6 +580,7 @@
   /* ---------- bediening ---------- */
   verder.addEventListener('click', () => {
     if (verder.getAttribute('aria-disabled') === 'true') return;
+    meetVerder(huidig);
     if (huidig === 6) { startRekenen(); return; }
     gaNaar(huidig + 1);
   });

@@ -11,6 +11,7 @@
   var T = window.PPTekst;   // tekst.js: vaste spaties en bedragen
   var esc = function (s) { return T.vast(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
   var euro = T.euro;
+  var M = window.PPMeet;    // meet.js: tellen en de plek op winkellinks
   var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   var datumNl = function (iso) { var d = String(iso || '').split('-'); return d.length === 3 ? Number(d[2]) + ' ' + MAANDEN[Number(d[1]) - 1] : ''; };
   var parfumUrl = function (id) { return CFG.base + 'parfums/' + id + '/index.html'; };
@@ -75,6 +76,9 @@
     return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '">Aanpassen</a></div>';
   }
 
+  /* De plek van de koopknop, als AWIN-clickref en als eigenschap van het event koopknop. */
+  var PLEK_EERSTE = 'uitslag-1';
+
   /* ---------- koopblok: maten om uit te kiezen, de knop volgt de gekozen maat ---------- */
   function koopblok(koop) {
     var winkel = koop.winkel || '';
@@ -83,7 +87,7 @@
     var radios = '';
     if (maten.length > 1) {
       radios = '<fieldset class="maten"><legend>Kies een maat</legend><div class="maten-rij">' + maten.map(function (m) {
-        return '<label class="maat"><input type="radio" name="maat" value="' + m.ml + '" data-ml="' + m.ml + '" data-prijs="' + esc(euro(m.prijs)) + '" data-url="' + esc(m.url) + '"' +
+        return '<label class="maat"><input type="radio" name="maat" value="' + m.ml + '" data-ml="' + m.ml + '" data-prijs="' + esc(euro(m.prijs)) + '" data-url="' + esc(M.winkelLink(m.url, PLEK_EERSTE)) + '"' +
           (m.ml === gekozen.ml ? ' checked' : '') + '><span><b>' + m.ml + ' ml</b><em>' + euro(m.prijs) + '</em></span></label>';
       }).join('') + '</div></fieldset>';
     }
@@ -93,7 +97,7 @@
     klein.push(CFG.commissie);
     return '<div class="koop keus-koop" data-koop>' + radios +
       '<div class="koop-rij"><p class="prijs" aria-live="polite">' + euro(gekozen.prijs) + ' <small>' + gekozen.ml + ' ml</small></p>' +
-      '<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="eerste" href="' + esc(gekozen.url) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
+      '<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="' + PLEK_EERSTE + '" href="' + esc(M.winkelLink(gekozen.url, PLEK_EERSTE)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
       ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></div>' +
       klein.map(function (k) { return '<p class="koop-klein">' + esc(k) + '</p>'; }).join('') + '</div>';
   }
@@ -109,6 +113,7 @@
   function naamKlasse(naam) { return naam.length > 24 ? ' keus-naam--lang' : naam.length > 14 ? ' keus-naam--midden' : ''; }
 
   /* ---------- andere mooie keuzes ---------- */
+  var ANDER = 'data-umami-event="uitslag-andere-keuze"';   // Umami telt de klik; zie docs/metingen.md
   function anderen(u, wie) {
     var lijst = (u.keuzes && u.keuzes.anderen) || [];
     var perItem = {}; u.top.forEach(function (t) { perItem[t.id] = t; });
@@ -118,16 +123,17 @@
       var v = verhalen[k.id];
       var zin = (v && v.p) || (it.redenen && it.redenen[0]) || '';
       var href = esc(parfumUrl(k.id));
-      return '<li class="ander"><a class="ander-foto" href="' + href + '" tabindex="-1" aria-hidden="true">' + pack(p) + '</a>' +
-        '<p class="ander-label">' + esc(k.label) + '</p><h3><a href="' + href + '">' + esc(kort(p.naam)) + '</a></h3><p class="ander-merk">' + esc(p.merk) + '</p>' +
+      return '<li class="ander"><a class="ander-foto" href="' + href + '" ' + ANDER + ' tabindex="-1" aria-hidden="true">' + pack(p) + '</a>' +
+        '<p class="ander-label">' + esc(k.label) + '</p><h3><a href="' + href + '" ' + ANDER + '>' + esc(kort(p.naam)) + '</a></h3><p class="ander-merk">' + esc(p.merk) + '</p>' +
         (zin ? '<p class="ander-zin">' + esc(zin) + '</p>' : '') +
-        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b></p><a class="knop knop-stil" href="' + href + '">Bekijk</a></div></li>';
+        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b></p><a class="knop knop-stil" href="' + href + '" ' + ANDER + '>Bekijk</a></div></li>';
     }).filter(Boolean);
     if (!kaarten.length) return '';
     return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere mooie keuzes</h2><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
   }
 
   /* ---------- iets boven het budget ---------- */
+  var TIP = 'data-umami-event="tip-boven-budget"';
   function tip(u, budget) {
     var t = u.tipBovenBudget;
     if (!t || !t.koop || !perId[t.id]) return '';
@@ -135,8 +141,8 @@
     var vraag = 'Mag het iets meer zijn?';
     var rest = String(t.tekst || '').replace(vraag, '').trim();
     var prijs = 'Vanaf ' + euro(t.koop.vanaf) + ' voor ' + t.koop.vanafMl + ' ml' + (typeof budget === 'number' ? ', iets boven je budget van ' + euro(budget).replace(',00', '') : '') + '.';
-    return '<div class="tip-wrap"><aside class="tip" aria-label="Iets boven je budget"><a href="' + href + '" tabindex="-1" aria-hidden="true">' + pack(p) + '</a><div>' +
-      '<p><span class="tip-vraag">' + vraag + '</span> ' + esc(rest) + ' ' + esc(prijs) + '</p><a href="' + href + '">Bekijk ' + esc(kort(p.naam)) + '</a></div></aside></div>';
+    return '<div class="tip-wrap"><aside class="tip" aria-label="Iets boven je budget"><a href="' + href + '" ' + TIP + ' tabindex="-1" aria-hidden="true">' + pack(p) + '</a><div>' +
+      '<p><span class="tip-vraag">' + vraag + '</span> ' + esc(rest) + ' ' + esc(prijs) + '</p><a href="' + href + '" ' + TIP + '>Bekijk ' + esc(kort(p.naam)) + '</a></div></aside></div>';
   }
 
   /* ---------- kloon-tips bij een cadeau: een rustige regel ---------- */
@@ -210,9 +216,7 @@
   /* Bezoekersteller (Umami): alleen voor en budget, nooit vrije tekst. Zonder teller gebeurt er niets. */
   function tel(a) {
     try {
-      if (window.umami && typeof window.umami.track === 'function') {
-        window.umami.track('uitslag', { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : 'geen' });
-      }
+      M.event('uitslag', { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : 'geen' });
     } catch (e) { /* de teller mag nooit iets stukmaken */ }
   }
 
@@ -220,7 +224,7 @@
     var knop = wortel.querySelector('[data-kopieer]');
     if (!knop) return;
     knop.addEventListener('click', function () {
-      var klaar = function () { var oud = knop.textContent; knop.textContent = 'Gekopieerd'; setTimeout(function () { knop.textContent = oud; }, 1800); };
+      var klaar = function () { M.event('link-gekopieerd'); var oud = knop.textContent; knop.textContent = 'Gekopieerd'; setTimeout(function () { knop.textContent = oud; }, 1800); };
       var terugval = function () {
         var t = document.createElement('textarea'); t.value = location.href; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
         document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e) { /* stil */ } t.remove(); klaar();

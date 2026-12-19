@@ -29,3 +29,14 @@ Keuzes die ik zonder Tom maakte, met één regel waarom.
 - **Bij een bezit blijft de spatie gewoon** ("Rob's avonds" bestaat niet, maar het patroon vereist dat er geen letter voor de apostrof staat) en bij een langer woord ("'s avondsdienst").
 - **Controle:** `check_html.py` faalt nu op een gewone spatie na het euroteken en in 's avonds. Test: `tests/tekst.test.js`.
 - `ASSET_VERSION` is opgehoogd (JS gewijzigd).
+
+## A4 Meten en winkellinks
+
+- **AWIN-parameter:** `clickref` (kleine letters, achter aan de link: `&clickref=uitslag-1`). Bronnen en regels staan in `docs/metingen.md`. AWIN beschrijft hem niet apart voor `pclick.php`-links; dit is wel de gewone manier voor productlinks, en na de eerste klikken is het in het AWIN-rapport Click References te controleren.
+- **Alleen twee plekken:** `uitslag-1` en `parfum`. Er zijn maar twee soorten winkellinks (koopknop op de uitslag en op een parfumpagina). Andere keuzes, tip, lijstje, gids en vergelijkbaar wijzen naar onze eigen parfumpagina, niet naar de winkel; die klikken tellen we als event. Ik heb geen `?via=` aan interne links gehangen, om adressen schoon te houden en omdat de paginaweergave in Umami al zegt waar iemand vandaan kwam.
+- **Eigenschap `plek` van het event `koopknop`** hernoemd naar dezelfde waarden als de clickref (`uitslag-1`, `parfum`), zodat Umami en AWIN dezelfde woorden gebruiken. De oude waarden (`eerste`, `parfumpagina`) bestonden pas sinds 19 december.
+- **Events als `data-umami-event` waar het een link in de HTML is** (werkt ook voor wat de uitslag later tekent, want Umami luistert op het hele document), en `PPMeet.event()` waar de code beslist (wizard, video, kopiëren). Eén gedeelde helper `meet.js`, met een test.
+- **`wizard-gestart`** bij het eerste antwoord, niet bij het openen van de pagina of een gedeelde link met antwoorden: we willen mensen tellen die echt beginnen. **`wizard-verder`** heeft `vraag` = het nummer van de net beantwoorde vraag (1 tot 6) en telt alleen als de bezoeker zelf doorgaat.
+- **`video-afgespeeld`** telt ook de video die vanzelf begint (stil, als hij in beeld is), met de eigenschap `start` = `vanzelf` of `zelf`, zodat echte kijkers te onderscheiden zijn.
+- **Controle:** `check_html.py` faalt op een AWIN-link zonder precies één geldige clickref.
+- **Privacypagina:** tekst bijgewerkt (telt kliks, niets over jou; de winkellink noemt alleen de plek), datum 20 december. De datum in `TEKSTPAGINA_GEWIJZIGD` voor `/privacy/` klopt daarmee.

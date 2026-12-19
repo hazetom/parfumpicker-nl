@@ -46,6 +46,20 @@ def check_vaste_spaties(inhoud):
     return [f"gewone spatie waar een vaste hoort: ...{inhoud[max(0, m.start() - 25):m.end() + 10]!r}" for m in list(LOSSE_SPATIE.finditer(inhoud))[:3]]
 
 
+AWIN_LINK = re.compile(r'(?:href|data-url)="(https?://[^"]*awin1\.com/[^"]*)"')
+CLICKREF = re.compile(r"[?&]clickref=([a-z0-9-]{1,50})(?:&|$)")
+
+
+def check_clickref(inhoud):
+    """Elke AWIN-link heeft precies één clickref (de plek op onze site): kleine letters, cijfers en streepjes, hooguit 50 tekens."""
+    fouten = []
+    for m in AWIN_LINK.finditer(inhoud):
+        url = html.unescape(m.group(1))
+        if len(re.findall(r"[?&]clickref=", url)) != 1 or not CLICKREF.search(url):
+            fouten.append(f"AWIN-link zonder (goede) clickref: {url[:90]}")
+    return fouten[:3]
+
+
 def check_parfumtitel(pad, inhoud):
     """De <title> van een parfumpagina is korter dan 60 tekens."""
     m = re.search(r"<title>(.*?)</title>", inhoud, re.S)
@@ -70,6 +84,7 @@ def check_file(path):
         return [str(e)]
     checker.errors.extend(check_ld(content))
     checker.errors.extend(check_vaste_spaties(content))
+    checker.errors.extend(check_clickref(content))
     if os.sep + "parfums" + os.sep in path:
         checker.errors.extend(check_parfumtitel(path, content))
     return checker.errors
