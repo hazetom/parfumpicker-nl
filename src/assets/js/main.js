@@ -1,5 +1,5 @@
 /* Kleine dingen voor elke pagina: het menu over het hele scherm, de wissel tussen haar en hem bij de bekende geuren,
-   de terugval als een productfoto van de winkel niet laadt, en de knop "Vind een parfum". */
+   de terugval als een productfoto van de winkel niet laadt, en de knop "Start de keuzehulp". */
 (function () {
   'use strict';
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -39,7 +39,7 @@
     window.addEventListener('resize', function () { if (!scherm.hidden && window.matchMedia('(min-width: 1000px)').matches) zet(false, true); });
   }
 
-  // "Vind een parfum": staat het venster op deze pagina, dan scrollen we erheen en zetten de focus op de vraag.
+  // "Start de keuzehulp": staat het venster op deze pagina, dan scrollen we erheen en zetten de focus op de vraag.
   var vak = document.getElementById('vak');
   $$('[data-start]').forEach(function (a) {
     a.addEventListener('click', function (e) {

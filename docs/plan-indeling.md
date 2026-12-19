@@ -321,7 +321,7 @@ Voor hem zijn er twee vragen anders. De eerste vervangt de vraag over wat ze nu 
 Zoekopdrachten: "{naam} {merk}", "{naam} prijs", "{naam} noten", "{naam} lijkt op", "{naam} cadeau", "wat lijkt op {naam}".
 **Doel en hoofdklik:** de koopknop. Voor wie al weet wat diegene draagt, is de keuzehulp met deze geur de tweede klik.
 
-**Paginatitel:** "{naam} van {merk}: zo ruikt hij, prijs en geuren die erop lijken | ParfumPicker.nl".
+**Paginatitel:** "{naam} van {merk}: zo ruikt het, prijs en geuren die erop lijken | ParfumPicker.nl".
 
 ### Blokken
 1. **Eerste scherm.** Prijs en knop staan hier altijd, ook op een telefoon van 375 bij 667.
@@ -342,7 +342,7 @@ Zoekopdrachten: "{naam} {merk}", "{naam} prijs", "{naam} noten", "{naam} lijkt o
    - de regel over de vergoeding.
 
    Nieuw, de maattip: kost een grotere fles hooguit 10 procent meer dan een kleinere, dan staat er "De {100} ml kost nu bijna hetzelfde als de {50} ml." Kost hij minder, dan staat er "De {100} ml is nu goedkoper dan de {50} ml." Dat rekent build.py uit de feed; geen tip als het niet zo is.
-4. **Zo ruikt hij** (`zo_ruikt_het`) en **Past bij** (`past_bij`), zoals nu.
+4. **Zo ruikt het** (`zo_ruikt_het`) en **Past bij** (`past_bij`), zoals nu.
 5. **Deze geur als cadeau (nieuw).**
    - Kop **Deze geur als cadeau**. Tekst uit het nieuwe veld `als_cadeau` in `data/verhalen.jsonl`: twee of drie zinnen over voor wie het een goed cadeau is, wanneer het een gok is, en welke maat je neemt als je twijfelt.
    - Voorbeeld bij Fahrenheit: "Een cadeau voor iemand die iets eigens durft te dragen. Draagt hij nu iets fris en lichts, dan is dit een flinke stap, en dan kun je beter met de kleinste fles beginnen. Voor een kerstavond of een etentje in de winter zit je goed."
@@ -367,7 +367,7 @@ Zoekopdrachten: "{naam} {merk}", "{naam} prijs", "{naam} noten", "{naam} lijkt o
   - De hoofdklik is hier dus een vergelijkbare geur.
 - **Te koop maar nog zonder verhaal** (dat gebeurt bij nieuwe feedregels, zoals de 21 Chanel-parfums):
   - Geurregel, kenmerken, noten en koopblok staan er wel.
-  - "Zo ruikt hij" valt terug op de korte zin die er nu al is.
+  - "Zo ruikt het" valt terug op de korte zin die er nu al is.
   - De pagina blijft noindex en staat niet in de sitemap tot het verhaal er is. Zo staat het nu ook in de code.
   - build.py meldt bij het bouwen hoeveel van zulke pagina's er zijn, zodat Iris weet welke verhalen ze moet schrijven.
 - **Eén maat:** geen keuzerondjes en geen maattip.
@@ -388,7 +388,7 @@ Zoekopdrachten: "{naam} {merk}", "{naam} prijs", "{naam} noten", "{naam} lijkt o
 **Voor wie en waarmee:** iemand die net de vragen heeft beantwoord, of iemand die een gedeelde link opent. Komt niet via Google (noindex).
 **Doel en hoofdklik:** de koopknop van de eerste keuze. Tweede: een andere keuze bekijken.
 
-De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Zo ruikt hij, Waarom deze bij hem past, het koopblok, Goed om te weten, de noten, de tip boven budget, Andere mooie keuzes, de regel over een voordeliger alternatief, en onderaan aanpassen, kopiëren en opnieuw beginnen. Wat verandert:
+De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Zo ruikt het, Waarom deze bij hem past, het koopblok, Goed om te weten, de noten, de tip boven budget, Andere mooie keuzes, de regel over een voordeliger alternatief, en onderaan aanpassen, kopiëren en opnieuw beginnen. Wat verandert:
 
 1. **Prijs en knop in het eerste scherm op telefoon.**
    - Direct onder naam en merk komt op telefoon een korte regel: "Vanaf **€ 67,20** voor 30 ml", met de knop **Bekijk bij ICI Paris XL** over de hele breedte.

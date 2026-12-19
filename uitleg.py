@@ -14,14 +14,20 @@ CRITERIA = [
     ("richting", "Geurrichting", "Ken je er geen, dan kies je een richting: fris, bloemig, warm of houtig."),
     ("karakter", "Karakter", "Elegant, stoer, speels: hoeveel van jouw woorden passen bij de geur?"),
     ("sterkte", "Sterkte", "Dicht op de huid of merkbaar in de kamer. Net ernaast telt half."),
-    ("moment", "Moment", "Voor elke dag, op kantoor, in de avond of om uit te gaan."),
+    ("moment", "Moment", "Voor elke dag, op kantoor, 's avonds of om uit te gaan."),
     ("seizoen", "Seizoen", "Een geur die bij de kou past, is in de zomer soms te zwaar."),
 ]
 DEEL_NAAM = {
     "accords": ("Hoofdtonen", "Wat je als eerste in de geur herkent"),
-    "noten": ("Geurnoten", "Top, hart en basis samen"),
+    "noten": ("Geurnoten", "Alles wat erin zit, van begin tot eind"),
     "groepen": ("Geurgroepen", "De bredere hoek, zoals houtig of zoet"),
 }
+
+# De familie zoals de site hem noemt (in de data heten ze Amber en Houtachtig).
+FAMILIE_WOORD = {"Amber": "Warm", "Houtachtig": "Houtig"}
+
+def _fam(naam):
+    return html.escape(FAMILIE_WOORD.get(naam, naam))
 
 def _g(v):
     return f"{v:,}".replace(",", ".") if isinstance(v, int) else str(v).replace(".", ",")
@@ -65,7 +71,7 @@ def vergelijking_html():
       <span class="uitleg-naam">Familie <small>Een van de vier kleuren</small></span>
       <span class="uitleg-gewicht"><b>{"Dezelfde" if zelfde else "Verschillend"}</b></span>
       <span class="uitleg-balk" aria-hidden="true"><i></i></span>
-      <span class="uitleg-zin">{html.escape(v["bekend"]["familie"])}{"" if zelfde else " en " + html.escape(v["gevonden"]["familie"])}. Telt voor 10%.</span>
+      <span class="uitleg-zin">{_fam(v["bekend"]["familie"])}{"" if zelfde else " en " + _fam(v["gevonden"]["familie"]).lower()}. Telt voor 10%.</span>
     </li>'''
     return f'''<div class="uitleg-vergelijking">
   <p class="uitleg-paar"><span>{a} <small>{html.escape(v["bekend"]["merk"])}</small></span><span class="uitleg-paar-teken" aria-hidden="true"></span><span class="sr-only"> vergeleken met </span><span>{b} <small>{html.escape(v["gevonden"]["merk"])}</small></span></p>
