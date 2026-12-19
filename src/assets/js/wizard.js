@@ -20,35 +20,25 @@
   const titel0 = document.title;
   const html = document.documentElement;
 
-  /* ---------- de omslag: de foto groeit mee met kop en onderregel (mobiel) ---------- */
-  const omslag = $('.wz-omslag', vak);
-  const meetOmslag = () => {
-    const r = omslag.getBoundingClientRect(), v = vak.getBoundingClientRect();
-    vak.style.setProperty('--wz-omslag-mid', Math.round(r.top - v.top + r.height / 2) + 'px');
-    vak.style.setProperty('--wz-omslag-h', Math.ceil(omslag.offsetHeight) + 'px');
-    vak.style.setProperty('--wz-foto-min', Math.ceil(omslag.offsetHeight + 150) + 'px');
-  };
-  if (window.ResizeObserver) { const ro = new ResizeObserver(meetOmslag); ro.observe(omslag); ro.observe(vak); } else meetOmslag();
-
   /* ---------- teksten per ontvanger ---------- */
   const VOOR = {
     haar: {
-      wie: 'dames', zin: 'Voor haar.', bij: 'bij haar',
+      wie: 'dames', zin: 'Voor haar', bij: 'bij haar',
       v2: 'Draagt zij een parfum dat je <em>kent?</em>', v3: 'Hoe zou je haar <em>omschrijven?</em>', v5: 'Wanneer draagt zij het <em>vooral?</em>',
       richting: 'Welke kant gaat haar smaak op?', subtiel: 'Dichtbij, alleen wie naast haar staat ruikt het', opvallend: 'Blijft even hangen als zij voorbijloopt',
-      geur: n => `Zij draagt ${n}.`, weet: 'Wat zij draagt, weet je niet.', houdt: w => `Zij houdt van iets ${w}.`
+      geur: n => `zij draagt ${n}`, weet: 'wat zij draagt, weet je niet', houdt: w => `zij houdt van iets ${w}`
     },
     hem: {
-      wie: 'heren', zin: 'Voor hem.', bij: 'bij hem',
+      wie: 'heren', zin: 'Voor hem', bij: 'bij hem',
       v2: 'Draagt hij een parfum dat je <em>kent?</em>', v3: 'Hoe zou je hem <em>omschrijven?</em>', v5: 'Wanneer draagt hij het <em>vooral?</em>',
       richting: 'Welke kant gaat zijn smaak op?', subtiel: 'Dichtbij, alleen wie naast hem staat ruikt het', opvallend: 'Blijft even hangen als hij voorbijloopt',
-      geur: n => `Hij draagt ${n}.`, weet: 'Wat hij draagt, weet je niet.', houdt: w => `Hij houdt van iets ${w}.`
+      geur: n => `hij draagt ${n}`, weet: 'wat hij draagt, weet je niet', houdt: w => `hij houdt van iets ${w}`
     },
     zelf: {
-      wie: 'alle', zin: 'Voor jezelf.', bij: 'bij je',
+      wie: 'alle', zin: 'Voor jezelf', bij: 'bij je',
       v2: 'Draag je nu een parfum dat je <em>mooi vindt?</em>', v3: 'Hoe zou je jezelf <em>omschrijven?</em>', v5: 'Wanneer draag je het <em>vooral?</em>',
       richting: 'Welke kant wil je op?', subtiel: 'Dichtbij, alleen wie naast je staat ruikt het', opvallend: 'Blijft even hangen als je voorbijloopt',
-      geur: n => `Je draagt nu ${n}.`, weet: 'Je begint zonder voorbeeld.', houdt: w => `Je zoekt iets ${w}.`
+      geur: n => `je draagt nu ${n}`, weet: 'je begint zonder voorbeeld', houdt: w => `je zoekt iets ${w}`
     }
   };
   const WOORD = { Fris: 'fris', Bloemig: 'bloemig', Amber: 'warm', Houtachtig: 'houtig' };
@@ -65,7 +55,8 @@
   /* ---------- toestand ---------- */
   const S = A.leeg();
   let huidig = 1;          // 1 t/m 6, 7 is het rekenmoment
-  const zetLeeg = () => { Object.assign(S, A.leeg()); laatst = null; };
+  const zetLeeg = () => { Object.assign(S, A.leeg()); delete S.anders; andersLeeg = false; laatst = null; };
+  let andersLeeg = false;  // true als alleen de eigen woorden bij vraag 3 de vraag beantwoordden
   let laatst = null;       // welk stukje van de zin als laatste is veranderd (licht even op)
   const heeftAntwoord = () => A.naarQuery(S) !== '';
 
@@ -125,7 +116,7 @@
   flesVak.innerHTML = Fles.svg({ vulling: .55 });
   const fles = () => flesVak.querySelector('svg');
   const zinEl = $('[data-wz-zin]'), richtingEl = $('[data-wz-richting]'), getalEl = $('[data-wz-getal]'), meld = $('[data-wz-meld]');
-  const budgetEl = $('[data-wz-budget]'), aantalTekstEl = $('[data-wz-tekst-aantal]');
+  const aantalTekstEl = $('[data-wz-tekst-aantal]');
   let getal = Number(getalEl.textContent) || 0, getalAnim = 0;
   function telNaar(doel) {
     cancelAnimationFrame(getalAnim);
@@ -142,35 +133,49 @@
   const aantalBeantwoord = () => [1, 2, 3, 4, 5, 6].filter(n => A.beantwoord[n](S)).length;
   const geurNamen = () => S.geuren.map(id => (perId && perId.get(id) ? perId.get(id).naam : '')).filter(Boolean);
 
-  // De zin bestaat uit stukjes, zodat we het nieuwste stukje kunnen laten oplichten.
+  // De regel bestaat uit groepjes, gescheiden door een middenpunt; het eerste groepje staat vet.
+  // Elk stukje heeft een sleutel, zodat we het nieuwste stukje kunnen laten oplichten.
   function zinStukjes() {
     const v = VOOR[S.voor];
     if (!v) return [];
-    const uit = [{ k: 'voor', t: v.zin }];
-    if (S.geurWeetNiet) uit.push({ k: S.richting ? 'richting' : 'geur', t: S.richting ? v.houdt(IETS[S.richting]) : v.weet });
-    else if (S.geuren.length && geurNamen().length) uit.push({ k: 'geur', t: v.geur(opsomming(geurNamen())) });
+    const groepen = [[{ k: 'voor', t: v.zin }]];
+    if (S.geurWeetNiet) groepen.push([{ k: S.richting ? 'richting' : 'geur', t: S.richting ? v.houdt(IETS[S.richting]) : v.weet }]);
+    else if (S.geuren.length && geurNamen().length) groepen.push([{ k: 'geur', t: v.geur(opsomming(geurNamen())) }]);
     const midden = [];
     if (S.karakter && S.karakter.length) midden.push({ k: 'karakter', t: opsomming(S.karakter) });
     if (S.sterkte && S.sterkte !== 'weetniet') midden.push({ k: 'sterkte', t: STERKTE[S.sterkte] });
     if (S.moment && S.moment.length) midden.push({ k: 'moment', t: opsomming(S.moment.map(m => MOMENT[m])) });
     if (S.seizoen.length) midden.push({ k: 'seizoen', t: S.seizoen.length === 2 ? 'het hele jaar' : S.seizoen[0] === 'lente_zomer' ? 'in lente en zomer' : 'in herfst en winter' });
-    midden.forEach((m, i) => uit.push({ k: m.k, t: i ? m.t : groot(m.t), voeg: i ? ', ' : ' ', slot: i === midden.length - 1 ? '.' : '' }));
-    if (S.budget !== undefined) uit.push({ k: 'budget', t: S.budget === null ? 'Budget maakt niet uit.' : 'Tot ' + euro(S.budget) + '.' });
-    return uit;
+    if (midden.length) groepen.push(midden);
+    if (S.budget !== undefined) groepen.push([{ k: 'budget', t: S.budget === null ? 'budget maakt niet uit' : 'tot ' + euro(S.budget) }]);
+    return groepen;
   }
   function toonZin() {
-    const d = zinStukjes();
+    const groepen = zinStukjes();
     zinEl.textContent = '';
-    if (!d.length) { zinEl.classList.add('wz-leeg'); zinEl.textContent = 'Bij elk antwoord kleurt dit flesje mee.'; return; }
-    zinEl.classList.remove('wz-leeg');
-    d.forEach((s, i) => {
-      if (i) zinEl.append(s.voeg || ' ');
-      if (s.k === laatst) { const n = document.createElement('span'); n.className = 'wz-nieuw'; n.textContent = s.t; zinEl.append(n); }
-      else zinEl.append(s.t);
-      if (s.slot) zinEl.append(s.slot);
+    zinEl.classList.toggle('wz-leeg', !groepen.length);
+    groepen.forEach((g, gi) => {
+      const doos = document.createElement(gi ? 'span' : 'b');
+      if (gi) zinEl.append(' · ');
+      g.forEach((s, i) => {
+        if (i) doos.append(', ');
+        if (s.k === laatst) { const n = document.createElement('span'); n.className = 'wz-nieuw'; n.textContent = s.t; doos.append(n); }
+        else doos.append(s.t);
+      });
+      zinEl.append(doos);
     });
+    toonLive();
   }
   const zinTekst = () => zinEl.classList.contains('wz-leeg') ? '' : zinEl.textContent;
+
+  // De band onderin: bij vraag 1 het aanbod, daarna wat er nog past en in welke richting het gaat.
+  let laatsteTeKoop = null, laatsteRichting = '';
+  function toonLive() {
+    const start = huidig === 1;
+    zinEl.hidden = start || zinEl.classList.contains('wz-leeg');
+    aantalTekstEl.textContent = start ? aantalTekstEl.dataset.start : (laatsteTeKoop === 1 ? 'parfum past nog' : 'parfums passen nog');
+    richtingEl.textContent = start ? 'Bij elk antwoord kleurt dit flesje mee.' : (laatsteRichting || 'Nog alle kanten op');
+  }
 
   let rekenVolgnr = 0;
   function werkBij({ melden = true } = {}) {
@@ -180,15 +185,14 @@
       if (mijn !== rekenVolgnr) return null;
       const u = reken();
       telNaar(u.teKoop);
-      aantalTekstEl.textContent = u.teKoop === 1 ? 'parfum direct te koop' : 'parfums direct te koop';
       if (fles()) Fles.zet(fles(), { mix: mixVan(u.fam), vulling: Math.min(.9, .55 + aantalBeantwoord() * .06) });
-      richtingEl.textContent = richtingTekst(u.fam);
-      budgetEl.textContent = budgetMax() ? ` tot ${euro(budgetMax())}` : '';
+      laatsteTeKoop = u.teKoop; laatsteRichting = richtingTekst(u.fam);
+      toonLive();
       const zin = zinTekst();
       // Pas melden na een antwoord, niet bij het laden van de pagina.
-      if (melden && (zin || meld.textContent)) meld.textContent = (zin ? zin + ' ' : '') + `Nog ${u.teKoop} ${u.teKoop === 1 ? 'parfum' : 'parfums'} direct te koop. ${richtingEl.textContent}.`;
+      if (melden && (zin || meld.textContent)) meld.textContent = (zin ? zin + '. ' : '') + `Nog ${u.teKoop} ${u.teKoop === 1 ? 'parfum past' : 'parfums passen'}. ${laatsteRichting}.`;
       return u;
-    }).catch(() => { richtingEl.textContent = ''; return null; });
+    }).catch(() => { laatsteRichting = ''; toonLive(); return null; });
   }
 
   /* ---------- het adres ---------- */
@@ -208,8 +212,8 @@
 
   /* ---------- het venster: zacht mee laten groeien ---------- */
   const stappen = $$('.wz-stap');
-  const pil = $('.wz-pil'), pilTekst = $('[data-wz-pil]'), bediening = $('.wz-bediening'), nr = $('[data-wz-nr]'), balk = $('.wz-balk i');
-  const dok = $('.wz-dok'), terug = $('.wz-terug'), verder = $('[data-wz-verder]');
+  const telling = $('[data-wz-telling]'), bediening = $('.wz-bediening'), balkDelen = $$('.wz-balk i');
+  const dok = $('.wz-dok'), terug = $('.wz-terug'), verder = $('[data-wz-verder]'), verderTekst = $('[data-wz-verder-tekst]');
   let groei = null;
   // Voer een verandering uit en laat de maat van het venster er zacht naartoe bewegen.
   function glad(verander, duur = 420) {
@@ -227,23 +231,26 @@
 
   /* ---------- schakelen tussen vragen, binnen hetzelfde venster ---------- */
   function zetBediening(n) {
-    app.dataset.stap = n;
-    pil.hidden = n > 1 && n < 7; bediening.hidden = n === 1 || n === 7; dok.hidden = n === 1 || n === 7;
-    pilTekst.textContent = n === 7 ? 'Bijna klaar' : 'Gratis keuzehulp, zonder account';
-    nr.textContent = Math.min(n, 6); balk.style.setProperty('--deel', (Math.min(n, 6) / 6).toFixed(4));
-    verder.textContent = n === 6 ? 'Zoek het parfum' : 'Volgende';
-    zetVerder();
+    app.dataset.stap = n; vak.dataset.stap = n;
+    bediening.hidden = n === 1 || n === 7; dok.hidden = n === 1 || n === 7;
+    if (n === 7) telling.textContent = 'Bijna klaar';
+    else { telling.textContent = 'Vraag '; const b = document.createElement('b'); b.textContent = n; telling.append(b, ' van 6'); }
+    balkDelen.forEach((d, i) => d.classList.toggle('aan', i < Math.min(n, 6)));
+    verderTekst.textContent = n === 6 ? 'Zoek het parfum' : 'Volgende';
+    zetVerder(); toonLive();
     document.title = n === 1 ? titel0 : n === 7 ? 'We zoeken je parfum | ParfumPicker.nl' : `Vraag ${n} van 6 | ParfumPicker.nl`;
   }
   function zetVerder() {
     verder.setAttribute('aria-disabled', String(huidig > 6 || !A.beantwoord[huidig](S)));
   }
   function inBeeld(meteen) {
-    if (breed()) return;
     const kopH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kop-h')) || 60;
     const r = app.getBoundingClientRect();
+    const hoe = meteen || stil() ? 'auto' : 'smooth';
+    // Op een groot scherm alleen terugschuiven als de bovenkant van de kaart uit beeld is geraakt.
+    if (breed()) { if (r.top < kopH) scrollBy({ top: r.top - kopH - 16, behavior: hoe }); return; }
     const zoveel = Math.min(r.top - kopH - 10, r.bottom - innerHeight + 12);
-    if (zoveel > 4) scrollBy({ top: zoveel, behavior: meteen || stil() ? 'auto' : 'smooth' });
+    if (zoveel > 4) scrollBy({ top: zoveel, behavior: hoe });
   }
   let volgnr = 0;
   async function gaNaar(n, { push = true, direct = false, focus = true } = {}) {
@@ -268,7 +275,7 @@
       if (mijn !== volgnr) return;
       const groeien = glad(wissel, 480);
       nieuw.animate([{ opacity: 0, transform: `translateX(${vooruit ? 26 : -26}px)` }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 40, easing: UIT, fill: 'backwards' });
-      $$('.wz-app-kop > :not([hidden]), .wz-dok:not([hidden])').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' }));
+      $$('.wz-bediening:not([hidden]), .wz-dok:not([hidden])').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' }));
       await groeien;
     } else wissel();
     if (mijn !== volgnr) return;
@@ -293,7 +300,7 @@
   }
 
   /* ---------- vraag 1 ---------- */
-  const tegels = $$('.wz-tegel[data-voor]');
+  const tegels = $$('.wz-rij[data-voor]');
   function tekenVoor() { tegels.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.voor === S.voor))); }
   tegels.forEach(t => t.addEventListener('click', () => {
     laadRekenaar().catch(() => {});
@@ -388,14 +395,14 @@
       const li = document.createElement('li');
       li.className = 'wz-gekozen';
       const vink = document.createElement('span'); vink.className = 'wz-gekozen-vink'; vink.setAttribute('aria-hidden', 'true');
-      vink.innerHTML = '<svg><use href="#wz-vink"/></svg>';
+      vink.innerHTML = '<svg><use href="#i-check"/></svg>';
       const tekst = document.createElement('span'); tekst.className = 'wz-gekozen-tekst';
       const b = document.createElement('b'); b.textContent = p ? p.naam : id;
       const sm = document.createElement('small'); sm.textContent = p ? subVan(p) : '';
       tekst.append(b, sm);
       const weg = document.createElement('button'); weg.type = 'button'; weg.className = 'wz-gekozen-weg';
       weg.setAttribute('aria-label', (p ? p.naam : id) + ' weghalen');
-      weg.innerHTML = '<svg aria-hidden="true"><use href="#wz-kruis"/></svg>';
+      weg.innerHTML = '<svg aria-hidden="true"><use href="#i-x"/></svg>';
       weg.addEventListener('click', () => {
         S.geuren = S.geuren.filter(x => x !== id); laatst = null;
         glad(tekenGeur); werkBij(); zetVerder(); zetAdres(false);
@@ -424,8 +431,9 @@
     tekenGeur(); werkBij(); zetAdres(false);
   }));
 
-  /* ---------- vraag 3: alle twaalf karakters, hooguit drie ---------- */
+  /* ---------- vraag 3: alle twaalf karakters, hooguit drie, of eigen woorden ---------- */
   const karakters = $$('[data-karakter]'), weetKar = $('[data-wz-weet="karakter"]'), noot = $('.wz-noot');
+  const teller = $('[data-wz-teller]'), andersVeld = $('[data-wz-anders]');
   function tekenKarakter() {
     const l = S.karakter || [];
     karakters.forEach(b => {
@@ -433,19 +441,37 @@
       b.setAttribute('aria-pressed', String(aan));
       if (!aan && l.length >= 3) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     });
-    weetKar.setAttribute('aria-pressed', String(!!S.karakter && !S.karakter.length));
+    const weetAan = !!S.karakter && !S.karakter.length;
+    weetKar.setAttribute('aria-pressed', String(weetAan && !S.anders));
+    teller.textContent = l.length ? `${l.length} van 3 gekozen` : weetAan ? 'Wij kiezen voor je' : 'Nog niets gekozen';
+    if (document.activeElement !== andersVeld) andersVeld.value = S.anders || '';
   }
   karakters.forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.karakter, l = S.karakter || [];
     if (!l.includes(k) && l.length >= 3) { noot.textContent = 'Je kunt er drie kiezen. Haal er eerst een weg.'; return; }
     noot.textContent = '';
     const nieuw = l.includes(k) ? l.filter(x => x !== k) : [...l, k];
-    S.karakter = nieuw.length ? nieuw : undefined; laatst = 'karakter';
+    S.karakter = nieuw.length ? nieuw : (S.anders ? [] : undefined); andersLeeg = !nieuw.length && !!S.anders; laatst = 'karakter';
     tekenKarakter(); werkBij(); zetVerder(); zetAdres(false);
   }));
   weetKar.addEventListener('click', () => {
-    S.karakter = S.karakter && !S.karakter.length ? undefined : []; laatst = null; noot.textContent = '';
+    const aan = !!S.karakter && !S.karakter.length && !S.anders;
+    S.karakter = aan ? undefined : []; S.anders = undefined; andersVeld.value = ''; andersLeeg = false; laatst = null; noot.textContent = '';
     tekenKarakter(); werkBij(); zetVerder(); zetAdres(false);
+  });
+  // Eigen woorden bewaren we in de toestand, maar de berekening gebruikt ze niet (de engine kent alleen de twaalf woorden).
+  // Wie alleen eigen woorden typt, heeft de vraag wel beantwoord: dan rekenen we zoals bij Weet ik niet.
+  andersVeld.addEventListener('input', () => {
+    const w = andersVeld.value.trim();
+    S.anders = w || undefined;
+    const voor = JSON.stringify(S.karakter);
+    if (w && S.karakter === undefined) { S.karakter = []; andersLeeg = true; }
+    else if (!w && andersLeeg && S.karakter && !S.karakter.length) { S.karakter = undefined; andersLeeg = false; }
+    tekenKarakter(); zetVerder();
+    if (JSON.stringify(S.karakter) !== voor) { werkBij(); zetAdres(false); }
+  });
+  andersVeld.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); if (verder.getAttribute('aria-disabled') !== 'true') verder.click(); }
   });
 
   /* ---------- vraag 4: sterkte ---------- */
@@ -554,7 +580,7 @@
   });
   terug.addEventListener('click', () => gaNaar(Math.max(1, huidig - 1)));
   $('.wz-sluit').addEventListener('click', () => {
-    zetLeeg();
+    zetLeeg(); andersVeld.value = '';
     tekenAlles(); vulVraagTeksten(); werkBij();
     gaNaar(1);
   });

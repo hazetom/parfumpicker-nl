@@ -4,7 +4,7 @@
 Alle interne links zijn RELATIEF (met index.html-suffix) zodat de site zowel op een
 echte server als lokaal via dubbelklikken (file://) werkt."""
 import json, os, re, html, shutil, unicodedata
-import artikelen, lijstjes, uitleg
+import artikelen, lijstjes, uitleg, iconen
 from ring import RING_HTML
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -385,12 +385,26 @@ KARAKTERS = ["zelfverzekerd", "elegant", "fris", "warm", "modern", "gedurfd", "v
 MOMENTEN = [("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Uitgaan")]
 SEIZOENEN = [("lente_zomer", "Lente en zomer"), ("herfst_winter", "Herfst en winter")]
 RICHTINGEN = [("fris", "Fris", "fris"), ("bloemig", "Bloemig", "bloemig"), ("warm", "Warm", "warm"), ("houtig", "Houtig", "hout")]
+# Vraag 1: (waarde, titel, subregel, kleur van de icoontegel, icoon)
 TEGELS = [
-    ("haar", "Een cadeau voor haar", "Ook als je haar smaak maar half kent", "bloemig", "wz-cadeau"),
-    ("hem", "Een cadeau voor hem", "Ook als je zijn smaak maar half kent", "hout", "wz-cadeau"),
-    ("zelf", "Voor mezelf", "Je eigen smaak, of juist iets nieuws", "fris", "wz-flesje"),
+    ("haar", "Een cadeau voor haar", "Ook als je haar smaak maar half kent", "roze", "gift"),
+    ("hem", "Een cadeau voor hem", "Ook als je zijn smaak maar half kent", "zand", "gift"),
+    ("zelf", "Voor mezelf", "Je eigen smaak, of juist iets nieuws", "lei", "user"),
 ]
-VINK = '<span class="wz-vink" aria-hidden="true"><svg><use href="#wz-vink"/></svg></span>'
+# Een lijn-icoon per keuze (Lucide-namen, zie iconen.py)
+KARAKTER_ICOON = {"zelfverzekerd": "star", "elegant": "heart", "fris": "leaf", "warm": "sun", "modern": "layout-grid", "gedurfd": "zap",
+                  "verfijnd": "gem", "speels": "smile", "klassiek": "crown", "mysterieus": "moon", "sportief": "dumbbell", "stoer": "mountain"}
+MOMENT_ICOON = {"dagelijks": "calendar", "kantoor": "briefcase", "avond": "moon", "uitgaan": "wine"}
+SEIZOEN_ICOON = {"lente_zomer": "sun", "herfst_winter": "snowflake"}
+WZ_ICONEN = sorted({"sparkles", "gift", "user", "chevron-right", "chevron-left", "x", "check", "search", "pencil", "circle-question-mark",
+                    *KARAKTER_ICOON.values(), *MOMENT_ICOON.values(), *SEIZOEN_ICOON.values()})
+
+def wz_ico(naam, klasse="wz-ico"):
+    return f'<svg class="{klasse}" aria-hidden="true"><use href="#i-{naam}"/></svg>'
+
+def wz_pico(naam):
+    """Het icoon in een keuzepil; bij een keuze wordt het een vinkje (CSS)."""
+    return f'<span class="wz-pico" aria-hidden="true">{wz_ico(naam, "wz-pico-icoon")}{wz_ico("check", "wz-pico-vink")}</span>'
 
 def wz_chips(ids):
     return "".join(
@@ -399,50 +413,47 @@ def wz_chips(ids):
 
 def wizard_venster(totaal, koop):
     tegels = "\n".join(
-        f'''            <li><button class="wz-tegel" type="button" data-voor="{w}" aria-pressed="false">
-              <span class="wz-lens wz-lens-{kl}" aria-hidden="true"><svg><use href="#{sym}"/></svg></span>
-              <span class="wz-tegel-tekst"><b>{t}</b><small>{sub}</small></span>
-              <span class="wz-knopje" aria-hidden="true"><svg class="wz-knopje-pijl"><use href="#wz-pijl"/></svg><svg class="wz-knopje-vink"><use href="#wz-vink"/></svg></span>
-            </button></li>''' for w, t, sub, kl, sym in TEGELS)
+        f'''            <li><button class="wz-rij" type="button" data-voor="{w}" aria-pressed="false">
+              <span class="wz-tegel wz-tegel-{kl}" aria-hidden="true">{wz_ico(ico)}</span>
+              <span class="wz-rij-tekst"><b>{t}</b><small>{sub}</small></span>
+              {wz_ico("chevron-right", "wz-chevron")}
+            </button></li>''' for w, t, sub, kl, ico in TEGELS)
     karakters = "\n".join(
-        f'            <button class="wz-pilknop" type="button" aria-pressed="false" data-karakter="{k}">{VINK}{k.capitalize()}</button>' for k in KARAKTERS)
+        f'            <button class="wz-keuze" type="button" aria-pressed="false" data-karakter="{k}">{wz_pico(KARAKTER_ICOON[k])}<span>{k.capitalize()}</span></button>' for k in KARAKTERS)
     momenten = "\n".join(
-        f'            <button class="wz-pilknop" type="button" aria-pressed="false" data-moment="{w}">{VINK}{esc(t)}</button>' for w, t in MOMENTEN)
+        f'            <button class="wz-keuze" type="button" aria-pressed="false" data-moment="{w}">{wz_pico(MOMENT_ICOON[w])}<span>{esc(t)}</span></button>' for w, t in MOMENTEN)
     seizoenen = "\n".join(
-        f'            <button class="wz-pilknop" type="button" aria-pressed="false" data-seizoen="{w}">{VINK}{t}</button>' for w, t in SEIZOENEN)
+        f'            <button class="wz-keuze" type="button" aria-pressed="false" data-seizoen="{w}">{wz_pico(SEIZOEN_ICOON[w])}<span>{t}</span></button>' for w, t in SEIZOENEN)
     richtingen = "\n".join(
-        f'              <button class="wz-richting" type="button" aria-pressed="false" data-richting="{w}"><i class="wz-kleurstip wz-kleur-{k}" aria-hidden="true"></i>{t}</button>' for w, t, k in RICHTINGEN)
+        f'              <button class="wz-keuze wz-richting" type="button" aria-pressed="false" data-richting="{w}"><span class="wz-pico" aria-hidden="true"><i class="wz-kleurstip wz-kleur-{k}"></i>{wz_ico("check", "wz-pico-vink")}</span><span>{t}</span></button>' for w, t, k in RICHTINGEN)
     stappen = budgetstappen()
     budgetten = "\n".join(
-        [f'            <button class="wz-budget" type="button" aria-pressed="false" data-budget="{b}">{VINK}<b>Tot &euro;&nbsp;{b}</b></button>' for b in stappen]
-        + [f'            <button class="wz-budget" type="button" aria-pressed="false" data-budget="geen">{VINK}<b>Maakt niet uit</b></button>'])
-    weet = lambda w: f'<button class="wz-weet" type="button" aria-pressed="false" data-wz-weet="{w}">{VINK}<span>Weet ik niet</span></button>'
-    return f'''<section class="vak vak-start wz-vak" id="vak" aria-labelledby="vak-kop">
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="wz-cadeau" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.6" width="17" height="4.4" rx="1.2"/><path d="M5 13v6.2c0 .7.5 1.3 1.3 1.3h11.4c.8 0 1.3-.6 1.3-1.3V13M12 8.6v11.9"/><path d="M12 8.6c-1.3-3.2-5.3-4.3-5.6-2-.3 2 3.3 2 5.6 2Zm0 0c1.3-3.2 5.3-4.3 5.6-2 .3 2-3.3 2-5.6 2Z"/></g></symbol>
-    <symbol id="wz-flesje" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="2.5" width="5" height="3.6" rx="1"/><path d="M10.4 6.1v2.1M13.6 6.1v2.1"/><rect x="5.5" y="8.2" width="13" height="13.3" rx="3.4"/><path d="M9 14.6h6"/></g></symbol>
-    <symbol id="wz-pijl" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="wz-terug" viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="wz-vink" viewBox="0 0 24 24"><path d="m6.5 12.6 3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="wz-kruis" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="wz-loep" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.6 4.6"/></g></symbol>
-  </svg>
+        [f'            <button class="wz-keuze wz-budget" type="button" aria-pressed="false" data-budget="{b}"><span>Tot &euro;&nbsp;{b}</span></button>' for b in stappen]
+        + [f'            <button class="wz-keuze wz-budget" type="button" aria-pressed="false" data-budget="geen"><span>Maakt niet uit</span></button>'])
+    weet = lambda w: f'<button class="wz-keuze wz-weet" type="button" aria-pressed="false" data-wz-weet="{w}">{wz_pico("circle-question-mark")}<span>Weet ik niet</span></button>'
+    sterkte = lambda w, t, sub, n, attr="": f'''            <li><button class="wz-rij" type="button" data-sterkte="{w}" aria-pressed="false">
+              <span class="wz-tegel wz-tegel-zand wz-golf" data-n="{n}" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="wz-rij-tekst"><b>{t}</b><small{attr}>{sub}</small></span>
+              {wz_ico("chevron-right", "wz-chevron")}
+            </button></li>'''
+    return f'''<section class="vak vak-start wz-vak" id="vak" aria-labelledby="vak-kop" data-stap="1">
+  {iconen.sprite(WZ_ICONEN)}
   <figure class="vak-foto">
     {foto_html("cadeau-zonlicht", "100vw", "{BASE}", eager=True)}
   </figure>
   <div class="wz-in">
     <div class="wz-omslag">
-      <h1 id="vak-kop" class="wz-kop">Vind in <em>één minuut</em> het perfecte parfum.</h1>
+      <h1 id="vak-kop" class="wz-kop"><span>Vind in</span> <em>één minuut</em> <span>het perfecte</span> <span>parfum.</span></h1>
       <p class="wz-lede">Zes korte vragen, voor een cadeau of voor jezelf. Daarna weet je welke geur wij zouden kopen, en waarom.</p>
     </div>
 
     <div class="wz-app" data-wz data-stap="1" role="region" aria-label="Keuzehulp">
+      <span class="wz-glans" aria-hidden="true"></span>
       <div class="wz-app-kop">
-        <p class="wz-pil"><span class="wz-stip" aria-hidden="true"></span><span data-wz-pil>Gratis keuzehulp, zonder account</span></p>
+        <p class="wz-merk">{wz_ico("sparkles", "wz-merk-ico")}<b>ParfumPicker</b><i class="wz-goudstip" aria-hidden="true"></i><span class="wz-telling" data-wz-telling>Vraag <b data-wz-nr>1</b> van 6</span></p>
         <div class="wz-bediening" hidden>
-          <p class="wz-telling">Vraag <b data-wz-nr>2</b> van 6</p>
-          <span class="wz-balk" aria-hidden="true"><i></i></span>
-          <button class="wz-sluit" type="button" aria-label="Sluiten en opnieuw beginnen"><svg aria-hidden="true"><use href="#wz-kruis"/></svg></button>
+          <span class="wz-balk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <button class="wz-sluit" type="button" aria-label="Sluiten">{wz_ico("x")}</button>
         </div>
       </div>
 
@@ -450,7 +461,7 @@ def wizard_venster(totaal, koop):
         <!-- Vraag 1 -->
         <div class="wz-stap" data-stap="1" role="group" aria-labelledby="wz-v1">
           <h2 class="wz-vraag" id="wz-v1" tabindex="-1">Voor wie zoek je een <em>parfum?</em></h2>
-          <ul class="wz-tegels" role="list">
+          <ul class="wz-rijen" role="list">
 {tegels}
           </ul>
         </div>
@@ -463,8 +474,8 @@ def wizard_venster(totaal, koop):
           <div class="wz-zoek-blok">
             <div class="wz-zoek">
               <label class="vh" for="wz-zoekveld">Zoek een parfum op naam of merk</label>
-              <svg class="wz-zoek-loep" aria-hidden="true"><use href="#wz-loep"/></svg>
-              <input class="wz-zoek-veld" id="wz-zoekveld" type="search" placeholder="Bijvoorbeeld Dior Homme Intense" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wz-lijst" aria-describedby="wz-hint2">
+              {wz_ico("search", "wz-zoek-loep")}
+              <input class="wz-veld wz-zoek-veld" id="wz-zoekveld" type="search" placeholder="Bijvoorbeeld Dior Homme Intense" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wz-lijst" aria-describedby="wz-hint2">
               <ul class="wz-lijst" id="wz-lijst" role="listbox" aria-label="Gevonden parfums" hidden></ul>
             </div>
             <p class="wz-zoek-status" aria-live="polite"></p>
@@ -473,10 +484,10 @@ def wizard_venster(totaal, koop):
             <ul class="wz-chips" role="list" aria-labelledby="wz-bekend-label" data-wz-bekend="hem" hidden>{wz_chips(BEKEND_HEM)}</ul>
             <ul class="wz-chips" role="list" aria-labelledby="wz-bekend-label" data-wz-bekend="zelf" hidden>{wz_chips(BEKEND_HEM[:5] + BEKEND_HAAR[:5])}</ul>
           </div>
-          {weet("geur")}
+          <div class="wz-weet-rij">{weet("geur")}</div>
           <div class="wz-richtingen" role="group" aria-labelledby="wz-richting-label" hidden>
             <p class="wz-label" id="wz-richting-label" data-wz-tekst="richting">Welke kant gaat zijn smaak op?</p>
-            <div class="wz-richting-rij">
+            <div class="wz-keuzes wz-keuzes-4">
 {richtingen}
             </div>
           </div>
@@ -485,56 +496,54 @@ def wizard_venster(totaal, koop):
         <!-- Vraag 3 -->
         <div class="wz-stap" data-stap="3" role="group" aria-labelledby="wz-v3" hidden>
           <h2 class="wz-vraag" id="wz-v3" tabindex="-1" data-wz-tekst="v3">Hoe zou je hem <em>omschrijven?</em></h2>
-          <p class="wz-hint" id="wz-hint3">Kies er hooguit drie.</p>
-          <div class="wz-karakters" role="group" aria-labelledby="wz-v3" aria-describedby="wz-hint3">
+          <div class="wz-subrij">
+            <p class="wz-hint" id="wz-hint3">Kies er hooguit drie.</p>
+            <p class="wz-teller" data-wz-teller aria-live="polite">Nog niets gekozen</p>
+          </div>
+          <div class="wz-keuzes wz-karakters" role="group" aria-labelledby="wz-v3" aria-describedby="wz-hint3">
 {karakters}
           </div>
           <p class="wz-noot" aria-live="polite"></p>
-          {weet("karakter")}
+          <div class="wz-anders-rij">
+            <div class="wz-anders">
+              <label class="vh" for="wz-anders">Anders, namelijk</label>
+              {wz_ico("pencil", "wz-anders-ico")}
+              <input class="wz-veld wz-anders-veld" id="wz-anders" type="text" placeholder="Anders, namelijk…" autocomplete="off" maxlength="80" data-wz-anders>
+            </div>
+            {weet("karakter")}
+          </div>
         </div>
 
         <!-- Vraag 4 -->
         <div class="wz-stap" data-stap="4" role="group" aria-labelledby="wz-v4" hidden>
           <h2 class="wz-vraag" id="wz-v4" tabindex="-1">Hoe aanwezig mag de geur <em>zijn?</em></h2>
-          <ul class="wz-tegels" role="list">
-            <li><button class="wz-tegel wz-tegel-sterkte" type="button" data-sterkte="subtiel" aria-pressed="false">
-              <span class="wz-lens wz-golf" data-n="1" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="wz-tegel-tekst"><b>Subtiel</b><small data-wz-tekst="subtiel">Dichtbij, alleen wie naast hem staat ruikt het</small></span>
-              <span class="wz-knopje wz-knopje-keus" aria-hidden="true"><svg class="wz-knopje-vink"><use href="#wz-vink"/></svg></span>
-            </button></li>
-            <li><button class="wz-tegel wz-tegel-sterkte" type="button" data-sterkte="gemiddeld" aria-pressed="false">
-              <span class="wz-lens wz-golf" data-n="2" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="wz-tegel-tekst"><b>Gemiddeld</b><small>Merkbaar in een kamer, zonder te overheersen</small></span>
-              <span class="wz-knopje wz-knopje-keus" aria-hidden="true"><svg class="wz-knopje-vink"><use href="#wz-vink"/></svg></span>
-            </button></li>
-            <li><button class="wz-tegel wz-tegel-sterkte" type="button" data-sterkte="opvallend" aria-pressed="false">
-              <span class="wz-lens wz-golf" data-n="3" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="wz-tegel-tekst"><b>Opvallend</b><small data-wz-tekst="opvallend">Blijft even hangen als hij voorbijloopt</small></span>
-              <span class="wz-knopje wz-knopje-keus" aria-hidden="true"><svg class="wz-knopje-vink"><use href="#wz-vink"/></svg></span>
-            </button></li>
+          <ul class="wz-rijen" role="list">
+{sterkte("subtiel", "Subtiel", "Dichtbij, alleen wie naast hem staat ruikt het", 1, ' data-wz-tekst="subtiel"')}
+{sterkte("gemiddeld", "Gemiddeld", "Merkbaar in een kamer, zonder te overheersen", 2)}
+{sterkte("opvallend", "Opvallend", "Blijft even hangen als hij voorbijloopt", 3, ' data-wz-tekst="opvallend"')}
           </ul>
-          {weet("sterkte")}
+          <div class="wz-weet-rij">{weet("sterkte")}</div>
         </div>
 
         <!-- Vraag 5 -->
         <div class="wz-stap" data-stap="5" role="group" aria-labelledby="wz-v5" hidden>
           <h2 class="wz-vraag" id="wz-v5" tabindex="-1" data-wz-tekst="v5">Wanneer draagt hij het <em>vooral?</em></h2>
           <p class="wz-hint">Kies wat past. Meer mag.</p>
-          <div class="wz-momenten" role="group" aria-labelledby="wz-v5">
+          <div class="wz-keuzes wz-keuzes-2" role="group" aria-labelledby="wz-v5">
 {momenten}
           </div>
           <p class="wz-label" id="wz-seizoen-label">Seizoen</p>
-          <div class="wz-seizoenen" role="group" aria-labelledby="wz-seizoen-label">
+          <div class="wz-keuzes wz-keuzes-2" role="group" aria-labelledby="wz-seizoen-label">
 {seizoenen}
           </div>
-          {weet("moment")}
+          <div class="wz-weet-rij">{weet("moment")}</div>
         </div>
 
         <!-- Vraag 6 -->
         <div class="wz-stap" data-stap="6" role="group" aria-labelledby="wz-v6" hidden>
           <h2 class="wz-vraag" id="wz-v6" tabindex="-1">Hoeveel wil je <em>uitgeven?</em></h2>
           <p class="wz-hint">We kijken naar de prijs van een fles bij de winkel.</p>
-          <div class="wz-budgetten" role="group" aria-labelledby="wz-v6">
+          <div class="wz-keuzes wz-budgetten" role="group" aria-labelledby="wz-v6">
 {budgetten}
           </div>
         </div>
@@ -550,17 +559,15 @@ def wizard_venster(totaal, koop):
 
       <div class="wz-voet">
         <div class="wz-dok" hidden>
-          <button class="wz-terug" type="button" aria-label="Vorige vraag"><svg aria-hidden="true"><use href="#wz-terug"/></svg></button>
-          <button class="wz-verder" type="button" data-wz-verder aria-disabled="true">Volgende</button>
+          <button class="wz-terug" type="button" aria-label="Vorige vraag">{wz_ico("chevron-left")}</button>
+          <button class="wz-verder" type="button" data-wz-verder aria-disabled="true"><span data-wz-verder-tekst>Volgende</span>{wz_ico("chevron-right")}</button>
         </div>
         <div class="wz-live">
           <div class="wz-fles" data-wz-fles aria-hidden="true"></div>
           <div class="wz-live-tekst">
-            <p class="wz-zin wz-leeg" data-wz-zin>Bij elk antwoord kleurt dit flesje mee.</p>
-            <div class="wz-tal">
-              <b class="wz-getal" data-wz-getal>{koop}</b>
-              <p class="wz-tal-tekst"><span><span data-wz-tekst-aantal>parfums direct te koop</span><span data-wz-budget></span><span class="wz-winkel"> bij {{WINKEL}}</span></span> <span class="wz-richting-tekst" data-wz-richting>Nog alle kanten op</span></p>
-            </div>
+            <p class="wz-zin" data-wz-zin hidden></p>
+            <p class="wz-tal"><b class="wz-getal" data-wz-getal>{koop}</b> <span class="wz-tal-tekst" data-wz-tekst-aantal data-start="parfums, direct te koop bij {{WINKEL}}">parfums, direct te koop bij {{WINKEL}}</span></p>
+            <p class="wz-profiel" data-wz-richting>Bij elk antwoord kleurt dit flesje mee.</p>
           </div>
           <p class="vh" aria-live="polite" data-wz-meld></p>
         </div>

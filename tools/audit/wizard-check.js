@@ -79,11 +79,11 @@ function luister(page, lijst) {
 async function doorloop(page, z, fouten, notities) {
   const kijk = async (waar) => { const o = await overloop(page); if (o > 1) fouten.push(`horizontale overloop (${o}px) bij ${waar}`); };
   await page.goto(HOST + '/', { waitUntil: 'load' });
-  await page.waitForSelector('.wz-tegel[data-voor]');
+  await page.waitForSelector('[data-wz] [data-voor]');
   await kijk('begin');
 
   // vraag 1
-  await page.click(`.wz-tegel[data-voor="${z.voor}"]`);
+  await page.click(`[data-wz] [data-voor="${z.voor}"]`);
   await stap(page, 2);
   // na het schuiven zet de wizard de focus op de vraagkop: pas daarna typen, anders sluit het zoeklijstje weer
   await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'wz-v2', null, { timeout: 5000 }).catch(() => {});

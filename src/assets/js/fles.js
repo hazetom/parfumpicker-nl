@@ -26,7 +26,9 @@
   const DEKKING = { klein: { hout: .78, warm: .84, bloemig: .82, fris: .86 }, groot: { hout: .56, warm: .62, bloemig: .62, fris: .66 } };
   const OVERLOOP = { klein: .4, groot: .47 };   // hoeveel van de kleinste buurlaag meedoet in een overgang (max .5)
   const ALIAS = { fris: 'fris', bloemig: 'bloemig', warm: 'warm', amber: 'warm', hout: 'hout', houtachtig: 'hout' };
-  const INKT = 'var(--inkt, #241B16)';
+  const INKT = 'var(--ink, #1B2340)';
+  const ST = k => `style="stop-color:${k}"`;   // kleuren via CSS-variabelen (in een attribuut werkt var() niet)
+  const INKT_K = 'var(--ink, #1B2340)';
   const DUUR = 550;
   const HAAR = 'vector-effect="non-scaling-stroke"';
 
@@ -147,10 +149,10 @@
 <clipPath id="${id}-h"><path d="${g.holte}"/></clipPath>
 <clipPath id="${id}-l"><path d="${g.lijf}"/></clipPath>
 <linearGradient id="${id}-v" gradientUnits="userSpaceOnUse" x1="0" y1="${g.bodem}" x2="0" y2="${r2(Math.min(y, g.bodem - .01))}">${stopTekst(stops(mix, OVERLOOP[d]), d)}</linearGradient>
-<linearGradient id="${id}-r" x1="0" x2="1" y1="0" y2=".22"><stop offset="0" stop-color="#241B16" stop-opacity=".14"/><stop offset=".1" stop-color="#241B16" stop-opacity="0"/><stop offset=".17" stop-color="#fff" stop-opacity=".26"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#241B16" stop-opacity="0"/><stop offset="1" stop-color="#241B16" stop-opacity=".18"/></linearGradient>
-<linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="${g.bx0}" x2="${g.bx1}" y1="0" y2="0"><stop offset="0" stop-color="#241B16" stop-opacity=".07"/><stop offset=".09" stop-color="#fff" stop-opacity=".42"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset=".9" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#241B16" stop-opacity=".08"/></linearGradient>
+<linearGradient id="${id}-r" x1="0" x2="1" y1="0" y2=".22"><stop offset="0" ${ST(INKT_K)} stop-opacity=".14"/><stop offset=".1" ${ST(INKT_K)} stop-opacity="0"/><stop offset=".17" ${ST('var(--white, #fff)')} stop-opacity=".26"/><stop offset=".36" ${ST('var(--white, #fff)')} stop-opacity="0"/><stop offset=".82" ${ST(INKT_K)} stop-opacity="0"/><stop offset="1" ${ST(INKT_K)} stop-opacity=".18"/></linearGradient>
+<linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="${g.bx0}" x2="${g.bx1}" y1="0" y2="0"><stop offset="0" ${ST(INKT_K)} stop-opacity=".07"/><stop offset=".09" ${ST('var(--white, #fff)')} stop-opacity=".42"/><stop offset=".4" ${ST('var(--white, #fff)')} stop-opacity=".1"/><stop offset=".9" ${ST('var(--white, #fff)')} stop-opacity=".06"/><stop offset="1" ${ST(INKT_K)} stop-opacity=".08"/></linearGradient>
 <linearGradient id="${id}-f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" data-ppf="voetkleur" style="stop-color:${KLEUR[onderste]}" stop-opacity=".9"/><stop offset="1" data-ppf="voetkleur" style="stop-color:${KLEUR[onderste]}" stop-opacity=".12"/></linearGradient>
-<linearGradient id="${id}-m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D3C1A1"/><stop offset=".2" stop-color="#FFFCF6"/><stop offset=".46" stop-color="#EEE3CF"/><stop offset=".78" stop-color="#C4AC86"/><stop offset="1" stop-color="#E4D6BE"/></linearGradient>
+<linearGradient id="${id}-m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" ${ST('var(--gold, #A06B1C)')}/><stop offset=".24" ${ST('var(--gold-light, #EBCB8B)')}/><stop offset=".55" ${ST('var(--gold, #A06B1C)')}/><stop offset="1" ${ST('var(--gold-dark, #74500F)')}/></linearGradient>
 </defs>
 <path d="${g.lijf}" fill="url(#${id}-g)"/>
 <rect data-ppf="wand" x="0" y="${r2(y)}" width="48" height="${r2(h)}" fill="url(#${id}-v)" opacity=".34" clip-path="url(#${id}-l)"/>

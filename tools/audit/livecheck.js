@@ -36,8 +36,8 @@ async function haal(pad, vorm) {
     const og = await page.$eval('meta[property="og:image"]', e => e.content).catch(() => '');
     meld(/\/assets\/img\/deel\.jpg$/.test(og), 'og:image staat op de pagina: ' + (og || 'ontbreekt'));
     // keuzehulp start
-    await page.waitForSelector('.wz-tegel[data-voor]', { timeout: 15000 });
-    await page.click('.wz-tegel[data-voor="haar"]');
+    await page.waitForSelector('[data-wz] [data-voor]', { timeout: 15000 });
+    await page.click('[data-wz] [data-voor="haar"]');
     const gestart = await page.waitForFunction(() => document.querySelector('[data-wz]').dataset.stap === '2', null, { timeout: 15000 }).then(() => true, () => false);
     meld(gestart, 'De keuzehulp start (vraag 2 verschijnt na een keuze op vraag 1)');
     // een uitslag
