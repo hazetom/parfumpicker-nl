@@ -24,9 +24,9 @@ Agents in `.claude/agents/` (bouwer, vormgever, reviewer) laden alleen als de se
 
 ## Hoe het in elkaar zit
 
-- `build.py` genereert alle HTML naar `dist/` uit `data/parfums.jsonl` (752 parfums) en kopieert `src/assets/` naar `dist/assets/`. `dist/` staat niet in git; CI bouwt hem zelf.
+- `build.py` genereert alle HTML naar `dist/` uit `data/parfums.jsonl` (751 parfums sinds CK One op 20 december 2026 samengevoegd is; oude adressen verwijzen door via `data/doorverwijzingen.json`) en kopieert `src/assets/` naar `dist/assets/`. `dist/` staat niet in git; CI bouwt hem zelf.
 - `data/aanbod.json`: wat te koop is, met prijs per flesmaat, link en foto. Gemaakt door `scripts/update_feed.py` uit de AWIN-feed; niet met de hand bewerken. `data/koppelingen.json` bevat de handmatige beslissingen over welk feedproduct bij welk parfum hoort.
-- `src/assets/js/engine.js`: de matching-engine. Pure functies, geen DOM, draait ook in Node. De wizard gebruikt alleen `explain()` (v2); de v1-functies staan er nog in en moeten weg.
+- `src/assets/js/engine.js`: de matching-engine. Pure functies, geen DOM, draait ook in Node. De keuzehulp gebruikt alleen `explain()` (v2); de v1-functies zijn op 20 december 2026 weggehaald.
 - `src/assets/js/adres.js` (antwoorden en adres, gedeeld), `wizard.js` (het venster op Home: vragen, rekenmoment, daarna naar `/uitslag/`), `uitslag.js` (schil van de uitslag), `fles.js`, `ring.js`, `main.js` (menu, tabs). Stijl: één bestand, `src/assets/css/style.css`; lettertypes eigen woff2 in `src/assets/fonts/`. Foto's via `foto_html()` in build.py uit `data/fotos.json`.
 - `tests/engine.test.js`: gouden tests op de negen scenario's (`tests/fixtures/`). Wie het gedrag van de engine bewust verandert, werkt de gouden uitvoer bewust bij.
 - Eigenaarschap van mappen per agent: zie de tabel in `docs/plan-v2.md`.
@@ -61,11 +61,12 @@ Nieuwe feed: eerst het rapport lezen, twijfelgevallen beslissen in `data/koppeli
 
 Live zetten (domein, DNS, Search Console, Umami-teller in `data/teller.json`, AWIN-secret): zie `docs/live-zetten.md`.
 Controles met de browser: zie `tools/audit/README.md`.
+Metingen (Umami-events en de AWIN-clickref per plek): zie `docs/metingen.md`.
 
 ## Spelregels
 
 - **Eerlijk, zonder verantwoording.** We tonen weinig getallen; de getallen die we tonen kloppen met de engine. Geen percentages of punten in de uitslag (zie plan-v3, hoofdstuk 3). Geen nepgetallen, geen verzonnen zekerheid. Commissie of affiliate-prijs heeft nooit invloed op de ranking.
-- **Kooplink heeft voorrang, maar is geen eis.** De top 3 komt uit wat direct te koop is (nu 209 van de 752, via ICI Paris XL; zie `data/aanbod.json`). Parfums zonder kooplink krijgen in ronde 3 hooguit een rustige link onderaan. Bij een cadeau staan klonen niet in de top 3 maar als tip eronder. Affiliate-uitleg staat op Over ons.
+- **Kooplink heeft voorrang, maar is geen eis.** De top 3 komt uit wat direct te koop is (nu 208 van de 751, via ICI Paris XL; zie `data/aanbod.json`). Parfums zonder kooplink krijgen in ronde 3 hooguit een rustige link onderaan. Bij een cadeau staan klonen niet in de top 3 maar als tip eronder. Affiliate-uitleg staat op Over ons.
 - Het rekenmoment mag langer in beeld zijn dan het rekenen duurt, zolang de stappen en aantallen echt zijn. Korter bij herhaling.
 - Mobiel eerst, snel laden, toegankelijk, altijd een `prefers-reduced-motion`-variant.
 - Geen zwaar framework zonder overtuigende reden.
