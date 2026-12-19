@@ -5,7 +5,6 @@ Alle interne links zijn RELATIEF (met index.html-suffix) zodat de site zowel op 
 echte server als lokaal via dubbelklikken (file://) werkt."""
 import json, os, re, html, shutil, unicodedata
 import artikelen, lijstjes, uitleg, iconen
-from ring import RING_HTML
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -13,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-19-logo"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-19-video"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -595,7 +594,7 @@ def build_homepage():
     totaal = len(PERFUMES)
     koop, winkel, _datum = te_koop_aantal()
     vak = (wizard_venster(totaal, koop).replace("{BASE}", base)
-           .replace("{WINKEL}", esc(winkel)).replace("{LIJSTJES}", rel("/lijstjes/", base)))
+           .replace("{WINKEL}", esc(winkel).replace(" ", "\u00a0")).replace("{LIJSTJES}", rel("/lijstjes/", base)))
 
     # Cadeau-ideeën: de lijstjes, elk met een eigen foto.
     kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
@@ -669,8 +668,7 @@ def build_homepage():
 {bekend_paneel("hem", TOP10_IDS, rel("/voor-hem/", base), "Alles voor hem")}
 </section>'''
 
-    ring = RING_HTML.replace("{HOE}", rel("/hoe-het-werkt/", base))
-    content = "\n\n".join((vak, ring, cadeaus, lezen, bekend))
+    content = "\n\n".join((vak, uitleg_html(base), cadeaus, lezen, bekend))
 
     cfg = json.dumps({
         "home": rel("/", base),
@@ -687,8 +685,46 @@ window.PP_CONFIG = {cfg};
     html_out = base_page(
         title="ParfumPicker.nl: vind in één minuut het perfecte parfum",
         description="Vind in één minuut het perfecte parfum, voor een cadeau of voor jezelf. Zes korte vragen, gratis en zonder account. Je ziet welke geur we zouden nemen, en waarom.",
-        content=content, path=path, extra_head=extra_head, scripts=("adres.js", "fles.js", "wizard.js", "ring.js"))
+        content=content, path=path, extra_head=extra_head, scripts=("adres.js", "fles.js", "wizard.js", "uitleg.js"))
     write_page(path, html_out)
+
+# De uitlegvideo op Home (20 seconden). uitleg.js laat hem zonder geluid spelen zodra hij in beeld is;
+# zonder JavaScript is het een gewone video met bediening.
+UITLEG_TEKST = ("Een parfum kiezen voor iemand anders... Lastig? Niet met de gratis tool ParfumPicker. "
+                "Zes korte vragen en onze database berekent welk parfum een goede match is. "
+                "Zo vind je binnen één minuut het perfecte parfum. Gratis en zonder account. Probeer het nu.")
+
+def uitleg_html(base):
+    video = lambda n: rel("/assets/video/" + n, base)
+    luid = ('<svg class="uitleg-luid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>'
+            '<path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>'
+            '<svg class="uitleg-stil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>'
+            '<path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>')
+    speel = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 6 4.8z"/></svg>'
+    return f'''<section class="uitleg" id="uitleg" aria-labelledby="uitleg-kop">
+  <div class="breed">
+    <div class="sectie-kop uitleg-kop">
+      <div>
+        <h2 id="uitleg-kop">Zo werkt <em>ParfumPicker</em></h2>
+        <p class="lede">Twintig seconden uitleg: zes korte vragen, en wij rekenen uit welk parfum past.</p>
+      </div>
+      <a class="lees-link" href="{rel("/hoe-het-werkt/", base)}">Meer over hoe we kiezen {icon("arrow")}</a>
+    </div>
+    <div class="uitleg-video" data-uitleg>
+      <video controls muted playsinline preload="none" width="1920" height="1080" poster="{video("uitleg-poster.jpg")}"
+        aria-label="Uitlegvideo, 20 seconden: zo werkt ParfumPicker" aria-describedby="uitleg-tekst">
+        <source src="{video("uitleg-liggend-720.mp4")}" type="video/mp4" media="(max-width: 999px)">
+        <source src="{video("uitleg-liggend.mp4")}" type="video/mp4">
+      </video>
+      <button type="button" class="uitleg-speel" hidden>{speel}<span>Bekijk de video</span></button>
+      <button type="button" class="uitleg-geluid" aria-pressed="false" hidden>{luid}<span>Geluid aan</span></button>
+    </div>
+    <details class="uitleg-lees">
+      <summary>Lees de tekst <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p id="uitleg-tekst">{esc(UITLEG_TEKST)}</p>
+    </details>
+  </div>
+</section>'''
 
 def lijstje_kaart_html(l, base):
     vanaf = min(m["prijs"] for _, m in l["parfums"]) if l["parfums"] else None
