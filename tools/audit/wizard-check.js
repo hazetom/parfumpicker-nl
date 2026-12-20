@@ -37,7 +37,7 @@ const ZOEKEN = [
   { naam: 'haar-weet-bloemig-uitgaan', voor: 'haar', geur: { weet: true, richting: 'bloemig' }, karakter: ['warm', 'mysterieus'], sterkte: 'opvallend', moment: ['uitgaan'], seizoen: [], budget: 3 },
   { naam: 'hem-bijna-alles-weet-ik-niet', voor: 'hem', geur: { weet: true, richting: 'warm' }, karakter: 'weet', sterkte: 'weet', moment: 'weet', seizoen: [], budget: 'geen' },
   { naam: 'zelf-zoek-gedurfd-browserterug', voor: 'zelf', geur: { zoek: ['Libre'] }, karakter: ['gedurfd'], sterkte: 'gemiddeld', moment: ['dagelijks'], seizoen: ['herfst_winter'], budget: 'geen', browserTerug: true },
-  { naam: 'hem-chip-klassiek-kantoor', voor: 'hem', geur: { chip: 'armani-acqua-di-gio' }, karakter: ['klassiek', 'verfijnd', 'elegant'], sterkte: 'gemiddeld', moment: ['kantoor'], seizoen: [], budget: 2 },
+  { naam: 'hem-chip-klassiek-kantoor', voor: 'hem', geur: { chip: 'armani-adg-profumo' }, karakter: ['klassiek', 'verfijnd', 'elegant'], sterkte: 'gemiddeld', moment: ['kantoor'], seizoen: [], budget: 2 },
   { naam: 'haar-twee-geuren-speels', voor: 'haar', geur: { zoek: ['Black Opium', 'Good Girl'] }, karakter: ['speels', 'modern'], sterkte: 'opvallend', moment: ['uitgaan', 'avond'], seizoen: ['herfst_winter'], budget: 3 },
   { naam: 'hem-weet-houtig-subtiel', voor: 'hem', geur: { weet: true, richting: 'houtig' }, karakter: ['mysterieus', 'stoer'], sterkte: 'subtiel', moment: ['avond'], seizoen: ['herfst_winter'], budget: 1 },
   { naam: 'haar-weet-fris-zomer', voor: 'haar', geur: { weet: true, richting: 'fris' }, karakter: ['fris', 'speels', 'sportief'], sterkte: 'gemiddeld', moment: ['dagelijks'], seizoen: ['lente_zomer'], budget: 0 }
