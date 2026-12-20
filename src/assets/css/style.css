@@ -132,7 +132,14 @@ button { font: inherit; color: inherit; }
 .merk img { width: 40px; height: 40px; margin-top: -6px; }  /* logo.svg: blok 64 + golfjes, viewBox 75 x 75 */
 .merk span { font: 800 20px/1 var(--sans); letter-spacing: -.02em; }
 .menu { display: none; }
-.kop-knop { display: none; }
+/* De knop naar de keuzehulp: op de telefoon klein ("Keuzehulp") tussen zoeken en Menu, vanaf 1000 px "Start de keuzehulp".
+   Op Home (kop--thuis) staat hij op de telefoon niet: daar staat de keuzehulp zelf bovenaan. Naast de knop past het woordmerk
+   niet op een smalle telefoon (360 tot 479 px); dan blijft het beeldmerk PP staan, met dezelfde link en naam naar Home. */
+.kop-knop { display: inline-flex; flex: none; min-height: 40px; padding: 0 14px; font-size: 14.5px; white-space: nowrap; box-shadow: none; }
+.kop-knop:hover { transform: none; box-shadow: none; }
+.kop-knop-lang { display: none; }
+.kop--thuis .kop-knop { display: none; }
+@media (max-width: 479.98px) { .kop:not(.kop--thuis) .merk span { display: none; } }
 .menu-open {
   margin-left: auto; display: inline-flex; align-items: center; gap: 10px;
   background: none; border: 0; padding: 10px 2px 10px 8px; font-weight: 600; font-size: 16px; cursor: pointer; color: var(--ink);
@@ -153,7 +160,10 @@ button { font: inherit; color: inherit; }
   .menu a:hover::after { transform: scaleX(.999); background: var(--ink); }
   .menu a[aria-current="page"] { color: var(--ink); font-weight: 700; }
   .menu a[aria-current="page"]::after { transform: none; background: var(--gold); }
-  .kop-knop { display: inline-flex; margin-left: 14px; min-height: 44px; padding: 12px 18px; white-space: nowrap; }
+  .kop-knop, .kop--thuis .kop-knop { display: inline-flex; margin-left: 14px; min-height: 44px; padding: 12px 18px; font-size: 16px; white-space: nowrap; box-shadow: var(--sch-knop); }
+  .kop-knop:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20, 24, 50, .24); }
+  .kop-knop-lang { display: inline; }
+  .kop-knop-kort { display: none; }
   .menu-open { display: none; }
 }
 
@@ -752,6 +762,21 @@ button { font: inherit; color: inherit; }
   .pagina-kop h1 { font-size: 64px; }
   .pagina-kop-in--foto { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
   .pagina-kop-foto img { aspect-ratio: 5 / 4; border-radius: var(--r-kaart); }
+}
+/* De knop of link naar de keuzehulp onder de inleiding (kop_keuzehulp_html in build.py): in het eerste scherm, ook op 390 px. */
+.kop-actie { margin-top: 18px; }
+.kop-actie .lees-link { min-height: 44px; }
+/* Een kop die weinig ruimte neemt, zodat wat eronder komt in het eerste scherm staat (lijstjes en gidsen).
+   pagina-kop--klein: de foto alleen op de laptop, klein naast de titel; op de telefoon niet (lazy, dus hij laadt daar ook niet). */
+.pagina-kop--klein, .pagina-kop--gids { padding: 28px 0 20px; }
+.pagina-kop--klein .terug-link, .pagina-kop--gids .terug-link { margin-bottom: 10px; }
+.pagina-kop--klein .pagina-kop-foto { display: none; }
+@media (min-width: 900px) {
+  .pagina-kop--klein, .pagina-kop--gids { padding: 44px 0 28px; }
+  .pagina-kop--klein h1, .pagina-kop--gids h1 { font-size: 56px; }
+  .pagina-kop--klein .pagina-kop-in--foto { grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+  .pagina-kop--klein .pagina-kop-foto { display: block; }
+  .pagina-kop--klein .pagina-kop-foto img { aspect-ratio: 4 / 3; border-radius: var(--r-rij); }
 }
 
 /* de laatste uitnodiging onderaan een pagina */
