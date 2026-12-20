@@ -40,13 +40,16 @@
 
   /* Zoeken zonder resultaat tellen, om te zien waar bezoekers naar zoeken en wat we missen. Alleen het zoekwoord (kleine letters, 40 tekens),
      pas als het een moment stil is (niet bij elke letter), hooguit één keer per woord per pagina, en niets wat op een mailadres of nummer lijkt. */
+  // Het zoekwoord zelf meesturen raakt de privacy van bezoekers: dat beslist Tom (hoofdstuk 3 van Iris' werkwijze). Tot dan
+  // tellen we alleen dat zoeken niets opleverde, zonder het woord. Zet dit pas op true met Toms ja en de privacytekst erbij.
+  var ZOEKWOORD_METEN = false;
   var geenGemeld = {}, geenWoord = '', geenTimer = 0;
   function geenSturen() {
     clearTimeout(geenTimer);
     var w = geenWoord; geenWoord = '';
     if (!w || geenGemeld[w]) return;
     geenGemeld[w] = 1;
-    try { if (window.PPMeet) window.PPMeet.event('zoek-geen-resultaat', { zoekwoord: w }); } catch (e) { /* meten mag nooit iets stukmaken */ }
+    try { if (window.PPMeet) window.PPMeet.event('zoek-geen-resultaat', ZOEKWOORD_METEN ? { zoekwoord: w } : {}); } catch (e) { /* meten mag nooit iets stukmaken */ }
   }
   function geenResultaat(term) {
     var w = String(term).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);

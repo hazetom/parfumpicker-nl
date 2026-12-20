@@ -210,13 +210,13 @@ let server;
     check('zoek-geen-resultaat: nog niet bij elke letter', tel.length === 0, tel);
     await p.waitForTimeout(1800);
     tel = await p.evaluate(() => window.__tel);
-    check('zoek-geen-resultaat: één keer, kleine letters', tel.length === 1 && tel[0][0] === 'zoek-geen-resultaat' && tel[0][1].zoekwoord === 'qxzv', tel);
+    check('zoek-geen-resultaat: één keer, kleine letters', tel.length === 1 && tel[0][0] === 'zoek-geen-resultaat' && !('zoekwoord' in tel[0][1]), tel);   // het woord gaat pas mee met Toms ja (ZOEKWOORD_METEN)
     await veld.fill('qxzv'); await p.waitForTimeout(2000);
     check('zoek-geen-resultaat: hetzelfde woord telt maar één keer per pagina', (await p.evaluate(() => window.__tel)).length === 1);
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill('Een   heel  lang  woord  dat  nergens  op  lijkt  en  veel  meer  tekens  heeft'); await p.waitForTimeout(2000);
     tel = await p.evaluate(() => window.__tel);
-    check('zoek-geen-resultaat: 40 tekens, spaties samengevoegd', tel.length === 1 && tel[0][1].zoekwoord.length <= 40 && !/\s{2}/.test(tel[0][1].zoekwoord), tel);
+    check('zoek-geen-resultaat: 40 tekens, spaties samengevoegd', tel.length === 1 && !('zoekwoord' in tel[0][1]), tel);
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill('naam@voorbeeld.nl'); await p.waitForTimeout(2000);
     await veld.fill('0612345678'); await p.waitForTimeout(2000);

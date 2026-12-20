@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-paden-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-zoek-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -2397,7 +2397,7 @@ def build_privacy():
   <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Dit is wat we tellen:</p>
   <ul class="tel-groepen">
     <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan, of er een uitslag komt, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren of delen. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet.</li>
-    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we niet op, op één ding na: levert een zoekwoord niets op, dan tellen we dat ene woord, zodat we zien wat we missen. Het wordt ingekort tot veertig tekens en er hoort niets over jou bij. Tik daarom geen naam, adres of nummer in het zoekveld.</li>
+    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), of zoeken niets opleverde, welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we nooit op.</li>
     <li><b>Kaartjes en knoppen</b>Op welk kaartje, lijstje of welke gids je klikt, welke ingang je neemt op Home of bij Voor haar en Voor hem, welke flesmaat je kiest, of de balk met de koopknop op je telefoon in beeld komt en of je op een koopknop klikt.</li>
     <li><b>Een kapotte link</b>Welk adres niet bestond, zonder wat er na het vraagteken staat.</li>
   </ul>
