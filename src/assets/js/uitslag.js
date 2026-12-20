@@ -72,7 +72,9 @@
     if (s.moment && s.moment.length) delen.push(opsomming(s.moment.map(function (m) { return MOMENT[m]; }).filter(Boolean)));
     if (s.seizoen.length) delen.push(s.seizoen.length > 1 ? 'het hele jaar' : s.seizoen[0] === 'lente_zomer' ? 'in lente en zomer' : 'in herfst en winter');
     if (delen.length) zin.push(eerstHoofdletter(delen.join(', ')) + '.');
-    if (typeof s.budget === 'number') zin.push('Tot ' + T.euroHeel(s.budget) + '.');
+    // Staat de budgetrij direct hieronder, dan zegt die het al: geen budgetzin, zodat de samenvatting na een tik even hoog blijft (review 20-12).
+    if (BUDGET_BOVEN) { /* niets */ }
+    else if (typeof s.budget === 'number') zin.push('Tot ' + T.euroHeel(s.budget) + '.');
     else if (s.budget === null) zin.push('Het budget maakt niet uit.');
     else zin.push('Nog geen budget gekozen.');
     return zin.join(' ');
@@ -455,7 +457,7 @@
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie) + (a.voor === 'zelf' ? ', ' + ({dames: 'damesgeur', heren: 'herengeur', unisex: 'voor haar en hem'}[p.geslacht] || '') : '')).replace(/, $/, '') + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie) + (a.voor === 'zelf' ? ', ' + ({dames: 'damesgeur', heren: 'herengeur', unisex: 'unisex'}[p.geslacht] || '') : '')).replace(/, $/, '') + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie, a) + kloonRegel(u) + ideeen(a, p) + hielpBlok() + onderkant(u, r);
     koopbalk(p, eerste.koop, keuze);
     deelKnoppen(p);

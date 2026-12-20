@@ -10,7 +10,7 @@
 // en koopknop, geen % of "punten" of undefined/NaN/null in de zichtbare tekst, geen consolefouten, geen
 // horizontale overloop (ook tijdens de vragen), en de link van de uitslag opnieuw openen geeft dezelfde eerste keuze.
 // Twee zoekopdrachten nemen de uitweg "Laat nu al de uitslag zien" (bij vraag 2 en 4): die moet in beeld staan, meteen naar de
-// uitslag gaan met de rest als Weet ik niet (het budget blijft open: de uitslag zegt "Nog geen budget gekozen" en laat het daar kiezen) en tellen met Umami (wizard-nu-uitslag).
+// uitslag gaan met de rest als Weet ik niet (het budget blijft open: de budgetrij op de uitslag staat bovenaan, zonder keuze) en tellen met Umami (wizard-nu-uitslag).
 // Schermbeeld van elke uitslag in de uitvoermap, plus rapport.json. Exit-code 1 bij fouten.
 'use strict';
 const fs = require('fs');
@@ -112,11 +112,14 @@ async function nuUitslag(page, n, fouten, notities) {
     await page.waitForSelector('[data-uk-budget]', { timeout: 15000 });
     await page.evaluate(() => { window.__nietHerladen = true; });
     const zin = await page.$eval('.samenvatting p', e => e.textContent);
-    if (!/Nog geen budget gekozen/.test(zin) || /maakt niet uit/.test(zin)) fouten.push(`vraag ${n}: de uitslag zegt "${zin}" in plaats van dat er nog geen budget is gekozen`);
+    // De budgetrij staat direct onder de samenvatting, dus de samenvatting zegt niets over het budget (dan blijft hij na een tik even hoog),
+    // en in de rij is nog niets gekozen.
+    const gekozen = await page.$$eval('[data-uk-budget][aria-pressed="true"]', l => l.length);
+    if (/budget|maakt niet uit|Tot €/.test(zin) || gekozen) fouten.push(`vraag ${n}: de uitslag zegt "${zin}" (${gekozen} budget gekozen) in plaats van een open budget`);
     await page.click('[data-uk-budget="40"]');
     await page.waitForFunction(() => /budget=40/.test(location.search), null, { timeout: 5000 });
-    const na = await page.$eval('.samenvatting p', e => e.textContent);
-    if (!/Tot €.40/.test(na)) fouten.push(`vraag ${n}: na een tik op Tot € 40 zegt de samenvatting "${na}"`);
+    const na = await page.$eval('[data-uk-budget="40"]', e => e.getAttribute('aria-pressed'));
+    if (na !== 'true') fouten.push(`vraag ${n}: na een tik op Tot € 40 staat die knop niet gekozen`);
     if (!(await page.evaluate(() => window.__nietHerladen))) fouten.push(`vraag ${n}: de uitslag herlaadde bij een budgetkeuze`);
     const ev2 = await page.evaluate(() => { try { return JSON.parse(sessionStorage.getItem('__ev') || '[]'); } catch (e) { return []; } });
     if (!ev2.some(e => e[0] === 'uitslag-budget' && e[1] && e[1].budget === 40)) fouten.push(`vraag ${n}: geen Umami-event uitslag-budget met budget 40`);
