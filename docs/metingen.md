@@ -21,6 +21,7 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `kaart-gids` | geen | klik op een parfumkaartje onder "Genoemd in dit artikel" in een gids | `fles_kaart_html(event=...)` in build.py |
 | `video-afgespeeld` | `start` (`vanzelf` als de video begon doordat hij in beeld kwam, `zelf` als de bezoeker op afspelen drukte) | de uitlegvideo op Home speelt, hooguit één keer per paginabezoek | `uitleg.js` |
 | `link-gekopieerd` | geen | op Link kopiëren in de uitslag gedrukt | `uitslag.js`, `kopieer()` |
+| `zoek-gekozen` | `soort` (`parfum`, `merk`, `gids`, `lijstje`) | klik, tik of Enter op een regel in de lijst van het zoekveld (kop, menuscherm op de telefoon, 404). `merk` is de regel "Alle geuren van Dior". Nooit de zoekterm zelf, en niet als er niets gevonden is | `zoekveld.js`, `meet()` |
 
 Welke pagina het was, ziet Umami zelf in het adres (de gids of het lijstje, de parfumpagina). Daarom hebben de kaart-events geen eigenschap met de naam.
 

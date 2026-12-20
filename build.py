@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-20-nacht-c1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-zoek"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -102,6 +102,8 @@ def rel(target, base):
 # Sprite met de tekeningen die op elke pagina kunnen voorkomen (pijl, flesje voor de terugval van een productfoto).
 SPRITE = '''<svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="fles" viewBox="0 0 60 90"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><rect x="24" y="3" width="12" height="11" rx="2.5"/><rect x="20.5" y="14" width="19" height="6.5" rx="1"/><path d="M24 20.5V23c0 3.5-16 3-16 9.5V82q0 5 5 5h34q5 0 5-5V32.5c0-6.5-16-6-16-9.5v-2.5"/><rect x="17" y="50" width="26" height="16"/></g></symbol>
+  <symbol id="zoek-loep" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.35-4.35"/></g></symbol>
+  <symbol id="zoek-kruis" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="pijl" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>'''
 
@@ -247,6 +249,23 @@ NAV = [
     ("zo-werkt-het", "/hoe-het-werkt/", "Zo werkt het"),
 ]
 
+def zoek_html(voorvoegsel, soort, base, label="Zoek een parfum op naam of merk", extra="", label_zichtbaar=False):
+    """Het zoekveld (zie zoekveld.js): invoer met combobox-opbouw, een lege lijst die het script vult en een live gebied.
+    Zonder JavaScript staat het veld niet in beeld (CSS: html:not(.js) .zoek). Elk veld op een pagina heeft een eigen voorvoegsel voor de id's."""
+    return f'''<div class="zoek zoek-{soort}" data-zoek="{soort}" data-bron="{rel("/assets/data/zoek.json", base)}?v={ZOEK_VERSIE}" data-wortel="{base}" data-keuzehulp="{rel("/#vak", base)}"{extra}>
+    <label class="zoek-label{"" if label_zichtbaar else " vh"}" for="{voorvoegsel}-veld">{esc(label)}</label>
+    <div class="zoek-veld">
+      <svg class="zoek-loep" aria-hidden="true" focusable="false"><use href="#zoek-loep"/></svg>
+      <input class="zoek-invoer" id="{voorvoegsel}-veld" type="text" role="combobox" aria-expanded="false" aria-controls="{voorvoegsel}-lijst" aria-haspopup="listbox" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="60" placeholder="Zoek op naam of merk">
+      <button class="zoek-wis" type="button" aria-label="Wis wat je typte" hidden><svg aria-hidden="true" focusable="false"><use href="#zoek-kruis"/></svg></button>
+    </div>
+    <div class="zoek-paneel" hidden>
+      <div class="zoek-lijst" id="{voorvoegsel}-lijst" role="listbox" aria-label="Zoekresultaten"></div>
+      <div class="zoek-leeg" hidden></div>
+    </div>
+    <p class="zoek-status vh" role="status" aria-live="polite"></p>
+  </div>'''
+
 def header_html(base, active=""):
     def _link(sleutel, href, label):
         cur = ' aria-current="page"' if active == sleutel else ""
@@ -257,9 +276,13 @@ def header_html(base, active=""):
     return f'''<header class="kop">
   <div class="kop-in">
     <a class="merk" href="{rel("/", base)}" aria-label="ParfumPicker, naar de homepage"><img src="{logo}" width="40" height="40" alt=""><span>ParfumPicker</span></a>
-    <nav class="menu" aria-label="Hoofdmenu">
+    <div class="kop-midden">
+      <nav class="menu" aria-label="Hoofdmenu">
       {links}
-    </nav>
+      </nav>
+      {zoek_html("zk", "kop", base)}
+    </div>
+    <button class="loep" type="button" aria-label="Zoeken" aria-expanded="false" aria-controls="zk-veld"><svg class="loep-ico" aria-hidden="true" focusable="false"><use href="#zoek-loep"/></svg><svg class="loep-kruis" aria-hidden="true" focusable="false"><use href="#zoek-kruis"/></svg></button>
     <a class="knop kop-knop" href="{rel("/#vak", base)}" data-start>Start de keuzehulp</a>
     <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu-scherm" aria-label="Menu openen"><span class="menu-streep" aria-hidden="true"></span>Menu</button>
   </div>
@@ -269,6 +292,7 @@ def header_html(base, active=""):
     <a class="merk" href="{rel("/", base)}" aria-label="ParfumPicker, naar de homepage"><img src="{logo}" width="40" height="40" alt=""><span>ParfumPicker</span></a>
     <button class="menu-dicht" type="button" aria-label="Menu sluiten">Sluiten <span aria-hidden="true" class="kruis"></span></button>
   </div>
+  {zoek_html("zm", "menu", base)}
   <nav class="menu-groot" aria-label="Hoofdmenu">
     {groot}
   </nav>
@@ -355,7 +379,9 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
     fonts = "".join(
         f'<link rel="preload" href="{rel("/assets/fonts/" + n, base)}" as="font" type="font/woff2" crossorigin>\n'
         for n in ("PlusJakartaSans-var.woff2", "InstrumentSerif-Regular.woff2"))
-    js = "".join(f'<script src="{rel("/assets/js/" + n, base)}?v={v}" defer></script>\n' for n in (*scripts, "main.js"))
+    # zoek.js en zoekveld.js (het zoekveld in de kop) staan op elke pagina; zoekveld.js meet met meet.js
+    alle_js = (*scripts, *(n for n in ("meet.js", "zoek.js", "zoekveld.js") if n not in scripts), "main.js")
+    js = "".join(f'<script src="{rel("/assets/js/" + n, base)}?v={v}" defer></script>\n' for n in alle_js)
     ld_html = "".join(ld_script(o) + "\n" for o in ld)
     return f'''<!doctype html>
 <html lang="nl">
@@ -382,6 +408,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{DEEL_BEELD}">
+<script>document.documentElement.classList.add('js');</script>
 {TELLER_TAG}
 {extra_head}
 {ld_html}</head>
@@ -483,6 +510,41 @@ def write_verhalen():
     return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
 
 VERHALEN_VERSIE = write_verhalen()
+
+# ---------- zoeken op de hele site: dist/assets/data/zoek.json ----------
+# Alle parfums met de gegevens die het zoekveld in de kop nodig heeft, plus de gidsen en lijstjes. Korte sleutels, geen bijzonderheden
+# die de pagina niet nodig heeft. Het bestand laadt pas als iemand het veld aanraakt (zoekveld.js). Vorm en regels: zie src/assets/js/zoek.js.
+GIDS_PAD = "cadeau-inspiratie/"      # zonder beginstreep: zoekveld.js zet de weg naar de root ervoor
+LIJSTJE_PAD = "lijstjes/"
+
+def write_zoek_json():
+    import hashlib
+    rijen, fotos = [], []
+    for p in PERFUMES:
+        k = koop_info(p["id"])
+        foto = p.get("afbeelding_url") if k else ""
+        if foto:
+            fotos.append(foto)
+        voor = {"dames": "d", "heren": "h"}.get(p["geslacht"], "u")
+        rijen.append([p["id"], p["naam"], p["merk"], voor, round(k["maat"]["prijs"] * 100) if k else 0, foto or ""])
+    # de winkel zet elke foto onder hetzelfde adres: dat stuk zetten we één keer vooraan
+    voorvoegsel = os.path.commonprefix(fotos)
+    voorvoegsel = voorvoegsel[:voorvoegsel.rfind("/") + 1] if "/" in voorvoegsel else ""
+    for r in rijen:
+        if r[5]:
+            r[5] = r[5][len(voorvoegsel):]
+    gidsen = [[a["title"], f'{GIDS_PAD}{a["slug"]}/', "g"] for a in artikelen.ARTIKELEN]
+    gidsen += [[l["title"], f'{LIJSTJE_PAD}{l["slug"]}/', "l"] for l in lijstjes.LIJSTJES]
+    data = {"v": 1, "f": voorvoegsel, "p": rijen, "g": gidsen}
+    tekst = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    map_ = os.path.join(DIST, "assets", "data")
+    os.makedirs(map_, exist_ok=True)
+    with open(os.path.join(map_, "zoek.json"), "w", encoding="utf-8", newline="") as f:
+        f.write(tekst)
+    print(f"zoek.json geschreven: {len(rijen)} parfums, {len(gidsen)} gidsen en lijstjes, {len(tekst.encode('utf-8')) / 1024:.0f} KB")
+    return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
+
+ZOEK_VERSIE = write_zoek_json()
 
 def te_koop_aantal():
     """Hoeveel parfums nu te koop zijn, met dezelfde regel als de engine: minstens één maat op voorraad met een prijs."""
@@ -1224,7 +1286,8 @@ def build_404():
     <div class="fout-tekst">
       <p class="rubriek">Pagina niet gevonden</p>
       <h1>Deze pagina bestaat niet</h1>
-      <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Begin bij de keuzehulp, of kijk zelf rond bij de geuren voor haar of voor hem.</p>
+      <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Zoek hieronder verder, of begin bij de keuzehulp.</p>
+      {zoek_html("z4", "groot", base, label_zichtbaar=True, extra=' data-vul="adres"')}
       <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/#vak", base)}">Start de keuzehulp {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-haar/", base)}">Parfum voor haar {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-hem/", base)}">Parfum voor hem {icon("arrow")}</a><a class="lees-link" href="{rel("/lijstjes/", base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
     </div>
     <figure class="fout-foto">{foto_html("herfst-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True)}</figure>
