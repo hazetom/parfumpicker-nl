@@ -11,7 +11,7 @@ const JSONBESTAND = (f) => JSON.parse(fs.readFileSync(D(f), 'utf8'));
 const PARFUMS = fs.readFileSync(D('parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const PER_ID = Object.fromEntries(PARFUMS.map(p => [p.id, p]));
 const AANBOD = JSONBESTAND('aanbod.json');
-const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: JSONBESTAND('accord-map.json'), kloonmerken: JSONBESTAND('kloonmerken.json'), top10: JSONBESTAND('top10.json') };
+const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: JSONBESTAND('accord-map.json'), kloonmerken: JSONBESTAND('kloonmerken.json'), top10: require('../tools/bekende-namen.js').leesBekendeNamen() };
 const basis = (id) => PER_ID[id].merk + '|' + E.basisNaam(PER_ID[id].naam);
 const teKoop = (id) => !!AANBOD.parfums[id] && AANBOD.parfums[id].maten.some(m => m.voorraad > 0 && m.prijs > 0);
 

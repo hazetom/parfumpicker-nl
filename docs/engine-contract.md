@@ -201,7 +201,7 @@ Eén item of `null`. Alleen met een budget en een bekende geur. Kandidaat: te ko
 
 ### Niets of bijna niets ingevuld
 
-`bekend`: altijd aanwezig, 4 tot 6 parfums uit `data/top10.json` (`ids` voor heren, `ids_dames` voor dames, gemengd bij `alle`), alleen te koop en binnen budget, met `koop`. Als `maximum === 0` toont de interface die in plaats van een uitslag, met de vraag om één ding te vertellen. `explain` krijgt `top10` als extra bron in `bronnen`; ontbreekt die, dan is `bekend` leeg.
+`bekend`: altijd aanwezig, 4 tot 6 parfums uit `inhoud/bekende-namen.md` (tot 20 december 2026 `data/top10.json`) (`ids` voor heren, `ids_dames` voor dames, gemengd bij `alle`), alleen te koop en binnen budget, met `koop`. Als `maximum === 0` toont de interface die in plaats van een uitslag, met de vraag om één ding te vertellen. `explain` krijgt `top10` als extra bron in `bronnen`; ontbreekt die, dan is `bekend` leeg.
 
 ### Budgetstappen
 

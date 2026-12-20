@@ -120,6 +120,7 @@ def _laad_lijstje(pad):
         "slug": slug, "title": kop["titel"], "kort": kop["kort"], "regel": zin,
         "gevonden": len(alle), "parfums": alle[:MAX],
         "inleiding": markdown_naar_html(tekst, bestand), "foto": kop.get("foto", ""),
+        "geslacht": kop.get("geslacht", "").strip().lower(),
     }
 
 
