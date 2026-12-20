@@ -51,3 +51,7 @@
 - Gevonden en gemaakt: een onzichtbaar label (`.vh`) in een rij die opzij scrolt maakte de pagina op de telefoon breder. De labels staan nu in een element met `position: relative`.
 - style.css is niet aangeraakt.
 - Niet gedaan: de privacypagina noemt de nieuwe tellingen nog niet (het plan vraagt één zin erbij), de melding bij een oude gedeelde link (`&gezien=`, prioriteit 3), en de nieuwe tekst van de lege uitslag stond er al.
+
+## Bijgesteld door de dirigent
+
+- **Vooraf gekozen maat, strenger.** Een grotere fles staat alleen klaar als hij even veel of minder kost dan de standaardmaat zelf. Bij Chloé Intense stond eerst 150 ml voor 137,60 euro klaar in plaats van 30 ml voor 69,60 euro, omdat de 150 ml goedkoper was dan de 100 ml. Dat voelt voor een cadeaukoper als een duurdere fles die je niet vroeg. De maattip blijft het wel zeggen.

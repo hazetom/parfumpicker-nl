@@ -3,8 +3,8 @@
    Luistert op het hele document, zodat het ook werkt voor wat de uitslag pas na het laden tekent.
 
    Twee regels, dezelfde als maat_voorkeur() en maat_tip() in build.py (verander ze samen):
-   - voorkeur(maten, standaardMl, budget): kost een grotere fles even veel of minder dan een kleinere, dan staat de grootste
-     zo'n fles vooraf klaar, als hij groter is dan de standaard en binnen het budget blijft.
+   - voorkeur(maten, standaardMl, budget): kost een grotere fles even veel of minder dan de standaardmaat zelf, dan staat
+     de grootste zo'n fles vooraf klaar, als hij binnen het budget blijft.
    - tip(maten, gekozenMl): één korte zin als een grotere fles even veel, minder of hooguit 10 procent meer kost dan een kleinere.
      Eerst vergeleken met de gekozen maat, anders het opvallendste paar. Geen tip: ''.
    maten: [{ml, prijs}], op ml of niet. Draait ook in Node (tests/maat.test.js). */
@@ -26,11 +26,12 @@
   }
 
   function voorkeur(maten, standaardMl, budget) {
+    var std = maten.filter(function (x) { return x.ml === standaardMl; })[0];
+    if (!std) return standaardMl;
     var lijst = opMl(maten).reverse();
     for (var i = 0; i < lijst.length; i++) {
       var groot = lijst[i];
-      var verslaat = maten.some(function (k) { return k.ml < groot.ml && k.prijs >= groot.prijs - CENT; });
-      if (verslaat && groot.ml > standaardMl && (budget == null || groot.prijs <= budget + CENT)) return groot.ml;
+      if (groot.ml > standaardMl && groot.prijs <= std.prijs + CENT && (budget == null || groot.prijs <= budget + CENT)) return groot.ml;
     }
     return standaardMl;
   }

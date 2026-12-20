@@ -1036,11 +1036,16 @@ def _even(a, b):
 def maat_voorkeur(maten, standaard_ml, budget=None):
     """De maat die vooraf gekozen staat. Kost een grotere fles even veel of minder dan een kleinere, dan staat de grootste
     zo'n fles klaar, als hij groter is dan de standaard (de goedkoopste, of in de uitslag de grootste binnen het budget)
-    en binnen het budget blijft. Kost hij hooguit 10 procent meer, dan alleen de tip, geen voorkeur."""
+    en binnen het budget blijft. Kost hij hooguit 10 procent meer, dan alleen de tip, geen voorkeur.
+    Nacht 20-12: de grotere fles moet even veel of minder kosten dan de standaard zelf, niet alleen dan een
+    andere kleinere fles. Anders sprong de prijs soms van 70 naar 140 euro (Chloé Intense, 30 naar 150 ml)."""
+    std = next((m for m in maten if m["ml"] == standaard_ml), None)
+    if std is None:
+        return standaard_ml
     for groot in sorted(maten, key=lambda m: -m["ml"]):
-        if any(k["ml"] < groot["ml"] and k["prijs"] >= groot["prijs"] - 0.005 for k in maten):
-            if groot["ml"] > standaard_ml and (budget is None or groot["prijs"] <= budget + 0.005):
-                return groot["ml"]
+        if groot["ml"] > standaard_ml and groot["prijs"] <= std["prijs"] + 0.005 \
+                and (budget is None or groot["prijs"] <= budget + 0.005):
+            return groot["ml"]
     return standaard_ml
 
 def _tip_zin(groot, klein):

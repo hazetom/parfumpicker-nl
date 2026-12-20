@@ -6,16 +6,18 @@ const M = require('../src/assets/js/maat.js');
 
 const maten = l => l.map(([ml, prijs]) => ({ ml, prijs }));
 
-test('grotere fles goedkoper dan een kleinere: zin, en die grotere staat klaar', () => {
+test('grotere fles goedkoper dan een kleinere: zin, maar de standaard blijft staan als de grote duurder is dan die', () => {
   const m = maten([[30, 67.2], [50, 80], [100, 79.99]]);
-  assert.strictEqual(M.voorkeur(m, 30, null), 100);
+  assert.strictEqual(M.voorkeur(m, 30, null), 30);
+  assert.strictEqual(M.voorkeur(m, 50, null), 100);
   assert.strictEqual(M.tip(m, 100), 'De 100 ml is nu goedkoper dan de 50 ml.');
   assert.strictEqual(M.tip(m, 50), 'De 100 ml is nu goedkoper dan de 50 ml.');
 });
 
 test('even duur: "even veel", en de grotere staat klaar', () => {
   const m = maten([[50, 93.6], [100, 130.4], [150, 155.2], [200, 155.2]]);
-  assert.strictEqual(M.voorkeur(m, 50, null), 200);
+  assert.strictEqual(M.voorkeur(m, 50, null), 50);
+  assert.strictEqual(M.voorkeur(m, 150, null), 200);
   assert.strictEqual(M.tip(m, 200), 'De 200 ml kost nu even veel als de 150 ml.');
 });
 
@@ -34,8 +36,10 @@ test('de tip gaat eerst over de gekozen maat', () => {
 
 test('nooit boven het budget, en nooit kleiner dan wat de engine koos', () => {
   const m = maten([[30, 52], [50, 68], [100, 88], [200, 83.99]]);
-  assert.strictEqual(M.voorkeur(m, 30, null), 200);
-  assert.strictEqual(M.voorkeur(m, 50, 80), 50);
+  assert.strictEqual(M.voorkeur(m, 30, null), 30);
+  assert.strictEqual(M.voorkeur(m, 100, null), 200);
+  assert.strictEqual(M.voorkeur(m, 100, 80), 100);
+  assert.strictEqual(M.voorkeur(maten([[50, 40], [100, 40]]), 50, null), 100);
   assert.strictEqual(M.voorkeur(maten([[50, 40], [100, 40]]), 100, null), 100);
 });
 
