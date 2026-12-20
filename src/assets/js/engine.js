@@ -350,10 +350,11 @@
      ==================================================================================== */
 
   // Budgetstappen van de wizard (euro). "Maakt niet uit" is null en staat er niet bij.
-  var BUDGET_STAPPEN = [60, 80, 100];
+  // Sinds 20 december 2026 ook 40 en 50: wie weinig wil uitgeven, kreeg anders een te dure eerste keuze.
+  var BUDGET_STAPPEN = [40, 50, 60, 80, 100];
 
-  // Zet een oud budget (40, 150, "80") om naar de dichtstbijzijnde stap. Boven de hoogste stap
-  // (en leeg of onbekend) is "maakt niet uit", dus null.
+  // Zet een oud budget (30, 75, 150, "80") om naar de dichtstbijzijnde stap; bij gelijke afstand de lagere. Onder de laagste stap
+  // wordt het de laagste stap (de uitslag zegt dat erbij). Boven de hoogste stap (en leeg of onbekend) is "maakt niet uit", dus null.
   function budgetNaarStap(budget){
     if (budget == null || budget === "") return null;
     var b = Number(budget);
@@ -990,7 +991,7 @@
     var stap = budgetNaarStap(a.budgetMax);
     stap = stap == null ? "geen" : String(stap);
     var perLijst = lijsten[lijst] || {};
-    var volgorde = [stap].concat(["60", "80", "100", "geen"].filter(function(x){ return x !== stap; }));
+    var volgorde = [stap].concat(BUDGET_STAPPEN.map(String).concat(["geen"]).filter(function(x){ return x !== stap; }));
     var inTop = {}, gezien = {}, recs = [];
     top.forEach(function(x){ inTop[x.p.id] = x; });
     volgorde.forEach(function(k){

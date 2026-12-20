@@ -165,15 +165,18 @@ test('bekend: voor heren uit de herenlijst, voor dames uit de dameslijst, zonder
   assert.deepStrictEqual(zonder.bekend, []);
 });
 
-test('budgetstappen: 60, 80, 100 en oude waarden naar de dichtstbijzijnde stap', () => {
-  assert.deepStrictEqual(E.BUDGET_STAPPEN, [60, 80, 100]);
-  assert.strictEqual(E.budgetNaarStap(40), 60);
+test('budgetstappen: 40, 50, 60, 80, 100 en oude waarden naar de dichtstbijzijnde stap', () => {
+  assert.deepStrictEqual(E.BUDGET_STAPPEN, [40, 50, 60, 80, 100]);
+  assert.strictEqual(E.budgetNaarStap(40), 40);
+  assert.strictEqual(E.budgetNaarStap(50), 50);
+  assert.strictEqual(E.budgetNaarStap(30), 40);
+  assert.strictEqual(E.budgetNaarStap(45), 40);
   assert.strictEqual(E.budgetNaarStap(60), 60);
   assert.strictEqual(E.budgetNaarStap(75), 80);
   assert.strictEqual(E.budgetNaarStap(100), 100);
   assert.strictEqual(E.budgetNaarStap(150), null);
   assert.strictEqual(E.budgetNaarStap(null), null);
-  assert.strictEqual(E.budgetNaarStap('40'), 60);
+  assert.strictEqual(E.budgetNaarStap('40'), 40);
 });
 
 test('alle met bekende geuren van een geslacht: pool van dat geslacht plus unisex, voornaamwoord blijft diegene', () => {

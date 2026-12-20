@@ -1,7 +1,8 @@
 /* Voor haar en Voor hem: zoeken, filteren en sorteren in "Alle geuren", zonder herladen, en de situaties als tabs op de telefoon.
    Alle kaartjes staan al in de HTML (build.py, build_voor), met data-velden voor richting, prijs, seizoen, moment, sterkte, merk,
-   bekend, naam en zoekwoorden. Zonder JavaScript zie je alles, op naam (A tot Z).
-   - Standaard staat de lijst op naam: de bekende namen staan al in de rij erboven. "Bekende namen eerst" is een keuze (sort=bekend).
+   bekend, naam en zoekwoorden. Zonder JavaScript zie je alles, met de bekende namen eerst.
+   - Standaard "Bekende namen eerst" (sinds 20 december 2026; was A tot Z, en dan begon de lijst met dure, onbekende flessen).
+     Op naam is een keuze (sort=naam). build.py zet de kaartjes al in deze volgorde, zodat er bij het laden niets verspringt.
    - De keuzes staan in het adres (replaceState): ?richting=fris,warm&budget=60&seizoen=..&moment=..&sterkte=..&merk=dior&sort=prijs&zoek=..
      Zo werken delen, de terugknop en de links vanuit de situaties en richtingen. Onbekende waarden negeren we.
    - Per keuze staat tussen haakjes hoeveel geuren die keuze heeft bij de andere filters. Een keuze die niets oplevert, valt weg.
@@ -62,7 +63,7 @@
   /* ---------- toestand ---------- */
   const MULTI = ['richting', 'seizoen', 'moment', 'sterkte'];
   const SORTS = ['bekend', 'prijs', 'prijs-af', 'naam'];
-  const leeg = () => ({ richting: [], seizoen: [], moment: [], sterkte: [], budget: null, merk: null, zoek: '', sort: 'naam' });
+  const leeg = () => ({ richting: [], seizoen: [], moment: [], sterkte: [], budget: null, merk: null, zoek: '', sort: 'bekend' });
   let S = leeg();
   let zichtbaar = CFG.zichtbaar || 24;
 
@@ -88,7 +89,7 @@
     if (s.budget) q.set('budget', String(s.budget));
     if (s.merk) q.set('merk', s.merk);
     if (s.zoek.trim()) q.set('zoek', s.zoek.trim());
-    if (s.sort !== 'naam') q.set('sort', s.sort);
+    if (s.sort !== 'bekend') q.set('sort', s.sort);
     return q.toString().replace(/%2C/g, ',');
   }
   function zetAdres() {
@@ -406,7 +407,7 @@
   zoekWis.addEventListener('click', () => { zoekVeld.value = ''; S.zoek = ''; veranderd({ meldMeteen: true }); zoekVeld.focus(); });
 
   volgorde.addEventListener('change', () => {
-    S.sort = SORTS.includes(volgorde.value) ? volgorde.value : 'naam';
+    S.sort = SORTS.includes(volgorde.value) ? volgorde.value : 'bekend';
     M.event('sorteren', { op: S.sort });
     veranderd({ meldMeteen: true });
   });

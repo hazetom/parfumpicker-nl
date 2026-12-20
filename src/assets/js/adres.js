@@ -44,7 +44,7 @@
     s.seizoen = lijstUit(q.get('seizoen'), SEIZOENEN);
     var b = q.get('budget');
     if (b === 'geen') s.budget = null;
-    else if (b && isFinite(Number(b)) && Number(b) > 0) s.budget = Number(b);   // oude adressen (40, 150): zie normaliseer()
+    else if (b && isFinite(Number(b)) && Number(b) > 0) s.budget = Number(b);   // oude adressen (30, 75, 150): zie normaliseer()
     var p = q.get('stap');
     var stap = null;
     if (p === 'uitkomst' || p === 'rekenen') stap = p;
@@ -52,7 +52,7 @@
     return { s: s, stap: stap };
   }
 
-  /* Zet een oud budget (40, 150) om naar de dichtstbijzijnde stap van de engine. */
+  /* Zet een oud budget (30, 75, 150) om naar de dichtstbijzijnde stap van de engine. Sinds 20 december 2026 zijn 40 en 50 echte stappen. */
   function normaliseer(s, engine) {
     if (typeof s.budget === 'number' && engine && engine.budgetNaarStap) s.budget = engine.budgetNaarStap(s.budget);
     return s;

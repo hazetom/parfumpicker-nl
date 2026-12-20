@@ -1472,10 +1472,10 @@ def build_voor(wie):
         budget_grens = 60
     lijstje50 = next((l for l in lijstjes.LIJSTJES if l["slug"] == "parfum-tot-50-euro"), None)
     budget_links = ([("Bekijk het lijstje tot € 50", rel("/lijstjes/parfum-tot-50-euro/", base), "lijstje")] if budget_grens == 50 and lijstje50
-                    else [(f"Bekijk geuren tot € {budget_grens}", _filter_href(base, path, f"budget={60 if budget_grens <= 60 else budget_grens}"), "filter")])
+                    else [(f"Bekijk geuren tot € {budget_grens}", _filter_href(base, path, f"budget={budget_grens}"), "filter")])
     situaties.append((f"budget", f"Tot € {budget_grens}", f"Tot € {budget_grens}",
                       "Een goede geur hoeft niet duur te zijn. Kijk wel naar de maat: voor dit bedrag is het soms een fles van 30 ml.",
-                      budget_links, "budget=60"))
+                      budget_links, f"budget={budget_grens}"))
     for sleutel, knop_label, titel, uitleg, links, kh_extra in situaties:
         if sleutel == "budget":
             kand = [p for p in met_verhaal if prijs[p["id"]] <= budget_grens]
@@ -1591,9 +1591,10 @@ def build_voor(wie):
   </div>
 </section>''' if lees else ""
 
-    # 6. Alle geuren: kaartjes met data-velden voor overzicht.js. Standaard op naam, van A tot Z: de bekende namen staan al in de rij
-    # erboven, dus zo begint de lijst niet met dezelfde tien. "Bekende namen eerst" blijft een keuze bij Volgorde.
-    volgorde = sorted(lijst, key=lambda p: (sorteersleutel(kaart_naam(p)), p["id"]))
+    # 6. Alle geuren: kaartjes met data-velden voor overzicht.js. Standaard "Bekende namen eerst" (sinds 20 december 2026, was A tot Z:
+    # dan begon de lijst met dure, onbekende flessen). Daarna op naam, net als VERGELIJK.bekend in overzicht.js, zodat er bij het laden
+    # niets verspringt. Op naam blijft een keuze bij Volgorde.
+    volgorde = sorted(lijst, key=lambda p: (bekend_rang.get(p["id"], float("inf")), sorteersleutel(kaart_naam(p)), p["id"]))
     kaarten = []
     for i, p in enumerate(volgorde):
         seizoenen = sorted({SEIZOEN_GROEP[s] for s in p.get("seizoen", []) if s in SEIZOEN_GROEP})
@@ -1623,7 +1624,7 @@ def build_voor(wie):
           <button type="button" class="ov-groep-knop" aria-expanded="false" aria-controls="ov-groep-{g}"><span data-groep-tekst>{titel}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <fieldset class="ov-groep-inhoud" id="ov-groep-{g}"><legend>{titel}</legend><ul role="list">{lis}</ul></fieldset>
         </div>''')
-    volgordes = [("naam", "Naam, A tot Z"), ("bekend", "Bekende namen eerst"), ("prijs", "Prijs, laag naar hoog"), ("prijs-af", "Prijs, hoog naar laag")]
+    volgordes = [("bekend", "Bekende namen eerst"), ("naam", "Naam, A tot Z"), ("prijs", "Prijs, laag naar hoog"), ("prijs-af", "Prijs, hoog naar laag")]
     alle_html = f'''<section class="ov-alle" id="alle" aria-labelledby="ov-alle-kop" data-overzicht="{wie}">
   <div class="breed">
     <div class="ov-sectie-kop">
@@ -1693,7 +1694,7 @@ def build_voor(wie):
         ("Waarom staan hier niet alle parfums?",
          f"Hier staan alleen geuren die je nu kunt bestellen. We kennen er meer, {len(PERFUMES)} in totaal. Zoek je bij alle geuren een naam die nu niet te koop is, dan zeggen we dat erbij, met een link naar geuren die erop lijken."),
         ("Hoe bepalen jullie de volgorde?",
-         "Alle geuren staan op naam, van A tot Z. Kies je bij Volgorde voor bekende namen, dan staan bovenaan geuren die je in bijna elke parfumerie ziet. Dat lijstje houden we zelf bij, het zijn geen verkoopcijfers. Je kunt ook op prijs sorteren. Wat wij aan een parfum verdienen, telt nergens mee."),
+         "Bovenaan staan geuren die je in bijna elke parfumerie ziet, daarna de rest op naam. Dat lijstje met bekende namen houden we zelf bij, het zijn geen verkoopcijfers. Bij Volgorde kun je ook op naam of op prijs sorteren. Wat wij aan een parfum verdienen, telt nergens mee."),
     ]
     if wie == "hem":   # de tweede hem-vraag (sterke geur) staat achteraan
         vragen.append(vragen.pop(1))
