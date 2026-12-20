@@ -15,7 +15,16 @@
   const M = window.PPMeet;   // meet.js: anonieme tellingen (Umami), zie docs/metingen.md
   // wizard-gestart: één keer per paginabezoek, bij het eerste antwoord. wizard-verder: een vraag is beantwoord en we gaan door
   // (vraag = het nummer van die vraag, 1 tot 6). Alleen als de bezoeker zelf doorgaat, niet bij terug of een gedeelde link.
-  const meetVerder = vraag => { M.eenmaal('wizard-gestart'); M.event('wizard-verder', { vraag }); };
+  // Herkomst: een knop elders op de site zet &van={plek} in het adres (bijvoorbeeld van=voor-haar). Die lezen we één keer,
+  // geven we mee aan wizard-gestart en halen we uit het adres, zodat een gedeelde link hem niet meeneemt. Zonder van: home.
+  const VAN = (() => {
+    const q = new URLSearchParams(location.search);
+    const v = (q.get('van') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+    if (q.has('van')) { q.delete('van'); const r = q.toString().replace(/%2C/g, ','); history.replaceState(history.state, '', location.pathname + (r ? '?' + r : '') + location.hash); }
+    return v;
+  })();
+  const gestart = () => M.eenmaal('wizard-gestart', { van: VAN || 'home' });
+  const meetVerder = vraag => { gestart(); M.event('wizard-verder', { vraag }); };
   const $ = (s, el = app) => el.querySelector(s);
   const $$ = (s, el = app) => [...el.querySelectorAll(s)];
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,7 +317,7 @@
   function tekenVoor() { tegels.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.voor === S.voor))); }
   tegels.forEach(t => t.addEventListener('click', () => {
     laadRekenaar().catch(() => {});
-    M.eenmaal('wizard-gestart');
+    gestart();
     const voor = t.dataset.voor;
     if (S.voor && S.voor !== voor) { zetLeeg(); }
     S.voor = voor;
@@ -623,6 +632,8 @@
 
   const adres0 = uitAdres();
   const metToestand = adres0.stap !== null || !!adres0.s.voor || adres0.s.geuren.length > 0;
+  // Een adres met van is een start (een knop "Start de keuzehulp" elders), ook al staan er antwoorden in.
+  if (VAN) gestart();
   if (metToestand) {
     // Een gedeelde link of een terug in de browser: eerst de rekenmachine, dan de vraag.
     laadRekenaar().then(() => pasAdresToe({ eerste: true })).catch(() => html.classList.remove('wz-laadt'));
