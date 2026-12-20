@@ -1,5 +1,5 @@
 {
- "_uitleg": "Oud adres naar nieuw adres, allebei als pad op de site (met een / aan het eind voor een map, of met een bestandsnaam). build.py maakt op het oude adres een kleine pagina die doorstuurt (meta refresh, canonical naar het nieuwe adres, noindex). De oude pagina staat niet in de sitemap. Staat het oude adres ook als echte pagina in de site, of bestaat het nieuwe adres niet, dan stopt de bouw met een foutmelding. Een parfum dat naar een ander parfum gaat (/parfums/oud/ naar /parfums/nieuw/) werkt ook in oude gedeelde links van de keuzehulp (?geur=oud). Sinds 20 december 2026 staan de gidsen onder /gidsen/; het oude overzicht /cadeau-inspiratie/ en elke gids die daar stond, verwijzen door. Een nieuwe gids hoeft hier niet bij. Haal je een oude gids weg, haal dan ook zijn regel hier weg (anders stopt de bouw, omdat het nieuwe adres niet meer bestaat).",
+ "_uitleg": "Oud adres naar nieuw adres, allebei als pad op de site (met een / aan het eind voor een map, of met een bestandsnaam). build.py maakt op het oude adres een kleine pagina die doorstuurt (meta refresh, canonical naar het nieuwe adres, noindex). De oude pagina staat niet in de sitemap. Staat het oude adres ook als echte pagina in de site, of bestaat het nieuwe adres niet, dan stopt de bouw met een foutmelding. Een parfum dat naar een ander parfum gaat (/parfums/oud/ naar /parfums/nieuw/) werkt ook in oude gedeelde links van de keuzehulp (?geur=oud). Sinds 20 december 2026 staan de gidsen onder /gidsen/; het oude overzicht /cadeau-inspiratie/ en elke gids die daar stond, verwijzen door. Een nieuwe gids hoeft hier niet bij. Haal je een oude gids weg, haal dan ook zijn regel hier weg (anders stopt de bouw, omdat het nieuwe adres niet meer bestaat). Op 20 december 2026 zijn dertien parfums weggehaald die niet bestaan zoals ze in de data stonden (zie docs/nacht/unisex.md); hun adres verwijst door naar het bestaande parfum waar het op leek, of naar Voor hem.",
  "doorverwijzingen": {
   "/parfums/ck-one/": "/parfums/calvin-klein-ck-one/",
   "/cadeau-inspiratie/": "/gidsen/",
@@ -7,6 +7,19 @@
   "/cadeau-inspiratie/hoe-lang-blijft-parfum-ruiken/": "/gidsen/hoe-lang-blijft-parfum-ruiken/",
   "/cadeau-inspiratie/parfum-cadeau-kiezen-zonder-kennis/": "/gidsen/parfum-cadeau-kiezen-zonder-kennis/",
   "/cadeau-inspiratie/parfum-gekregen-niet-lekker/": "/gidsen/parfum-gekregen-niet-lekker/",
-  "/cadeau-inspiratie/wat-betekent-edt-edp-parfum/": "/gidsen/wat-betekent-edt-edp-parfum/"
+  "/cadeau-inspiratie/wat-betekent-edt-edp-parfum/": "/gidsen/wat-betekent-edt-edp-parfum/",
+  "/parfums/kayali-citrus-vanille-33/": "/parfums/kayali-vanilla-28/",
+  "/parfums/kayali-utopia-vanilla-yuzu-21/": "/parfums/kayali-vanilla-28/",
+  "/parfums/rasasi-rare-gold/": "/parfums/rasasi-hawas-gold-for-her/",
+  "/parfums/armaf-niche-rose-amor/": "/parfums/armaf-club-de-nuit-woman-intense/",
+  "/parfums/lattafa-ana-abiyedh-sapphire/": "/parfums/lattafa-ana-abiyedh-dames/",
+  "/parfums/zara-tuscany-leather/": "/parfums/zara-vibrant-leather/",
+  "/parfums/maison-francis-kurkdjian-gentleman-only/": "/parfums/givenchy-gentleman/",
+  "/parfums/maison-francis-kurkdjian-gentleman-boisee/": "/parfums/givenchy-gentleman-boisee/",
+  "/parfums/rasasi-green-tea/": "/voor-hem/",
+  "/parfums/lattafa-badee-al-oud-sport/": "/voor-hem/",
+  "/parfums/swiss-arabian-layali-al-reef/": "/voor-hem/",
+  "/parfums/swiss-arabian-wafi-layali/": "/voor-hem/",
+  "/parfums/swiss-arabian-shaghaf/": "/parfums/swiss-arabian-shaghaf-oud/"
  }
 }
