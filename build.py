@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-20-nacht-c1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-e3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -99,10 +99,16 @@ def rel(target, base):
         t += "/"
     return base + t + "index.html" + frag
 
-# Sprite met de tekeningen die op elke pagina kunnen voorkomen (pijl, flesje voor de terugval van een productfoto).
+# Sprite met de tekeningen die op elke pagina kunnen voorkomen (pijl, flesje voor de terugval van een productfoto,
+# vrachtwagen bij de levertijd, het cadeautje bij Deze geur als cadeau, en delen, bericht en mail bij Stuur door; Lucide-iconen).
 SPRITE = '''<svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="fles" viewBox="0 0 60 90"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><rect x="24" y="3" width="12" height="11" rx="2.5"/><rect x="20.5" y="14" width="19" height="6.5" rx="1"/><path d="M24 20.5V23c0 3.5-16 3-16 9.5V82q0 5 5 5h34q5 0 5-5V32.5c0-6.5-16-6-16-9.5v-2.5"/><rect x="17" y="50" width="26" height="16"/></g></symbol>
   <symbol id="pijl" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="levering" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></g></symbol>
+  <symbol id="cadeau" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></g></symbol>
+  <symbol id="delen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></g></symbol>
+  <symbol id="bericht" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
 </svg>'''
 
 def icon(name):
@@ -466,9 +472,33 @@ def _lees_verhalen():
 
 VERHALEN = _lees_verhalen()
 
+# Korte geurregel en "Deze geur als cadeau" (data/cadeau.jsonl): {id: {"kort": ..., "als_cadeau": ...}}. Een leeg veld telt als afwezig.
+def _lees_cadeau():
+    uit = {}
+    pad = os.path.join(ROOT, "data", "cadeau.jsonl")
+    if not os.path.exists(pad):
+        return uit
+    with open(pad, encoding="utf-8") as f:
+        for regel in f:
+            if regel.strip():
+                c = json.loads(regel)
+                uit[c["id"]] = {"kort": (c.get("kort") or "").strip(), "als_cadeau": (c.get("als_cadeau") or "").strip()}
+    return uit
+
+CADEAU = _lees_cadeau()
+
 def write_verhalen():
     import hashlib
-    teksten = {pid: v for pid, v in VERHALEN.items() if koop_info(pid)}
+    # z, p, g: zo ruikt het, past bij, goed om te weten (verhalen.jsonl); c: deze geur als cadeau (cadeau.jsonl). Lege velden gaan niet mee.
+    teksten = {}
+    for pid, v in VERHALEN.items():
+        if not koop_info(pid):
+            continue
+        t = dict(v)
+        c = CADEAU.get(pid, {}).get("als_cadeau")
+        if c:
+            t["c"] = c
+        teksten[pid] = t
     tekst = json.dumps(teksten, ensure_ascii=False, separators=(",", ":")) + chr(10)
     map_ = os.path.join(DIST, "assets", "data")
     os.makedirs(map_, exist_ok=True)
@@ -882,6 +912,28 @@ def noot_tekst(n):
 # ---------- /uitslag/: de uitslag ----------
 COMMISSIE = "Koop je via deze knop, dan krijgen wij een klein bedrag van de winkel. Jij betaalt hetzelfde en ons advies verandert er niet door."
 
+def gids_href(slug, base):
+    """Het adres van een gids, of "" als die gids er niet (meer) is."""
+    return rel(f"/cadeau-inspiratie/{slug}/", base) if any(a["slug"] == slug for a in artikelen.ARTIKELEN) else ""
+
+def idee_html(soort, titel, kort, href, foto, event, base):
+    beeld = foto_html(foto, "112px", base, alt="") if foto in FOTOS else ""
+    return (f'<li><a class="idee" href="{href}"{meet_attr(event)}><span class="idee-foto">{beeld}</span>'
+            f'<span class="idee-tekst"><span class="idee-soort">{soort}</span><span class="idee-titel">{esc(titel)}</span><span class="idee-kort">{esc(kort)}</span></span></a></li>')
+
+def uitslag_ideeen(base):
+    """Meer ideeën in deze richting (uitslag, onder de andere keuzes): de lijstjes met hun regel, en twee gidsen.
+    uitslag.js kiest er hooguit twee lijstjes en één gids uit, met de regel uit docs/plan-indeling.md."""
+    lijst = [{"slug": l["slug"], "geslacht": l.get("geslacht", ""), "familie": l.get("familie", ""), "max_prijs": l.get("max_prijs"),
+              "html": idee_html("Lijstje", l["title"], l["kort"], rel(f'/lijstjes/{l["slug"]}/', base), l.get("foto"), "naar-lijstje", base)}
+             for l in lijstjes.LIJSTJES]
+    gidsen = {}
+    for sleutel, slug in (("weetniet", "parfum-cadeau-kiezen-zonder-kennis"), ("anders", "wat-betekent-edt-edp-parfum")):
+        a = next((x for x in artikelen.ARTIKELEN if x["slug"] == slug), None)
+        if a:
+            gidsen[sleutel] = idee_html("Gids", a["title"], a["excerpt"], gids_href(slug, base), a.get("foto"), "naar-gids", base)
+    return {"lijstjes": lijst, "gidsen": gidsen}
+
 def build_uitslag():
     path = "/uitslag/"
     base = depth_base(path)
@@ -895,6 +947,9 @@ def build_uitslag():
         "commissie": COMMISSIE,
         "nootWoord": NOOT_WOORD,
         "idAlias": ID_ALIAS,
+        "verzend": {pid: a["verzendkosten"] for pid, a in (_AANBOD or {}).get("parfums", {}).items() if isinstance(a.get("verzendkosten"), (int, float))},
+        "tegenvalt": gids_href("parfum-gekregen-niet-lekker", base),
+        "ideeen": uitslag_ideeen(base),
     })
     content = f'''<section class="vak vak-uitslag" aria-label="Je uitslag">
   <figure class="vak-foto">{foto_html("amber-glas", "100vw", base, eager=True, alt="")}</figure>
@@ -906,7 +961,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we zouden nemen, waarom het past en wat het kost.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we zouden nemen, waarom het past en wat het kost.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "koopbalk.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")
@@ -971,27 +1026,214 @@ def noten_html(p, kop_id="noten-kop"):
     dl = "".join(f"<dt>{l}</dt><dd>{esc(', '.join(dict.fromkeys(noot_tekst(x) for x in n)))}</dd>" for l, n in rijen)
     return f'<section class="keus-deel keus-noten" aria-labelledby="{kop_id}"><h2 id="{kop_id}">Noten</h2><dl class="noten">{dl}</dl></section>'
 
-def koopblok_html(p, base):
-    """Maten om uit te kiezen, prijs, koopknop, levertijd, prijsdatum en één regel over de commissie. Zonder prijs: een rustige regel."""
-    k = koop_info(p["id"])
+VERGOEDING = "Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door."
+
+# ---------- de maat die vooraf gekozen staat, en de maattip ----------
+# Dezelfde regels staan in src/assets/js/maat.js (voorkeur() en tip()), voor de uitslag. Verander ze samen.
+def _even(a, b):
+    return abs(a - b) < 0.005
+
+def maat_voorkeur(maten, standaard_ml, budget=None):
+    """De maat die vooraf gekozen staat. Kost een grotere fles even veel of minder dan een kleinere, dan staat de grootste
+    zo'n fles klaar, als hij groter is dan de standaard (de goedkoopste, of in de uitslag de grootste binnen het budget)
+    en binnen het budget blijft. Kost hij hooguit 10 procent meer, dan alleen de tip, geen voorkeur."""
+    for groot in sorted(maten, key=lambda m: -m["ml"]):
+        if any(k["ml"] < groot["ml"] and k["prijs"] >= groot["prijs"] - 0.005 for k in maten):
+            if groot["ml"] > standaard_ml and (budget is None or groot["prijs"] <= budget + 0.005):
+                return groot["ml"]
+    return standaard_ml
+
+def _tip_zin(groot, klein):
+    g, k = fmt_ml(groot["ml"]), fmt_ml(klein["ml"])
+    if _even(groot["prijs"], klein["prijs"]):
+        return f"De {g} ml kost nu even veel als de {k} ml."
+    if groot["prijs"] < klein["prijs"]:
+        return f"De {g} ml is nu goedkoper dan de {k} ml."
+    return f"De {g} ml kost nu bijna hetzelfde als de {k} ml."
+
+def maat_tip(maten, gekozen_ml):
+    """Eén korte zin als een grotere fles even veel, minder of hooguit 10 procent meer kost dan een kleinere, anders "".
+    Eerst vergeleken met de gekozen maat (de tip verandert mee als je een andere maat kiest), anders het opvallendste paar."""
+    if len(maten) < 2:
+        return ""
+    goedkoper = lambda klein, groot: groot["prijs"] <= klein["prijs"] + 0.005
+    bijna = lambda klein, groot: groot["prijs"] <= klein["prijs"] * 1.10 + 0.005
+    m = next((x for x in maten if x["ml"] == gekozen_ml), None)
+    if m:
+        groter = sorted((x for x in maten if x["ml"] > m["ml"]), key=lambda x: -x["ml"])
+        for regel in (goedkoper, bijna):
+            for groot in groter:
+                if regel(m, groot):
+                    return _tip_zin(groot, m)
+    for regel in (goedkoper, bijna):
+        for groot in sorted(maten, key=lambda x: -x["ml"]):
+            kleiner = sorted((x for x in maten if x["ml"] < groot["ml"] and regel(x, groot)), key=lambda x: x["ml"])
+            if kleiner:
+                echt = [x for x in kleiner if x["prijs"] > groot["prijs"] + 0.005]
+                return _tip_zin(groot, (echt or kleiner)[0])
+    return ""
+
+def koop_keuze(pid):
+    """Wat er op een parfumpagina klaarstaat: alle maten, de goedkoopste en de maat die vooraf gekozen is. None als hij niet te koop is."""
+    k = koop_info(pid)
     if not k:
-        winkel = esc(_AANBOD.get("winkel", "") or "de winkel")
-        verder = " Hieronder staan geuren die erop lijken en die je wel kunt bestellen." if VERGELIJKBAAR.get(p["id"]) else ""
-        return f'<div class="koop keus-koop"><p class="koop-geen">Nu niet te koop bij {winkel}, de winkel waar wij mee werken.{verder}</p></div>'
-    maten = koop_maten(p["id"])
-    gekozen = k["maat"]
-    radios = ""
+        return None
+    maten = koop_maten(pid)
+    ml = maat_voorkeur(maten, k["maat"]["ml"])
+    gekozen = next((m for m in maten if m["ml"] == ml), k["maat"])
+    return {"k": k, "maten": maten, "gekozen": gekozen, "goedkoopste": k["maat"]}
+
+def lever_zin(pid):
+    """'Levertijd 1 tot 2 werkdagen. Gratis verzonden.' uit de feed (data/aanbod.json). Wat er niet is, valt weg."""
+    a = (_AANBOD or {}).get("parfums", {}).get(pid) or {}
+    delen = []
+    if a.get("levertijd"):
+        delen.append(f'Levertijd {esc(a["levertijd"])}.')
+    vk = a.get("verzendkosten")
+    if isinstance(vk, (int, float)):
+        delen.append("Gratis verzonden." if vk == 0 else f"Verzendkosten {euro(vk)}.")
+    return " ".join(delen)
+
+def prijs_regel_html(keuze):
+    """De korte prijsregel in het eerste scherm op de telefoon: 'Vanaf € 67,20 voor 30 ml'. Staat er vooraf een grotere fles klaar,
+    dan de prijs van die fles en eronder wat de kleinste kost. maat.js houdt hem gelijk met de gekozen maat."""
+    g, s, n = keuze["gekozen"], keuze["goedkoopste"], len(keuze["maten"])
+    vanaf = "Vanaf " if n > 1 and g["ml"] == s["ml"] else ""
+    ook = f'De {fmt_ml(s["ml"])} ml kost {euro(s["prijs"])}.' if g["ml"] != s["ml"] else ""
+    return (f'<p class="pf-snel-prijs" data-volg-prijs="regel">{vanaf}<b>{euro(g["prijs"])}</b> voor {fmt_ml(g["ml"])} ml</p>'
+            f'<p class="pf-snel-ook" data-volg-ook{"" if ook else " hidden"}>{ook}</p>')
+
+def koopblok_html(p, base, keuze=None, plek="parfum"):
+    """Maten als keuzerondjes (met de maattip), prijs, koopknop, levertijd en verzendkosten, prijsdatum en de regel over de vergoeding."""
+    keuze = keuze or koop_keuze(p["id"])
+    if not keuze:
+        return ""
+    k, maten, gekozen = keuze["k"], keuze["maten"], keuze["gekozen"]
+    radios = tip = ""
     if len(maten) > 1:
         radios = ('<fieldset class="maten"><legend>Kies een maat</legend><div class="maten-rij">' + "".join(
-            f'<label class="maat"><input type="radio" name="maat" value="{m["ml"]}" data-ml="{m["ml"]}" data-prijs="{euro(m["prijs"])}" data-url="{esc(winkel_link(m["url"], "parfum"))}"'
-            f'{" checked" if m["ml"] == gekozen["ml"] else ""}><span><b>{m["ml"]} ml</b><em>{euro(m["prijs"])}</em></span></label>' for m in maten)
+            f'<label class="maat"><input type="radio" name="maat" value="{m["ml"]}" data-ml="{m["ml"]}" data-bedrag="{m["prijs"]:.2f}" data-prijs="{euro(m["prijs"])}" data-url="{esc(winkel_link(m["url"], plek))}"'
+            f'{" checked" if m["ml"] == gekozen["ml"] else ""}><span><b>{fmt_ml(m["ml"])} ml</b><em>{euro(m["prijs"])}</em></span></label>' for m in maten)
             + '</div></fieldset>')
-    lever = f'Levertijd {esc(k["levertijd"])}. ' if k.get("levertijd") else ""
-    return (f'<div class="koop keus-koop" data-koop>{radios}'
-            f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{gekozen["ml"]} ml</small></p>'
-            f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="parfum" href="{esc(winkel_link(gekozen["url"], "parfum"))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
-            f'<p class="koop-klein">{lever}Prijs van {datum_nl(k["datum"])}.</p>'
+        tip = f'<p class="maat-tip" data-maat-tip aria-live="polite">{maat_tip(maten, gekozen["ml"])}</p>'
+    lever = lever_zin(p["id"])
+    lever_html = f'<p class="koop-lever"><svg aria-hidden="true"><use href="#levering"/></svg><span>{lever}</span></p>' if lever else ""
+    een = "" if len(maten) > 1 else " koop--een"
+    return (f'<div class="koop keus-koop{een}" data-koop>{radios}{tip}'
+            f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{fmt_ml(gekozen["ml"])} ml</small></p>'
+            f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="{plek}" href="{esc(winkel_link(gekozen["url"], plek))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
+            f'{lever_html}<p class="koop-klein">Prijs van {datum_nl(k["datum"])}.</p>'
             f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
+
+# ---------- de korte geurregel, kenmerken en het parfumkaartje ----------
+def kort_regel(p):
+    """Hoe het ruikt in hooguit acht woorden: het veld kort uit data/cadeau.jsonl. Leeg? Dan de geurrichting met de eerste twee hartnoten
+    ('Bloemig, met jasmijn en roos')."""
+    c = CADEAU.get(p["id"], {}).get("kort")
+    if c:
+        return c
+    woord = RICHTING_WOORD.get(p.get("familie_hoofd"))
+    hart = list(dict.fromkeys(noot_tekst(n) for n in (p.get("noten_hart") or [])))[:2]
+    if woord and hart:
+        return f"{woord}, met {_opsomming(hart)}"
+    return woord or ""
+
+STERKTE_WOORD = {"licht": "Subtiel", "intiem": "Subtiel", "gemiddeld": "Gemiddeld", "sterk": "Opvallend", "zeer sterk": "Opvallend"}   # klassen van de engine
+SEIZOEN_VOLGORDE = ("lente", "zomer", "herfst", "winter")
+MOMENT_LABEL = (("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Uitgaan"), ("sport", "Na het sporten"))
+
+def kenmerken(p):
+    """(soort, woord) voor de rustige labels: geurrichting, sterkte, seizoen en moment."""
+    uit = []
+    if RICHTING_WOORD.get(p.get("familie_hoofd")):
+        uit.append(("Geurrichting", RICHTING_WOORD[p["familie_hoofd"]]))
+    if STERKTE_WOORD.get(p.get("sillage")):
+        uit.append(("Sterkte", STERKTE_WOORD[p["sillage"]]))
+    sz = [s for s in SEIZOEN_VOLGORDE if s in (p.get("seizoen") or [])]
+    if len(sz) >= 3:
+        uit.append(("Seizoen", "Het hele jaar"))
+    elif sz:
+        uit.append(("Seizoen", _opsomming(sz).capitalize()))
+    for sleutel, woord in MOMENT_LABEL:
+        if sleutel in (p.get("moment") or []):
+            uit.append(("Moment", woord))
+    return uit
+
+def kenmerken_html(p):
+    rij = kenmerken(p)
+    if not rij:
+        return ""
+    return ('<ul class="pf-kenmerken" role="list" aria-label="Kenmerken">' +
+            "".join(f'<li><span class="vh">{s}: </span>{esc(w)}</li>' for s, w in rij) + "</ul>")
+
+FAMILIE_LABEL = {"Fris": "Iets frisser", "Bloemig": "Iets bloemiger", "Amber": "Iets warmer", "Houtachtig": "Iets houtiger"}   # zoals in de engine
+
+def vergelijk_label(p, q):
+    """Een label boven een vergelijkbare geur, alleen als het klopt: Voordeliger (minstens 15 procent goedkoper), of een andere geurrichting."""
+    kp, kq = koop_info(p["id"]), koop_info(q["id"])
+    if kp and kq and kq["maat"]["prijs"] <= kp["maat"]["prijs"] * 0.85:
+        return "Voordeliger"
+    if q.get("familie_hoofd") != p.get("familie_hoofd"):
+        return FAMILIE_LABEL.get(q.get("familie_hoofd"))
+    return None
+
+def parfum_kaart_html(q, base, plek, event=None, label=None):
+    """Het parfumkaartje: productfoto, merk, naam, één regel hoe het ruikt, prijs vanaf en een knop naar de winkel.
+    Foto en naam gaan naar de parfumpagina; de knop via AWIN naar de winkel, met de plek als clickref. Smal kaartje: 'Naar de winkel'."""
+    k = koop_info(q["id"])
+    href = rel("/parfums/" + q["id"] + "/", base)
+    kort = kort_regel(q)
+    label_html = f'<span class="pk-label">{esc(label)}</span>' if label else ""
+    if k:
+        prijs = f'<span class="pk-prijs">{"Vanaf " if k["aantal"] > 1 else ""}<b>{euro(k["maat"]["prijs"])}</b> <span class="pk-ml">· {fmt_ml(k["maat"]["ml"])} ml</span></span>'
+        knop = (f'<a class="knop pk-knop" href="{esc(winkel_link(k["maat"]["url"], plek))}" target="_blank" rel="sponsored nofollow noopener" '
+                f'data-umami-event="koopknop" data-umami-event-plek="{plek}">'
+                f'<span class="pk-knop-lang">Bekijk bij {esc(k["winkel"])}</span><span class="pk-knop-kort">Naar de winkel</span><span class="vh"> ({esc(naam_kort(q))})</span></a>')
+    else:
+        prijs, knop = '<span class="pk-prijs pk-prijs--geen">Nu niet te koop</span>', ""
+    return (f'<li class="pk"><a class="pk-link" href="{href}"{meet_attr(event)}>{label_html}{pack_html(q)}'
+            f'<span class="fles-merk">{esc(q["merk"])}</span><span class="pk-naam">{esc(q["naam"])}</span>'
+            + (f'<span class="pk-kort">{esc(kort)}</span>' if kort else "") + f'{prijs}</a>{knop}</li>')
+
+TELWOORD = {2: "Allebei", 3: "Alle drie", 4: "Alle vier", 5: "Alle vijf", 6: "Alle zes"}
+GIDS_PAD = "/cadeau-inspiratie/"   # waar de gidsen nu staan (het plan verhuist ze naar /gidsen/)
+
+def zoek_verder_html(p, naam, base):
+    """Blok 9: zoek verder vanaf deze geur, met de keuzehulp waarin de geur al is ingevuld (van=parfum voor de teller)."""
+    wie = {"dames": "haar", "heren": "hem"}.get(p["geslacht"])
+    if wie:
+        href = rel("/", base) + f'?voor={wie}&geur={p["id"]}&stap=3&van=parfum#vak'
+        drager = "hij" if wie == "hem" else "ze"
+        zin = f"Draagt {drager} {esc(naam)} al? Dan zoekt de keuzehulp geuren die erop lijken en die {drager} nog niet heeft."
+    else:
+        href = rel("/", base) + f'?geur={p["id"]}&van=parfum#vak'
+        zin = f"Ken je iemand die {esc(naam)} draagt? Dan zoekt de keuzehulp geuren die erop lijken en die diegene nog niet heeft."
+    return (f'<section class="pf-verder" aria-labelledby="verder-kop"><div class="breed pf-verder-in">'
+            f'<h2 id="verder-kop">Zoek verder vanaf <em>{esc(naam)}</em></h2><p>{zin}</p>'
+            f'<a class="knop knop-groot knop-licht" href="{esc(href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div></section>'), href
+
+def staat_ook_in_html(p, base):
+    """Blok 10: de lijstjes waarin dit parfum staat en de gidsen die het noemen."""
+    rij = []
+    for l in lijstjes.LIJSTJES:
+        if any(x["id"] == p["id"] for x, _m in l["parfums"]):
+            rij.append(("Lijstje", l["title"], rel(f'/lijstjes/{l["slug"]}/', base), "naar-lijstje"))
+    for a in artikelen.ARTIKELEN:
+        if "{{PARFUM:" + p["id"] + "}}" in a["body"]:
+            rij.append(("Gids", a["title"], rel(f'{GIDS_PAD}{a["slug"]}/', base), "naar-gids"))
+    if not rij:
+        return ""
+    items = "".join(f'<li><a href="{href}"{meet_attr(ev)}><span class="pf-ook-soort">{soort}</span><span class="pf-ook-titel">{esc(titel)}</span>{icon("arrow")}</a></li>'
+                    for soort, titel, href, ev in rij)
+    return f'<section class="breed pf-ook" aria-labelledby="ook-kop"><h2 id="ook-kop">Staat ook in</h2><ul role="list">{items}</ul></section>'
+
+def koopbalk_html(naam, keuze, plek):
+    """De balk onderin op de telefoon (koopbalk.js laat hem zien zodra het koopblok uit beeld is). Volgt de gekozen maat (maat.js)."""
+    g, k = keuze["gekozen"], keuze["k"]
+    return (f'<div class="koopbalk" data-koopbalk data-maat-volg aria-hidden="true" inert><div class="koopbalk-in">'
+            f'<p class="koopbalk-tekst"><span class="koopbalk-naam">{esc(naam)}</span><span class="koopbalk-prijs" data-volg-prijs="kort"><b>{euro(g["prijs"])}</b> {fmt_ml(g["ml"])} ml</span></p>'
+            f'<a class="knop koopbalk-knop" data-volg-knop data-plek="{plek}" data-umami-event="koopknop" data-umami-event-plek="{plek}" href="{esc(winkel_link(g["url"], plek))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])}</a>'
+            f'</div></div>')
 
 def product_ld(p, naam, beschrijving, path):
     """Product met aanbod, alleen voor een parfum dat nu te koop is (anders None). Geen beoordelingen, geen sterren.
@@ -1030,12 +1272,18 @@ def parfum_kruimel(p, naam, path):
         tussen = [(f"Voor {wie}", f"/voor-{wie}/")]
     return breadcrumb_ld(*tussen, (parfum_volnaam(p), path))
 
+ZONDER_VERHAAL_TE_KOOP = []   # te koop, maar nog zonder geurverhaal: build.py meldt ze (Iris schrijft ze)
+
 def build_perfume_page(p):
     path = f'/parfums/{p["id"]}/'
     base = depth_base(path)
     naam = naam_kort(p)
     v = VERHALEN.get(p["id"])
-    k = koop_info(p["id"])
+    keuze = koop_keuze(p["id"])
+    k = keuze["k"] if keuze else None
+    winkel = esc((_AANBOD or {}).get("winkel", "") or "de winkel")
+    if k and not v:
+        ZONDER_VERHAAL_TE_KOOP.append(p["id"])
 
     # Zo ruikt het, Past bij, Handig om te weten (alleen met verhaal). Zonder verhaal: familie en seizoen, rustig.
     if v:
@@ -1044,7 +1292,6 @@ def build_perfume_page(p):
         weten = f'<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>{esc(v["g"])}</p></aside>' if v["g"] else ""
     else:
         bijv = FAMILIE_BIJV.get(p.get("familie_hoofd"))
-        sub = (p.get("familie_sub") or "").lower()
         zinnen = []
         if bijv:
             hart = list(dict.fromkeys(noot_tekst(n) for n in (p.get("noten_hart") or [])))[:2]
@@ -1056,54 +1303,91 @@ def build_perfume_page(p):
             zinnen.append(f'Op zijn best in de {esc(_opsomming(seizoenen))}.')
         geur = f'<section class="keus-deel keus-geur keus-geur--stil" aria-labelledby="geur-kop"><h2 id="geur-kop">De geur in het kort</h2><p>{" ".join(zinnen)}</p></section>' if zinnen else ""
         past = weten = ""
+    als_cadeau = CADEAU.get(p["id"], {}).get("als_cadeau")
+    cadeau = (f'<section class="keus-deel pf-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2>'
+              f'<p>{esc(als_cadeau)}</p></section>') if als_cadeau else ""
 
-    match_href = rel("/", base) + "?geur=" + p["id"] + "&stap=2#vak"
-    drager = {"dames": "ze", "heren": "hij"}.get(p["geslacht"], "iemand")
-    match = (f'<p class="pf-match">Draagt {drager} {esc(naam)} al? Dan zoekt de keuzehulp geuren die erop lijken. '
-             f'<a class="tekstlink-klein" href="{match_href}" data-start>Start de keuzehulp met {esc(naam)}</a></p>')
+    # Terug naar het overzicht waar hij staat. Unisex staat in allebei.
+    wie = {"dames": ["haar"], "heren": ["hem"]}.get(p["geslacht"], ["haar", "hem"])
+    if len(wie) == 1:
+        terug = f'<a class="terug-link" href="{rel(f"/voor-{wie[0]}/", base)}">&larr; Alle geuren voor {wie[0]}</a>'
+    else:
+        terug = (f'<span class="pf-terug-twee"><span aria-hidden="true">&larr;</span> Alle geuren voor <a class="terug-link" href="{rel("/voor-haar/", base)}">haar</a> '
+                 f'of <a class="terug-link" href="{rel("/voor-hem/", base)}">hem</a></span>')
 
-    lang = " keus-naam--lang" if len(naam) > 24 else " keus-naam--midden" if len(naam) > 14 else ""
-    boven = f"""<section class="breed pf uk" aria-labelledby="pf-naam">
-  <div class="keus">
-    <div class="keus-links">
-      <figure class="keus-foto">{pack_html(p, lui=False)}</figure>
-      {noten_html(p)}
-    </div>
-    <div class="keus-rechts">
-      <h1 id="pf-naam" class="keus-naam{lang}">{esc(naam)}</h1>
-      <p class="keus-merk">{esc(p["merk"])}, {esc(CONC_VOLUIT.get(p["concentratie"], p["concentratie"]))}</p>
-      {geur}{past}{koopblok_html(p, base)}{weten}{match}
-    </div>
+    verder_html, verder_href = zoek_verder_html(p, naam, base)
+    ids = [i for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID]
+    conc = esc(CONC_VOLUIT.get(p["concentratie"], p["concentratie"]))
+    lang = " pf-naam--lang" if len(naam) > 24 else " pf-naam--midden" if len(naam) > 14 else ""
+    kort = kort_regel(p)
+    kort_html = f'<p class="pf-kort">{esc(kort)}</p>' if kort else ""
+
+    if keuze:
+        snel = f'<div class="pf-snel" data-maat-volg>{prijs_regel_html(keuze)}</div>'
+        snel_knop = (f'<p class="pf-snel-knop" data-maat-volg data-koop-zone><a class="knop knop-groot" data-volg-knop data-plek="parfum-boven" data-umami-event="koopknop" data-umami-event-plek="parfum-boven" '
+                     f'href="{esc(winkel_link(keuze["gekozen"]["url"], "parfum-boven"))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></p>')
+        koop = f'<div class="pf-koop">{koopblok_html(p, base, keuze)}</div>'
+    else:
+        # Niet te koop: de hoofdklik is een geur die erop lijkt.
+        snel = snel_knop = ""
+        if ids:
+            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waar wij mee werken. Hieronder staan geuren die erop lijken en die je wel kunt bestellen.</p>'
+                    f'<a class="knop knop-groot pf-geen-knop" href="#lijkt-op">Bekijk geuren die erop lijken {icon("arrow")}</a>'
+                    f'<a class="lees-link" href="{esc(verder_href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
+        else:
+            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waar wij mee werken. De keuzehulp zoekt geuren die erop lijken.</p>'
+                    f'<a class="knop knop-groot" href="{esc(verder_href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
+
+    boven = f"""<section class="breed pf" aria-labelledby="pf-naam">
+  <nav class="pf-terug" aria-label="Terug naar het overzicht">{terug}</nav>
+  <div class="pf-kop uk{"" if keuze else " pf-kop--geen"}">
+    <div class="pf-titel"><h1 id="pf-naam" class="pf-naam{lang}">{esc(naam)}</h1><p class="pf-merk">{esc(p["merk"])}, {conc}</p></div>
+    <figure class="pf-foto">{pack_html(p, lui=False)}</figure>
+    <div class="pf-kort-blok">{kort_html}{snel}</div>
+    {snel_knop}
+    {kenmerken_html(p)}
+    {koop}
   </div>
-</section>"""
+</section>
+<div class="breed pf-meer uk">
+  <div class="pf-tekst">{geur}{past}{cadeau}{weten}</div>
+  <div class="pf-noten">{noten_html(p)}</div>
+</div>"""
 
-    # Vergelijkbare geuren: de 4 meest gelijkende die te koop zijn (data/vergelijkbaar.json).
-    kaarten = "".join(fles_kaart_html(BY_ID[i], base, event="vergelijkbaar") for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID)
-    vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen" aria-labelledby="vergelijk-kop"><div class="breed"><div class="sectie-kop"><h2 id="vergelijk-kop">Geuren die op {esc(naam)} lijken</h2></div>'
-                     f'<ul class="flessen" role="list">{kaarten}</ul></div></section>') if kaarten else ""
+    # Blok 8: geuren die erop lijken, de 4 meest gelijkende die te koop zijn (data/vergelijkbaar.json), als kaartjes met een knop naar de winkel.
+    kaarten = "".join(parfum_kaart_html(BY_ID[i], base, "vergelijkbaar", event="vergelijkbaar", label=vergelijk_label(p, BY_ID[i])) for i in ids)
+    vergelijkbaar = ""
+    if kaarten:
+        telzin = f'{TELWOORD[len(ids)]} nu te bestellen.' if len(ids) in TELWOORD else "Nu te bestellen."
+        vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen pf-lijkt" id="lijkt-op" aria-labelledby="vergelijk-kop"><div class="breed">'
+                         f'<div class="sectie-kop"><h2 id="vergelijk-kop">Geuren die op {esc(naam)} lijken</h2>'
+                         f'<p class="pf-lijkt-zin">{telzin}</p><p class="pf-vergoeding">{VERGOEDING}</p></div>'
+                         f'<ul class="flessen pk-rij" role="list">{kaarten}</ul></div></section>')
 
     # De feitentabel is klein en staat onderaan.
     geslacht = {"heren": "Heren", "dames": "Dames", "unisex": "Unisex"}.get(p["geslacht"], p["geslacht"].capitalize())
     feiten = [("Merk", p["merk"]), ("Jaar", p["jaar"]), ("Concentratie", CONC_VOLUIT.get(p["concentratie"], p["concentratie"]).capitalize()),
               ("Geurrichting", RICHTING_WOORD.get(p["familie_hoofd"], p["familie_hoofd"])), ("Voor", geslacht)]
     tabel = "".join(f"<div><dt>{k_}</dt><dd>{esc(w)}</dd></div>" for k_, w in feiten)
-    feiten_html = f'<section class="breed pf-feiten" aria-label="Kenmerken"><dl>{tabel}</dl></section>'
+    feiten_html = f'<section class="breed pf-feiten" aria-label="Feiten"><dl>{tabel}</dl></section>'
 
     content = f"""{boven}
 {vergelijkbaar}
+{verder_html}
+{staat_ook_in_html(p, base)}
 {feiten_html}
-{slot_html(base, "Laat de keuzehulp meedenken", "Vertel wat je weet over de persoon voor wie je zoekt. Daarna zie je welke geur we zouden nemen, en waarom.")}
+{koopbalk_html(naam, keuze, "koopbalk-parfum") if keuze else ""}
 """
+    title = parfum_titel(p, bool(k))
     if v:
-        title = parfum_titel(p, bool(k))
         desc = f'{_eerste_zin(v["z"])} {naam} van {p["merk"]}, met noten, maten en prijs.'
         extra = ""
     else:
-        title = parfum_titel(p, bool(k))
         desc = f'{naam} van {p["merk"]}: noten, geurrichting en geuren die erop lijken.'
         extra = '<meta name="robots" content="noindex">'
     ld = [x for x in (product_ld(p, naam, desc, path), parfum_kruimel(p, naam, path)) if x]
-    write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra, scripts=("maat.js",), ld=ld))
+    write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra,
+                               scripts=("meet.js", "maat.js", "koopbalk.js") if keuze else (), ld=ld))
 
 # ---------- subpagina's ----------
 def pagina_kop(titel, lead="", boven="", foto=""):
@@ -1234,6 +1518,8 @@ def build_404():
 
 for p in PERFUMES:
     build_perfume_page(p)
+if ZONDER_VERHAAL_TE_KOOP:
+    print(f"{len(ZONDER_VERHAAL_TE_KOOP)} parfumpagina's zijn te koop maar hebben nog geen geurverhaal (noindex tot het verhaal er is): {', '.join(ZONDER_VERHAAL_TE_KOOP)}")
 print(f"{len(PERFUMES)} parfumpagina's geschreven")
 
 # ---------- /wizard/: doorverwijzing ----------

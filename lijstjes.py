@@ -120,6 +120,9 @@ def _laad_lijstje(pad):
         "slug": slug, "title": kop["titel"], "kort": kop["kort"], "regel": zin,
         "gevonden": len(alle), "parfums": alle[:MAX],
         "inleiding": markdown_naar_html(tekst, bestand), "foto": kop.get("foto", ""),
+        # de regel zelf, voor "Meer ideeën in deze richting" op de uitslag (build.py)
+        "geslacht": kop.get("geslacht", "").strip().lower(), "familie": kop.get("familie", "").strip(),
+        "max_prijs": float(kop["max_prijs"].replace(",", ".")) if kop.get("max_prijs", "").strip() else None,
     }
 
 
