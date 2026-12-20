@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-rustig-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-rustig-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -2468,12 +2468,18 @@ def build_faq():
 ARTICLES = artikelen.ARTIKELEN
 
 def artikel_body(a, base):
-    """Vult de verwijzingen in een artikel in: {{HOME}} en {{PARFUM:id}}."""
+    """Vult de verwijzingen in een artikel in: {{HOME}}, {{PARFUM:id}} en {{LIJSTJE:slug}}."""
     def parfum(m):
         if m.group(1) not in BY_ID:
             raise SystemExit(f'artikel {a["slug"]} verwijst naar onbekend parfum {m.group(1)}')
         return rel(f"/parfums/{m.group(1)}/", base)
-    return re.sub(r"\{\{PARFUM:([^}]+)\}\}", parfum, a["body"]).replace("{{HOME}}", rel("/", base))
+    def lijstje(m):
+        if m.group(1) not in {l["slug"] for l in lijstjes.LIJSTJES}:
+            raise SystemExit(f'artikel {a["slug"]} verwijst naar onbekend lijstje {m.group(1)}')
+        return rel(f'{LIJSTJE_PAD}{m.group(1)}/', base)
+    body = re.sub(r"\{\{PARFUM:([^}]+)\}\}", parfum, a["body"])
+    body = re.sub(r"\{\{LIJSTJE:([^}]+)\}\}", lijstje, body)
+    return body.replace("{{HOME}}", rel("/", base))
 
 # ---------- lijstjes ----------
 _PAST_BIJ = None

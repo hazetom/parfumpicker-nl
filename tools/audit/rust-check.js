@@ -31,7 +31,7 @@ function meter() {
   const tick = () => {
     if (w.aan) {
       const st = zichtbaar();
-      w.frames.push({ kaart: y('[data-wz]'), kop: st ? y(st.querySelector('.wz-vraag')) : null, volgende: y('[data-wz-verder]'),
+      w.frames.push({ kaart: y('[data-wz]'), kop: st ? y(st.querySelector('.wz-vraag')) : null, volgende: y('[data-wz-verder]'), zoek: y('.wz-zoek-blok'),
         boven: y('.wz-omslag'), scroll: Math.round(scrollY), stap: (document.querySelector('[data-wz]') || {}).dataset ? document.querySelector('[data-wz]').dataset.stap : '' });
     }
     requestAnimationFrame(tick);
@@ -47,11 +47,11 @@ async function meet(page, naam, actie, wacht = 1300) {
   const f = r.frames;
   let sprong = 0, waar = '';
   for (let i = 1; i < f.length; i++) {
-    for (const k of ['kaart', 'kop', 'volgende', 'boven']) {
+    for (const k of ['kaart', 'kop', 'volgende', 'zoek', 'boven']) {
       const a = f[i - 1][k], b = f[i][k];
       // De pagina zelf scrollen telt apart; een element dat verschijnt of verdwijnt (null) is geen sprong.
       if (a === null || b === null) continue;
-      if (k === 'kop' || k === 'volgende') { if (f[i - 1].stap !== f[i].stap) continue; }
+      if (k === 'kop' || k === 'volgende' || k === 'zoek') { if (f[i - 1].stap !== f[i].stap) continue; }
       const d = Math.abs((b + f[i].scroll) - (a + f[i - 1].scroll)) - 0;
       const dScherm = Math.abs(b - a);
       const v = Math.min(d, dScherm);
@@ -97,6 +97,9 @@ let server;
     const chip = (await p.$('[data-wz-bekend="hem"] .wz-chip[data-id="armani-stronger-with-you"]')) ? '[data-wz-bekend="hem"] .wz-chip[data-id="armani-stronger-with-you"]' : '[data-wz-bekend="hem"] .wz-chip';
     await doe('vraag 2: bekende naam kiezen', () => p.click(chip), { kaartStil: true });
     if (!(await volgendeAan(p))) fouten.push(`${w}: vraag 2: Volgende staat uit na een keuze`);
+    // Een tweede geur met een lange naam: de twee keuzes blijven op één regel, het zoekveld en de namen schuiven niet.
+    const lang = '[data-wz-bekend="hem"] .wz-chip[data-id="armani-adg-profumo"]';
+    if (await p.$(lang)) await doe('vraag 2: tweede geur (lange naam)', () => p.click(lang), { kaartStil: true });
     await p.screenshot({ path: `${OUT}rust-vraag2-${w}.png` });
     await doe('vraag 2: Volgende', () => p.click('[data-wz-verder]'));
     // Vraag 3

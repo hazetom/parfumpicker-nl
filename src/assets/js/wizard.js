@@ -99,7 +99,7 @@
       } catch (e) { /* de getallen uit de HTML blijven staan */ }
       zoekVeld.disabled = S.geuren.length >= 2; zoekVeld.placeholder = placeholder();
       return bronnen;
-    }).catch(e => { laden = null; zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina en probeer het opnieuw.'; throw e; }));
+    }).catch(e => { laden = null; zoekStatus.classList.add('wz-vast'); zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina, of kies hieronder een bekende naam of \u2018Weet ik niet\u2019.'; throw e; }));
   const laadRustig = () => {
     if (navigator.connection && navigator.connection.saveData) return;
     (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => laadRekenaar().catch(() => {}));
@@ -272,8 +272,12 @@
     const hoe = meteen || stil() ? 'auto' : 'smooth';
     // Alleen terugschuiven als de bovenkant van de kaart uit beeld is geraakt (wie ver naar beneden scrolde en op Volgende
     // tikt, ziet de nieuwe vraag dan vanaf het begin). Verder blijft de pagina staan: geen sprong bij het openen.
-    if (r.top < kopH) scrollBy({ top: r.top - kopH - 12, behavior: hoe });
+    if (r.top < kopH) { scrollBy({ top: r.top - kopH - 12, behavior: hoe }); return; }
+    // Op een telefoon staat de grote kop boven de kaart. Vanaf vraag 2 schuift de pagina een keer rustig mee tot de kaart net
+    // onder de kop van de site staat, anders vallen de antwoorden achter de band met Volgende.
+    if (smal.matches && r.top > kopH + 40) scrollBy({ top: r.top - kopH - 12, behavior: hoe });
   }
+  const smal = matchMedia('(max-width: 999px)');
   let volgnr = 0;
   async function gaNaar(n, { push = true, direct = false, focus = true } = {}) {
     const mijn = ++volgnr;
@@ -298,6 +302,8 @@
       if (mijn !== volgnr) return;
       const nieuwDok = dok.hidden && n > 1 && n < 7;
       const groeien = glad(wissel, 360);
+      // Het meeschuiven op de telefoon loopt gelijk op met het groeien, niet erna.
+      if (focus && n > 1 && smal.matches) inBeeld();
       nieuw.animate([{ opacity: 0, transform: `translateX(${vooruit ? 14 : -14}px)` }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 40, easing: UIT, fill: 'backwards' });
       if (nieuwDok) $$('.wz-bediening:not([hidden]), .wz-dok:not([hidden])').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }));
       await groeien;
@@ -469,10 +475,18 @@
     $$('.wz-richting').forEach(b => b.setAttribute('aria-pressed', String(S.geurWeetNiet && b.dataset.richting === S.richting)));
     tekenBekend();
   }
+  // Wie na twee keuzes nog een naam aantikt, krijgt uitleg in het vak onder de vraag (daar schuift niets door).
+  let volTimer;
+  function toonVol() {
+    zoekStatus.classList.remove('wz-vast');
+    zoekStatus.textContent = 'Je kunt er hooguit twee kiezen. Haal er eerst een weg met het kruisje.';
+    clearTimeout(volTimer); volTimer = setTimeout(() => { if (bronnen) zoekStatus.textContent = ''; }, 3200);
+  }
   // Een bekende naam: tik om te kiezen, nog een tik om weg te halen.
   $$('[data-wz-bekend]').forEach(ul => ul.addEventListener('click', e => {
     const b = e.target.closest('.wz-chip[data-id]');
-    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (!b) return;
+    if (b.getAttribute('aria-disabled') === 'true') { toonVol(); return; }
     if (S.geuren.includes(b.dataset.id)) haalGeurWeg(b.dataset.id); else kiesGeur(b.dataset.id, { focus: false, van: b });
   }));
   weetGeur.addEventListener('click', () => {
