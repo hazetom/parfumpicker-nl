@@ -3,7 +3,7 @@
    pijltjes, Enter, Esc, muis en aanraking; de gekozen regel staat in aria-activedescendant en een live gebied meldt het aantal.
    Het bestand met alle parfums laadt pas als iemand het veld aanraakt of er focus in zet. Meten (docs/metingen.md): bij een gekozen regel alleen
    de soort (parfum, merk, gids, lijstje, tip), nooit wat iemand typte (zoek-gekozen). Bij een zoekwoord waar niets bij past telt zoek-geen-resultaat
-   alleen dat woord, ingekort tot 40 tekens, en alleen als iemand het zelf typte. Zonder JavaScript zijn de velden verborgen (CSS). */
+   dat er niets gevonden werd, zonder het woord (ZOEKWOORD_METEN staat uit tot Tom ja zegt), en alleen als iemand het zelf typte. Zonder JavaScript zijn de velden verborgen (CSS). */
 (function () {
   'use strict';
   var Z = window.PPZoek;

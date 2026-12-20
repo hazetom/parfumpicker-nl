@@ -21,7 +21,7 @@ test("'s avonds: \"licht genoeg voor overdag\" verdwijnt, de rest van de zin bli
   assert.ok(/licht genoeg voor overdag/.test(z), 'het voorbeeld staat nog in het verhaal');
   const r = T.zuiver(z, { moment: ['avond'] }, opties('cacharel-amor-amor', [], false));
   assert.ok(!/overdag/.test(r.tekst), r.tekst);
-  assert.ok(/Na een tijdje wordt het zachter door jasmijn en wat vanille\./.test(r.tekst), 'het begin van de zin blijft: ' + r.tekst);
+  assert.ok(/Na een tijdje maakt jasmijn uit de middennoten het zachter\./.test(r.tekst), 'het begin van de zin blijft: ' + r.tekst);
   // Overdag gekozen: dan klopt de zin juist en blijft hij staan.
   assert.strictEqual(T.zuiver(z, { moment: ['dagelijks'] }, opties('cacharel-amor-amor', [], false)).tekst.replace(/\s+/g, ' '), z.trim().replace(/\s+/g, ' '));
 });

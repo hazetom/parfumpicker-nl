@@ -34,7 +34,7 @@ Omdat we daar nu prijzen en foto's van krijgen. Komen er winkels bij, dan zie je
 
 ## Woon je in België? {#belgie}
 
-Ja, dan kun je ParfumPicker gewoon gebruiken: het advies werkt overal. De knoppen gaan naar ICI Paris XL Nederland, met Nederlandse prijzen en een Nederlandse levertijd. Of de winkel ook naar België bezorgt en wat dat kost, staat bij de winkel zelf. Dat weten wij niet zeker, kijk het bij de winkel na voor je bestelt.
+Dan kun je ParfumPicker gewoon gebruiken: het advies werkt overal. De knoppen gaan naar ICI Paris XL Nederland, met Nederlandse prijzen en een Nederlandse levertijd. Of de winkel ook naar België bezorgt en wat dat kost, staat bij de winkel zelf. Dat weten wij niet zeker, kijk het bij de winkel na voor je bestelt.
 
 ## Kan ik ruilen als het niet bevalt?
 
