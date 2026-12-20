@@ -12,6 +12,7 @@ Bouw eerst de site: `python build.py`.
   eerste keuze geven. De server (`python -m http.server <poort> --bind 127.0.0.1 --directory dist`) start en stopt het script zelf.
   `node tools/audit/wizard-check.js <uitvoermap> [poort] [pad-naar-chrome.exe]`. Schrijft een schermbeeld per uitslag en
   `rapport.json` in de uitvoermap. Exit-code 1 bij fouten. Duurt een paar minuten (het rekenmoment heeft timers).
+- `zoek-check.js`: het zoekveld in een echte browser: typen, pijltjes, Enter, Esc, de loep op 1000 tot 1279 px, het menuscherm op de telefoon (375 en 390), de 404 met woorden uit het adres, zonder JavaScript en met een kapotte `zoek.json`. Meet ook dat `zoek-gekozen` nooit de term meestuurt en dat het menu op één regel blijft. `node tools/audit/zoek-check.js <uitvoermap> [poort] [pad-naar-chrome.exe]`; start zelf een server, schrijft schermbeelden `zoek-*.png`, exit-code 1 bij fouten.
 - `livecheck.js`: korte controle van een live adres: Home laadt, de keuzehulp start, een uitslag laadt, de deelafbeelding,
   `robots.txt` en `sitemap.xml` zijn bereikbaar. `node tools/audit/livecheck.js [adres]` (standaard https://parfumpicker.nl).
 - `gevoeligheid.js`: meet per vraag hoeveel de top 3 verandert als je het antwoord weglaat. Gebruikt de echte engine
