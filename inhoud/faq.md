@@ -32,6 +32,10 @@ Van ICI Paris XL. Bij de prijzen zie je van welke dag ze zijn. Prijzen kunnen in
 
 Omdat we daar nu prijzen en foto's van krijgen. Komen er winkels bij, dan zie je dat bij de koopknop.
 
+## Hoe snel is het in huis? {#levering}
+
+ICI Paris XL Nederland bezorgt meestal in 1 tot 2 werkdagen. Op de pagina van elk parfum en op je uitslag staat de levertijd direct onder de knop, met wat verzenden kost. Heb je haast, voor Valentijn of een verjaardag, bestel dan een paar dagen eerder: in het weekend wordt meestal niet bezorgd.
+
 ## Woon je in België? {#belgie}
 
 Dan kun je ParfumPicker gewoon gebruiken: het advies werkt overal. De knoppen gaan naar ICI Paris XL Nederland, met Nederlandse prijzen en een Nederlandse levertijd. Of de winkel ook naar België bezorgt en wat dat kost, staat bij de winkel zelf. Dat weten wij niet zeker, kijk het bij de winkel na voor je bestelt.

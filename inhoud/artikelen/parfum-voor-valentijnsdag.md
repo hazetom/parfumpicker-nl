@@ -8,7 +8,7 @@ foto: avond-tafel-twee
 datum: 2026-12-20
 soort: cadeau
 voor: iedereen
-samenvatting: Kies iets warms voor de avond, niet te sterk: je zit dicht bij elkaar. | Draagt je partner al een geur, zoek dan iets in dezelfde richting, of neem dezelfde fles opnieuw. | Weinig tijd? De levertijd staat bij elke knop. Bestel een paar dagen voor 14 februari.
+samenvatting: Kies iets warms voor de avond, niet te sterk: je zit dicht bij elkaar. | Draagt je partner al een geur, zoek dan iets in dezelfde richting, of neem dezelfde fles opnieuw. | Weinig tijd? De winkel bezorgt in Nederland meestal in 1 tot 2 werkdagen. Bestel een paar dagen voor 14 februari.
 ---
 
 Met Valentijn geef je iets aan iemand die je goed kent. Dat maakt parfum makkelijker dan bij een collega of een schoonmoeder: je weet hoe je partner ruikt, wat er in de badkamer staat en of ze van zoet of van fris houdt. Toch is het lastig kiezen tussen al die flessen. Hieronder lees je waar je op let.

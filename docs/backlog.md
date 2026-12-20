@@ -52,4 +52,3 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 
 - **Over ons zonder gezicht.** Eén zin over wie ParfumPicker maakt. Audit 3.13. Tom beslist wat er over hem op de site komt.
 - **Zoekwoord meetellen.** Als zoeken niets oplevert, tellen we nu alleen dat het niets opleverde. Het woord zelf meesturen (ingekort, zonder mailadressen en nummers) laat zien wat bezoekers missen, maar raakt de privacy van bezoekers en vraagt een zin op de privacypagina. Klaar om aan te zetten: `ZOEKWOORD_METEN` in zoekveld.js.
-- **België.** Bezorgt ICI Paris XL Nederland naar België? Tom of Iris via AWIN nagaan; daarna de FAQ-regel aanscherpen. Audit 2.8.
