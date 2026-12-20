@@ -1,5 +1,5 @@
 {
- "_uitleg": "Handmatige beslissingen over het koppelen van onze parfums aan de AWIN-feed van ICI Paris XL. 'goedgekeurd': parfum-id naar de EAN van één flesmaat; het feedscript neemt dan het hele product waar die EAN bij hoort. 'afgewezen': parfum-id naar BP-nummers die bekeken zijn en een ander parfum blijken (flanker of andere concentratie); het feedscript meldt die niet opnieuw als twijfelgeval. Beheer: dirigent. Beoordeeld op 9 december 2026.",
+ "_uitleg": "Handmatige beslissingen over het koppelen van onze parfums aan de AWIN-feed van ICI Paris XL. 'goedgekeurd': parfum-id naar de EAN van één flesmaat; het feedscript neemt dan het hele product waar die EAN bij hoort. 'afgewezen': parfum-id naar BP-nummers die bekeken zijn en een ander parfum blijken (flanker of andere concentratie); het feedscript meldt die niet opnieuw als twijfelgeval. Beheer: dirigent. 'foto': parfum-id naar het merchant_product_id van de feedregel (de maat) waarvan de foto op de site komt; zonder regel hier geldt de foto van de goedkoopste maat, en dat is soms een reisflesje of een andere uitvoering. Beoordeeld op 9 december 2026; Acqua di Giò EDP en de foto van Flowerbomb bijgewerkt op 20 december 2026.",
  "goedgekeurd": {
   "armani-emporio-swy-absolutely": {
    "ean": "3614273336383",
@@ -80,6 +80,10 @@
   "emporio-armani-he": {
    "ean": "3614274222142",
    "feednaam": "Emporio Armani Classic He Eau De Toilette"
+  },
+  "giorgio-armani-acqua-di-gio-eau-de-parfum": {
+   "ean": "3614273955416",
+   "feednaam": "Acqua Di Gio Eau De Parfum Mannen"
   },
   "giorgio-armani-my-way": {
    "ean": "3614272907652",
@@ -381,5 +385,8 @@
   "ysl-nuit-homme-intense": [
    "BP_446842"
   ]
+ },
+ "foto": {
+  "vr-flowerbomb": "192434"
  }
 }

@@ -440,8 +440,10 @@ def koppel(ours, eenheden, koppelingen, vorig_aanbod):
 
 # ---------- aanbod ----------
 
-def maak_aanbod_item(e, bp_rijen):
-    """Geeft (item of None, lijst met (rij, reden) van regels in dezelfde BP die niet meetellen)."""
+def maak_aanbod_item(e, bp_rijen, foto_id=None):
+    """Geeft (item of None, lijst met (rij, reden) van regels in dezelfde BP die niet meetellen).
+    De foto is die van de goedkoopste maat, tenzij `foto` in data/koppelingen.json een andere maat aanwijst (foto_id, het merchant_product_id van
+    de feedregel): de goedkoopste maat is soms een reisflesje of een andere uitvoering dan de gewone fles."""
     maten, niet = {}, []
     for r in e.rijen:
         try:
@@ -483,8 +485,9 @@ def maak_aanbod_item(e, bp_rijen):
     goedkoopste = min(lijst, key=lambda m: (m["prijs"], m["ml"]))
     rij = goedkoopste["_rij"]
     item = {"maten": [{k: v for k, v in m.items() if k != "_rij"} for m in lijst], "vanaf": goedkoopste["prijs"]}
-    if rij.get("merchant_image_url"):
-        item["foto"] = rij["merchant_image_url"]
+    foto_rij = next((m["_rij"] for m in lijst if foto_id and m["_rij"].get("merchant_product_id") == str(foto_id)), rij)
+    if foto_rij.get("merchant_image_url"):
+        item["foto"] = foto_rij["merchant_image_url"]
     lt = LEVERTIJDEN.get((rij.get("delivery_time") or "").strip())
     if lt:
         item["levertijd"] = lt
@@ -516,7 +519,7 @@ def main():
         res = uitslag[p["id"]]
         if res["status"] != "gekoppeld":
             continue
-        item, niet = maak_aanbod_item(res["eenheid"], bp_rijen)
+        item, niet = maak_aanbod_item(res["eenheid"], bp_rijen, koppelingen.get("foto", {}).get(p["id"]))
         niet_per_parfum[p["id"]] = niet
         if item is None:
             zonder_voorraad.append(p["id"])

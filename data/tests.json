@@ -1,0 +1,11 @@
+{
+ "_uitleg": "A/B-tests. Alles staat standaard uit. Lees docs/tests.md voor je hier iets aanzet. Per test: naam (kleine letters en streepjes, hooguit 30), omschrijving (wat we willen weten), varianten (de eerste, a, is de huidige situatie), optioneel gewichten (even lang als varianten, standaard gelijk verdeeld), en aan (true of false). Alleen een test met aan: true levert iets op in de pagina's: een klein script in de kop en data-ab-<naam>=\"<variant>\" op het html-element.",
+ "tests": [
+  {
+   "naam": "voorbeeld-knoptekst",
+   "omschrijving": "Voorbeeld, staat uit. Als dit aan zou staan: krijgt de knop Start de keuzehulp op Home meer klikken met een andere tekst? Variant b zou in zoek.css/home.css reageren op html[data-ab-voorbeeld-knoptekst=\"b\"].",
+   "varianten": ["a", "b"],
+   "aan": false
+  }
+ ]
+}

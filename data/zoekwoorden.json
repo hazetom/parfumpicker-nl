@@ -1,0 +1,218 @@
+{
+ "_uitleg": "Woorden waarop het zoekveld een snelle weg aanwijst (zoek.js, zoekveld.js). Bovenaan de resultaten komt dan een regel met een link, boven de parfums. Per groep: 'woorden' (kleine letters of niet, accenten en leestekens tellen niet mee; een term moet een heel woord zijn, geen begin), 'voorrang' (1 gaat voor 3 als iemand twee woorden typt) en 'regels' met een 'titel' en een 'pad'. Het pad is een adres in de site zonder beginstreep. build.py controleert elk pad: een gids, lijstje of situatie die niet bestaat laat de bouw stoppen, een filter zonder geuren valt weg. Zo linkt het zoeken nooit naar iets wat er niet is. Een regel kan een eigen 'sub' hebben; anders maakt build.py er een (aantal geuren, Lijstje, Gids). Adressen: voor-haar/?richting=warm#alle (filters: richting, seizoen, moment, sterkte, budget), voor-haar/#sit-moeder (situatie), lijstjes/<slug>/, gidsen/<slug>/, faq/#<id>. Geen koppeltekens of gedachtestreepjes in de titels.",
+ "groepen": [
+  {
+   "naam": "belgie", "voorrang": 1,
+   "woorden": ["belgie", "belg", "belgisch", "belgische", "vlaanderen", "vlaams", "vlaamse"],
+   "regels": [{"titel": "Woon je in België? Zo zit het", "pad": "faq/#belgie", "sub": "Veelgestelde vragen"}]
+  },
+  {
+   "naam": "moeder", "voorrang": 1,
+   "woorden": ["moeder", "moeders", "mama", "mam", "schoonmoeder", "schoonmama", "oma", "omi", "tante", "moederdag"],
+   "regels": [{"titel": "Een parfum voor je moeder, schoonmoeder of oma", "pad": "voor-haar/#sit-moeder", "sub": "Voor haar, drie ideeën die ze elke dag kan dragen"}]
+  },
+  {
+   "naam": "vader", "voorrang": 1,
+   "woorden": ["vader", "vaders", "papa", "schoonvader", "opa", "vaderdag"],
+   "regels": [{"titel": "Een parfum voor je vader, schoonvader of opa", "pad": "voor-hem/#sit-vader", "sub": "Voor hem, drie ideeën voor elke dag"}]
+  },
+  {
+   "naam": "vriendin", "voorrang": 1,
+   "woorden": ["vriendin", "vrouw", "echtgenote", "liefje", "lief", "bruid"],
+   "regels": [{"titel": "Een parfum voor je vriendin of vrouw", "pad": "voor-haar/#sit-partner", "sub": "Voor haar, drie ideeën voor een avond samen"}]
+  },
+  {
+   "naam": "vriend", "voorrang": 1,
+   "woorden": ["vriend", "man", "echtgenoot", "vriendje", "bruidegom"],
+   "regels": [{"titel": "Een parfum voor je vriend of man", "pad": "voor-hem/#sit-partner", "sub": "Voor hem, drie ideeën voor een avond samen"}]
+  },
+  {
+   "naam": "partner", "voorrang": 1,
+   "woorden": ["partner"],
+   "regels": [
+    {"titel": "Een parfum voor je partner: voor haar", "pad": "voor-haar/#sit-partner", "sub": "Drie ideeën voor een avond samen"},
+    {"titel": "Een parfum voor je partner: voor hem", "pad": "voor-hem/#sit-partner", "sub": "Drie ideeën voor een avond samen"}
+   ]
+  },
+  {
+   "naam": "collega", "voorrang": 1,
+   "woorden": ["collega", "collegas", "baas", "leidinggevende", "manager", "leraar", "lerares", "juf", "meester", "docent"],
+   "regels": [
+    {"titel": "Een parfum voor een collega: voor haar", "pad": "voor-haar/#sit-collega", "sub": "Drie lichte geuren voor op kantoor"},
+    {"titel": "Een parfum voor een collega: voor hem", "pad": "voor-hem/#sit-collega", "sub": "Drie lichte geuren voor op kantoor"}
+   ]
+  },
+  {
+   "naam": "familie-haar", "voorrang": 1,
+   "woorden": ["zus", "zusje", "dochter", "nicht", "kleindochter", "schoondochter"],
+   "regels": [{"titel": "Alle geuren voor haar", "pad": "voor-haar/#alle"}]
+  },
+  {
+   "naam": "familie-hem", "voorrang": 1,
+   "woorden": ["broer", "broertje", "zoon", "neef", "kleinzoon", "schoonzoon"],
+   "regels": [{"titel": "Alle geuren voor hem", "pad": "voor-hem/#alle"}]
+  },
+  {
+   "naam": "valentijn", "voorrang": 2,
+   "woorden": ["valentijn", "valentijnsdag", "valentijnscadeau", "valentijnscadeautje", "14 februari"],
+   "regels": [
+    {"titel": "Parfum voor haar met Valentijn", "pad": "lijstjes/valentijn-voor-haar/"},
+    {"titel": "Parfum voor hem met Valentijn", "pad": "lijstjes/valentijn-voor-hem/"},
+    {"titel": "Parfum geven met Valentijn: zo kies je er een", "pad": "gidsen/parfum-voor-valentijnsdag/"}
+   ]
+  },
+  {
+   "naam": "kerst", "voorrang": 2,
+   "woorden": ["kerst", "kerstmis", "kerstcadeau", "kerstcadeautje", "kerstdiner", "sinterklaas", "sint", "pakjesavond", "december", "feestdagen"],
+   "regels": [
+    {"titel": "Warme wintergeuren voor haar", "pad": "lijstjes/warme-wintergeuren-voor-haar/"},
+    {"titel": "Warme wintergeuren voor hem", "pad": "lijstjes/warme-wintergeuren-voor-hem/"},
+    {"titel": "Een parfum cadeau geven: zo kies je er een", "pad": "gidsen/parfum-cadeau-kiezen-zonder-kennis/"}
+   ]
+  },
+  {
+   "naam": "winter", "voorrang": 2,
+   "woorden": ["winter", "winters", "winterse", "koud", "koude", "kou"],
+   "regels": [
+    {"titel": "Warme wintergeuren voor haar", "pad": "lijstjes/warme-wintergeuren-voor-haar/"},
+    {"titel": "Warme wintergeuren voor hem", "pad": "lijstjes/warme-wintergeuren-voor-hem/"}
+   ]
+  },
+  {
+   "naam": "herfst", "voorrang": 2,
+   "woorden": ["herfst", "herfstachtig", "herfstgeur"],
+   "regels": [
+    {"titel": "Geuren voor herfst en winter: voor haar", "pad": "voor-haar/?seizoen=herfst_winter#alle"},
+    {"titel": "Geuren voor herfst en winter: voor hem", "pad": "voor-hem/?seizoen=herfst_winter#alle"}
+   ]
+  },
+  {
+   "naam": "zomer", "voorrang": 2,
+   "woorden": ["zomer", "zomers", "zomerse", "lente", "voorjaar", "strand", "vakantie"],
+   "regels": [
+    {"titel": "Geuren voor lente en zomer: voor haar", "pad": "voor-haar/?seizoen=lente_zomer#alle"},
+    {"titel": "Geuren voor lente en zomer: voor hem", "pad": "voor-hem/?seizoen=lente_zomer#alle"}
+   ]
+  },
+  {
+   "naam": "kantoor", "voorrang": 2,
+   "woorden": ["kantoor", "werk", "werken", "op kantoor", "zakelijk"],
+   "regels": [
+    {"titel": "Zachte geuren voor kantoor", "pad": "lijstjes/zachte-geuren-voor-kantoor/"},
+    {"titel": "Geuren voor op kantoor: voor haar", "pad": "voor-haar/?moment=kantoor#alle"},
+    {"titel": "Geuren voor op kantoor: voor hem", "pad": "voor-hem/?moment=kantoor#alle"}
+   ]
+  },
+  {
+   "naam": "cadeau", "voorrang": 3,
+   "woorden": ["cadeau", "cadeautje", "cadeaus", "kado", "kadootje", "geschenk", "verjaardag", "jubileum", "buurvrouw", "buurman", "kennis"],
+   "regels": [
+    {"titel": "Een parfum cadeau geven: zo kies je er een", "pad": "gidsen/parfum-cadeau-kiezen-zonder-kennis/"},
+    {"titel": "Een cadeau voor haar: alle geuren", "pad": "voor-haar/#alle"},
+    {"titel": "Een cadeau voor hem: alle geuren", "pad": "voor-hem/#alle"}
+   ]
+  },
+  {
+   "naam": "budget-50", "voorrang": 2,
+   "woorden": ["goedkoop", "goedkope", "goedkoper", "goedkoopste", "budget", "voordelig", "voordelige", "betaalbaar", "betaalbare", "niet duur", "niet te duur", "tot 50", "onder 50", "50", "max 50", "maximaal 50", "hooguit 50"],
+   "regels": [{"titel": "Parfum tot € 50", "pad": "lijstjes/parfum-tot-50-euro/"}]
+  },
+  {
+   "naam": "budget-60", "voorrang": 2,
+   "woorden": ["tot 60", "onder 60", "max 60", "maximaal 60", "hooguit 60"],
+   "regels": [
+    {"titel": "Geuren tot € 60: voor haar", "pad": "voor-haar/?budget=60#alle"},
+    {"titel": "Geuren tot € 60: voor hem", "pad": "voor-hem/?budget=60#alle"}
+   ]
+  },
+  {
+   "naam": "budget-80", "voorrang": 2,
+   "woorden": ["tot 80", "onder 80", "max 80", "maximaal 80", "hooguit 80"],
+   "regels": [
+    {"titel": "Geuren tot € 80: voor haar", "pad": "voor-haar/?budget=80#alle"},
+    {"titel": "Geuren tot € 80: voor hem", "pad": "voor-hem/?budget=80#alle"}
+   ]
+  },
+  {
+   "naam": "budget-100", "voorrang": 2,
+   "woorden": ["tot 100", "onder 100", "max 100", "maximaal 100", "hooguit 100"],
+   "regels": [
+    {"titel": "Geuren tot € 100: voor haar", "pad": "voor-haar/?budget=100#alle"},
+    {"titel": "Geuren tot € 100: voor hem", "pad": "voor-hem/?budget=100#alle"}
+   ]
+  },
+  {
+   "naam": "avond", "voorrang": 3,
+   "woorden": ["avond", "avonds", "uitgaan", "date", "feest", "romantisch", "romantische"],
+   "regels": [
+    {"titel": "Geuren voor 's avonds: voor haar", "pad": "voor-haar/?moment=avond#alle"},
+    {"titel": "Geuren voor 's avonds: voor hem", "pad": "voor-hem/?moment=avond#alle"}
+   ]
+  },
+  {
+   "naam": "dagelijks", "voorrang": 3,
+   "woorden": ["dagelijks", "elke dag", "alledaags"],
+   "regels": [
+    {"titel": "Geuren voor elke dag: voor haar", "pad": "voor-haar/?moment=dagelijks#alle"},
+    {"titel": "Geuren voor elke dag: voor hem", "pad": "voor-hem/?moment=dagelijks#alle"}
+   ]
+  },
+  {
+   "naam": "warm", "voorrang": 3,
+   "woorden": ["zoet", "zoete", "zoetig", "suikerzoet", "vanille", "karamel", "honing", "kaneel", "tonka", "tonkaboon", "amber", "gourmand", "warm", "warme"],
+   "regels": [
+    {"titel": "Warme, zoete geuren voor haar", "pad": "voor-haar/?richting=warm#alle"},
+    {"titel": "Warme, zoete geuren voor hem", "pad": "voor-hem/?richting=warm#alle"}
+   ]
+  },
+  {
+   "naam": "fris", "voorrang": 3,
+   "woorden": ["fris", "frisse", "frisheid", "verfrissend", "citrus", "citroen", "limoen", "bergamot", "grapefruit", "zeelucht", "zee", "schoon", "zeep", "waterig"],
+   "regels": [
+    {"titel": "Frisse geuren voor haar", "pad": "voor-haar/?richting=fris#alle"},
+    {"titel": "Frisse geuren voor hem", "pad": "voor-hem/?richting=fris#alle"}
+   ]
+  },
+  {
+   "naam": "bloemig", "voorrang": 3,
+   "woorden": ["bloemig", "bloemige", "bloem", "bloemen", "roos", "rozen", "jasmijn", "pioen", "pioenroos", "iris", "viooltje", "lelietje", "orchidee", "oranjebloesem"],
+   "regels": [
+    {"titel": "Bloemige geuren voor haar", "pad": "voor-haar/?richting=bloemig#alle"},
+    {"titel": "Bloemige geuren voor hem", "pad": "voor-hem/?richting=bloemig#alle"}
+   ]
+  },
+  {
+   "naam": "houtig", "voorrang": 3,
+   "woorden": ["houtig", "houtige", "hout", "ceder", "cederhout", "sandelhout", "leer", "leder", "vetiver", "patchouli", "droog", "droge"],
+   "regels": [
+    {"titel": "Houtige geuren voor haar", "pad": "voor-haar/?richting=houtig#alle"},
+    {"titel": "Houtige geuren voor hem", "pad": "voor-hem/?richting=houtig#alle"}
+   ]
+  },
+  {
+   "naam": "zacht", "voorrang": 3,
+   "woorden": ["zacht", "zachte", "muskus", "musk", "poederig", "poederige", "poeder", "rustig", "rustige"],
+   "regels": [
+    {"titel": "Zachte geuren voor kantoor", "pad": "lijstjes/zachte-geuren-voor-kantoor/"},
+    {"titel": "Zachte geuren voor haar", "pad": "voor-haar/?sterkte=subtiel#alle"},
+    {"titel": "Zachte geuren voor hem", "pad": "voor-hem/?sterkte=subtiel#alle"}
+   ]
+  },
+  {
+   "naam": "licht", "voorrang": 3,
+   "woorden": ["licht", "lichte", "subtiel", "subtiele"],
+   "regels": [
+    {"titel": "Lichte geuren voor haar", "pad": "voor-haar/?sterkte=subtiel#alle"},
+    {"titel": "Lichte geuren voor hem", "pad": "voor-hem/?sterkte=subtiel#alle"}
+   ]
+  },
+  {
+   "naam": "sterk", "voorrang": 3,
+   "woorden": ["sterk", "sterke", "opvallend", "opvallende", "intens", "intense", "krachtig", "krachtige"],
+   "regels": [
+    {"titel": "Opvallende geuren voor haar", "pad": "voor-haar/?sterkte=opvallend#alle"},
+    {"titel": "Opvallende geuren voor hem", "pad": "voor-hem/?sterkte=opvallend#alle"}
+   ]
+  }
+ ]
+}

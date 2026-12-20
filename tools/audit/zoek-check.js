@@ -105,9 +105,9 @@ let server;
     check('event merk', JSON.stringify(tel[1]) === JSON.stringify(['zoek-gekozen', { soort: 'merk' }]), tel);
     await p.screenshot({ path: OUT + 'zoek-dior-alle-1280.png' });
     await veld.fill(''); await veld.type('winter'); await p.waitForTimeout(500);
-    const g = p.locator('.zoek-kop .zoek-optie--gids');
+    const g = p.locator('.zoek-kop .zoek-optie--gids, .zoek-kop .zoek-optie--tip');   // winter: de lijstjes staan als regel bovenaan
     check('winter: gids of lijstje', (await g.count()) >= 1);
-    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids', /^(lijstje|gids)$/.test(tel[tel.length - 1][1].soort), tel); }
+    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids/tip', /^(lijstje|gids|tip)$/.test(tel[tel.length - 1][1].soort), tel); }
     check('geen term in events', !JSON.stringify(await p.evaluate(() => window.__tel)).match(/sauvage|winter|dior"/i));
     await c.close();
   }
@@ -146,6 +146,123 @@ let server;
     check('geen injectie', (await p.locator('.zoek-kop .zoek-leeg img').count()) === 0);
     await c.close();
   }
+  // ---- zoeken op woorden: smaak, persoon, gelegenheid, België, budget ----
+  {
+    const { c, p } = await nieuw(b, 1280);
+    await p.goto(U + '/');
+    const veld = p.locator('.zoek-kop .zoek-invoer');
+    await veld.click(); await p.waitForTimeout(300);
+    const tips = async () => p.$$eval('.zoek-kop .zoek-optie--tip', els => els.map(e => ({ naam: e.querySelector('.zoek-naam').textContent, href: e.href })));
+    const woorden = {   // woord: stuk van het adres dat in de eerste regel moet staan
+      vanille: '/voor-haar/?richting=warm', zoet: '/voor-haar/?richting=warm', fris: '/voor-haar/?richting=fris', bloemig: '/voor-haar/?richting=bloemig',
+      houtig: '/voor-haar/?richting=houtig', citrus: '/voor-haar/?richting=fris', musk: '/lijstjes/zachte-geuren-voor-kantoor/',
+      moeder: '/voor-haar/#sit-moeder', schoonmoeder: '/voor-haar/#sit-moeder', oma: '/voor-haar/#sit-moeder', vader: '/voor-hem/#sit-vader',
+      vriendin: '/voor-haar/#sit-partner', vriend: '/voor-hem/#sit-partner', collega: '/#sit-collega',
+      valentijn: '/lijstjes/valentijn-voor-haar/', kerst: '/lijstjes/warme-wintergeuren-voor-haar/', kantoor: '/lijstjes/zachte-geuren-voor-kantoor/',
+      winter: '/lijstjes/warme-wintergeuren-voor-haar/', zomer: 'seizoen=lente_zomer', 'belgië': '/faq/#belgie', belgie: '/faq/#belgie', vlaanderen: '/faq/#belgie',
+      goedkoop: '/lijstjes/parfum-tot-50-euro/', 'tot 50': '/lijstjes/parfum-tot-50-euro/', 'onder 50': '/lijstjes/parfum-tot-50-euro/'
+    };
+    for (const [w, deel] of Object.entries(woorden)) {
+      await veld.fill(w); await p.waitForTimeout(250);
+      const t = await tips();
+      check(`woord ${w}: regel met link`, t.length > 0 && t[0].href.includes(deel), t);
+      check(`woord ${w}: de tip staat bovenaan`, (await p.locator('.zoek-kop .zoek-optie').first().getAttribute('data-soort')) === 'tip');
+      check(`woord ${w}: nooit "Bedoel je"`, (await p.locator('.zoek-kop .zoek-bedoel').count()) === 0);
+    }
+    // vanille: eerst de tip, dan geuren die je kunt bestellen
+    await veld.fill('vanille'); await p.waitForTimeout(400);
+    const koppen = await p.$$eval('.zoek-kop .zoek-groepkop', e => e.map(x => x.textContent));
+    check('vanille: groepen Snel naar, Parfums, Geuren met', koppen[0] === 'Snel naar' && koppen.some(k => /^Geuren met .vanille.$/.test(k)), koppen);
+    const prijzen = await p.$$eval('.zoek-kop .zoek-groep', gs => {
+      const g = gs.find(x => /^Geuren met/.test(x.querySelector('.zoek-groepkop').textContent));
+      return g ? Array.from(g.querySelectorAll('.zoek-optie')).map(x => (x.querySelector('.zoek-prijs') || {}).textContent || '') : [];
+    });
+    check('vanille: geuren met vanille zijn allemaal te bestellen (hebben een prijs)', prijzen.length > 1 && prijzen.every(x => /\d/.test(x) && !/niet te koop/.test(x)), prijzen);
+    await p.screenshot({ path: OUT + 'zoek-vanille-1280.png' });
+    // hele regel is te bedienen met het toetsenbord: pijl omlaag kiest de tip, Enter gaat ernaartoe
+    await veld.fill('belgie'); await p.waitForTimeout(300);
+    await p.keyboard.press('ArrowDown');
+    check('belgie: tip te kiezen met pijltje', (await p.locator('.zoek-kop .zoek-optie--tip[aria-selected="true"]').count()) === 1);
+    await p.screenshot({ path: OUT + 'zoek-belgie-1280.png' });
+    await Promise.all([p.waitForURL(/\/faq\/#belgie$/), p.keyboard.press('Enter')]);
+    await p.waitForTimeout(600);
+    check('belgie: de vraag staat open', await p.locator('#belgie').evaluate(e => e.open === true || e.hasAttribute('open')));
+    const bb = await p.locator('#belgie').boundingBox();
+    check('belgie: de vraag staat in beeld', bb && bb.y >= 0 && bb.y < 700, bb);
+    await c.close();
+  }
+  // woorden: wat we tellen en wat niet
+  {
+    const { c, p } = await nieuw(b, 1280);
+    await p.goto(U + '/');
+    await p.route(/\/(voor-haar|voor-hem|faq|lijstjes|gidsen|parfums)\//, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
+    const veld = p.locator('.zoek-kop .zoek-invoer');
+    await veld.click(); await p.waitForTimeout(300);
+    await veld.fill('moeder'); await p.waitForTimeout(300);
+    await p.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('.zoek-optie')) e.preventDefault(); }, true));
+    await p.locator('.zoek-kop .zoek-optie--tip').first().click();
+    let tel = await p.evaluate(() => window.__tel);
+    check('tip kiezen telt als zoek-gekozen soort tip, zonder het woord', JSON.stringify(tel) === JSON.stringify([['zoek-gekozen', { soort: 'tip' }]]), tel);
+    // niets gevonden: pas na een korte stilte, alleen het woord, klein, 40 tekens
+    await p.evaluate(() => { window.__tel.length = 0; });
+    await veld.fill(''); await veld.type('Qxzv'); await p.waitForTimeout(400);
+    tel = await p.evaluate(() => window.__tel);
+    check('zoek-geen-resultaat: nog niet bij elke letter', tel.length === 0, tel);
+    await p.waitForTimeout(1800);
+    tel = await p.evaluate(() => window.__tel);
+    check('zoek-geen-resultaat: één keer, kleine letters', tel.length === 1 && tel[0][0] === 'zoek-geen-resultaat' && tel[0][1].zoekwoord === 'qxzv', tel);
+    await veld.fill('qxzv'); await p.waitForTimeout(2000);
+    check('zoek-geen-resultaat: hetzelfde woord telt maar één keer per pagina', (await p.evaluate(() => window.__tel)).length === 1);
+    await p.evaluate(() => { window.__tel.length = 0; });
+    await veld.fill('Een   heel  lang  woord  dat  nergens  op  lijkt  en  veel  meer  tekens  heeft'); await p.waitForTimeout(2000);
+    tel = await p.evaluate(() => window.__tel);
+    check('zoek-geen-resultaat: 40 tekens, spaties samengevoegd', tel.length === 1 && tel[0][1].zoekwoord.length <= 40 && !/\s{2}/.test(tel[0][1].zoekwoord), tel);
+    await p.evaluate(() => { window.__tel.length = 0; });
+    await veld.fill('naam@voorbeeld.nl'); await p.waitForTimeout(2000);
+    await veld.fill('0612345678'); await p.waitForTimeout(2000);
+    check('zoek-geen-resultaat: geen mailadres of nummer', (await p.evaluate(() => window.__tel)).length === 0);
+    // een woord dat wel iets oplevert telt niet; een tikfout met Bedoel je telt wel (er is geen resultaat)
+    await veld.fill('moeder'); await p.waitForTimeout(2000);
+    await veld.fill('sauvage'); await p.waitForTimeout(2000);
+    check('gevonden zoekwoorden worden niet geteld', (await p.evaluate(() => window.__tel)).length === 0);
+    await c.close();
+  }
+  // woorden op de telefoon en op de 404
+  {
+    const { c, p } = await nieuw(b, 390, 780);
+    await p.goto(U + '/');
+    await p.locator('.loep').tap(); await p.waitForTimeout(400);
+    await p.keyboard.type('moeder'); await p.waitForTimeout(500);
+    check('390: moeder geeft een tip in het menu', (await p.locator('#menu-scherm .zoek-optie--tip').count()) === 1);
+    await p.screenshot({ path: OUT + 'zoek-moeder-390.png' });
+    await p.locator('#zm-veld').fill('vanille'); await p.waitForTimeout(500);
+    check('390: vanille geeft tips en geuren', (await p.locator('#menu-scherm .zoek-optie--tip').count()) === 2 && (await p.locator('#menu-scherm .zoek-optie').count()) > 3);
+    await p.screenshot({ path: OUT + 'zoek-vanille-390.png' });
+    check('390: geen horizontale scroll', (await p.evaluate(() => { const s = document.querySelector('#menu-scherm'); return s.scrollWidth - s.clientWidth; })) <= 0);
+    await p.locator('#zm-veld').fill('valentijn'); await p.waitForTimeout(500);
+    await p.screenshot({ path: OUT + 'zoek-valentijn-390.png' });
+    await c.close();
+    const k = await nieuw(b, 1280);
+    const body404 = fs.readFileSync(path.join(ROOT, 'dist', '404.html'));
+    await k.p.route(/\/bestaat-niet\/$/, r => r.fulfill({ status: 404, contentType: 'text/html', body: body404 }));
+    await k.p.goto(U + '/bestaat-niet/'); await k.p.waitForTimeout(500);
+    await k.p.locator('#z4-veld').click(); await k.p.keyboard.type('belgie'); await k.p.waitForTimeout(500);
+    check('404: belgie geeft de tip', (await k.p.locator('.zoek-groot .zoek-optie--tip').count()) === 1);
+    await k.p.screenshot({ path: OUT + 'zoek-404-belgie-1280.png' });
+    await k.c.close();
+  }
+  // Voor haar: een link met #sit-moeder kiest de situatie, ook als tab op de telefoon
+  {
+    const { c, p } = await nieuw(b, 390, 780);
+    await p.goto(U + '/voor-haar/#sit-collega'); await p.waitForTimeout(700);
+    const tab = await p.$$eval('[data-sit-knop]', e => e.map(x => [x.dataset.sitKnop, x.getAttribute('aria-selected') || x.getAttribute('aria-pressed')]));
+    check('voor haar #sit-collega: tab collega gekozen', tab.some(t => t[0] === 'collega' && t[1] === 'true'), tab);
+    check('voor haar #sit-collega: paneel zichtbaar', await p.locator('#sit-collega').isVisible());
+    await p.screenshot({ path: OUT + 'zoek-sit-collega-390.png' });
+    check('voor haar: geen horizontale scroll', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
+    await c.close();
+  }
+
   // ---- compact 1100: loep ----
   for (const w of [1000, 1100, 1279]) {
     const { c, p } = await nieuw(b, w);
