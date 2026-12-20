@@ -32,33 +32,132 @@
    }
   ],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 370,
-   "kandidaten": 334,
-   "binnenBudget": 311,
+   "totaal": 738,
+   "voorWie": 402,
+   "kandidaten": 361,
+   "binnenBudget": 314,
    "teKoop": 109,
    "volledig": 0,
-   "goed": 6,
+   "goed": 7,
    "apartGezet": {
     "zelfdeGeur": 0,
-    "alternatieven": 35
+    "alternatieven": 40
    }
   },
-  "maximum": 12,
+  "maximum": 15,
   "weinigInfo": false,
   "top": [
    {
-    "id": "ysl-cinema",
-    "punten": 10.603896104,
-    "puntenTonen": 10.6,
-    "percentage": 88,
+    "id": "dior-addict-edp",
+    "punten": 12.071428571,
+    "puntenTonen": 12,
+    "percentage": 80,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.6785714285714285,
+      "punten": 4.071428571,
+      "ruw": 0.4375,
+      "niveau": "verwant",
+      "met": "lancome-la-vie-est-belle",
+      "gedeeld": [
+       "vanille",
+       "jasmijn",
+       "oranjebloesem"
+      ],
+      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, jasmijn en oranjebloesem"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "warm",
+       "elegant"
+      ],
+      "mis": [],
+      "tekst": "Past bij warm en elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "avond"
+      ],
+      "mis": [],
+      "tekst": "Past bij de avond"
+     },
+     {
+      "sleutel": "seizoen",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "herfst_winter"
+      ],
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
+     }
+    ],
+    "koop": {
+     "vanaf": 105.88,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 100,
+      "prijs": 146.36,
+      "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 105.88,
+       "url": "https://www.awin1.com/pclick.php?p=23404456635&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.36,
+       "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Een geur voor een avond als het buiten koud is.",
+     "Vraag je om iets warms en elegants in een flesje, dan kom je hier uit.",
+     "Er zijn geuren die nog meer op La Vie Est Belle lijken, maar deze past het best bij al je andere antwoorden."
+    ],
+    "goedOmTeWeten": "Een keer extra spuiten mag gerust, dan ruik je het beter.",
+    "wetenSoort": "sterktetip",
+    "gelijkeStand": false
+   },
+   {
+    "id": "ysl-cinema",
+    "punten": 12.024675325,
+    "puntenTonen": 12,
+    "percentage": 80,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.9207792207792205,
-      "punten": 4.603896104,
+      "punten": 5.524675325,
       "ruw": 0.5222727272727272,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -104,9 +203,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
       "raak": [
        "herfst_winter"
       ],
@@ -134,222 +233,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Bijna dezelfde kant op als La Vie Est Belle: zoet en houtig, en dat voel je direct.",
-     "Je vroeg om iets warms en elegants, en dat is precies wat deze doet.",
-     "Op zijn best op een avond als het buiten koud is."
+     "Dit gaat bijna dezelfde kant op als La Vie Est Belle: net zo zoet en houtig.",
+     "Warm en elegant, zei je. Dat past precies bij deze geur.",
+     "Op zijn best op een avond."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "gelijkeStand": false
-   },
-   {
-    "id": "dior-addict-edp",
-    "punten": 9.392857143,
-    "puntenTonen": 9.3,
-    "percentage": 77,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.6785714285714285,
-      "punten": 3.392857143,
-      "ruw": 0.4375,
-      "niveau": "verwant",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "vanille",
-       "jasmijn",
-       "oranjebloesem"
-      ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, jasmijn en oranjebloesem"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "warm",
-       "elegant"
-      ],
-      "mis": [],
-      "tekst": "Past bij warm en elegant"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij de avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": {
-     "vanaf": 105.88,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 100,
-      "prijs": 146.36,
-      "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 105.88,
-       "url": "https://www.awin1.com/pclick.php?p=23404456635&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 146.36,
-       "url": "https://www.awin1.com/pclick.php?p=34889618029&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Deze heeft iets van La Vie Est Belle, ook zoet, maar niet hetzelfde.",
-     "Iets warms en elegants, zei je. Dat is deze geur ten voeten uit.",
-     "Een geur voor een avond als het buiten koud is."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "gelijkeStand": false
-   },
-   {
-    "id": "elie-saab-girl-of-now-forever",
-    "punten": 9.157467532,
-    "puntenTonen": 9.1,
-    "percentage": 75,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.6314935064935064,
-      "punten": 3.157467532,
-      "ruw": 0.42102272727272727,
-      "niveau": "verwant",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "vanille",
-       "zwarte bes",
-       "jasmijn",
-       "oranjebloesem"
-      ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, zwarte bes en jasmijn"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "warm",
-       "elegant"
-      ],
-      "mis": [],
-      "tekst": "Past bij warm en elegant"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij de avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": {
-     "vanaf": 53.6,
-     "vanafMl": 30,
-     "maat": {
-      "ml": 50,
-      "prijs": 77.6,
-      "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 30,
-       "prijs": 53.6,
-       "url": "https://www.awin1.com/pclick.php?p=23404470155&a=879793&m=16319"
-      },
-      {
-       "ml": 50,
-       "prijs": 77.6,
-       "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Familie van La Vie Est Belle: ook poederig, maar met een eigen karakter.",
-     "Dit is wat je beschreef: warm en elegant.",
-     "Op zijn best op een avond als het buiten koud is."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "guerlain-samsara",
-    "punten": 9.153846154,
-    "puntenTonen": 9.1,
-    "percentage": 75,
+    "punten": 11.884615385,
+    "puntenTonen": 11.8,
+    "percentage": 78,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7307692307692306,
-      "punten": 3.653846154,
+      "punten": 4.384615385,
       "ruw": 0.45576923076923076,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
@@ -395,9 +298,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -425,25 +328,126 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Deze heeft iets van La Vie Est Belle, ook poederig, maar niet hetzelfde.",
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
-     "Mooi voor een avond als het buiten koud is."
+     "Ken je La Vie Est Belle, dan herken je hier het poederige. De rest is anders.",
+     "Mooi voor een avond als het buiten koud is.",
+     "Opvallend mocht, en dat is deze ook."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
-    "id": "vr-flowerbomb",
-    "punten": 8.553571429,
-    "puntenTonen": 8.5,
-    "percentage": 70,
+    "id": "elie-saab-girl-of-now-forever",
+    "punten": 11.788961039,
+    "puntenTonen": 11.7,
+    "percentage": 78,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.6314935064935064,
+      "punten": 3.788961039,
+      "ruw": 0.42102272727272727,
+      "niveau": "verwant",
+      "met": "lancome-la-vie-est-belle",
+      "gedeeld": [
+       "vanille",
+       "zwarte bes",
+       "jasmijn",
+       "oranjebloesem"
+      ],
+      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, zwarte bes en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "warm",
+       "elegant"
+      ],
+      "mis": [],
+      "tekst": "Past bij warm en elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "avond"
+      ],
+      "mis": [],
+      "tekst": "Past bij de avond"
+     },
+     {
+      "sleutel": "seizoen",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "herfst_winter"
+      ],
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
+     }
+    ],
+    "koop": {
+     "vanaf": 53.6,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 50,
+      "prijs": 77.6,
+      "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 53.6,
+       "url": "https://www.awin1.com/pclick.php?p=23404470155&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 77.6,
+       "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Op zijn best op een avond als het buiten koud is.",
+     "Een beetje familie van La Vie Est Belle: ook poederig, maar net anders.",
+     "Je wilde iets warms en elegants, en daar zit je met deze goed."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "gelijkeStand": false
+   },
+   {
+    "id": "vr-flowerbomb",
+    "punten": 11.164285714,
+    "puntenTonen": 11.1,
+    "percentage": 74,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.6107142857142854,
-      "punten": 3.053571429,
+      "punten": 3.664285714,
       "ruw": 0.41374999999999995,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
@@ -489,9 +493,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -534,25 +538,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Net als La Vie Est Belle heeft deze een poederige kant, maar hij slaat zijn eigen weg in.",
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
-     "Doet het goed op een avond als het buiten koud is."
+     "Doet het goed op een avond als het buiten koud is.",
+     "Net als La Vie Est Belle heeft deze een poederige kant, maar verder is het een eigen geur.",
+     "Opvallend mocht, en dat is deze ook."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "dior-jadore-lor",
-    "punten": 8.476190476,
-    "puntenTonen": 8.4,
-    "percentage": 70,
+    "punten": 11.071428571,
+    "puntenTonen": 11,
+    "percentage": 73,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.5952380952380951,
-      "punten": 2.976190476,
+      "punten": 3.571428571,
       "ruw": 0.4083333333333333,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
@@ -597,9 +602,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -637,25 +642,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Net als La Vie Est Belle heeft deze een zoete kant, maar hij slaat zijn eigen weg in.",
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
-     "Mooi voor een avond als het buiten koud is."
+     "Mooi voor een avond als het buiten koud is.",
+     "Net als La Vie Est Belle heeft deze een zoete kant, maar verder is het een eigen geur.",
+     "Mensen ruiken het nog even als ze voorbijloopt."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "lancome-tresor",
-    "punten": 8.126984127,
-    "puntenTonen": 8.1,
-    "percentage": 67,
+    "punten": 10.552380952,
+    "puntenTonen": 10.5,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.4253968253968254,
-      "punten": 2.126984127,
+      "punten": 2.552380952,
       "ruw": 0.3488888888888889,
       "niveau": "overlap",
       "met": "lancome-la-vie-est-belle",
@@ -699,9 +705,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -729,128 +735,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Warm en elegant: dat zocht je, en dat krijg je hier.",
-     "Doet het goed op een avond als het buiten koud is."
+     "Doet het goed op een avond als het buiten koud is.",
+     "Je omschreef haar als warm en elegant, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "gelijkeStand": false
-   },
-   {
-    "id": "dior-pure-poison",
-    "punten": 8.006493506,
-    "puntenTonen": 8,
-    "percentage": 66,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.7012987012987012,
-      "punten": 3.506493506,
-      "ruw": 0.44545454545454544,
-      "niveau": "verwant",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "jasmijn",
-       "vanille",
-       "oranjebloesem"
-      ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.5,
-      "punten": 1.5,
-      "raak": [
-       "elegant"
-      ],
-      "mis": [
-       "warm"
-      ],
-      "tekst": "Past bij elegant, minder bij warm"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij de avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": {
-     "vanaf": 73.16,
-     "vanafMl": 30,
-     "maat": {
-      "ml": 100,
-      "prijs": 146.36,
-      "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 30,
-       "prijs": 73.16,
-       "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
-      },
-      {
-       "ml": 50,
-       "prijs": 105.88,
-       "url": "https://www.awin1.com/pclick.php?p=34846111731&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 146.36,
-       "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Deze heeft iets van La Vie Est Belle, ook zoet, maar niet hetzelfde.",
-     "Op zijn best op een avond als het buiten koud is.",
-     "Het elegante dat je noemde, zit hier mooi in."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "mugler-angel-nova",
-    "punten": 7.992063492,
-    "puntenTonen": 7.9,
-    "percentage": 65,
+    "punten": 10.49047619,
+    "puntenTonen": 10.4,
+    "percentage": 69,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.4984126984126984,
-      "punten": 2.492063492,
+      "punten": 2.99047619,
       "ruw": 0.37444444444444447,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
@@ -898,9 +801,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -938,25 +841,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Een geur die gemerkt wordt, zoals je wilde.",
      "Op zijn best op een avond als het buiten koud is.",
-     "Je noemde iets warms. Dat ruik je hier terug."
+     "Opvallend mocht, en dat is deze ook.",
+     "Je ruikt er het warme in, waar je om vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "hermes-24-faubourg",
-    "punten": 7.778846154,
-    "puntenTonen": 7.7,
-    "percentage": 64,
+    "punten": 10.134615385,
+    "puntenTonen": 10.1,
+    "percentage": 67,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.3557692307692307,
-      "punten": 1.778846154,
+      "punten": 2.134615385,
       "ruw": 0.3245192307692308,
       "niveau": "overlap",
       "met": "lancome-la-vie-est-belle",
@@ -1001,9 +905,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1031,26 +935,122 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: warm en elegant.",
-     "Op zijn best op een avond als het buiten koud is."
+     "Op zijn best op een avond als het buiten koud is.",
+     "Je wilde iets warms en elegants, en daar zit je met deze goed."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "gelijkeStand": false
+   },
+   {
+    "id": "lancome-hypnose",
+    "punten": 9.842857143,
+    "puntenTonen": 9.8,
+    "percentage": 65,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.5571428571428572,
+      "punten": 3.342857143,
+      "ruw": 0.395,
+      "niveau": "verwant",
+      "met": "lancome-la-vie-est-belle",
+      "gedeeld": [
+       "iris",
+       "vanille",
+       "jasmijn"
+      ],
+      "tekst": "Verwant aan La Vie Est Belle: deelt iris, vanille en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "warm"
+      ],
+      "tekst": "Past bij elegant, minder bij warm"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "avond"
+      ],
+      "mis": [],
+      "tekst": "Past bij de avond"
+     },
+     {
+      "sleutel": "seizoen",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "herfst_winter"
+      ],
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
+     }
+    ],
+    "koop": {
+     "vanaf": 136.8,
+     "vanafMl": 75,
+     "maat": {
+      "ml": 75,
+      "prijs": 136.8,
+      "url": "https://www.awin1.com/pclick.php?p=39533135969&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 75,
+       "prijs": 136.8,
+       "url": "https://www.awin1.com/pclick.php?p=39533135969&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Draag het op een avond, als het buiten koud is.",
+     "Je herkent La Vie Est Belle in het poederige, al gaat deze net een andere kant op.",
+     "Deze heeft het elegante dat je zocht."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
    {
     "id": "ysl-mon-paris-intense",
-    "punten": 12,
-    "puntenTonen": 12,
+    "punten": 15,
+    "puntenTonen": 15,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5522727272727272,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1096,9 +1096,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1108,26 +1108,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Bijna dezelfde kant op als La Vie Est Belle: zoet en houtig, en dat voel je direct.",
-     "Je vroeg om iets warms en elegants, en dat is precies wat deze doet.",
-     "Hij laat zich ruiken, ook op een paar stappen afstand."
+     "Dit gaat bijna dezelfde kant op als La Vie Est Belle: net zo zoet en houtig.",
+     "Mooi voor een avond als het buiten koud is.",
+     "Warm en elegant, zei je. Dat past precies bij deze geur."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
     "id": "chanel-allure-edp",
-    "punten": 9.93956044,
-    "puntenTonen": 9.9,
-    "percentage": 82,
+    "punten": 12.727472527,
+    "puntenTonen": 12.7,
+    "percentage": 84,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7879120879120877,
-      "punten": 3.93956044,
+      "punten": 4.727472527,
       "ruw": 0.4757692307692307,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1172,86 +1173,10 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Staat La Vie Est Belle al in de kast, dan klopt dit: ook zoet en houtig.",
-     "Dit is wat je beschreef: warm en elegant.",
-     "Een geur voor een avond als het buiten koud is."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "elie-saab-le-parfum-intense",
-    "punten": 9.589285714,
-    "puntenTonen": 9.5,
-    "percentage": 79,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5178571428571427,
-      "punten": 2.589285714,
-      "ruw": 0.38125,
-      "niveau": "verwant",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "vanille",
-       "oranjebloesem",
-       "jasmijn"
-      ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, oranjebloesem en jasmijn"
-     },
-     {
-      "sleutel": "karakter",
       "gewicht": 3,
       "score": 1,
       "punten": 3,
       "raak": [
-       "warm",
-       "elegant"
-      ],
-      "mis": [],
-      "tekst": "Past bij warm en elegant"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "opvallend",
-      "klasse": "opvallend",
-      "tekst": "Heeft de sterkte die je koos: opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij de avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
        "herfst_winter"
       ],
       "mis": [],
@@ -1260,26 +1185,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Je zocht iets warms en elegants. Dat is deze.",
-     "Net als La Vie Est Belle heeft deze een zoete kant, maar hij slaat zijn eigen weg in.",
-     "Deze valt op, en dat zocht je."
+     "Staat La Vie Est Belle al in de kast, dan ruik je hier veel van terug: ook zoet en houtig.",
+     "Een geur voor een avond als het buiten koud is.",
+     "Je wilde iets warms en elegants, en daar zit je met deze goed."
     ],
-    "goedOmTeWeten": null,
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
     "id": "azzaro-couture",
-    "punten": 9.5,
-    "puntenTonen": 9.5,
-    "percentage": 79,
+    "punten": 12.5,
+    "puntenTonen": 12.5,
+    "percentage": 83,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5916666666666667,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1326,9 +1252,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1338,26 +1264,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Staat La Vie Est Belle al in de kast, dan klopt dit: ook poederig en zoet.",
+     "Staat La Vie Est Belle al in de kast, dan ruik je hier veel van terug: ook poederig en zoet.",
      "Een geur voor een avond als het buiten koud is.",
-     "Je noemde iets elegants. Dat ruik je hier terug."
+     "Je ruikt er het elegante in, waar je om vroeg."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "givenchy-linterdit-eau-de-parfum-intense",
-    "punten": 9.371753247,
-    "puntenTonen": 9.3,
-    "percentage": 77,
+    "punten": 12.146103896,
+    "puntenTonen": 12.1,
+    "percentage": 80,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7743506493506493,
-      "punten": 3.871753247,
+      "punten": 4.646103896,
       "ruw": 0.4710227272727273,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1404,9 +1331,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1416,35 +1343,36 @@
     ],
     "koop": null,
     "redenen": [
-     "Wie La Vie Est Belle kent, ruikt hier het poederige en zoete terug.",
-     "Dit is een geur waar mensen naar omkijken.",
-     "Past bij een avond, zeker als het buiten koud is."
+     "Wie La Vie Est Belle kent, herkent hier meteen het poederige en zoete.",
+     "Draag het op een avond, als het buiten koud is.",
+     "Je ruikt het op een paar stappen afstand, zoals je wilde."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
-    "id": "juicy-couture-couture-couture",
-    "punten": 8.714285714,
-    "puntenTonen": 8.7,
-    "percentage": 72,
+    "id": "elie-saab-le-parfum-intense",
+    "punten": 12.107142857,
+    "puntenTonen": 12.1,
+    "percentage": 80,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5428571428571428,
-      "punten": 2.714285714,
-      "ruw": 0.39,
+      "gewicht": 6,
+      "score": 0.5178571428571427,
+      "punten": 3.107142857,
+      "ruw": 0.38125,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
       "gedeeld": [
-       "jasmijn",
        "vanille",
-       "oranjebloesem"
+       "oranjebloesem",
+       "jasmijn"
       ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+      "tekst": "Verwant aan La Vie Est Belle: deelt vanille, oranjebloesem en jasmijn"
      },
      {
       "sleutel": "karakter",
@@ -1461,11 +1389,11 @@
      {
       "sleutel": "sterkte",
       "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
+      "score": 1,
+      "punten": 2,
       "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
      },
      {
       "sleutel": "moment",
@@ -1480,9 +1408,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1492,100 +1420,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Iets warms en elegants, zei je. Dat is deze geur ten voeten uit.",
-     "Deze heeft iets van La Vie Est Belle, ook poederig, maar niet hetzelfde.",
-     "Op zijn best op een avond als het buiten koud is."
+     "Mooi voor een avond als het buiten koud is.",
+     "Net als La Vie Est Belle heeft deze een zoete kant, maar verder is het een eigen geur.",
+     "Je zocht iets warms en elegants. Dat is deze."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€€",
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
-    "id": "chopard-enchanted",
-    "punten": 8.483516484,
-    "puntenTonen": 8.4,
+    "id": "giorgio-armani-my-way-intense",
+    "punten": 10.592857143,
+    "puntenTonen": 10.5,
     "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.49670329670329655,
-      "punten": 2.483516484,
-      "ruw": 0.37384615384615383,
-      "niveau": "verwant",
-      "met": "lancome-la-vie-est-belle",
-      "gedeeld": [
-       "jasmijn",
-       "vanille"
-      ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn en vanille"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "warm",
-       "elegant"
-      ],
-      "mis": [],
-      "tekst": "Past bij warm en elegant"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "avond"
-      ],
-      "mis": [],
-      "tekst": "Past bij de avond"
-     },
-     {
-      "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "herfst_winter"
-      ],
-      "mis": [],
-      "tekst": "Past bij herfst en winter"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Iets warms en elegants, zei je. Dat is deze geur ten voeten uit.",
-     "Past bij een avond, zeker als het buiten koud is."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "giorgio-armani-my-way-intense",
-    "punten": 8.160714286,
-    "puntenTonen": 8.1,
-    "percentage": 67,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.43214285714285694,
-      "punten": 2.160714286,
+      "punten": 2.592857143,
       "ruw": 0.35124999999999995,
       "niveau": "overlap",
       "met": "lancome-la-vie-est-belle",
@@ -1630,9 +1485,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1642,25 +1497,103 @@
     ],
     "koop": null,
     "redenen": [
-     "Warm en elegant: dat zocht je, en dat krijg je hier.",
-     "Doet het goed op een avond als het buiten koud is."
+     "Doet het goed op een avond als het buiten koud is.",
+     "Je omschreef haar als warm en elegant, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "jpg-classique-edp",
-    "punten": 7.949175824,
-    "puntenTonen": 7.9,
-    "percentage": 65,
+    "id": "chanel-no5-edp",
+    "punten": 10.514285714,
+    "puntenTonen": 10.5,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.669047619047619,
+      "punten": 4.014285714,
+      "ruw": 0.4341666666666667,
+      "niveau": "verwant",
+      "met": "lancome-la-vie-est-belle",
+      "gedeeld": [
+       "jasmijn",
+       "vanille"
+      ],
+      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "warm"
+      ],
+      "tekst": "Past bij elegant, minder bij warm"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "avond"
+      ],
+      "mis": [],
+      "tekst": "Past bij de avond"
+     },
+     {
+      "sleutel": "seizoen",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "herfst_winter"
+      ],
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Net als La Vie Est Belle heeft deze een poederige kant, maar verder is het een eigen geur.",
+     "Mooi voor een avond als het buiten koud is.",
+     "Vooral het elegante dat je noemde, past bij deze geur."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "jpg-classique-edp",
+    "punten": 10.439010989,
+    "puntenTonen": 10.4,
+    "percentage": 69,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.4898351648351647,
-      "punten": 2.449175824,
+      "punten": 2.939010989,
       "ruw": 0.3714423076923077,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
@@ -1707,9 +1640,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1719,35 +1652,111 @@
     ],
     "koop": null,
     "redenen": [
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
      "Een geur voor een avond als het buiten koud is.",
-     "Het elegante dat je noemde, zit hier mooi in."
+     "Opvallend mocht, en dat is deze ook.",
+     "Je noemde iets elegants. Dat ruik je hier terug."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "chloe-love-story",
-    "punten": 7.912087912,
-    "puntenTonen": 7.9,
-    "percentage": 65,
+    "id": "victorias-secret-very-sexy",
+    "punten": 10.351648352,
+    "puntenTonen": 10.3,
+    "percentage": 68,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5824175824175823,
-      "punten": 2.912087912,
-      "ruw": 0.40384615384615385,
+      "gewicht": 6,
+      "score": 0.7252747252747254,
+      "punten": 4.351648352,
+      "ruw": 0.4538461538461539,
       "niveau": "verwant",
       "met": "lancome-la-vie-est-belle",
       "gedeeld": [
        "jasmijn",
-       "vanille",
-       "oranjebloesem"
+       "vanille"
       ],
-      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+      "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "warm",
+       "elegant"
+      ],
+      "tekst": "Past niet bij warm en elegant"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "avond"
+      ],
+      "mis": [],
+      "tekst": "Past bij de avond"
+     },
+     {
+      "sleutel": "seizoen",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "herfst_winter"
+      ],
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Ken je La Vie Est Belle, dan herken je hier het poederige. De rest is anders.",
+     "Draag het op een avond, als het buiten koud is.",
+     "Mensen ruiken het nog even als ze voorbijloopt."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "rochas-byzance",
+    "punten": 10.294505495,
+    "puntenTonen": 10.2,
+    "percentage": 68,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.3824175824175825,
+      "punten": 2.294505495,
+      "ruw": 0.3338461538461539,
+      "niveau": "overlap",
+      "met": "lancome-la-vie-est-belle",
+      "gedeeld": [
+       "jasmijn",
+       "vanille"
+      ],
+      "tekst": "Enige overlap met La Vie Est Belle: deelt jasmijn en vanille"
      },
      {
       "sleutel": "karakter",
@@ -1783,23 +1792,23 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
        "herfst_winter"
       ],
-      "tekst": "Past niet bij herfst en winter"
+      "mis": [],
+      "tekst": "Past bij herfst en winter"
      }
     ],
     "koop": null,
     "redenen": [
-     "Je zocht iets warms en elegants. Dat is deze.",
-     "Net als La Vie Est Belle heeft deze een poederige kant, maar hij slaat zijn eigen weg in.",
-     "Op zijn best op een avond."
+     "Op zijn best op een avond als het buiten koud is.",
+     "Je omschreef haar als warm en elegant, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€€",
     "gelijkeStand": false
    }
@@ -1807,16 +1816,16 @@
   "tips": [
    {
     "id": "armaf-odyssey-mademoiselle",
-    "punten": 11,
-    "puntenTonen": 11,
-    "percentage": 91,
+    "punten": 14,
+    "puntenTonen": 14,
+    "percentage": 93,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5797222222222221,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1865,9 +1874,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1877,27 +1886,28 @@
     ],
     "koop": null,
     "redenen": [
-     "Wie La Vie Est Belle kent, ruikt hier het zoete en houtige terug.",
-     "Iets warms en elegants, zei je. Dat is deze geur ten voeten uit.",
-     "Past bij een avond, zeker als het buiten koud is."
+     "Wie La Vie Est Belle kent, herkent hier meteen het zoete en houtige.",
+     "Draag het op een avond, als het buiten koud is.",
+     "Vraag je om iets warms en elegants in een flesje, dan kom je hier uit."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "alternatiefVoor": "lancome-la-vie-est-belle",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
     "id": "lattafa-hayaati-gold-edition",
-    "punten": 11,
-    "puntenTonen": 11,
-    "percentage": 91,
+    "punten": 14,
+    "puntenTonen": 14,
+    "percentage": 93,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5604166666666666,
       "niveau": "sterk",
       "met": "lancome-la-vie-est-belle",
@@ -1946,9 +1956,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "herfst_winter"
       ],
@@ -1958,11 +1968,12 @@
     ],
     "koop": null,
     "redenen": [
-     "Staat La Vie Est Belle al in de kast, dan klopt dit: ook zoet en bloemig.",
-     "Warm en elegant: dat zocht je, en dat krijg je hier.",
-     "Een geur voor een avond als het buiten koud is."
+     "Staat La Vie Est Belle al in de kast, dan ruik je hier veel van terug: ook zoet en bloemig.",
+     "Een geur voor een avond als het buiten koud is.",
+     "Je omschreef haar als warm en elegant, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "alternatiefVoor": "lancome-la-vie-est-belle",
     "prijsklasse": "€",
     "gelijkeStand": false
@@ -1970,23 +1981,25 @@
   ],
   "zelfdeGeur": [],
   "keuzes": {
-   "eerste": "ysl-cinema",
+   "eerste": "dior-addict-edp",
    "anderen": [
     {
-     "id": "dior-addict-edp",
-     "label": "Voordeliger"
+     "id": "ysl-cinema",
+     "label": "Lijkt meer op La Vie Est Belle"
     },
     {
      "id": "guerlain-samsara",
      "label": "Iets houtiger"
     },
     {
-     "id": "vr-flowerbomb",
-     "label": "Iets steviger"
+     "id": "elie-saab-girl-of-now-forever",
+     "label": "Voordeliger"
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "ysl-black-opium",
@@ -2216,6 +2229,13 @@
   ],
   "trechterLeden": {
    "voorWie": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -2510,7 +2530,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2526,8 +2545,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2554,7 +2571,6 @@
     "rasasi-hawas-for-her",
     "rasasi-hawas-gold-for-her",
     "rasasi-la-yuqawam-for-her",
-    "rasasi-rare-gold",
     "rasasi-illusion-for-her",
     "rasasi-al-reef-rose",
     "armaf-club-de-nuit-woman-intense",
@@ -2564,7 +2580,6 @@
     "armaf-ladies-night-silver",
     "armaf-odyssey-mademoiselle",
     "armaf-womens-only",
-    "armaf-niche-rose-amor",
     "lattafa-yara",
     "lattafa-yara-candy",
     "lattafa-yara-moi",
@@ -2572,7 +2587,6 @@
     "lattafa-fakhar-rose",
     "lattafa-eclaire",
     "lattafa-ana-abiyedh-dames",
-    "lattafa-ana-abiyedh-sapphire",
     "lattafa-hayaati-gold-edition",
     "lattafa-velvet-musk",
     "ajmal-sahara",
@@ -2585,9 +2599,47 @@
     "afnan-supremacy-in-white",
     "afnan-supremacy-pink",
     "afnan-highness-purple",
-    "afnan-highness-silver"
+    "afnan-highness-silver",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling",
+    "armaf-club-de-nuit-untold",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-amber-wood",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -2881,7 +2933,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2897,8 +2948,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2921,7 +2970,30 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "binnenBudget": [
     "chanel-no5-edp",
@@ -3205,13 +3277,10 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "kayali-vanilla-28",
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -3234,90 +3303,96 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "parfums-de-marly-greenley",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "teKoop": [
-    "ysl-cinema",
     "dior-addict-edp",
-    "elie-saab-girl-of-now-forever",
+    "ysl-cinema",
     "guerlain-samsara",
+    "elie-saab-girl-of-now-forever",
     "vr-flowerbomb",
     "dior-jadore-lor",
     "lancome-tresor",
-    "dior-pure-poison",
     "mugler-angel-nova",
     "hermes-24-faubourg",
-    "elie-saab-le-parfum",
-    "jpg-divine",
-    "ysl-libre-edp",
-    "givenchy-linterdit",
-    "guerlain-insolence",
     "lancome-hypnose",
+    "givenchy-linterdit",
     "giorgio-armani-si-passione-intense",
+    "elie-saab-le-parfum",
     "hugo-boss-femme",
+    "guerlain-linstant-de-guerlain",
+    "dior-pure-poison",
+    "prada-la-femme",
+    "ysl-libre-edp",
+    "chloe-eau-de-parfum-intense",
     "givenchy-organza",
     "versace-bright-crystal-absolu",
-    "guerlain-linstant-de-guerlain",
-    "chloe-eau-de-parfum-intense",
-    "prada-la-femme",
-    "kenzo-amour",
-    "giorgio-armani-si-passione",
     "nina-ricci-lair-du-temps",
     "vr-bonbon",
-    "prada-paradoxe-intense",
-    "paco-rabanne-lady-million",
+    "jpg-divine",
     "ysl-black-opium",
+    "guerlain-insolence",
+    "prada-paradoxe-intense",
     "jpg-classique",
-    "ralph-lauren-romance",
+    "paco-rabanne-lady-million",
+    "dior-hypnotic-poison",
     "moschino-gold-fresh-couture",
     "dolce-gabbana-the-one",
-    "dior-hypnotic-poison",
-    "gucci-flora-gorgeous-gardenia",
     "vr-flowerbomb-extreme",
-    "elie-saab-girl-of-now",
     "narciso-rodriguez-for-her",
-    "mugler-alien-goddess",
+    "giorgio-armani-si-passione",
+    "hermes-elixir-des-merveilles",
+    "kenzo-amour",
     "ysl-opium",
     "hugo-boss-the-scent-for-her",
-    "chloe-nomade",
     "dior-poison",
-    "hermes-elixir-des-merveilles",
-    "dior-dolce-vita",
-    "gucci-bamboo",
-    "versace-eros-pour-femme",
-    "guerlain-mon-guerlain",
-    "giorgio-armani-my-way",
     "valentino-donna-born-in-roma",
     "narciso-rodriguez-narciso-poudree",
-    "dior-jadore-edp",
-    "cacharel-eden",
     "giorgio-armani-si",
-    "dior-miss-dior-edp",
-    "chloe-chloe",
     "jpg-scandal",
     "guerlain-shalimar",
     "mugler-angel",
+    "elie-saab-girl-of-now",
+    "ralph-lauren-romance",
     "versace-crystal-noir",
-    "valentino-voce-viva",
     "dolce-gabbana-the-only-one",
-    "guerlain-idylle",
-    "lancome-idole",
+    "chloe-nomade",
+    "gucci-flora-gorgeous-gardenia",
+    "guerlain-mon-guerlain",
+    "dior-dolce-vita",
+    "mugler-alien-goddess",
     "paco-rabanne-olympea",
-    "gucci-bloom",
     "gucci-guilty-absolute-pour-femme",
     "mugler-alien",
     "carolina-herrera-good-girl",
+    "chloe-chloe",
+    "gucci-bamboo",
+    "giorgio-armani-my-way",
+    "lancome-poeme",
+    "dior-miss-dior-edp",
+    "versace-eros-pour-femme",
+    "cacharel-eden",
+    "dior-jadore-edp",
+    "valentino-voce-viva",
+    "guerlain-mitsouko",
+    "lancome-idole",
+    "guerlain-idylle",
     "cacharel-amor-amor",
     "marc-jacobs-perfect",
-    "burberry-her",
     "guerlain-la-petite-robe-noire",
     "calvin-klein-eternity",
+    "gucci-bloom",
     "prada-paradoxe",
-    "lancome-poeme",
-    "dolce-gabbana-dolce",
-    "guerlain-mitsouko",
-    "kenzo-flower-by-kenzo",
+    "burberry-her",
     "gucci-guilty-pour-femme",
+    "kenzo-flower-by-kenzo",
+    "dolce-gabbana-dolce",
     "gucci-flora-gorgeous-magnolia",
     "issey-miyake-leau-dissey",
     "versace-bright-crystal",
@@ -3326,10 +3401,10 @@
     "nina-ricci-nina",
     "cacharel-anais-anais",
     "narciso-rodriguez-for-her-eau-de-toilette",
+    "kenzo-world",
     "dior-jadore-edt",
     "dior-miss-dior-blooming-bouquet",
     "carolina-herrera-212",
-    "kenzo-world",
     "hermes-twilly-d-hermes",
     "marc-jacobs-daisy",
     "dolce-gabbana-light-blue",
@@ -3348,12 +3423,13 @@
     "dolce-gabbana-3-limperatrice"
    ],
    "goed": [
-    "ysl-cinema",
     "dior-addict-edp",
-    "elie-saab-girl-of-now-forever",
+    "ysl-cinema",
     "guerlain-samsara",
+    "elie-saab-girl-of-now-forever",
     "vr-flowerbomb",
-    "dior-jadore-lor"
+    "dior-jadore-lor",
+    "lancome-tresor"
    ]
   }
  },
@@ -3366,14 +3442,6 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3"
   },
-  "ysl-cinema": {
-   "naam": "Cinéma",
-   "merk": "Yves Saint Laurent",
-   "concentratie": "EDP",
-   "beschrijving": "Glamoureuze, perzikachtige bloemengeur geïnspireerd op de filmwereld, zacht en verfijnd van karakter.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1357929-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzA5MjE4fGltYWdlL2pwZWd8YUdVMEwyZzRZUzh4TVRZMk5qZzRNakV6TkRBME5pOXdjbVF0Wm5KdmJuUXRNVE0xTnpreU9WODVOVFI0TVRFNU1pNXFjR2N8ZDViZTI1MzU1ZTE5MDVkMGMyOTU3OTYyMmIzMmY3ZTJlODBiOWI3NGY2OGNiNGZjYTZjM2MyOWY4ZTUzNDljOQ"
-  },
   "dior-addict-edp": {
    "naam": "Dior Addict",
    "merk": "Dior",
@@ -3382,13 +3450,13 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-690582-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEwMTk5fGltYWdlL2pwZWd8YURCaUwyZzNOUzh4TWpJeU16VTFNVGN3TVRBeU1pOXdjbVF0Wm5KdmJuUXROamt3TlRneVh6azFOSGd4TVRreUxtcHdad3w2MDIzMzk5NmM5YTc5YzFiMDQwOTMyMThkMzNiYjgwN2ViZmE1Y2MxYmMxYzdmMTVhZGZlMjVhNTdhNjU4ZGJk"
   },
-  "elie-saab-girl-of-now-forever": {
-   "naam": "Girl of Now Forever",
-   "merk": "Elie Saab",
+  "ysl-cinema": {
+   "naam": "Cinéma",
+   "merk": "Yves Saint Laurent",
    "concentratie": "EDP",
-   "beschrijving": "Zoetere, langduriger versie van Girl of Now met meer vanille voor de avond.",
+   "beschrijving": "Glamoureuze, perzikachtige bloemengeur geïnspireerd op de filmwereld, zacht en verfijnd van karakter.",
    "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/zoom-front-1004609-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8Njk4OTh8aW1hZ2UvanBlZ3xhREExTDJnMll5ODRPVGd5T0RNeE5UWXlOemd5TDNwdmIyMHRabkp2Ym5RdE1UQXdORFl3T1Y4NU5UUjRNVEU1TWd8NWEzNTdlYzliY2RlZmQ0OWY2Njg3ODRjMmEyMmU5NGEzMGNkNWYyYjc4MDc3NjRkYjU3ODE5MTI0OTU2NTE4ZA"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1357929-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzA5MjE4fGltYWdlL2pwZWd8YUdVMEwyZzRZUzh4TVRZMk5qZzRNakV6TkRBME5pOXdjbVF0Wm5KdmJuUXRNVE0xTnpreU9WODVOVFI0TVRFNU1pNXFjR2N8ZDViZTI1MzU1ZTE5MDVkMGMyOTU3OTYyMmIzMmY3ZTJlODBiOWI3NGY2OGNiNGZjYTZjM2MyOWY4ZTUzNDljOQ"
   },
   "guerlain-samsara": {
    "naam": "Samsara",
@@ -3397,6 +3465,14 @@
    "beschrijving": "Zware, sandelhoutgedreven oosterse geur uit 1989 met een uitgesproken jasmijnhart, gebouwd voor de koudere maanden.",
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1129363-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NDA1NjQ0fGltYWdlL2pwZWd8YUdVeUwyZzBOQzh4TVRnek1ESTVOemMxTlRZM09DOXdjbVF0Wm5KdmJuUXRNVEV5T1RNMk0xODVOVFI0TVRFNU1pNXFjR2N8Y2M0NmZiNTVlYjFhNzA3NWJhMWZhMWMyYTJhZDQyNGM1YzE5YWFiZTk5NDU2NmEyMjYwOTVmMTY2NzM0ZDllZQ"
+  },
+  "elie-saab-girl-of-now-forever": {
+   "naam": "Girl of Now Forever",
+   "merk": "Elie Saab",
+   "concentratie": "EDP",
+   "beschrijving": "Zoetere, langduriger versie van Girl of Now met meer vanille voor de avond.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-1004609-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8Njk4OTh8aW1hZ2UvanBlZ3xhREExTDJnMll5ODRPVGd5T0RNeE5UWXlOemd5TDNwdmIyMHRabkp2Ym5RdE1UQXdORFl3T1Y4NU5UUjRNVEU1TWd8NWEzNTdlYzliY2RlZmQ0OWY2Njg3ODRjMmEyMmU5NGEzMGNkNWYyYjc4MDc3NjRkYjU3ODE5MTI0OTU2NTE4ZA"
   },
   "vr-flowerbomb": {
    "naam": "Flowerbomb",
@@ -3422,14 +3498,6 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-26597-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjAxMDE1fGltYWdlL2pwZWd8YUdFMkwyaGtPQzh4TVRreU9EazNPVE0wTVRNME1pOXdjbVF0Wm5KdmJuUXRNalkxT1RkZk9UVTBlREV4T1RJdWFuQm58ODliZDgwODg4M2IzZjc3ZmJjMWIzMmI3NTkwYmE0NGU1ZWRjMjAyMTE3MTNjZmI5MTFhYjFjZTZiYjI5MzQ3ZA"
   },
-  "dior-pure-poison": {
-   "naam": "Pure Poison",
-   "merk": "Dior",
-   "concentratie": "EDP",
-   "beschrijving": "Puur wit bloemenboeket rond jasmijn en tuberoos, minimalistischer dan de andere Poison-varianten.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-34824-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTcwODF8aW1hZ2UvanBlZ3xhR1JrTDJnM1lpOHhNRGcyTnpZNE56TXlOVGN5Tmk5d2NtUXRabkp2Ym5RdE16UTRNalJmT1RVMGVERXhPVEl1YW5CbnwxNGRkYjM4NzU5MTc2ODc4YjAyZTcwMDQ0NDNiYmJhYWQwN2VhOTNkZTgwYWU3ZGI2ZTE5NzE1NzBiYzRhZDFm"
-  },
   "mugler-angel-nova": {
    "naam": "Angel Nova",
    "merk": "Thierry Mugler",
@@ -3446,6 +3514,14 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/zoom-front-16448-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MTAwNzI1fGltYWdlL2pwZWd8YUdFeUwyaGlaaTg0T1RneU5URXpNVEl6TXpVNEwzcHZiMjB0Wm5KdmJuUXRNVFkwTkRoZk9UVTBlREV4T1RJfDIzMTRjYWU3YWZmZDRhMDRjMTIxYzQwOWJiMzc0OTRiYjliOTA5NjYwNGNhMjNhMzcxMTU3ZmYzMDI1M2Q3MGU"
   },
+  "lancome-hypnose": {
+   "naam": "Hypnôse",
+   "merk": "Lancôme",
+   "concentratie": "EDP",
+   "beschrijving": "Fluweelzachte bloemig-houtachtige geur met pruim en iris, ontworpen als sensuele avondgeur.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-286829-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODAwNTF8aW1hZ2UvanBlZ3xhR1JqTDJoaU1TOHhNakV6TURJd09UY3lOalE1TkM5d2NtUXRabkp2Ym5RdE1qZzJPREk1WHprMU5IZ3hNVGt5TG1wd1p3fDEzZGQ3ZGE0M2E5N2I3NGM5MzM0ZmI0NWIyOWMwYmZmNTBlOGQ4ZGI0MjM0YTQ4MDVmMzk0NjY3YTVjYzRiZTU"
+  },
   "ysl-mon-paris-intense": {
    "naam": "Mon Paris Intensément",
    "merk": "Yves Saint Laurent",
@@ -3459,14 +3535,6 @@
    "merk": "Chanel",
    "concentratie": "EDP",
    "beschrijving": "Warm bloemig-amberparfum uit de jaren 90 dat balanceert tussen fris en zwoel, een stille klassieker.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
-  "elie-saab-le-parfum-intense": {
-   "naam": "Le Parfum Intense",
-   "merk": "Elie Saab",
-   "concentratie": "EDP",
-   "beschrijving": "Intensere, zoetere variant op Le Parfum met extra vanille voor koudere seizoenen.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3486,19 +3554,11 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "juicy-couture-couture-couture": {
-   "naam": "Couture Couture",
-   "merk": "Juicy Couture",
+  "elie-saab-le-parfum-intense": {
+   "naam": "Le Parfum Intense",
+   "merk": "Elie Saab",
    "concentratie": "EDP",
-   "beschrijving": "Een elegantere, meer verfijnde bloemig-amberige geur dan de fruitige stijl van de andere Juicy-parfums.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
-  "chopard-enchanted": {
-   "naam": "Enchanted",
-   "merk": "Chopard",
-   "concentratie": "EDP",
-   "beschrijving": "Een fruitig-bloemige geur met sappige lychee en jasmijn op een zoete amberbasis.",
+   "beschrijving": "Intensere, zoetere variant op Le Parfum met extra vanille voor koudere seizoenen.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3510,6 +3570,14 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
+  "chanel-no5-edp": {
+   "naam": "No 5 Eau de Parfum",
+   "merk": "Chanel",
+   "concentratie": "EDP",
+   "beschrijving": "De meest iconische damesparfum ooit, aldehydisch bloemig met poederachtige diepte en tijdloze, direct herkenbare uitstraling.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
   "jpg-classique-edp": {
    "naam": "Classique Eau de Parfum",
    "merk": "Jean Paul Gaultier",
@@ -3518,11 +3586,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "chloe-love-story": {
-   "naam": "Love Story",
-   "merk": "Chloé",
+  "victorias-secret-very-sexy": {
+   "naam": "Very Sexy",
+   "merk": "Victoria's Secret",
    "concentratie": "EDP",
-   "beschrijving": "Een romantische witte bloemengeur rond sinaasappelbloesem en jasmijn met een zachte vanillebasis.",
+   "beschrijving": "Sensuele bloemig-oosterse geur met jasmijn en vanille, een van de langst meegaande klassiekers van Victoria's Secret.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "rochas-byzance": {
+   "naam": "Byzance",
+   "merk": "Rochas",
+   "concentratie": "EDP",
+   "beschrijving": "Weelderige bloemig-oosterse geur uit 1987, in 2019 opnieuw uitgebracht, met een rozerig-amberige signatuur.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -4050,8 +4126,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -4078,7 +4152,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -4088,7 +4161,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -4096,7 +4168,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -4241,7 +4312,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -4259,8 +4329,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -4304,7 +4372,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -4316,7 +4383,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -4331,9 +4397,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

@@ -24,25 +24,25 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 370,
-   "kandidaten": 335,
+   "totaal": 738,
+   "voorWie": 402,
+   "kandidaten": 362,
    "binnenBudget": 42,
    "teKoop": 6,
    "volledig": 1,
    "goed": 4,
    "apartGezet": {
     "zelfdeGeur": 0,
-    "alternatieven": 35
+    "alternatieven": 40
    }
   },
-  "maximum": 7,
+  "maximum": 9,
   "weinigInfo": false,
   "top": [
    {
     "id": "cacharel-amor-amor",
-    "punten": 7,
-    "puntenTonen": 7,
+    "punten": 9,
+    "puntenTonen": 9,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -80,9 +80,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -120,18 +120,19 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: speels en fris.",
-     "Aanwezig, maar nooit te veel.",
-     "Doet het goed op een gewone dag als het buiten warm is."
+     "Doet het goed op een gewone dag als het buiten warm is.",
+     "Je wilde iets speels en fris, en daar zit je met deze goed.",
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "calvin-klein-ck-one",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -168,9 +169,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -203,17 +204,18 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: speels en fris.",
-     "Mooi voor een gewone dag als het buiten warm is."
+     "Mooi voor een gewone dag als het buiten warm is.",
+     "Je wilde iets speels en fris, en daar zit je met deze goed."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": true
    },
    {
     "id": "davidoff-cool-water-woman",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -250,9 +252,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -285,17 +287,18 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je vroeg om iets speels en fris, en dat is precies wat deze doet.",
-     "Doet het goed op een gewone dag als het buiten warm is."
+     "Doet het goed op een gewone dag als het buiten warm is.",
+     "Speels en fris, zei je. Dat past precies bij deze geur."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": true
    },
    {
     "id": "cacharel-anais-anais",
-    "punten": 5.5,
-    "puntenTonen": 5.5,
-    "percentage": 78,
+    "punten": 7.5,
+    "puntenTonen": 7.5,
+    "percentage": 83,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -333,9 +336,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -368,18 +371,19 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Past bij een gewone dag, zeker als het buiten warm is.",
-     "Je noemde iets fris. Dat ruik je hier terug."
+     "Draag het op een gewone dag, als het buiten warm is.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Je ruikt er het frisse in, waar je om vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "versace-crystal-noir",
     "punten": 2,
     "puntenTonen": 2,
-    "percentage": 28,
+    "percentage": 22,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -416,7 +420,7 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 0,
       "punten": 0,
       "raak": [],
@@ -456,16 +460,17 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Aanwezig, maar nooit te veel."
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
-    "goedOmTeWeten": "Deze is op zijn best in de kou, op een warme zomerdag is hij wat zwaar.",
+    "goedOmTeWeten": "Deze is op zijn best in de kou. Op een warme zomerdag is het wat zwaar.",
+    "wetenSoort": "seizoen",
     "gelijkeStand": true
    },
    {
     "id": "vr-flowerbomb",
     "punten": 2,
     "puntenTonen": 2,
-    "percentage": 28,
+    "percentage": 22,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -502,7 +507,7 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 0,
       "punten": 0,
       "raak": [],
@@ -550,14 +555,15 @@
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
    {
     "id": "ariana-grande-cloud-pink",
-    "punten": 7,
-    "puntenTonen": 7,
+    "punten": 9,
+    "puntenTonen": 9,
     "percentage": 100,
     "gelijkMetVorige": false,
     "criteria": [
@@ -595,9 +601,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -607,18 +613,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Als je speels en fris in een flesje vraagt, kom je hier uit.",
-     "Niet te veel en niet te weinig, zoals je zocht.",
-     "Past bij een gewone dag, zeker als het buiten warm is."
+     "Draag het op een gewone dag, als het buiten warm is.",
+     "Precies wat je beschreef: speels en fris.",
+     "Niet te veel en niet te weinig, precies wat je vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "moschino-cheap-and-chic",
-    "punten": 7,
-    "puntenTonen": 7,
+    "punten": 9,
+    "puntenTonen": 9,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -656,9 +663,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -668,18 +675,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Iets speels en fris, zei je. Dat is deze geur ten voeten uit.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
-     "Mooi voor een gewone dag als het buiten warm is."
+     "Mooi voor een gewone dag als het buiten warm is.",
+     "Vraag je om iets speels en fris in een flesje, dan kom je hier uit.",
+     "Je ruikt het goed, maar het vult niet de hele kamer."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "victorias-secret-love-spell",
-    "punten": 7,
-    "puntenTonen": 7,
+    "punten": 9,
+    "puntenTonen": 9,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -717,9 +725,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -729,18 +737,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: speels en fris.",
-     "Aanwezig, maar nooit te veel.",
-     "Mooi voor een gewone dag als het buiten warm is."
+     "Mooi voor een gewone dag als het buiten warm is.",
+     "Je wilde iets speels en fris, en daar zit je met deze goed.",
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "victorias-secret-pure-seduction",
-    "punten": 7,
-    "puntenTonen": 7,
+    "punten": 9,
+    "puntenTonen": 9,
     "percentage": 100,
     "gelijkMetVorige": true,
     "criteria": [
@@ -778,9 +787,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -790,19 +799,20 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: speels en fris.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Een geur voor een gewone dag als het buiten warm is."
+     "Een geur voor een gewone dag als het buiten warm is.",
+     "Je wilde iets speels en fris, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "ariana-grande-ari",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": false,
     "criteria": [
      {
@@ -839,9 +849,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -851,18 +861,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Speels en fris: dat zocht je, en dat krijg je hier.",
-     "Doet het goed op een gewone dag als het buiten warm is."
+     "Doet het goed op een gewone dag als het buiten warm is.",
+     "Je omschreef haar als speels en fris, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "calvin-klein-euphoria-blossom",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -899,9 +910,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -911,18 +922,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: speels en fris.",
-     "Doet het goed op een gewone dag als het buiten warm is."
+     "Doet het goed op een gewone dag als het buiten warm is.",
+     "Je wilde iets speels en fris, en daar zit je met deze goed."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "hugo-boss-orange-women",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -959,9 +971,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -971,18 +983,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Speels en fris: dat zocht je, en dat krijg je hier.",
-     "Mooi voor een gewone dag als het buiten warm is."
+     "Mooi voor een gewone dag als het buiten warm is.",
+     "Je omschreef haar als speels en fris, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "lacoste-l1212-pour-elle-sparkling",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -1019,9 +1032,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -1031,18 +1044,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Je zocht iets speels en fris. Dat is deze.",
-     "Doet het goed op een gewone dag als het buiten warm is."
+     "Doet het goed op een gewone dag als het buiten warm is.",
+     "Je zocht iets speels en fris. Dat is deze."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "lacoste-touch-of-pink",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -1079,9 +1093,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -1091,18 +1105,19 @@
     ],
     "koop": null,
     "redenen": [
-     "Je zocht iets speels en fris. Dat is deze.",
-     "Past bij een gewone dag, zeker als het buiten warm is."
+     "Draag het op een gewone dag, als het buiten warm is.",
+     "Je zocht iets speels en fris. Dat is deze."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    },
    {
     "id": "moschino-funny",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 85,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 88,
     "gelijkMetVorige": true,
     "criteria": [
      {
@@ -1139,9 +1154,9 @@
      },
      {
       "sleutel": "seizoen",
-      "gewicht": 1,
+      "gewicht": 3,
       "score": 1,
-      "punten": 1,
+      "punten": 3,
       "raak": [
        "lente_zomer"
       ],
@@ -1151,10 +1166,11 @@
     ],
     "koop": null,
     "redenen": [
-     "Speels en fris: dat zocht je, en dat krijg je hier.",
-     "Mooi voor een gewone dag als het buiten warm is."
+     "Mooi voor een gewone dag als het buiten warm is.",
+     "Je omschreef haar als speels en fris, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": true
    }
@@ -1174,7 +1190,9 @@
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "vr-flowerbomb",
@@ -1314,6 +1332,13 @@
   ],
   "trechterLeden": {
    "voorWie": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -1608,7 +1633,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -1624,8 +1648,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -1652,7 +1674,6 @@
     "rasasi-hawas-for-her",
     "rasasi-hawas-gold-for-her",
     "rasasi-la-yuqawam-for-her",
-    "rasasi-rare-gold",
     "rasasi-illusion-for-her",
     "rasasi-al-reef-rose",
     "armaf-club-de-nuit-woman-intense",
@@ -1662,7 +1683,6 @@
     "armaf-ladies-night-silver",
     "armaf-odyssey-mademoiselle",
     "armaf-womens-only",
-    "armaf-niche-rose-amor",
     "lattafa-yara",
     "lattafa-yara-candy",
     "lattafa-yara-moi",
@@ -1670,7 +1690,6 @@
     "lattafa-fakhar-rose",
     "lattafa-eclaire",
     "lattafa-ana-abiyedh-dames",
-    "lattafa-ana-abiyedh-sapphire",
     "lattafa-hayaati-gold-edition",
     "lattafa-velvet-musk",
     "ajmal-sahara",
@@ -1683,9 +1702,47 @@
     "afnan-supremacy-in-white",
     "afnan-supremacy-pink",
     "afnan-highness-purple",
-    "afnan-highness-silver"
+    "afnan-highness-silver",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling",
+    "armaf-club-de-nuit-untold",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-amber-wood",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -1980,7 +2037,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -1996,8 +2052,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2020,7 +2074,30 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "binnenBudget": [
     "cacharel-anais-anais",
@@ -2679,8 +2756,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -2707,7 +2782,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -2717,7 +2791,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -2725,7 +2798,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -2870,7 +2942,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -2888,8 +2959,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -2933,7 +3002,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -2945,7 +3013,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -2960,9 +3027,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

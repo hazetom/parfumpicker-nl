@@ -31,33 +31,33 @@
    }
   ],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 382,
-   "kandidaten": 342,
-   "binnenBudget": 307,
+   "totaal": 738,
+   "voorWie": 395,
+   "kandidaten": 359,
+   "binnenBudget": 314,
    "teKoop": 98,
    "volledig": 0,
    "goed": 0,
    "apartGezet": {
     "zelfdeGeur": 1,
-    "alternatieven": 38
+    "alternatieven": 34
    }
   },
-  "maximum": 11,
+  "maximum": 12,
   "weinigInfo": false,
   "top": [
    {
     "id": "ysl-y-edp",
-    "punten": 7.166666667,
-    "puntenTonen": 7.1,
-    "percentage": 64,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.833333333333333,
-      "punten": 4.166666667,
+      "punten": 5,
       "ruw": 0.4916666666666666,
       "niveau": "sterk",
       "met": "hermes-terre-dhermes",
@@ -130,106 +130,25 @@
     },
     "redenen": [
      "Hij draagt Terre d'Hermès, en deze heeft datzelfde houtige en frisse.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Past goed bij een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "guerlain-vetiver",
-    "punten": 6.841269841,
-    "puntenTonen": 6.8,
-    "percentage": 61,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.16825396825396804,
-      "punten": 0.841269841,
-      "ruw": 0.25888888888888884,
-      "niveau": "overlap",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "houtig",
-       "vetiver"
-      ],
-      "tekst": "Enige overlap met Terre d'Hermès: deelt houtig en vetiver"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": {
-     "vanaf": 102.6,
-     "vanafMl": 100,
-     "maat": {
-      "ml": 100,
-      "prijs": 102.6,
-      "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 100,
-       "prijs": 102.6,
-       "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Dit is wat je beschreef: klassiek en verfijnd.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Past goed bij een gewone dag of een werkdag."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "burberry-hero",
-    "punten": 6.375,
-    "puntenTonen": 6.3,
-    "percentage": 57,
+    "punten": 7.25,
+    "puntenTonen": 7.2,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.8749999999999998,
-      "punten": 4.375,
+      "punten": 5.25,
       "ruw": 0.50625,
       "niveau": "sterk",
       "met": "hermes-terre-dhermes",
@@ -310,20 +229,104 @@
      "Mooi voor een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
-    "id": "ysl-lhomme",
-    "punten": 6,
-    "puntenTonen": 6,
-    "percentage": 54,
+    "id": "guerlain-vetiver",
+    "punten": 7.00952381,
+    "puntenTonen": 7,
+    "percentage": 58,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.6,
+      "gewicht": 6,
+      "score": 0.16825396825396804,
+      "punten": 1.00952381,
+      "ruw": 0.25888888888888884,
+      "niveau": "overlap",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "houtig",
+       "vetiver"
+      ],
+      "tekst": "Enige overlap met Terre d'Hermès: deelt houtig en vetiver"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
       "punten": 3,
+      "raak": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": {
+     "vanaf": 102.6,
+     "vanafMl": 100,
+     "maat": {
+      "ml": 100,
+      "prijs": 102.6,
+      "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 102.6,
+       "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Je wilde iets klassieks en verfijnds, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Past goed bij een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "ysl-lhomme",
+    "punten": 6.6,
+    "puntenTonen": 6.6,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.6,
+      "punten": 3.6,
       "ruw": 0.41000000000000003,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -393,25 +396,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dat houtig ken je van Terre d'Hermès. Deze doet er iets eigens mee.",
-     "Niet te veel en niet te weinig, zoals je zocht.",
+     "Het houtige van Terre d'Hermès zit er ook in, maar deze doet er iets eigens mee.",
+     "Niet te veel en niet te weinig, precies wat je vroeg.",
      "Doet het goed op een gewone dag of een werkdag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "armani-acqua-di-gio",
-    "punten": 5.884615385,
-    "puntenTonen": 5.8,
-    "percentage": 52,
+    "punten": 6.461538462,
+    "puntenTonen": 6.4,
+    "percentage": 53,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.5769230769230769,
-      "punten": 2.884615385,
+      "punten": 3.461538462,
       "ruw": 0.40192307692307694,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -486,119 +490,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Net als Terre d'Hermès heeft deze een zilte kant, maar hij slaat zijn eigen weg in.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Net als Terre d'Hermès heeft deze een zilte kant, maar verder is het een eigen geur.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Op zijn best op een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "kenzo-homme",
-    "punten": 5.642857143,
-    "puntenTonen": 5.6,
-    "percentage": 50,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.2285714285714286,
-      "punten": 1.142857143,
-      "ruw": 0.28,
-      "niveau": "overlap",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "houtig",
-       "geranium",
-       "vetiver"
-      ],
-      "tekst": "Enige overlap met Terre d'Hermès: deelt houtig, geranium en vetiver"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.5,
-      "punten": 1.5,
-      "raak": [
-       "klassiek"
-      ],
-      "mis": [
-       "verfijnd"
-      ],
-      "tekst": "Past bij klassiek, minder bij verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": {
-     "vanaf": 48,
-     "vanafMl": 40,
-     "maat": {
-      "ml": 110,
-      "prijs": 87.2,
-      "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 40,
-       "prijs": 48,
-       "url": "https://www.awin1.com/pclick.php?p=44717410619&a=879793&m=16319"
-      },
-      {
-       "ml": 60,
-       "prijs": 65.6,
-       "url": "https://www.awin1.com/pclick.php?p=35274068705&a=879793&m=16319"
-      },
-      {
-       "ml": 110,
-       "prijs": 87.2,
-       "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Je merkt hem, zonder dat hij zich opdringt.",
-     "Je ruikt er het klassieke in, precies waar je om vroeg.",
-     "Past goed bij een gewone dag of een werkdag."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "prada-luna-rossa-ocean",
-    "punten": 5.5,
-    "puntenTonen": 5.5,
+    "punten": 6.1,
+    "puntenTonen": 6.1,
     "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.6,
-      "punten": 3,
+      "punten": 3.6,
       "ruw": 0.41000000000000003,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -674,23 +585,207 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Familie van Terre d'Hermès: ook zilt, maar met een eigen karakter.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Een beetje familie van Terre d'Hermès: ook zilt, maar net anders.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
      "Mooi voor een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "kenzo-homme",
+    "punten": 5.871428571,
+    "puntenTonen": 5.8,
+    "percentage": 48,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.2285714285714286,
+      "punten": 1.371428571,
+      "ruw": 0.28,
+      "niveau": "overlap",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "houtig",
+       "geranium",
+       "vetiver"
+      ],
+      "tekst": "Enige overlap met Terre d'Hermès: deelt houtig, geranium en vetiver"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "klassiek"
+      ],
+      "mis": [
+       "verfijnd"
+      ],
+      "tekst": "Past bij klassiek, minder bij verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": {
+     "vanaf": 48,
+     "vanafMl": 40,
+     "maat": {
+      "ml": 110,
+      "prijs": 87.2,
+      "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 40,
+       "prijs": 48,
+       "url": "https://www.awin1.com/pclick.php?p=44717410619&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 65.6,
+       "url": "https://www.awin1.com/pclick.php?p=35274068705&a=879793&m=16319"
+      },
+      {
+       "ml": 110,
+       "prijs": 87.2,
+       "url": "https://www.awin1.com/pclick.php?p=41748072285&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Je merkt het, zonder dat het opdringerig wordt.",
+     "Vooral het klassieke dat je noemde, past bij deze geur.",
+     "Past goed bij een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "azzaro-chrome",
+    "punten": 5.545454545,
+    "puntenTonen": 5.5,
+    "percentage": 45,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.5909090909090907,
+      "punten": 3.545454545,
+      "ruw": 0.4068181818181818,
+      "niveau": "verwant",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "citrus",
+       "houtig",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Terre d'Hermès: deelt citrus, houtig en ceder"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "tekst": "Past niet bij klassiek en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "gemiddeld",
+      "klasse": "subtiel",
+      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": {
+     "vanaf": 68.8,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 100,
+      "prijs": 92.8,
+      "url": "https://www.awin1.com/pclick.php?p=23404447035&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 68.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 92.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404447035&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Net als Terre d'Hermès heeft deze een zilte kant, maar verder is het een eigen geur.",
+     "Past goed bij een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "guerlain-habit-rouge",
     "punten": 5.5,
     "puntenTonen": 5.5,
-    "percentage": 50,
+    "percentage": 45,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0,
       "punten": 0,
       "ruw": 0.11,
@@ -766,25 +861,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: klassiek en verfijnd.",
-     "Niet te veel en niet te weinig, zoals je zocht.",
+     "Je wilde iets klassieks en verfijnds, en daar zit je met deze goed.",
+     "Niet te veel en niet te weinig, precies wat je vroeg.",
      "Een geur voor een werkdag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "montblanc-legend",
-    "punten": 5.24025974,
-    "puntenTonen": 5.2,
-    "percentage": 47,
+    "punten": 5.388311688,
+    "puntenTonen": 5.3,
+    "percentage": 44,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.14805194805194805,
-      "punten": 0.74025974,
+      "punten": 0.888311688,
       "ruw": 0.25181818181818183,
       "niveau": "geen",
       "met": "hermes-terre-dhermes",
@@ -859,112 +955,28 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
-     "Het klassieke dat je noemde, zit hier mooi in.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
+     "Je noemde iets klassieks. Dat ruik je hier terug.",
      "Op zijn best op een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "dior-eau-sauvage",
-    "punten": 5,
-    "puntenTonen": 5,
-    "percentage": 45,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0,
-      "punten": 0,
-      "ruw": 0.11,
-      "niveau": "geen",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "citrus"
-      ],
-      "tekst": "Weinig overlap met Terre d'Hermès"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "gemiddeld",
-      "klasse": "subtiel",
-      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": {
-     "vanaf": 79.2,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 100,
-      "prijs": 108.48,
-      "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 79.2,
-       "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 108.48,
-       "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Klassiek en verfijnd: dat zocht je, en dat krijg je hier.",
-     "Mooi voor een gewone dag of een werkdag."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": null,
     "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
    {
     "id": "montblanc-starwalker",
-    "punten": 8,
-    "puntenTonen": 8,
+    "punten": 8.7,
+    "puntenTonen": 8.7,
     "percentage": 72,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.6999999999999997,
-      "punten": 3.5,
+      "punten": 4.2,
       "ruw": 0.44499999999999995,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -1014,94 +1026,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Er zit iets van Terre d'Hermès in: houtig, in een eigen jasje.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Vooral het klassieke dat je zocht, komt hier goed uit."
+     "Er zit iets van Terre d'Hermès in: ook houtig, maar niet hetzelfde.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Van wat je noemde, zit vooral het klassieke erin."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
-    "id": "issey-miyake-leau-dissey-pour-homme-intense",
-    "punten": 7.952380952,
-    "puntenTonen": 7.9,
-    "percentage": 71,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.3904761904761904,
-      "punten": 1.952380952,
-      "ruw": 0.33666666666666667,
-      "niveau": "overlap",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "citrus",
-       "houtig",
-       "peper",
-       "vetiver",
-       "ceder"
-      ],
-      "tekst": "Enige overlap met Terre d'Hermès: deelt citrus, houtig en peper"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Dit is wat je beschreef: klassiek en verfijnd.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Mooi voor een gewone dag of een werkdag."
-    ],
-    "goedOmTeWeten": null,
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
     "id": "bvlgari-man-wood-essence",
-    "punten": 7.880952381,
-    "puntenTonen": 7.8,
+    "punten": 8.557142857,
+    "puntenTonen": 8.5,
     "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.676190476190476,
-      "punten": 3.380952381,
+      "punten": 4.057142857,
       "ruw": 0.43666666666666665,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -1151,26 +1096,96 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat houtig ken je van Terre d'Hermès. Deze doet er iets eigens mee.",
-     "Aanwezig, maar nooit te veel.",
-     "Vooral het verfijnde dat je zocht, komt hier goed uit."
+     "Het houtige van Terre d'Hermès zit er ook in, maar deze doet er iets eigens mee.",
+     "Je ruikt het wel, maar het is nooit te veel.",
+     "Van wat je noemde, zit vooral het verfijnde erin."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "issey-miyake-leau-dissey-pour-homme-intense",
+    "punten": 8.342857143,
+    "puntenTonen": 8.3,
+    "percentage": 69,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.3904761904761904,
+      "punten": 2.342857143,
+      "ruw": 0.33666666666666667,
+      "niveau": "overlap",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "citrus",
+       "houtig",
+       "peper",
+       "vetiver",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Terre d'Hermès: deelt citrus, houtig en peper"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Je wilde iets klassieks en verfijnds, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Mooi voor een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "chanel-platinum-egoiste",
-    "punten": 7.714285714,
-    "puntenTonen": 7.7,
-    "percentage": 70,
+    "punten": 8.057142857,
+    "puntenTonen": 8,
+    "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.3428571428571428,
-      "punten": 1.714285714,
+      "punten": 2.057142857,
       "ruw": 0.32,
       "niveau": "overlap",
       "met": "hermes-terre-dhermes",
@@ -1216,26 +1231,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: klassiek en verfijnd.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Je wilde iets klassieks en verfijnds, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
      "Een geur voor een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
     "id": "dior-eau-sauvage-extreme",
-    "punten": 7.535714286,
-    "puntenTonen": 7.5,
-    "percentage": 68,
+    "punten": 7.842857143,
+    "puntenTonen": 7.8,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.30714285714285705,
-      "punten": 1.535714286,
+      "punten": 1.842857143,
       "ruw": 0.3075,
       "niveau": "overlap",
       "met": "hermes-terre-dhermes",
@@ -1284,26 +1300,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Je vroeg om iets klassieks en verfijnds, en dat is precies wat deze doet.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Klassiek en verfijnd, zei je. Dat past precies bij deze geur.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Op zijn best op een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€",
     "gelijkeStand": false
    },
    {
     "id": "versace-pour-homme",
-    "punten": 7.488095238,
-    "puntenTonen": 7.4,
-    "percentage": 67,
+    "punten": 7.785714286,
+    "puntenTonen": 7.7,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.2976190476190476,
-      "punten": 1.488095238,
+      "punten": 1.785714286,
       "ruw": 0.3041666666666667,
       "niveau": "overlap",
       "met": "hermes-terre-dhermes",
@@ -1350,93 +1367,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: klassiek en verfijnd.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Je wilde iets klassieks en verfijnds, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
      "Op zijn best op een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "dior-eau-sauvage-parfum",
-    "punten": 7.194805195,
-    "puntenTonen": 7.1,
-    "percentage": 64,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.2389610389610389,
-      "punten": 1.194805195,
-      "ruw": 0.28363636363636363,
-      "niveau": "overlap",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "citrus",
-       "houtig",
-       "vetiver",
-       "ceder"
-      ],
-      "tekst": "Enige overlap met Terre d'Hermès: deelt citrus, houtig en vetiver"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Als je klassiek en verfijnd in een flesje vraagt, kom je hier uit.",
-     "Aanwezig, maar nooit te veel.",
-     "Past goed bij een gewone dag of een werkdag."
-    ],
-    "goedOmTeWeten": null,
-    "prijsklasse": "€€€",
-    "gelijkeStand": false
-   },
-   {
     "id": "kenzo-homme-boisee",
-    "punten": 7.142857143,
-    "puntenTonen": 7.1,
-    "percentage": 64,
+    "punten": 7.471428571,
+    "puntenTonen": 7.4,
+    "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.3285714285714285,
-      "punten": 1.642857143,
+      "punten": 1.971428571,
       "ruw": 0.315,
       "niveau": "overlap",
       "met": "hermes-terre-dhermes",
@@ -1485,92 +1436,27 @@
     ],
     "koop": null,
     "redenen": [
-     "Je vroeg om iets klassieks en verfijnds, en dat is precies wat deze doet.",
+     "Klassiek en verfijnd, zei je. Dat past precies bij deze geur.",
      "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen.",
      "Mooi voor een werkdag."
     ],
     "goedOmTeWeten": null,
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "ch-men",
-    "punten": 6.976190476,
-    "puntenTonen": 6.9,
-    "percentage": 62,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.19523809523809513,
-      "punten": 0.976190476,
-      "ruw": 0.2683333333333333,
-      "niveau": "overlap",
-      "met": "hermes-terre-dhermes",
-      "gedeeld": [
-       "houtig",
-       "grapefruit",
-       "vetiver"
-      ],
-      "tekst": "Enige overlap met Terre d'Hermès: deelt houtig, grapefruit en vetiver"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "kantoor"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en kantoor"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Iets klassieks en verfijnds, zei je. Dat is deze geur ten voeten uit.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
-     "Doet het goed op een gewone dag of een werkdag, zoals je zocht."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "bvlgari-man-glacial-essence",
-    "punten": 6.954545455,
-    "puntenTonen": 6.9,
-    "percentage": 62,
+    "punten": 7.445454545,
+    "puntenTonen": 7.4,
+    "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.49090909090909085,
-      "punten": 2.454545455,
+      "punten": 2.945454545,
       "ruw": 0.3718181818181818,
       "niveau": "verwant",
       "met": "hermes-terre-dhermes",
@@ -1618,12 +1504,151 @@
     ],
     "koop": null,
     "redenen": [
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Je noemde iets verfijnds. Dat ruik je hier terug.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Je ruikt er het verfijnde in, waar je om vroeg.",
      "Op zijn best op een gewone dag of een werkdag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "dior-eau-sauvage-parfum",
+    "punten": 7.433766234,
+    "puntenTonen": 7.4,
+    "percentage": 61,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.2389610389610389,
+      "punten": 1.433766234,
+      "ruw": 0.28363636363636363,
+      "niveau": "overlap",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "citrus",
+       "houtig",
+       "vetiver",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Terre d'Hermès: deelt citrus, houtig en vetiver"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Precies wat je beschreef: klassiek en verfijnd.",
+     "Je ruikt het wel, maar het is nooit te veel.",
+     "Past goed bij een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "tom-ford-grey-vetiver",
+    "punten": 7.338961039,
+    "puntenTonen": 7.3,
+    "percentage": 60,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.47316017316017306,
+      "punten": 2.838961039,
+      "ruw": 0.3656060606060606,
+      "niveau": "verwant",
+      "met": "hermes-terre-dhermes",
+      "gedeeld": [
+       "citrus",
+       "grapefruit",
+       "sinaasappel",
+       "peper",
+       "vetiver"
+      ],
+      "tekst": "Verwant aan Terre d'Hermès: deelt citrus, grapefruit en sinaasappel"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "klassiek"
+      ],
+      "mis": [
+       "verfijnd"
+      ],
+      "tekst": "Past bij klassiek, minder bij verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "kantoor"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en kantoor"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen.",
+     "Deze heeft het klassieke dat je zocht.",
+     "Mooi voor een gewone dag of een werkdag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€€",
     "gelijkeStand": false
    }
   ],
@@ -1654,7 +1679,9 @@
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "dior-sauvage-edt",
@@ -2031,6 +2058,28 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
+    "lattafa-ana-abiyedh-dames",
+    "lattafa-velvet-musk",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -2162,7 +2211,6 @@
     "adidas-victory-league",
     "adidas-dynamic-pulse",
     "adidas-fresh-impact",
-    "zara-tuscany-leather",
     "nautica-blue",
     "nautica-voyage-sport",
     "nautica-voyage-n83",
@@ -2180,8 +2228,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -2205,7 +2251,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -2225,7 +2270,6 @@
     "rasasi-hawas-extreme",
     "rasasi-rijaal",
     "rasasi-blu-pour-homme",
-    "rasasi-green-tea",
     "rasasi-al-wisam-evening",
     "armaf-club-de-nuit-untold",
     "armaf-club-de-nuit-intense-man-parfum",
@@ -2237,7 +2281,6 @@
     "lattafa-raghba",
     "lattafa-asad",
     "lattafa-fakhar",
-    "lattafa-badee-al-oud-sport",
     "lattafa-qaed-al-fursan-unlimited",
     "al-haramain-amber-oud-gold-edition",
     "al-haramain-laventure",
@@ -2252,10 +2295,7 @@
     "afnan-supremacy-silver",
     "afnan-turathi-blue",
     "afnan-supremacy-not-only-intense",
-    "swiss-arabian-shaghaf-oud",
-    "swiss-arabian-layali-al-reef",
-    "swiss-arabian-wafi-layali",
-    "swiss-arabian-shaghaf"
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
     "dior-sauvage-edt",
@@ -2411,6 +2451,26 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -2559,8 +2619,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -2583,7 +2641,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -2742,6 +2799,15 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "kayali-vanilla-28",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -2881,7 +2947,6 @@
     "parfums-de-marly-pegasus",
     "parfums-de-marly-percival",
     "parfums-de-marly-greenley",
-    "maison-francis-kurkdjian-gentleman-only",
     "montale-intense-cafe",
     "montale-aoud-lime",
     "montale-blue-amber",
@@ -2892,7 +2957,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -2912,43 +2976,45 @@
    ],
    "teKoop": [
     "ysl-y-edp",
-    "guerlain-vetiver",
     "burberry-hero",
+    "guerlain-vetiver",
     "ysl-lhomme",
     "armani-acqua-di-gio",
-    "kenzo-homme",
     "prada-luna-rossa-ocean",
+    "kenzo-homme",
+    "azzaro-chrome",
     "guerlain-habit-rouge",
     "montblanc-legend",
     "dior-eau-sauvage",
-    "azzaro-chrome",
+    "versace-man-eau-fraiche",
+    "ch-212-men",
+    "boss-bottled-tonic",
+    "ysl-lhomme-le-parfum",
     "hugo-boss-boss-bottled-parfum",
     "ck-eternity",
     "boss-bottled",
-    "ch-212-men",
-    "ysl-lhomme-le-parfum",
-    "prada-lhomme-intense",
-    "versace-man-eau-fraiche",
     "dolce-gabbana-k-edt",
-    "boss-bottled-tonic",
+    "prada-lhomme-intense",
     "dolce-gabbana-pour-homme",
     "boss-bottled-night",
+    "ysl-y-edp-intense",
     "dior-homme",
     "jean-paul-gaultier-le-beau-le-parfum",
     "guerlain-lhomme-ideal",
     "ysl-myslf",
     "ysl-y-edt",
-    "ysl-y-edp-intense",
     "issey-leau-dissey",
+    "dolce-gabbana-k-edp",
     "dolce-gabbana-the-one-for-men-edp",
     "givenchy-pi",
     "dior-dior-homme-parfum",
-    "prada-luna-rossa",
     "ysl-la-nuit-de-lhomme-eau-de-parfum",
+    "prada-luna-rossa",
     "dior-homme-intense",
-    "dolce-gabbana-k-edp",
-    "hermes-h24",
     "dg-light-blue-homme",
+    "hermes-h24",
+    "versace-eros-flame",
+    "gucci-guilty-absolute-pour-homme-edp",
     "versace-dylan-blue",
     "giorgio-armani-acqua-di-gio-eau-de-parfum",
     "emporio-armani-he",
@@ -2957,10 +3023,9 @@
     "boss-bottled-infinite",
     "hugo-man",
     "giorgio-armani-code-eau-de-parfum",
-    "gucci-guilty-absolute-pour-homme-edp",
     "davidoff-cool-water",
-    "versace-eros-flame",
     "montblanc-legend-spirit",
+    "davidoff-cool-water-intense",
     "jpg-le-beau",
     "dg-the-one-men",
     "dior-homme-sport",
@@ -2974,7 +3039,6 @@
     "emporio-armani-stronger-with-you-parfum",
     "givenchy-gentleman-edp",
     "jpg-le-male",
-    "davidoff-cool-water-intense",
     "montblanc-explorer",
     "ysl-nuit-homme",
     "calvin-klein-ck-one",
@@ -2983,11 +3047,11 @@
     "paco-phantom",
     "boss-the-scent",
     "ysl-y-le-parfum",
+    "burberry-hero-parfum",
+    "givenchy-gentleman-boisee",
     "paco-invictus",
     "valentino-uomo-born-in-roma",
     "dior-sauvage-eau-de-parfum",
-    "burberry-hero-parfum",
-    "givenchy-gentleman-boisee",
     "dior-fahrenheit",
     "versace-eros-edt",
     "paco-invictus-victory",
@@ -3030,14 +3094,6 @@
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw"
   },
-  "guerlain-vetiver": {
-   "naam": "Vetiver",
-   "merk": "Guerlain",
-   "concentratie": "EDT",
-   "beschrijving": "Dé referentie-vetivergeur - aards, droog en tijdloos, geliefd bij kenners.",
-   "familie_hoofd": "Houtachtig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-548209-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Mjg4NDQ5fGltYWdlL2pwZWd8YUdVeUwyZzNZUzh4TWpBM01ERTNOakE1TmpJNE5pOXdjbVF0Wm5KdmJuUXROVFE0TWpBNVh6azFOSGd4TVRreUxtcHdad3wwODg3ZDc5ZDU1MmQzMjE1MDcxN2MwNjY0YjE4YzgxMzc3MTA2ZDM3OTBjNjhkODY2M2FiMmZhZjYwMzA0ZTdj"
-  },
   "burberry-hero": {
    "naam": "Hero",
    "merk": "Burberry",
@@ -3045,6 +3101,14 @@
    "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1198217-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjI2NjMxfGltYWdlL2pwZWd8YURjeEwyZ3hNaTh4TURFd01UVTVPVEF4TURnME5pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJeE4xODVOVFI0TVRFNU1pNXFjR2N8MWVmOGE3ZmRlYjIyNzQ0OTQyNjYxMGFiMDEwNmExNDhlMGZmZTA5NDAxMWE2ZDkzNDM5ZmVhY2M3Mjg0YThmOA"
+  },
+  "guerlain-vetiver": {
+   "naam": "Vetiver",
+   "merk": "Guerlain",
+   "concentratie": "EDT",
+   "beschrijving": "Dé referentie-vetivergeur - aards, droog en tijdloos, geliefd bij kenners.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-548209-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Mjg4NDQ5fGltYWdlL2pwZWd8YUdVeUwyZzNZUzh4TWpBM01ERTNOakE1TmpJNE5pOXdjbVF0Wm5KdmJuUXROVFE0TWpBNVh6azFOSGd4TVRreUxtcHdad3wwODg3ZDc5ZDU1MmQzMjE1MDcxN2MwNjY0YjE4YzgxMzc3MTA2ZDM3OTBjNjhkODY2M2FiMmZhZjYwMzA0ZTdj"
   },
   "ysl-lhomme": {
    "naam": "L'Homme",
@@ -3062,6 +3126,14 @@
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1315327-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Njg5Nzl8aW1hZ2UvanBlZ3xhRFkyTDJoaU9TOHhNRGs1T1RJNE1USXlNVFkyTWk5d2NtUXRabkp2Ym5RdE1UTXhOVE15TjE4NU5UUjRNVEU1TWk1cWNHY3w1N2U4OGNmODE1MTdmODU4MTBkMjcwZjhmYmM4M2Y3ZjIyZmM2MjA1MTE3MWY5YjliMmNmZjY0M2QxYjBjYzA5"
   },
+  "prada-luna-rossa-ocean": {
+   "naam": "Luna Rossa Ocean",
+   "merk": "Prada",
+   "concentratie": "EDT",
+   "beschrijving": "Een zilte, zomerse variant binnen de Luna Rossa-lijn.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1136244-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTI2NjA0fGltYWdlL2pwZWd8YURZd0wyZzVaQzh4TVRZME1qVXhNREkzT0RZNE5pOXdjbVF0Wm5KdmJuUXRNVEV6TmpJME5GODVOVFI0TVRFNU1pNXFjR2N8MDUzN2ZkMmYyZmVhOGRmZTFmYTBhMWMwODY5Y2ZjZDdjNDM3NTQyNDM0ODEyOTcwODFlNmEyOTA5MTIxYjA3Nw"
+  },
   "kenzo-homme": {
    "naam": "Homme",
    "merk": "Kenzo",
@@ -3070,13 +3142,13 @@
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1154087-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NDQzNjIyfGltYWdlL2pwZWd8YURGakwyZzJOaTg1TkRnd01qSTJNelF3T0RrMEwzQnlaQzFtY205dWRDMHhNVFUwTURnM1h6azFOSGd4TVRreXxmMmEwOWYzNDk5N2JjYzZhNTA4MjgyNzhkYzViZGRhOGEwYTg5ZDQ4YTRmZjNkYzdiYjBmNTNmMGE1NGVkM2Ix"
   },
-  "prada-luna-rossa-ocean": {
-   "naam": "Luna Rossa Ocean",
-   "merk": "Prada",
+  "azzaro-chrome": {
+   "naam": "Chrome",
+   "merk": "Azzaro",
    "concentratie": "EDT",
-   "beschrijving": "Een zilte, zomerse variant binnen de Luna Rossa-lijn.",
+   "beschrijving": "Een lichte, betaalbare klassieke frisheid voor dagelijks gebruik.",
    "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1136244-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTI2NjA0fGltYWdlL2pwZWd8YURZd0wyZzVaQzh4TVRZME1qVXhNREkzT0RZNE5pOXdjbVF0Wm5KdmJuUXRNVEV6TmpJME5GODVOVFI0TVRFNU1pNXFjR2N8MDUzN2ZkMmYyZmVhOGRmZTFmYTBhMWMwODY5Y2ZjZDdjNDM3NTQyNDM0ODEyOTcwODFlNmEyOTA5MTIxYjA3Nw"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-15625-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzEwMjY4fGltYWdlL2pwZWd8YUdSakwyaGhOUzg1TlRZek1USXpNakl3TlRFd0wzQnlaQzFtY205dWRDMHhOVFl5TlY4NU5UUjRNVEU1TWk1cWNHY3xjMmJiZTRmMjM0NDAyMGZkYzA4MTc3NDc2ZGQ1YTI2OTQxNDM2YmFlZmI4YjgwYzY4Mjc5NGViMTgwMTQ5MTY2"
   },
   "guerlain-habit-rouge": {
    "naam": "Habit Rouge",
@@ -3094,19 +3166,19 @@
    "familie_hoofd": "Houtachtig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-654749-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTgzMDA0fGltYWdlL2pwZWd8YUdGakwyZ3lZaTg1T0RjNE5UVTJNVFEzTnpReUwzQnlaQzFtY205dWRDMDJOVFEzTkRsZk9UVTBlREV4T1RJdWFuQm58ZDU4ODJiY2IzNDgzZDg1MGY1ODAzYTRiOTA2NGYyMjg1OGUzZDk3OWEwNTYxN2UzNDE1NTQzZjI1NmI2OTRiYQ"
   },
-  "dior-eau-sauvage": {
-   "naam": "Eau Sauvage",
-   "merk": "Dior",
-   "concentratie": "EDT",
-   "beschrijving": "Een van de meest invloedrijke herengeuren ooit gemaakt - een frisse citrus-chypre uit 1966 die nog altijd elegant aanvoelt.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-109148-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg5MTQ5fGltYWdlL2pwZWd8YUdSaEwyZzFNeTh4TURnMk56WXhPVFk1TWpVM05DOXdjbVF0Wm5KdmJuUXRNVEE1TVRRNFh6azFOSGd4TVRreUxtcHdad3wxOTY3MjI4YmMzNmZjN2Q1OTk4MzdiNmRhNWFiZjYyOWY1NWYzMDY0Njc4ZDc2MjA4OGRjZDlhNDY5MThmMmVj"
-  },
   "montblanc-starwalker": {
    "naam": "Starwalker",
    "merk": "Montblanc",
    "concentratie": "EDT",
    "beschrijving": "Kruidig-houtige geur met kardemom en vetiver, klassieke Montblanc-elegantie voor overdag.",
+   "familie_hoofd": "Houtachtig",
+   "foto": null
+  },
+  "bvlgari-man-wood-essence": {
+   "naam": "Man Wood Essence",
+   "merk": "Bvlgari",
+   "concentratie": "EDP",
+   "beschrijving": "Pure, houtige geur rond ceder en guaiakhout, warm en subtiel zoet zonder zwaar te worden.",
    "familie_hoofd": "Houtachtig",
    "foto": null
   },
@@ -3116,14 +3188,6 @@
    "concentratie": "EDT",
    "beschrijving": "Intensere versie van L'Eau d'Issey Pour Homme met peper en vetiver, fris maar dieper van karakter.",
    "familie_hoofd": "Fris",
-   "foto": null
-  },
-  "bvlgari-man-wood-essence": {
-   "naam": "Man Wood Essence",
-   "merk": "Bvlgari",
-   "concentratie": "EDP",
-   "beschrijving": "Pure, houtige geur rond ceder en guaiakhout, warm en subtiel zoet zonder zwaar te worden.",
-   "familie_hoofd": "Houtachtig",
    "foto": null
   },
   "chanel-platinum-egoiste": {
@@ -3150,14 +3214,6 @@
    "familie_hoofd": "Fris",
    "foto": null
   },
-  "dior-eau-sauvage-parfum": {
-   "naam": "Eau Sauvage Parfum",
-   "merk": "Dior",
-   "concentratie": "EDP",
-   "beschrijving": "Een warmere, geconcentreerde herinterpretatie van de tijdloze Eau Sauvage, met stralende bergamot en een zonnige vetivernoot.",
-   "familie_hoofd": "Fris",
-   "foto": null
-  },
   "kenzo-homme-boisee": {
    "naam": "Homme Boisée",
    "merk": "Kenzo",
@@ -3166,19 +3222,27 @@
    "familie_hoofd": "Houtachtig",
    "foto": null
   },
-  "ch-men": {
-   "naam": "CH Men",
-   "merk": "Carolina Herrera",
-   "concentratie": "EDT",
-   "beschrijving": "Een rustige, kruidhoutgeur uit de CH-lijn - minder bekend dan 212, maar een solide kantoorkeuze.",
-   "familie_hoofd": "Houtachtig",
-   "foto": null
-  },
   "bvlgari-man-glacial-essence": {
    "naam": "Man Glacial Essence",
    "merk": "Bvlgari",
    "concentratie": "EDP",
    "beschrijving": "Koele, mineraal-houtige geur met jeneverbes en patchouli, geïnspireerd op gletsjerwater.",
+   "familie_hoofd": "Houtachtig",
+   "foto": null
+  },
+  "dior-eau-sauvage-parfum": {
+   "naam": "Eau Sauvage Parfum",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Een warmere, geconcentreerde herinterpretatie van de tijdloze Eau Sauvage, met stralende bergamot en een zonnige vetivernoot.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "tom-ford-grey-vetiver": {
+   "naam": "Grey Vetiver",
+   "merk": "Tom Ford",
+   "concentratie": "EDT",
+   "beschrijving": "Droge, aardse vetiver met een fris citrusbegin, een verfijnde keuze voor kantoor en formele gelegenheden.",
    "familie_hoofd": "Houtachtig",
    "foto": null
   },
@@ -3698,8 +3762,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -3726,7 +3788,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -3736,7 +3797,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -3744,7 +3804,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -3889,7 +3948,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -3907,8 +3965,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -3952,7 +4008,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -3964,7 +4019,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -3979,9 +4033,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

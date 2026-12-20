@@ -17,16 +17,16 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 370,
-   "kandidaten": 335,
-   "binnenBudget": 312,
+   "totaal": 738,
+   "voorWie": 402,
+   "kandidaten": 362,
+   "binnenBudget": 315,
    "teKoop": 110,
    "volledig": 54,
    "goed": 54,
    "apartGezet": {
     "zelfdeGeur": 0,
-    "alternatieven": 35
+    "alternatieven": 40
    }
   },
   "maximum": 2,
@@ -74,9 +74,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dichtbij ruik je hem goed, verderop wordt het stiller."
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -126,9 +127,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Aanwezig, maar nooit te veel."
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -173,9 +175,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dichtbij ruik je hem goed, verderop wordt het stiller."
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -215,9 +218,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
+     "Je ruikt het goed, maar het vult niet de hele kamer."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -262,9 +266,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je merkt hem, zonder dat hij zich opdringt."
+     "Je merkt het, zonder dat het opdringerig wordt."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -319,9 +324,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Aanwezig, maar nooit te veel."
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -366,9 +372,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je merkt hem, zonder dat hij zich opdringt."
+     "Je merkt het, zonder dat het opdringerig wordt."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -423,9 +430,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
+     "Je ruikt het goed, maar het vult niet de hele kamer."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -480,9 +488,10 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
+     "Je ruikt het goed, maar het vult niet de hele kamer."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -535,12 +544,13 @@
      "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
    {
-    "id": "ariana-grande-cloud",
+    "id": "acqua-di-parma-profumo",
     "punten": 2,
     "puntenTonen": 2,
     "percentage": 100,
@@ -558,9 +568,36 @@
     ],
     "koop": null,
     "redenen": [
+     "Je merkt het, zonder dat het opdringerig wordt."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€€",
+    "gelijkeStand": true
+   },
+   {
+    "id": "ariana-grande-cloud",
+    "punten": 2,
+    "puntenTonen": 2,
+    "percentage": 100,
+    "gelijkMetVorige": true,
+    "criteria": [
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     }
+    ],
+    "koop": null,
+    "redenen": [
      "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -583,9 +620,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig, zoals je zocht."
+     "Niet te veel en niet te weinig, precies wat je vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -608,9 +646,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig, zoals je zocht."
+     "Niet te veel en niet te weinig, precies wat je vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -633,9 +672,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Aanwezig, maar nooit te veel."
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -658,9 +698,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig, zoals je zocht."
+     "Niet te veel en niet te weinig, precies wat je vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -683,9 +724,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Aanwezig, maar nooit te veel."
+     "Je ruikt het wel, maar het is nooit te veel."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -708,9 +750,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig, zoals je zocht."
+     "Niet te veel en niet te weinig, precies wat je vroeg."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": true
    },
@@ -733,9 +776,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Dichtbij ruik je hem goed, verderop wordt het stiller."
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -758,34 +802,10 @@
     ],
     "koop": null,
     "redenen": [
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over."
+     "Je ruikt het goed, maar het vult niet de hele kamer."
     ],
     "goedOmTeWeten": null,
-    "prijsklasse": "€€",
-    "gelijkeStand": true
-   },
-   {
-    "id": "boucheron-place-vendome",
-    "punten": 2,
-    "puntenTonen": 2,
-    "percentage": 100,
-    "gelijkMetVorige": true,
-    "criteria": [
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": true
    }
@@ -801,11 +821,13 @@
     },
     {
      "id": "cacharel-anais-anais",
-     "label": "Ook mooi"
+     "label": "Past ook goed"
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "lancome-la-vie-est-belle",
@@ -1040,6 +1062,13 @@
   ],
   "trechterLeden": {
    "voorWie": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -1334,7 +1363,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -1350,8 +1378,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -1378,7 +1404,6 @@
     "rasasi-hawas-for-her",
     "rasasi-hawas-gold-for-her",
     "rasasi-la-yuqawam-for-her",
-    "rasasi-rare-gold",
     "rasasi-illusion-for-her",
     "rasasi-al-reef-rose",
     "armaf-club-de-nuit-woman-intense",
@@ -1388,7 +1413,6 @@
     "armaf-ladies-night-silver",
     "armaf-odyssey-mademoiselle",
     "armaf-womens-only",
-    "armaf-niche-rose-amor",
     "lattafa-yara",
     "lattafa-yara-candy",
     "lattafa-yara-moi",
@@ -1396,7 +1420,6 @@
     "lattafa-fakhar-rose",
     "lattafa-eclaire",
     "lattafa-ana-abiyedh-dames",
-    "lattafa-ana-abiyedh-sapphire",
     "lattafa-hayaati-gold-edition",
     "lattafa-velvet-musk",
     "ajmal-sahara",
@@ -1409,9 +1432,47 @@
     "afnan-supremacy-in-white",
     "afnan-supremacy-pink",
     "afnan-highness-purple",
-    "afnan-highness-silver"
+    "afnan-highness-silver",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling",
+    "armaf-club-de-nuit-untold",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-amber-wood",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -1706,7 +1767,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -1722,8 +1782,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -1746,7 +1804,30 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "binnenBudget": [
     "chanel-no5-edp",
@@ -2031,13 +2112,10 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "kayali-vanilla-28",
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2060,7 +2138,13 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "parfums-de-marly-greenley",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "teKoop": [
     "burberry-her",
@@ -2313,6 +2397,14 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-34824-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTcwODF8aW1hZ2UvanBlZ3xhR1JrTDJnM1lpOHhNRGcyTnpZNE56TXlOVGN5Tmk5d2NtUXRabkp2Ym5RdE16UTRNalJmT1RVMGVERXhPVEl1YW5CbnwxNGRkYjM4NzU5MTc2ODc4YjAyZTcwMDQ0NDNiYmJhYWQwN2VhOTNkZTgwYWU3ZGI2ZTE5NzE1NzBiYzRhZDFm"
   },
+  "acqua-di-parma-profumo": {
+   "naam": "Profumo",
+   "merk": "Acqua di Parma",
+   "concentratie": "EDT",
+   "beschrijving": "Kruidig-houtachtige geur met iris, wierook en leer, verfijnd en ingetogen, een understatement-klassieker van Acqua di Parma.",
+   "familie_hoofd": "Houtachtig",
+   "foto": null
+  },
   "ariana-grande-cloud": {
    "naam": "Cloud",
    "merk": "Ariana Grande",
@@ -2383,14 +2475,6 @@
    "concentratie": "EDP",
    "beschrijving": "Een zoete gourmand-bloemengeur met sappige peer en praline, de vrouwelijke tegenhanger van Azzaro Wanted.",
    "familie_hoofd": "Amber",
-   "foto": null
-  },
-  "boucheron-place-vendome": {
-   "naam": "Place Vendôme",
-   "merk": "Boucheron",
-   "concentratie": "EDP",
-   "beschrijving": "Een groen-bloemige jasmijngeur met een vetiverbasis, genoemd naar het beroemde Parijse plein.",
-   "familie_hoofd": "Bloemig",
    "foto": null
   },
   "lancome-la-vie-est-belle": {
@@ -2901,8 +2985,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -2929,7 +3011,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -2939,7 +3020,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -2947,7 +3027,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -3092,7 +3171,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -3110,8 +3188,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -3155,7 +3231,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -3167,7 +3242,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -3182,9 +3256,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

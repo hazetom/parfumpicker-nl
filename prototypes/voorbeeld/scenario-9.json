@@ -31,33 +31,33 @@
    }
   ],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 370,
-   "kandidaten": 332,
-   "binnenBudget": 210,
+   "totaal": 738,
+   "voorWie": 402,
+   "kandidaten": 359,
+   "binnenBudget": 208,
    "teKoop": 71,
    "volledig": 0,
    "goed": 1,
    "apartGezet": {
     "zelfdeGeur": 2,
-    "alternatieven": 35
+    "alternatieven": 40
    }
   },
-  "maximum": 11,
+  "maximum": 12,
   "weinigInfo": false,
   "top": [
    {
     "id": "dior-pure-poison",
-    "punten": 8.464285714,
-    "puntenTonen": 8.4,
-    "percentage": 76,
+    "punten": 9.357142857,
+    "puntenTonen": 9.3,
+    "percentage": 77,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.8928571428571426,
-      "punten": 4.464285714,
+      "punten": 5.357142857,
       "ruw": 0.5125,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -132,24 +132,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Wie No 5 kent, ruikt hier het bloemige en houtige terug.",
-     "Je vroeg om iets klassieks, elegants en verfijnds, en dat is precies wat deze doet."
+     "Wie No 5 kent, herkent hier meteen het bloemige en houtige.",
+     "Klassiek, elegant en verfijnd, zei je. Dat past precies bij deze geur."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "goedOmTeWeten": "Eén keer spuiten is genoeg: deze heeft niet veel nodig.",
+    "wetenSoort": "sterktetip",
     "gelijkeStand": false
    },
    {
     "id": "dior-jadore-edp",
-    "punten": 7,
-    "puntenTonen": 7,
-    "percentage": 63,
+    "punten": 7.4,
+    "puntenTonen": 7.4,
+    "percentage": 61,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.39999999999999986,
-      "punten": 2,
+      "punten": 2.4,
       "ruw": 0.33999999999999997,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -231,24 +232,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets klassieks, elegants en verfijnds, zei je. Dat is deze geur ten voeten uit.",
+     "Vraag je om iets klassieks, elegants en verfijnds in een flesje, dan kom je hier uit.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "jpg-classique",
-    "punten": 6.888888889,
-    "puntenTonen": 6.8,
-    "percentage": 61,
+    "punten": 7.266666667,
+    "puntenTonen": 7.2,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.37777777777777766,
-      "punten": 1.888888889,
+      "punten": 2.266666667,
       "ruw": 0.3322222222222222,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -319,24 +321,109 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je vroeg om iets klassieks, elegants en verfijnds, en dat is precies wat deze doet.",
+     "Klassiek, elegant en verfijnd, zei je. Dat past precies bij deze geur.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
-    "id": "kenzo-amour",
-    "punten": 6.577380952,
-    "puntenTonen": 6.5,
+    "id": "cacharel-eden",
+    "punten": 7.189010989,
+    "puntenTonen": 7.1,
     "percentage": 59,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.8648351648351646,
+      "punten": 5.189010989,
+      "ruw": 0.5026923076923077,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "jasmijn",
+       "sandelhout",
+       "vanille",
+       "muskus"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "tekst": "Past niet bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": {
+     "vanaf": 76,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 50,
+      "prijs": 76,
+      "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 76,
+       "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Ze draagt No 5, en deze heeft datzelfde bloemige en houtige.",
+     "Op zijn best op een gewone dag."
+    ],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
+    "gelijkeStand": false
+   },
+   {
+    "id": "kenzo-amour",
+    "punten": 7.092857143,
+    "puntenTonen": 7,
+    "percentage": 58,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.5154761904761903,
-      "punten": 2.577380952,
+      "punten": 3.092857143,
       "ruw": 0.3804166666666666,
       "niveau": "verwant",
       "met": "chanel-no5-edp",
@@ -409,24 +496,25 @@
     },
     "redenen": [
      "Je herkent No 5 in het poederige, al gaat deze net een andere kant op.",
-     "Zacht, en fijn van dichtbij.",
+     "Zacht, en vooral fijn van dichtbij.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "chloe-chloe",
-    "punten": 6.466269841,
-    "puntenTonen": 6.4,
-    "percentage": 58,
+    "punten": 6.75952381,
+    "puntenTonen": 6.7,
+    "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.2932539682539682,
-      "punten": 1.466269841,
+      "punten": 1.75952381,
       "ruw": 0.3026388888888889,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -506,107 +594,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: klassiek, elegant en verfijnd.",
+     "Je wilde iets klassieks, elegants en verfijnds, en daar zit je met deze goed.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
-    "gelijkeStand": false
-   },
-   {
-    "id": "cacharel-eden",
-    "punten": 6.324175824,
-    "puntenTonen": 6.3,
-    "percentage": 57,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.8648351648351646,
-      "punten": 4.324175824,
-      "ruw": 0.5026923076923077,
-      "niveau": "sterk",
-      "met": "chanel-no5-edp",
-      "gedeeld": [
-       "jasmijn",
-       "sandelhout",
-       "vanille",
-       "muskus"
-      ],
-      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt jasmijn, sandelhout en vanille"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
-       "klassiek",
-       "elegant",
-       "verfijnd"
-      ],
-      "tekst": "Past niet bij klassiek, elegant en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "subtiel",
-      "klasse": "gemiddeld",
-      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": {
-     "vanaf": 76,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 76,
-      "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 76,
-       "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Zij draagt No 5, en deze heeft datzelfde bloemige en houtige.",
-     "Op zijn best op een gewone dag."
-    ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "elie-saab-le-parfum",
-    "punten": 6.142857143,
-    "puntenTonen": 6.1,
-    "percentage": 55,
+    "punten": 6.571428571,
+    "puntenTonen": 6.5,
+    "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.42857142857142844,
-      "punten": 2.142857143,
+      "punten": 2.571428571,
       "ruw": 0.35,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -680,23 +686,24 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Klassiek, elegant en verfijnd: dat zocht je, en dat krijg je hier."
+     "Je omschreef haar als klassiek, elegant en verfijnd, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
     "id": "giorgio-armani-my-way",
-    "punten": 6.06456044,
-    "puntenTonen": 6,
-    "percentage": 54,
+    "punten": 6.477472527,
+    "puntenTonen": 6.4,
+    "percentage": 53,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.4129120879120878,
-      "punten": 2.06456044,
+      "punten": 2.477472527,
       "ruw": 0.34451923076923074,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -772,24 +779,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Alleen wie vlakbij komt, ruikt hem.",
+     "Alleen wie vlakbij komt, ruikt het.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "dior-miss-dior-edp",
-    "punten": 5.679945055,
-    "puntenTonen": 5.6,
+    "punten": 6.015934066,
+    "puntenTonen": 6,
     "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.3359890109890108,
-      "punten": 1.679945055,
+      "punten": 2.015934066,
       "ruw": 0.3175961538461538,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -874,50 +882,52 @@
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
-    "id": "gucci-bloom",
-    "punten": 5.483516484,
-    "puntenTonen": 5.4,
-    "percentage": 49,
+    "id": "lancome-la-vie-est-belle",
+    "punten": 6.014285714,
+    "puntenTonen": 6,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.09670329670329673,
-      "punten": 0.483516484,
-      "ruw": 0.23384615384615387,
-      "niveau": "geen",
+      "gewicht": 6,
+      "score": 0.669047619047619,
+      "punten": 4.014285714,
+      "ruw": 0.4341666666666667,
+      "niveau": "verwant",
       "met": "chanel-no5-edp",
       "gedeeld": [
-       "muskus",
-       "sandelhout"
+       "vanille",
+       "jasmijn"
       ],
-      "tekst": "Weinig overlap met No 5 Eau de Parfum"
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt vanille en jasmijn"
      },
      {
       "sleutel": "karakter",
       "gewicht": 3,
-      "score": 1,
-      "punten": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
       "raak": [
+       "elegant"
+      ],
+      "mis": [
        "klassiek",
-       "elegant",
        "verfijnd"
       ],
-      "mis": [],
-      "tekst": "Past bij klassiek, elegant en verfijnd"
+      "tekst": "Past bij elegant, minder bij klassiek en verfijnd"
      },
      {
       "sleutel": "sterkte",
       "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
+      "score": 0,
+      "punten": 0,
       "sterkte": "subtiel",
-      "klasse": "gemiddeld",
-      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+      "klasse": "opvallend",
+      "tekst": "Andere sterkte dan je zocht: opvallend in plaats van subtiel"
      },
      {
       "sleutel": "moment",
@@ -932,28 +942,33 @@
      }
     ],
     "koop": {
-     "vanaf": 64.8,
+     "vanaf": 72,
      "vanafMl": 30,
      "maat": {
       "ml": 30,
-      "prijs": 64.8,
-      "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+      "prijs": 72,
+      "url": "https://www.awin1.com/pclick.php?p=23404450779&a=879793&m=16319"
      },
      "maten": [
       {
        "ml": 30,
-       "prijs": 64.8,
-       "url": "https://www.awin1.com/pclick.php?p=34441137033&a=879793&m=16319"
+       "prijs": 72,
+       "url": "https://www.awin1.com/pclick.php?p=23404450779&a=879793&m=16319"
       },
       {
        "ml": 50,
-       "prijs": 94.4,
-       "url": "https://www.awin1.com/pclick.php?p=42120894374&a=879793&m=16319"
+       "prijs": 106.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404450775&a=879793&m=16319"
       },
       {
-       "ml": 100,
-       "prijs": 131.2,
-       "url": "https://www.awin1.com/pclick.php?p=41748072263&a=879793&m=16319"
+       "ml": 75,
+       "prijs": 136.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404450777&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 149.99,
+       "url": "https://www.awin1.com/pclick.php?p=36562262393&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
@@ -961,26 +976,27 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: klassiek, elegant en verfijnd.",
-     "Past goed bij een gewone dag."
+     "Net als No 5 heeft deze een poederige kant, maar verder is het een eigen geur.",
+     "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
-    "gelijkeStand": true
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
    {
     "id": "rochas-mystere",
-    "punten": 9,
-    "puntenTonen": 9,
-    "percentage": 81,
+    "punten": 10,
+    "puntenTonen": 10,
+    "percentage": 83,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.6758333333333333,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -1030,25 +1046,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Wie No 5 kent, ruikt hier het poederige en bloemige terug.",
+     "Wie No 5 kent, herkent hier meteen het poederige en bloemige.",
      "Je zocht iets klassieks, elegants en verfijnds. Dat is deze."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "rochas-madame-rochas",
-    "punten": 9,
-    "puntenTonen": 9,
-    "percentage": 81,
+    "punten": 10,
+    "puntenTonen": 10,
+    "percentage": 83,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.6646153846153846,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -1098,93 +1115,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Staat No 5 al in de kast, dan klopt dit: ook poederig en bloemig.",
-     "Klassiek, elegant en verfijnd: dat zocht je, en dat krijg je hier."
+     "Staat No 5 al in de kast, dan ruik je hier veel van terug: ook poederig en bloemig.",
+     "Je omschreef haar als klassiek, elegant en verfijnd, en zo is deze geur ook."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "hermes-caleche",
-    "punten": 8.681318681,
-    "puntenTonen": 8.6,
-    "percentage": 78,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5362637362637361,
-      "punten": 2.681318681,
-      "ruw": 0.38769230769230767,
-      "niveau": "verwant",
-      "met": "chanel-no5-edp",
-      "gedeeld": [
-       "aldehyden",
-       "roos",
-       "jasmijn",
-       "sandelhout",
-       "muskus"
-      ],
-      "tekst": "Verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "elegant",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek, elegant en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "subtiel",
-      "klasse": "subtiel",
-      "tekst": "Heeft de sterkte die je koos: subtiel"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Iets klassieks, elegants en verfijnds, zei je. Dat is deze geur ten voeten uit.",
-     "Deze heeft iets van No 5, ook poederig, maar niet hetzelfde.",
-     "Alleen wie vlakbij komt, ruikt hem."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-van-cleef",
-    "punten": 8.583333333,
-    "puntenTonen": 8.5,
-    "percentage": 77,
+    "punten": 9.5,
+    "puntenTonen": 9.5,
+    "percentage": 79,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.9166666666666663,
-      "punten": 4.583333333,
+      "punten": 5.5,
       "ruw": 0.5208333333333333,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -1235,26 +1185,96 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit komt dicht bij No 5, met datzelfde bloemige en zoete.",
-     "Je noemde iets klassieks en elegants. Dat ruik je hier terug.",
+     "Deze komt dicht bij No 5, met datzelfde bloemige en zoete.",
+     "Je ruikt er het klassieke en elegante in, waar je om vroeg.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "hermes-caleche",
+    "punten": 9.217582418,
+    "puntenTonen": 9.2,
+    "percentage": 76,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.5362637362637361,
+      "punten": 3.217582418,
+      "ruw": 0.38769230769230767,
+      "niveau": "verwant",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "aldehyden",
+       "roos",
+       "jasmijn",
+       "sandelhout",
+       "muskus"
+      ],
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt aldehyden, roos en jasmijn"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 1,
+      "punten": 3,
+      "raak": [
+       "klassiek",
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [],
+      "tekst": "Past bij klassiek, elegant en verfijnd"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "subtiel",
+      "klasse": "subtiel",
+      "tekst": "Heeft de sterkte die je koos: subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Ken je No 5, dan herken je hier het poederige. De rest is anders.",
+     "Vraag je om iets klassieks, elegants en verfijnds in een flesje, dan kom je hier uit.",
+     "Alleen wie vlakbij komt, ruikt het."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "azzaro-couture",
-    "punten": 8,
-    "puntenTonen": 8,
-    "percentage": 72,
+    "punten": 9,
+    "puntenTonen": 9,
+    "percentage": 75,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5826923076923077,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -1303,25 +1323,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Staat No 5 al in de kast, dan klopt dit: ook poederig en bloemig.",
-     "Je noemde iets elegants en verfijnds. Dat ruik je hier terug."
+     "Staat No 5 al in de kast, dan ruik je hier veel van terug: ook poederig en bloemig.",
+     "Je ruikt er het elegante en verfijnde in, waar je om vroeg."
     ],
     "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-first",
-    "punten": 8,
-    "puntenTonen": 8,
-    "percentage": 72,
+    "punten": 9,
+    "puntenTonen": 9,
+    "percentage": 75,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.55,
       "niveau": "sterk",
       "met": "chanel-no5-edp",
@@ -1371,25 +1392,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Zij draagt No 5, en deze heeft datzelfde poederige en bloemige.",
+     "Ze draagt No 5, en deze heeft datzelfde poederige en bloemige.",
      "Je zocht iets klassieks, elegants en verfijnds. Dat is deze."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "ariana-grande-ari",
-    "punten": 7.183441558,
-    "puntenTonen": 7.1,
-    "percentage": 64,
+    "punten": 7.82012987,
+    "puntenTonen": 7.8,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.6366883116883116,
-      "punten": 3.183441558,
+      "punten": 3.82012987,
       "ruw": 0.4228409090909091,
       "niveau": "verwant",
       "met": "chanel-no5-edp",
@@ -1439,26 +1461,95 @@
     ],
     "koop": null,
     "redenen": [
-     "Dat poederig ken je van No 5. Deze doet er iets eigens mee.",
-     "Rustig en dichtbij, precies wat je zocht.",
+     "Het poederige van No 5 zit er ook in, maar deze doet er iets eigens mee.",
+     "Rustig, en alleen van dichtbij te ruiken. Dat zocht je.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
-    "id": "nina-ricci-premier-jour",
-    "punten": 7.163461538,
-    "puntenTonen": 7.1,
+    "id": "nina-ricci-lextase",
+    "punten": 7.727472527,
+    "puntenTonen": 7.7,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.7879120879120877,
+      "punten": 4.727472527,
+      "ruw": 0.4757692307692307,
+      "niveau": "sterk",
+      "met": "chanel-no5-edp",
+      "gedeeld": [
+       "roos",
+       "vanille",
+       "sandelhout",
+       "jasmijn"
+      ],
+      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, vanille en sandelhout"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "elegant",
+       "verfijnd"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant en verfijnd, minder bij klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "subtiel",
+      "klasse": "gemiddeld",
+      "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "dagelijks"
+      ],
+      "tekst": "Past niet bij dagelijks gebruik"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Ze draagt No 5, en deze heeft datzelfde bloemige en houtige.",
+     "Je noemde iets elegants en verfijnds. Dat ruik je hier terug."
+    ],
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "nina-ricci-premier-jour",
+    "punten": 7.596153846,
+    "puntenTonen": 7.5,
+    "percentage": 62,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.43269230769230754,
-      "punten": 2.163461538,
+      "punten": 2.596153846,
       "ruw": 0.35144230769230766,
       "niveau": "overlap",
       "met": "chanel-no5-edp",
@@ -1508,36 +1599,37 @@
     ],
     "koop": null,
     "redenen": [
-     "Het klassieke en elegante dat je zocht zit er in.",
-     "Hij blijft op de achtergrond, zoals je vroeg.",
+     "Het klassieke en elegante dat je noemde, zit er duidelijk in.",
+     "Het blijft op de achtergrond, zoals je vroeg.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "nina-ricci-lextase",
-    "punten": 6.93956044,
-    "puntenTonen": 6.9,
-    "percentage": 62,
+    "id": "boucheron-place-vendome",
+    "punten": 6.807142857,
+    "puntenTonen": 6.8,
+    "percentage": 56,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.7879120879120877,
-      "punten": 3.93956044,
-      "ruw": 0.4757692307692307,
-      "niveau": "sterk",
+      "gewicht": 6,
+      "score": 0.4678571428571428,
+      "punten": 2.807142857,
+      "ruw": 0.36375,
+      "niveau": "verwant",
       "met": "chanel-no5-edp",
       "gedeeld": [
-       "roos",
-       "vanille",
-       "sandelhout",
-       "jasmijn"
+       "jasmijn",
+       "ylang-ylang",
+       "muskus",
+       "sandelhout"
       ],
-      "tekst": "Sterk verwant aan No 5 Eau de Parfum: deelt roos, vanille en sandelhout"
+      "tekst": "Verwant aan No 5 Eau de Parfum: deelt jasmijn, ylang-ylang en muskus"
      },
      {
       "sleutel": "karakter",
@@ -1545,13 +1637,13 @@
       "score": 0.6666666666666666,
       "punten": 2,
       "raak": [
-       "elegant",
-       "verfijnd"
+       "klassiek",
+       "elegant"
       ],
       "mis": [
-       "klassiek"
+       "verfijnd"
       ],
-      "tekst": "Past bij elegant en verfijnd, minder bij klassiek"
+      "tekst": "Past bij klassiek en elegant, minder bij verfijnd"
      },
      {
       "sleutel": "sterkte",
@@ -1561,69 +1653,6 @@
       "sterkte": "subtiel",
       "klasse": "gemiddeld",
       "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
-       "dagelijks"
-      ],
-      "tekst": "Past niet bij dagelijks gebruik"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Zij draagt No 5, en deze heeft datzelfde bloemige en houtige.",
-     "Het elegante en verfijnde dat je noemde, zit hier mooi in."
-    ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "lacoste-l1212-pour-elle-elegant",
-    "punten": 6.642857143,
-    "puntenTonen": 6.6,
-    "percentage": 60,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.1285714285714285,
-      "punten": 0.642857143,
-      "ruw": 0.245,
-      "niveau": "geen",
-      "met": "chanel-no5-edp",
-      "gedeeld": [
-       "muskus"
-      ],
-      "tekst": "Weinig overlap met No 5 Eau de Parfum"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "klassiek",
-       "elegant",
-       "verfijnd"
-      ],
-      "mis": [],
-      "tekst": "Past bij klassiek, elegant en verfijnd"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "subtiel",
-      "klasse": "subtiel",
-      "tekst": "Heeft de sterkte die je koos: subtiel"
      },
      {
       "sleutel": "moment",
@@ -1639,12 +1668,12 @@
     ],
     "koop": null,
     "redenen": [
-     "Als je klassiek, elegant en verfijnd in een flesje vraagt, kom je hier uit.",
-     "Deze blijft dicht bij de huid, zoals je wilde.",
+     "Deze heeft het klassieke en elegante dat je zocht.",
      "Op zijn best op een gewone dag."
     ],
-    "goedOmTeWeten": null,
-    "prijsklasse": "€",
+    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€",
     "gelijkeStand": false
    }
   ],
@@ -1678,7 +1707,9 @@
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "lancome-la-vie-est-belle",
@@ -1913,6 +1944,13 @@
   ],
   "trechterLeden": {
    "voorWie": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -2207,7 +2245,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2223,8 +2260,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2251,7 +2286,6 @@
     "rasasi-hawas-for-her",
     "rasasi-hawas-gold-for-her",
     "rasasi-la-yuqawam-for-her",
-    "rasasi-rare-gold",
     "rasasi-illusion-for-her",
     "rasasi-al-reef-rose",
     "armaf-club-de-nuit-woman-intense",
@@ -2261,7 +2295,6 @@
     "armaf-ladies-night-silver",
     "armaf-odyssey-mademoiselle",
     "armaf-womens-only",
-    "armaf-niche-rose-amor",
     "lattafa-yara",
     "lattafa-yara-candy",
     "lattafa-yara-moi",
@@ -2269,7 +2302,6 @@
     "lattafa-fakhar-rose",
     "lattafa-eclaire",
     "lattafa-ana-abiyedh-dames",
-    "lattafa-ana-abiyedh-sapphire",
     "lattafa-hayaati-gold-edition",
     "lattafa-velvet-musk",
     "ajmal-sahara",
@@ -2282,9 +2314,47 @@
     "afnan-supremacy-in-white",
     "afnan-supremacy-pink",
     "afnan-highness-purple",
-    "afnan-highness-silver"
+    "afnan-highness-silver",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling",
+    "armaf-club-de-nuit-untold",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-amber-wood",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-leau",
     "chanel-coco-mademoiselle-edp",
     "chanel-coco-mademoiselle-edt",
@@ -2576,7 +2646,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2592,8 +2661,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2616,7 +2683,30 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "binnenBudget": [
     "chanel-coco",
@@ -2799,13 +2889,10 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "kayali-vanilla-28",
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2828,48 +2915,49 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "penhaligons-juniper-sling"
    ],
    "teKoop": [
     "dior-pure-poison",
     "dior-jadore-edp",
     "jpg-classique",
+    "cacharel-eden",
     "kenzo-amour",
     "chloe-chloe",
-    "cacharel-eden",
     "elie-saab-le-parfum",
     "giorgio-armani-my-way",
     "dior-miss-dior-edp",
+    "lancome-la-vie-est-belle",
+    "cacharel-anais-anais",
     "gucci-bloom",
     "narciso-rodriguez-for-her-eau-de-toilette",
     "kenzo-flower-by-kenzo",
-    "lancome-la-vie-est-belle",
-    "cacharel-anais-anais",
-    "dior-miss-dior-blooming-bouquet",
     "jpg-divine",
+    "dior-miss-dior-blooming-bouquet",
     "dolce-gabbana-dolce",
     "narciso-rodriguez-narciso-poudree",
-    "gucci-flora-gorgeous-gardenia",
-    "calvin-klein-eternity",
     "elie-saab-girl-of-now-forever",
-    "narciso-rodriguez-for-her",
+    "gucci-flora-gorgeous-gardenia",
     "vr-flowerbomb",
-    "marc-jacobs-daisy",
+    "narciso-rodriguez-for-her",
     "cacharel-amor-amor",
+    "marc-jacobs-daisy",
+    "calvin-klein-eternity",
     "guerlain-mon-guerlain",
     "ysl-libre-edp",
+    "burberry-her",
+    "versace-eros-pour-femme",
+    "hermes-twilly-d-hermes",
     "giorgio-armani-si",
     "issey-miyake-leau-dissey",
     "kenzo-leau-par-kenzo",
-    "burberry-her",
-    "hermes-twilly-d-hermes",
-    "marc-jacobs-perfect",
-    "versace-eros-pour-femme",
     "lancome-idole",
+    "marc-jacobs-perfect",
     "chloe-eau-de-parfum-intense",
-    "guerlain-la-petite-robe-noire",
     "elie-saab-girl-of-now",
     "nina-ricci-nina",
+    "guerlain-la-petite-robe-noire",
     "gucci-flora-gorgeous-magnolia",
     "cacharel-noa",
     "davidoff-cool-water-woman",
@@ -2884,13 +2972,13 @@
     "ralph-lauren-ralph",
     "versace-crystal-noir",
     "giorgio-armani-si-passione",
+    "givenchy-linterdit",
     "moschino-gold-fresh-couture",
     "gucci-guilty-pour-femme",
     "guerlain-shalimar",
     "chloe-nomade",
     "dolce-gabbana-the-only-one",
     "lancome-miracle",
-    "givenchy-linterdit",
     "dior-hypnotic-poison",
     "valentino-donna-born-in-roma",
     "paco-rabanne-lady-million",
@@ -2941,6 +3029,14 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-36464-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEwMjUzfGltYWdlL2pwZWd8YURReEwyZzRNQzh4TVRFd01qZzJNemM0TmpBeE5DOXdjbVF0Wm5KdmJuUXRNelkwTmpSZk9UVTBlREV4T1RJdWFuQm58ZjIyZTEwOTZlNzZlMTI5MGYxNGVjNDY3NzNiN2I1MTI5YmJmYWM0MzQ3MWNmZmIwYjEzYmNkNDg3MTI3NmM5NQ"
   },
+  "cacharel-eden": {
+   "naam": "Eden",
+   "merk": "Cacharel",
+   "concentratie": "EDP",
+   "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-12656-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ"
+  },
   "kenzo-amour": {
    "naam": "Kenzo Amour",
    "merk": "Kenzo",
@@ -2956,14 +3052,6 @@
    "beschrijving": "De iconische geursignatuur van Chloé, poederig-rozig met een zachte muskusbasis, veelzijdig te dragen van kantoor tot etentje.",
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-397366-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEzMjQ0fGltYWdlL2pwZWd8YUdVeEwyZzVZaTh4TVRJME5EazVNelkwTWpVeU5pOXdjbVF0Wm5KdmJuUXRNemszTXpZMlh6azFOSGd4TVRreUxtcHdad3xjM2Y1NGQ4ZTI4NzE1YzgxMDhhN2NjZGEyNzA3ZjI4OTI5ZGIwNzMxMjI0NTZiNjg3NWZlMjBlNThhNDYxYmQy"
-  },
-  "cacharel-eden": {
-   "naam": "Eden",
-   "merk": "Cacharel",
-   "concentratie": "EDP",
-   "beschrijving": "Een exotisch-fruitige geur met sappige mango en jasmijn op een warme sandelhoutbasis.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/zoom-front-12656-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NjM1MDN8aW1hZ2UvanBlZ3xhRFl4TDJneU9TODRPVGd4TmpVME1UUXpNREEyTDNwdmIyMHRabkp2Ym5RdE1USTJOVFpmT1RVMGVERXhPVEl8YzBjYzM1OTNkN2U5ZmI5MGFjMjJiM2NlMWJhYjc5NDExZDkyOGYwNjQ1NTIxNDYzMmEyMDk0NjNlNjY2NmEyZQ"
   },
   "elie-saab-le-parfum": {
    "naam": "Le Parfum",
@@ -2989,13 +3077,13 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
   },
-  "gucci-bloom": {
-   "naam": "Bloom",
-   "merk": "Gucci",
+  "lancome-la-vie-est-belle": {
+   "naam": "La Vie Est Belle",
+   "merk": "Lancôme",
    "concentratie": "EDP",
-   "beschrijving": "Weelderige witte bloemengeur met tubereuze en jasmijn, ontworpen als een moderne ode aan vrouwelijkheid.",
+   "beschrijving": "Zoete, gourmand-bloemige geur met iris en praline die uitgroeide tot een van de bestverkochte damesparfums wereldwijd.",
    "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-908135-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEyMjA2fGltYWdlL2pwZWd8YURRNEwyZzJOQzh4TVRBeU5URTVOekUzTURjeE9DOXdjbVF0Wm5KdmJuUXRPVEE0TVRNMVh6azFOSGd4TVRreUxtcHdad3w0ZjcyYWI0YTMxYTU4ZjNjZjEwY2QzZGZkZjkyYjFlYjRkMWQ3MThhZWExOTM0ZTMwN2Y1ZmFkZWIxNDdiZmQ1"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3"
   },
   "rochas-mystere": {
    "naam": "Mystère",
@@ -3013,19 +3101,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "hermes-caleche": {
-   "naam": "Calèche",
-   "merk": "Hermès",
-   "concentratie": "EDT",
-   "beschrijving": "Verfijnde aldehyde-bloemengeur uit 1961, gebouwd rond iris en eikenmos, kenmerkend voor de stijl van de jaren zestig.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
   "van-cleef-arpels-van-cleef": {
    "naam": "Van Cleef",
    "merk": "Van Cleef & Arpels",
    "concentratie": "EDP",
    "beschrijving": "Een verfijnde bloemenboeket van roos en jasmijn, zachter en toegankelijker dan First.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "hermes-caleche": {
+   "naam": "Calèche",
+   "merk": "Hermès",
+   "concentratie": "EDT",
+   "beschrijving": "Verfijnde aldehyde-bloemengeur uit 1961, gebouwd rond iris en eikenmos, kenmerkend voor de stijl van de jaren zestig.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3053,14 +3141,6 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "nina-ricci-premier-jour": {
-   "naam": "Premier Jour",
-   "merk": "Nina Ricci",
-   "concentratie": "EDP",
-   "beschrijving": "Zachte, muskusachtige bloemengeur die de eerste dag van de liefde moet oproepen, subtiel en elegant van karakter.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
   "nina-ricci-lextase": {
    "naam": "L'Extase",
    "merk": "Nina Ricci",
@@ -3069,11 +3149,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "lacoste-l1212-pour-elle-elegant": {
-   "naam": "Eau de Lacoste L.12.12 Pour Elle Elegant",
-   "merk": "Lacoste",
+  "nina-ricci-premier-jour": {
+   "naam": "Premier Jour",
+   "merk": "Nina Ricci",
    "concentratie": "EDP",
-   "beschrijving": "Poederig-bloemige variant uit de polo-geïnspireerde L.12.12-lijn, subtiel en professioneel oogend.",
+   "beschrijving": "Zachte, muskusachtige bloemengeur die de eerste dag van de liefde moet oproepen, subtiel en elegant van karakter.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "boucheron-place-vendome": {
+   "naam": "Place Vendôme",
+   "merk": "Boucheron",
+   "concentratie": "EDP",
+   "beschrijving": "Een groen-bloemige jasmijngeur met een vetiverbasis, genoemd naar het beroemde Parijse plein.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3092,14 +3180,6 @@
    "beschrijving": "De puurste, meest geconcentreerde vorm van No 5, dicht op de huid en verrassend langdurig ondanks de lage sillage.",
    "familie_hoofd": "Bloemig",
    "foto": null
-  },
-  "lancome-la-vie-est-belle": {
-   "naam": "La Vie Est Belle",
-   "merk": "Lancôme",
-   "concentratie": "EDP",
-   "beschrijving": "Zoete, gourmand-bloemige geur met iris en praline die uitgroeide tot een van de bestverkochte damesparfums wereldwijd.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-593198-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQwMDE0fGltYWdlL2pwZWd8YURjekwyaGpOaTh4TVRZME1qVXdOemcxTXpnMU5DOXdjbVF0Wm5KdmJuUXROVGt6TVRrNFh6azFOSGd4TVRreUxtcHdad3xhMmE1YTc0Y2MzNGVlNDQyZTc2Yjc0MGY1MDA4ZGYyNmMxNGEwMzNlNDI0MDNhZGJlN2NlZWE3YmQ5NTBjZTQ3"
   },
   "ysl-black-opium": {
    "naam": "Black Opium",
@@ -3601,8 +3681,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -3629,7 +3707,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -3639,7 +3716,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -3647,7 +3723,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -3792,7 +3867,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -3810,8 +3884,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -3855,7 +3927,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -3867,7 +3938,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -3882,9 +3952,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

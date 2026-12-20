@@ -17,283 +17,111 @@
  "uitvoer": {
   "referenties": [],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 382,
-   "kandidaten": 344,
-   "binnenBudget": 344,
+   "totaal": 738,
+   "voorWie": 395,
+   "kandidaten": 361,
+   "binnenBudget": 361,
    "teKoop": 99,
    "volledig": 0,
    "goed": 0,
    "apartGezet": {
     "zelfdeGeur": 0,
-    "alternatieven": 38
+    "alternatieven": 34
    }
   },
   "maximum": 0,
   "weinigInfo": true,
   "top": [
    {
-    "id": "azzaro-chrome",
+    "id": "dior-sauvage-edt",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": false,
     "criteria": [],
     "koop": {
-     "vanaf": 68.8,
-     "vanafMl": 50,
+     "vanaf": 67.16,
+     "vanafMl": 30,
      "maat": {
-      "ml": 50,
-      "prijs": 68.8,
-      "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+      "ml": 30,
+      "prijs": 67.16,
+      "url": "https://www.awin1.com/pclick.php?p=35006508699&a=879793&m=16319"
      },
      "maten": [
       {
-       "ml": 50,
-       "prijs": 68.8,
-       "url": "https://www.awin1.com/pclick.php?p=23404447041&a=879793&m=16319"
+       "ml": 30,
+       "prijs": 67.16,
+       "url": "https://www.awin1.com/pclick.php?p=35006508699&a=879793&m=16319"
+      },
+      {
+       "ml": 60,
+       "prijs": 79.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404454443&a=879793&m=16319"
       },
       {
        "ml": 100,
-       "prijs": 92.8,
-       "url": "https://www.awin1.com/pclick.php?p=23404447035&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "azzaro-the-most-wanted",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 94.4,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 94.4,
-      "url": "https://www.awin1.com/pclick.php?p=35647175120&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 94.4,
-       "url": "https://www.awin1.com/pclick.php?p=35647175120&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 125.6,
-       "url": "https://www.awin1.com/pclick.php?p=31855476731&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "azzaro-the-most-wanted-parfum",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 102.4,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 102.4,
-      "url": "https://www.awin1.com/pclick.php?p=36969030293&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 102.4,
-       "url": "https://www.awin1.com/pclick.php?p=36969030293&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 134.4,
-       "url": "https://www.awin1.com/pclick.php?p=36969030292&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "azzaro-wanted",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 78.4,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 78.4,
-      "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 78.4,
-       "url": "https://www.awin1.com/pclick.php?p=31140540173&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 103.2,
-       "url": "https://www.awin1.com/pclick.php?p=33214392191&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "burberry-hero",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 69.6,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 69.6,
-      "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 69.6,
-       "url": "https://www.awin1.com/pclick.php?p=35741316351&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 96,
-       "url": "https://www.awin1.com/pclick.php?p=41810609911&a=879793&m=16319"
-      },
-      {
-       "ml": 150,
-       "prijs": 116,
-       "url": "https://www.awin1.com/pclick.php?p=43030935796&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [],
-    "goedOmTeWeten": null,
-    "gelijkeStand": true
-   },
-   {
-    "id": "burberry-hero-parfum",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": {
-     "vanaf": 93.6,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 93.6,
-      "url": "https://www.awin1.com/pclick.php?p=46695102838&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 93.6,
-       "url": "https://www.awin1.com/pclick.php?p=46695102838&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 130.4,
-       "url": "https://www.awin1.com/pclick.php?p=41212849572&a=879793&m=16319"
-      },
-      {
-       "ml": 150,
-       "prijs": 155.2,
-       "url": "https://www.awin1.com/pclick.php?p=42256229917&a=879793&m=16319"
+       "prijs": 108.48,
+       "url": "https://www.awin1.com/pclick.php?p=23404454441&a=879793&m=16319"
       },
       {
        "ml": 200,
-       "prijs": 155.2,
-       "url": "https://www.awin1.com/pclick.php?p=43030935947&a=879793&m=16319"
+       "prijs": 162.68,
+       "url": "https://www.awin1.com/pclick.php?p=23404454439&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
-    "redenen": [],
+    "redenen": [
+     "Fris en helder: een geur die bijna iedereen fijn vindt.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
-    "id": "calvin-klein-ck-one",
+    "id": "ysl-y-edp",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": {
-     "vanaf": 39.99,
-     "vanafMl": 200,
+     "vanaf": 95.2,
+     "vanafMl": 60,
      "maat": {
-      "ml": 200,
-      "prijs": 39.99,
-      "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+      "ml": 60,
+      "prijs": 95.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404468721&a=879793&m=16319"
      },
      "maten": [
       {
-       "ml": 100,
-       "prijs": 51.2,
-       "url": "https://www.awin1.com/pclick.php?p=23404447115&a=879793&m=16319"
+       "ml": 60,
+       "prijs": 95.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404468721&a=879793&m=16319"
       },
       {
-       "ml": 200,
-       "prijs": 39.99,
-       "url": "https://www.awin1.com/pclick.php?p=36443735868&a=879793&m=16319"
+       "ml": 100,
+       "prijs": 128.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404468723&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
-    "redenen": [],
+    "redenen": [
+     "Een rustige houtige geur waar weinig mensen een hekel aan hebben.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
-    "id": "ck-eternity",
+    "id": "hermes-terre-dhermes",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
@@ -301,60 +129,278 @@
     "criteria": [],
     "koop": {
      "vanaf": 74.4,
-     "vanafMl": 100,
+     "vanafMl": 50,
      "maat": {
-      "ml": 100,
+      "ml": 50,
       "prijs": 74.4,
-      "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
+      "url": "https://www.awin1.com/pclick.php?p=23404447843&a=879793&m=16319"
      },
      "maten": [
       {
-       "ml": 100,
+       "ml": 50,
        "prijs": 74.4,
-       "url": "https://www.awin1.com/pclick.php?p=23404461231&a=879793&m=16319"
+       "url": "https://www.awin1.com/pclick.php?p=23404447843&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 102.4,
+       "url": "https://www.awin1.com/pclick.php?p=23404447845&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 152,
+       "url": "https://www.awin1.com/pclick.php?p=34748318499&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
-    "redenen": [],
+    "redenen": [
+     "Een rustige houtige geur waar weinig mensen een hekel aan hebben.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
-    "id": "ch-212-men",
+    "id": "prada-lhomme-intense",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
     "gelijkMetVorige": true,
     "criteria": [],
     "koop": {
-     "vanaf": 69.04,
-     "vanafMl": 50,
+     "vanaf": 122.4,
+     "vanafMl": 100,
      "maat": {
-      "ml": 50,
-      "prijs": 69.04,
-      "url": "https://www.awin1.com/pclick.php?p=31378174751&a=879793&m=16319"
+      "ml": 100,
+      "prijs": 122.4,
+      "url": "https://www.awin1.com/pclick.php?p=37153363664&a=879793&m=16319"
      },
      "maten": [
       {
-       "ml": 50,
-       "prijs": 69.04,
-       "url": "https://www.awin1.com/pclick.php?p=31378174751&a=879793&m=16319"
-      },
-      {
        "ml": 100,
-       "prijs": 94.04,
-       "url": "https://www.awin1.com/pclick.php?p=35856682350&a=879793&m=16319"
+       "prijs": 122.4,
+       "url": "https://www.awin1.com/pclick.php?p=37153363664&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
-    "redenen": [],
+    "redenen": [
+     "Een rustige houtige geur waar weinig mensen een hekel aan hebben.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "giorgio-armani-acqua-di-gio-eau-de-parfum",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 86.4,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 50,
+      "prijs": 86.4,
+      "url": "https://www.awin1.com/pclick.php?p=37064876227&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 86.4,
+       "url": "https://www.awin1.com/pclick.php?p=37064876227&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 116.8,
+       "url": "https://www.awin1.com/pclick.php?p=37064876221&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Fris en helder: een geur die bijna iedereen fijn vindt.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "dg-the-one-men",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 73.6,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 50,
+      "prijs": 73.6,
+      "url": "https://www.awin1.com/pclick.php?p=37065981753&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 73.6,
+       "url": "https://www.awin1.com/pclick.php?p=37065981753&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 100.8,
+       "url": "https://www.awin1.com/pclick.php?p=37065981736&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Warm, maar niet zwaar: een geur die veel mensen mooi vinden.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "guerlain-vetiver",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 102.6,
+     "vanafMl": 100,
+     "maat": {
+      "ml": 100,
+      "prijs": 102.6,
+      "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 100,
+       "prijs": 102.6,
+       "url": "https://www.awin1.com/pclick.php?p=42256228472&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Houtig en rustig, en makkelijk om elke dag te dragen.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "montblanc-legend",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 39.2,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 39.2,
+      "url": "https://www.awin1.com/pclick.php?p=38661886440&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 39.2,
+       "url": "https://www.awin1.com/pclick.php?p=38661886440&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 55.2,
+       "url": "https://www.awin1.com/pclick.php?p=23404461237&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 76.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404461239&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Een rustige houtige geur waar weinig mensen een hekel aan hebben.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": true
+   },
+   {
+    "id": "boss-bottled",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": {
+     "vanaf": 56,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 56,
+      "url": "https://www.awin1.com/pclick.php?p=23404456461&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 56,
+       "url": "https://www.awin1.com/pclick.php?p=23404456461&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 72.8,
+       "url": "https://www.awin1.com/pclick.php?p=23404456467&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 58.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404456463&a=879793&m=16319"
+      },
+      {
+       "ml": 200,
+       "prijs": 130.4,
+       "url": "https://www.awin1.com/pclick.php?p=33505406347&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Een warme geur die niet overheerst, en die veel mensen graag ruiken.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    },
    {
@@ -393,14 +439,18 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     },
-    "redenen": [],
+    "redenen": [
+     "Fris en helder: een geur die bijna iedereen fijn vindt.",
+     "Een bekende naam, en dat maakt het als cadeau makkelijk."
+    ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": true
    }
   ],
   "zonderPrijs": [
    {
-    "id": "acqua-di-parma-profumo",
+    "id": "adidas-dynamic-pulse",
     "punten": 0,
     "puntenTonen": 0,
     "percentage": null,
@@ -409,19 +459,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
-    "prijsklasse": "€€€",
-    "gelijkeStand": true
-   },
-   {
-    "id": "adidas-dynamic-pulse",
-    "punten": 0,
-    "puntenTonen": 0,
-    "percentage": null,
-    "gelijkMetVorige": true,
-    "criteria": [],
-    "koop": null,
-    "redenen": [],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -435,6 +473,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -448,6 +487,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -461,6 +501,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -474,6 +515,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": true
    },
@@ -487,6 +529,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -500,6 +543,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -513,6 +557,7 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    },
@@ -526,6 +571,21 @@
     "koop": null,
     "redenen": [],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€€€",
+    "gelijkeStand": true
+   },
+   {
+    "id": "amouage-reflection-man",
+    "punten": 0,
+    "puntenTonen": 0,
+    "percentage": null,
+    "gelijkMetVorige": true,
+    "criteria": [],
+    "koop": null,
+    "redenen": [],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€€€",
     "gelijkeStand": true
    }
@@ -533,23 +593,29 @@
   "tips": [],
   "zelfdeGeur": [],
   "keuzes": {
-   "eerste": "azzaro-chrome",
+   "eerste": "dior-sauvage-edt",
    "anderen": [
     {
-     "id": "azzaro-the-most-wanted",
-     "label": "Iets warmer"
-    },
-    {
-     "id": "azzaro-wanted",
-     "label": "Iets steviger"
-    },
-    {
-     "id": "burberry-hero",
+     "id": "ysl-y-edp",
      "label": "Iets houtiger"
+    },
+    {
+     "id": "hermes-terre-dhermes",
+     "label": "Iets zachter"
+    },
+    {
+     "id": "dg-the-one-men",
+     "label": "Iets warmer"
     }
    ]
   },
+  "standaard": {
+   "lijst": "hem",
+   "stap": "geen",
+   "tekst": "Je liet de vragen open. Daarom kozen we uit geuren die bij heel veel mensen goed vallen: bekende namen, niet te zwaar en niet te zoet."
+  },
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "dior-sauvage-edt",
@@ -926,6 +992,28 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
+    "lattafa-ana-abiyedh-dames",
+    "lattafa-velvet-musk",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1057,7 +1145,6 @@
     "adidas-victory-league",
     "adidas-dynamic-pulse",
     "adidas-fresh-impact",
-    "zara-tuscany-leather",
     "nautica-blue",
     "nautica-voyage-sport",
     "nautica-voyage-n83",
@@ -1075,8 +1162,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -1100,7 +1185,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -1120,7 +1204,6 @@
     "rasasi-hawas-extreme",
     "rasasi-rijaal",
     "rasasi-blu-pour-homme",
-    "rasasi-green-tea",
     "rasasi-al-wisam-evening",
     "armaf-club-de-nuit-untold",
     "armaf-club-de-nuit-intense-man-parfum",
@@ -1132,7 +1215,6 @@
     "lattafa-raghba",
     "lattafa-asad",
     "lattafa-fakhar",
-    "lattafa-badee-al-oud-sport",
     "lattafa-qaed-al-fursan-unlimited",
     "al-haramain-amber-oud-gold-edition",
     "al-haramain-laventure",
@@ -1147,10 +1229,7 @@
     "afnan-supremacy-silver",
     "afnan-turathi-blue",
     "afnan-supremacy-not-only-intense",
-    "swiss-arabian-shaghaf-oud",
-    "swiss-arabian-layali-al-reef",
-    "swiss-arabian-wafi-layali",
-    "swiss-arabian-shaghaf"
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
     "dior-sauvage-edt",
@@ -1307,6 +1386,26 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1455,8 +1554,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -1480,7 +1577,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -1653,6 +1749,26 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -1801,8 +1917,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -1826,7 +1940,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -1845,16 +1958,31 @@
     "boucheron-jaipur-homme"
    ],
    "teKoop": [
+    "dior-sauvage-edt",
+    "ysl-y-edp",
+    "hermes-terre-dhermes",
+    "prada-lhomme-intense",
+    "giorgio-armani-acqua-di-gio-eau-de-parfum",
+    "dg-the-one-men",
+    "guerlain-vetiver",
+    "montblanc-legend",
+    "boss-bottled",
+    "davidoff-cool-water",
+    "paco-invictus",
+    "montblanc-explorer",
+    "calvin-klein-ck-one",
+    "armani-acqua-di-gio",
+    "dg-light-blue-homme",
+    "ysl-lhomme",
+    "prada-luna-rossa-carbon",
     "azzaro-chrome",
     "azzaro-the-most-wanted",
     "azzaro-the-most-wanted-parfum",
     "azzaro-wanted",
     "burberry-hero",
     "burberry-hero-parfum",
-    "calvin-klein-ck-one",
     "ck-eternity",
     "ch-212-men",
-    "davidoff-cool-water",
     "davidoff-cool-water-intense",
     "dior-homme",
     "dior-homme-cologne",
@@ -1863,22 +1991,17 @@
     "dior-homme-sport",
     "dior-eau-sauvage",
     "dior-fahrenheit",
-    "dior-sauvage-edt",
     "dior-sauvage-eau-de-parfum",
     "dior-sauvage-elixir",
     "dior-sauvage-parfum",
     "dolce-gabbana-k-edp",
     "dolce-gabbana-k-edt",
-    "dg-light-blue-homme",
     "dolce-gabbana-pour-homme",
-    "dg-the-one-men",
     "dolce-gabbana-the-one-for-men-edp",
     "emporio-armani-he",
     "armani-emporio-swy-absolutely",
     "armani-emporio-swy-intensely",
     "emporio-armani-stronger-with-you-parfum",
-    "armani-acqua-di-gio",
-    "giorgio-armani-acqua-di-gio-eau-de-parfum",
     "armani-code",
     "giorgio-armani-code-eau-de-parfum",
     "armani-stronger-with-you",
@@ -1891,10 +2014,7 @@
     "guerlain-habit-rouge",
     "guerlain-lhomme-ideal",
     "guerlain-lhomme-ideal-extreme",
-    "guerlain-vetiver",
     "hermes-h24",
-    "hermes-terre-dhermes",
-    "boss-bottled",
     "boss-bottled-elixir",
     "boss-bottled-infinite",
     "boss-bottled-night",
@@ -1913,20 +2033,15 @@
     "jean-paul-gaultier-le-male-le-parfum",
     "joop-homme",
     "kenzo-homme",
-    "montblanc-explorer",
-    "montblanc-legend",
     "montblanc-legend-spirit",
     "paco-1million",
     "paco-rabanne-1-million-elixir",
     "paco-1million-parfum",
-    "paco-invictus",
     "paco-invictus-victory",
     "paco-rabanne-invictus-victory-elixir",
     "paco-phantom",
-    "prada-lhomme-intense",
     "prada-luna-rossa",
     "prada-luna-rossa-black",
-    "prada-luna-rossa-carbon",
     "prada-luna-rossa-ocean",
     "mugler-amen",
     "valentino-uomo-born-in-roma",
@@ -1934,13 +2049,11 @@
     "versace-eros-flame",
     "versace-man-eau-fraiche",
     "versace-dylan-blue",
-    "ysl-lhomme",
     "ysl-lhomme-le-parfum",
     "ysl-nuit-homme",
     "ysl-la-nuit-de-lhomme-eau-de-parfum",
     "ysl-myslf",
     "ysl-myslf-le-parfum",
-    "ysl-y-edp",
     "ysl-y-edp-intense",
     "ysl-y-edt",
     "ysl-y-le-parfum"
@@ -1949,77 +2062,77 @@
   }
  },
  "parfums": {
-  "azzaro-chrome": {
-   "naam": "Chrome",
-   "merk": "Azzaro",
+  "dior-sauvage-edt": {
+   "naam": "Sauvage",
+   "merk": "Dior",
    "concentratie": "EDT",
-   "beschrijving": "Een lichte, betaalbare klassieke frisheid voor dagelijks gebruik.",
+   "beschrijving": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
    "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-15625-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MzEwMjY4fGltYWdlL2pwZWd8YUdSakwyaGhOUzg1TlRZek1USXpNakl3TlRFd0wzQnlaQzFtY205dWRDMHhOVFl5TlY4NU5UUjRNVEU1TWk1cWNHY3xjMmJiZTRmMjM0NDAyMGZkYzA4MTc3NDc2ZGQ1YTI2OTQxNDM2YmFlZmI4YjgwYzY4Mjc5NGViMTgwMTQ5MTY2"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh"
   },
-  "azzaro-the-most-wanted": {
-   "naam": "The Most Wanted",
-   "merk": "Azzaro",
+  "ysl-y-edp": {
+   "naam": "Y Eau de Parfum",
+   "merk": "Yves Saint Laurent",
    "concentratie": "EDP",
-   "beschrijving": "Kruidig-ambergeur met honing, tonkaboon en vanille, gedurfd en geschikt voor uitgaansavonden.",
-   "familie_hoofd": "Amber",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1127942-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTM3MzQ4fGltYWdlL2pwZWd8YURneUwyZzVaUzg1TVRZM01UYzJOVFkwTnpZMkwzQnlaQzFtY205dWRDMHhNVEkzT1RReVh6azFOSGd4TVRreXxjZWRjNTEyMDEyMTYxYzAzNTBlOTRhNGVlNjI1Y2UxYjU2ZmRlNWZjZjBkYzgyOGFjOGU1YmMwYjA3NDc0NTkx"
-  },
-  "azzaro-the-most-wanted-parfum": {
-   "naam": "The Most Wanted Parfum",
-   "merk": "Azzaro",
-   "concentratie": "Parfum",
-   "beschrijving": "Geconcentreerde uitvoering van The Most Wanted met extra vanille en sandelhout voor maximale sillage en houdbaarheid.",
-   "familie_hoofd": "Amber",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1164363-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM2MjcyfGltYWdlL2pwZWd8YUdGbEwyaGpOaTh4TWpneU9ESTJOelEwTmpNd01pOXdjbVF0Wm5KdmJuUXRNVEUyTkRNMk0xODVOVFI0TVRFNU1pNXFjR2N8ZTAyZjQ1NmJkOTgyOGM5NWUyMjBkYmJlNWJmZDZlYmIxMDczNDU2OGIzYzhjZGMyYWNiODI0NjY2NWQzNjg3YQ"
-  },
-  "azzaro-wanted": {
-   "naam": "Wanted",
-   "merk": "Azzaro",
-   "concentratie": "EDT",
-   "beschrijving": "Een frisse, licht zoete geur met een 'gezocht'-verhaal - goede prijs-kwaliteit.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/zoom-front-811521-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8MjE4NTQ5fGltYWdlL2pwZWd8YURZeUwyaGpNQzg1TURneE5EQTRNRGswTWpNNEwzcHZiMjB0Wm5KdmJuUXRPREV4TlRJeFh6azFOSGd4TVRreXw3MDNiOTgyM2EzZDQzZjgyZThhNjRjMTk2YTBkOWQzYzllMjJmNjYzMWRkZDgyYjMzN2ViNjgxZmY0NzcwNmRl"
-  },
-  "burberry-hero": {
-   "naam": "Hero",
-   "merk": "Burberry",
-   "concentratie": "EDT",
-   "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
+   "beschrijving": "Een fris-houtige geur met een 'succesvolle man'-imago - goed cadeau voor een ambitieuze ontvanger.",
    "familie_hoofd": "Houtachtig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1198217-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjI2NjMxfGltYWdlL2pwZWd8YURjeEwyZ3hNaTh4TURFd01UVTVPVEF4TURnME5pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJeE4xODVOVFI0TVRFNU1pNXFjR2N8MWVmOGE3ZmRlYjIyNzQ0OTQyNjYxMGFiMDEwNmExNDhlMGZmZTA5NDAxMWE2ZDkzNDM5ZmVhY2M3Mjg0YThmOA"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw"
   },
-  "burberry-hero-parfum": {
-   "naam": "Hero",
-   "merk": "Burberry",
-   "concentratie": "Parfum",
-   "beschrijving": "Geconcentreerde Parfum-versie van Hero, intenser en houtiger dan de Eau de Toilette, met meer diepte en houdbaarheid.",
+  "hermes-terre-dhermes": {
+   "naam": "Terre d'Hermès",
+   "merk": "Hermès",
+   "concentratie": "EDT",
+   "beschrijving": "Een gelaagde, 'aarde'-geïnspireerde geur die als een van de meest verfijnde herenparfums geldt.",
    "familie_hoofd": "Houtachtig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1299101-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAyMzAzfGltYWdlL2pwZWd8YUdNNEwyZzVOQzh4TURnMU1UVXdNelEzTWpZM01DOXdjbVF0Wm5KdmJuUXRNVEk1T1RFd01WODVOVFI0TVRFNU1pNXFjR2N8YTFhNDhjZDEwN2YzODlhMGEwYWI1YjljNzc5YzhmNGEzM2E3NjBjOGQyYTRmOTc4Yzk1NzY3OWI5ODk0Y2VhMw"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-284365-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAwNDA5fGltYWdlL2pwZWd8YUdKbUwyZzVNeTh4TWpJMU9EVXlPVFUzTkRrME1pOXdjbVF0Wm5KdmJuUXRNamcwTXpZMVh6azFOSGd4TVRreUxtcHdad3w0NjE4ZDNlMGMyYzM4YzQ3ZmU1ZmFiYjlhODQ2MzJjMTk1ZDgyOWYzYjM1Nzk4NGQzMTMyYjNhYzA3NGFjNzk2"
   },
-  "calvin-klein-ck-one": {
-   "naam": "CK One",
-   "merk": "Calvin Klein",
-   "concentratie": "EDT",
-   "beschrijving": "Iconische unisex fris-citrusgeur uit de jaren 90, licht en schoon, gedragen door een hele generatie als eerste parfum.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-13801-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8NjAwMTl8aW1hZ2UvanBlZ3xhRE0wTDJoak5DOHhNVFl4TWpZMk1qYzFPVFExTkM5d2NtUXRabkp2Ym5RdE1UTTRNREZmT1RVMGVERXhPVEl1YW5CbnwxZGYyMTQzN2NjZWRkNWU1YjM3YzkwNGMwNzk2ZDI1MzQ2NDBiMDNmMjBiODZkZTc4ZTNhM2VhYWZjNzRhM2Zl"
+  "prada-lhomme-intense": {
+   "naam": "L'Homme Intense",
+   "merk": "Prada",
+   "concentratie": "EDP",
+   "beschrijving": "Intensere versie van L'Homme met meer amberhout en kruiden, warmer en geschikter voor koudere maanden.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/zoom-front-913742-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8Mzg1Nzh8aW1hZ2UvanBlZ3xhRFppTDJnNVlpODRPVGd4TnpnMk16STVNVEU0TDNwdmIyMHRabkp2Ym5RdE9URXpOelF5WHprMU5IZ3hNVGt5fDAwNzlmY2I0MTg2MmEyYjZkYTBmNGI1MmIwYzljOWExNzMyNzUyNTg0NTIyNmQ1M2JmZDZhZDdiYWYyYTEzNDY"
   },
-  "ck-eternity": {
-   "naam": "Eternity for Men",
-   "merk": "Calvin Klein",
-   "concentratie": "EDT",
-   "beschrijving": "Een tijdloze, romantisch bedoelde klassieker - vaak gekozen als 'liefde en trouw'-cadeau.",
+  "giorgio-armani-acqua-di-gio-eau-de-parfum": {
+   "naam": "Acqua di Giò Eau de Parfum",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDP",
+   "beschrijving": "Een fris-aquatische Eau de Parfum-versie van Acqua di Giò, subtieler dan de Profumo maar met meer diepte dan de EDT.",
    "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-13551-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjczNjc5fGltYWdlL2pwZWd8YUdFM0wyZzVaUzh4TURreU1URTVNakl5TmpnME5pOXdjbVF0Wm5KdmJuUXRNVE0xTlRGZk9UVTBlREV4T1RJdWFuQm58YjYwYjZkZTJjYzc1NmRjY2YxNzg2ZTRkNjJlZDJiMTU4ZWRlODQ3OGM0NGU2OWI2NDg3MDA5ZmE1MWM4ZDFhNw"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1293018-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTAxMDMxfGltYWdlL2pwZWd8YURaaEwyaGhOeTh4TVRZME1qVXhOVEEyTWpneE5DOXdjbVF0Wm5KdmJuUXRNVEk1TXpBeE9GODVOVFI0TVRFNU1pNXFjR2N8OWIwYWM5YTE2OGQwMTIwNjNlODA4Y2UzYmIwMTlhYTc5YTE2MTFkZmI3NTA2MGQ4YmVhYWRkOWJkZmUzN2MzZA"
   },
-  "ch-212-men": {
-   "naam": "212 Men",
-   "merk": "Carolina Herrera",
+  "dg-the-one-men": {
+   "naam": "The One for Men",
+   "merk": "Dolce & Gabbana",
    "concentratie": "EDT",
-   "beschrijving": "De strakke, minimalistische geur achter het iconische witte flesje - fris en tijdloos stadsgevoel.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-18552-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTc4MjR8aW1hZ2UvanBlZ3xhR0kzTDJnNVpDOHhNVFUyTVRjd056TTNNalUzTkM5d2NtUXRabkp2Ym5RdE1UZzFOVEpmT1RVMGVERXhPVEl1YW5CbnxiMmYxZDI0ZjUxMTZmZTVmNTc4OWU2ZjU4ZTg0MzQzNDNhMGY2NGI1YWI2ZWYyZGExNmI0N2JhNTI3YTVhZThk"
+   "beschrijving": "Een verfijnde, kruidige geur met een vleugje tabak - klassiek elegant cadeau.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-390149-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTU1NTg1fGltYWdlL2pwZWd8YURVMUwyaG1aaTh4TWpFM09Ea3hNek15T1RFNE1pOXdjbVF0Wm5KdmJuUXRNemt3TVRRNVh6azFOSGd4TVRreUxtcHdad3w3ZDEwYTljMmE2MjZhYWM4ZTZjOGYxN2VjMTFlMmQ4NWUxNmMxYzRkNjViNmQ3Yjc1MWI2OGYxYjgzNDVlNzkx"
+  },
+  "guerlain-vetiver": {
+   "naam": "Vetiver",
+   "merk": "Guerlain",
+   "concentratie": "EDT",
+   "beschrijving": "Dé referentie-vetivergeur - aards, droog en tijdloos, geliefd bij kenners.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-548209-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Mjg4NDQ5fGltYWdlL2pwZWd8YUdVeUwyZzNZUzh4TWpBM01ERTNOakE1TmpJNE5pOXdjbVF0Wm5KdmJuUXROVFE0TWpBNVh6azFOSGd4TVRreUxtcHdad3wwODg3ZDc5ZDU1MmQzMjE1MDcxN2MwNjY0YjE4YzgxMzc3MTA2ZDM3OTBjNjhkODY2M2FiMmZhZjYwMzA0ZTdj"
+  },
+  "montblanc-legend": {
+   "naam": "Legend",
+   "merk": "Montblanc",
+   "concentratie": "EDT",
+   "beschrijving": "Een prijs-kwaliteit favoriet, warm en toegankelijk - vaak genoemd als 'nooit fout' cadeau.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-654749-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTgzMDA0fGltYWdlL2pwZWd8YUdGakwyZ3lZaTg1T0RjNE5UVTJNVFEzTnpReUwzQnlaQzFtY205dWRDMDJOVFEzTkRsZk9UVTBlREV4T1RJdWFuQm58ZDU4ODJiY2IzNDgzZDg1MGY1ODAzYTRiOTA2NGYyMjg1OGUzZDk3OWEwNTYxN2UzNDE1NTQzZjI1NmI2OTRiYQ"
+  },
+  "boss-bottled": {
+   "naam": "Boss Bottled",
+   "merk": "Hugo Boss",
+   "concentratie": "EDT",
+   "beschrijving": "Een warme, toegankelijke klassieker met appel en kaneel - een vaste waarde als cadeau.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ"
   },
   "davidoff-cool-water": {
    "naam": "Cool Water",
@@ -2028,14 +2141,6 @@
    "beschrijving": "De klassieker die de hele 'aquatische' herenparfum-categorie lanceerde in 1988 - betaalbaar en tijdloos.",
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw"
-  },
-  "acqua-di-parma-profumo": {
-   "naam": "Profumo",
-   "merk": "Acqua di Parma",
-   "concentratie": "EDT",
-   "beschrijving": "Kruidig-houtachtige geur met iris, wierook en leer, verfijnd en ingetogen, een understatement-klassieker van Acqua di Parma.",
-   "familie_hoofd": "Houtachtig",
-   "foto": null
   },
   "adidas-dynamic-pulse": {
    "naam": "Dynamic Pulse",
@@ -2109,13 +2214,13 @@
    "familie_hoofd": "Houtachtig",
    "foto": null
   },
-  "dior-sauvage-edt": {
-   "naam": "Sauvage",
-   "merk": "Dior",
-   "concentratie": "EDT",
-   "beschrijving": "De populairste herenparfum ter wereld, fris en peperig met een warme amberbasis - een veilige, bijna altijd geslaagde keuze.",
+  "amouage-reflection-man": {
+   "naam": "Reflection Man",
+   "merk": "Amouage",
+   "concentratie": "EDP",
+   "beschrijving": "Een verfijnde, frisse nichegeur met een subtiele bloemige twist.",
    "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1106830-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODc3MTR8aW1hZ2UvanBlZ3xhR05tTDJobU5pOHhNVFF6TnpZNU1UUTJPVGcxTkM5d2NtUXRabkp2Ym5RdE1URXdOamd6TUY4NU5UUjRNVEU1TWk1cWNHY3wzOTY5OTZjMjA5YmY3NTRkN2MzMzk0MzcwMmFjZDI0OTNjMGUwYjkyZTQ0MDk4ZDI1YzE4ODMyNDU0ZmFmYTJh"
+   "foto": null
   },
   "paco-1million": {
    "naam": "1 Million",
@@ -2124,22 +2229,6 @@
    "beschrijving": "Zoet, gedurfd en direct herkenbaar - een populair, opvallend cadeau voor de jongere, extraverte man.",
    "familie_hoofd": "Amber",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1442307-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg0OTU3fGltYWdlL2pwZWd8YURBekwyZ3laUzh4TWpZeE16WTBPVEF3TmpZeU1pOXdjbVF0Wm5KdmJuUXRNVFEwTWpNd04xODVOVFI0TVRFNU1pNXFjR2N8ZmYwYmI4ZjgyN2YyY2E1NWM2YWI1YzA3YTZiMmFmNTE1ZDcyYzE2NGI1MzkwZGMxYjQ2N2VjNGIxMzhiZGQwNw"
-  },
-  "ysl-y-edp": {
-   "naam": "Y Eau de Parfum",
-   "merk": "Yves Saint Laurent",
-   "concentratie": "EDP",
-   "beschrijving": "Een fris-houtige geur met een 'succesvolle man'-imago - goed cadeau voor een ambitieuze ontvanger.",
-   "familie_hoofd": "Houtachtig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-986339-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTM3Mjc4fGltYWdlL2pwZWd8YURVMEwyZzNOeTh4TWpFME16RTNNekEwTWpJd05pOXdjbVF0Wm5KdmJuUXRPVGcyTXpNNVh6azFOSGd4TVRreUxtcHdad3w5YjY0NDUwNDlmYzkyNGUyNjkyNTA2MmNlOTIzZjAwZGU0YmUzMjdmOWMwN2Q2NGVkNTFmMjk3M2ZhODQ5YTEw"
-  },
-  "boss-bottled": {
-   "naam": "Boss Bottled",
-   "merk": "Hugo Boss",
-   "concentratie": "EDT",
-   "beschrijving": "Een warme, toegankelijke klassieker met appel en kaneel - een vaste waarde als cadeau.",
-   "familie_hoofd": "Amber",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-25409-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTQxNDg2fGltYWdlL2pwZWd8YURZMUwyaGpaUzh4TVRBeU5URTVNelk1TnpNeE1DOXdjbVF0Wm5KdmJuUXRNalUwTURsZk9UVTBlREV4T1RJdWFuQm58Nzg0MDA1MmE1M2VkMTEwNTdkMDA5NDI2MWFmNzgyNmQ5OTcyNmFlMWU3ZjIwODg5ODUzZDljZjViYWJjOTI3YQ"
   },
   "versace-eros-edt": {
    "naam": "Eros",
@@ -2625,8 +2714,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -2653,7 +2740,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -2663,7 +2749,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -2671,7 +2756,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -2816,7 +2900,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -2834,8 +2917,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -2879,7 +2960,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -2891,7 +2971,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -2906,9 +2985,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

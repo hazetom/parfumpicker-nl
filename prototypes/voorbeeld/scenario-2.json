@@ -32,33 +32,33 @@
    }
   ],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 382,
-   "kandidaten": 341,
-   "binnenBudget": 211,
+   "totaal": 738,
+   "voorWie": 395,
+   "kandidaten": 358,
+   "binnenBudget": 215,
    "teKoop": 46,
    "volledig": 0,
    "goed": 0,
    "apartGezet": {
     "zelfdeGeur": 2,
-    "alternatieven": 38
+    "alternatieven": 34
    }
   },
-  "maximum": 11,
+  "maximum": 12,
   "weinigInfo": false,
   "top": [
    {
     "id": "azzaro-wanted",
-    "punten": 6.93956044,
-    "puntenTonen": 6.9,
-    "percentage": 62,
+    "punten": 7.827472527,
+    "puntenTonen": 7.8,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.8879120879120878,
-      "punten": 4.43956044,
+      "punten": 5.327472527,
       "ruw": 0.5107692307692308,
       "niveau": "sterk",
       "met": "dior-sauvage-edt",
@@ -134,24 +134,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Staat Sauvage al in de kast, dan klopt dit: ook fris en kruidig.",
+     "Staat Sauvage al in de kast, dan ruik je hier veel van terug: ook fris en kruidig.",
      "Een geur voor een gewone dag."
     ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "goedOmTeWeten": "Spuit gerust wat royaler, dan komt het beter uit.",
+    "wetenSoort": "sterktetip",
     "gelijkeStand": false
    },
    {
     "id": "davidoff-cool-water-intense",
-    "punten": 5.041601256,
-    "puntenTonen": 5,
-    "percentage": 45,
+    "punten": 5.149921507,
+    "puntenTonen": 5.1,
+    "percentage": 42,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.10832025117739395,
-      "punten": 0.541601256,
+      "punten": 0.649921507,
       "ruw": 0.2379120879120879,
       "niveau": "geen",
       "met": "dior-sauvage-edt",
@@ -221,25 +222,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Het stoere en moderne dat je noemde, zit hier mooi in.",
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
+     "Je noemde iets stoers en moderns. Dat ruik je hier terug.",
+     "Opvallend mocht, en dat is deze ook.",
      "Op zijn best op een avond uit."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "paco-invictus",
-    "punten": 5.027210884,
+    "punten": 5.032653061,
     "puntenTonen": 5,
-    "percentage": 45,
+    "percentage": 41,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.005442176870748311,
-      "punten": 0.027210884,
+      "punten": 0.032653061,
       "ruw": 0.20190476190476192,
       "niveau": "geen",
       "met": "dior-sauvage-edt",
@@ -315,25 +317,210 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Vooral het sportieve en stoere dat je zocht, komt hier goed uit.",
-     "Hij mag gezien worden, en deze valt op.",
+     "Van wat je noemde, zit vooral het sportieve en stoere erin.",
+     "Opvallend mocht, en dat is deze ook.",
      "Mooi voor een gewone dag of een avond uit."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
-    "id": "burberry-hero",
-    "punten": 4.625541126,
-    "puntenTonen": 4.6,
-    "percentage": 41,
+    "id": "montblanc-legend-spirit",
+    "punten": 4.979591837,
+    "puntenTonen": 4.9,
+    "percentage": 40,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.4132653061224489,
+      "punten": 2.479591837,
+      "ruw": 0.34464285714285714,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "bergamot",
+       "lavendel",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt citrus, kruidig en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern, minder bij stoer"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0,
+      "punten": 0,
+      "sterkte": "opvallend",
+      "klasse": "subtiel",
+      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
+     }
+    ],
+    "koop": {
+     "vanaf": 55.2,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 100,
+      "prijs": 76.8,
+      "url": "https://www.awin1.com/pclick.php?p=32512937411&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 55.2,
+       "url": "https://www.awin1.com/pclick.php?p=34156555883&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 76.8,
+       "url": "https://www.awin1.com/pclick.php?p=32512937411&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Vooral het sportieve en moderne dat je noemde, past bij deze geur.",
+     "Op zijn best op een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "dior-eau-sauvage",
+    "punten": 4.871428571,
+    "puntenTonen": 4.8,
+    "percentage": 40,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.7285714285714283,
+      "punten": 4.371428571,
+      "ruw": 0.45499999999999996,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "aromatisch",
+       "muskus",
+       "bergamot"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, aromatisch en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "sportief",
+       "stoer",
+       "modern"
+      ],
+      "tekst": "Past niet bij sportief, stoer en modern"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0,
+      "punten": 0,
+      "sterkte": "opvallend",
+      "klasse": "subtiel",
+      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 0.5,
+      "punten": 0.5,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [
+       "uitgaan"
+      ],
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
+     }
+    ],
+    "koop": {
+     "vanaf": 79.2,
+     "vanafMl": 50,
+     "maat": {
+      "ml": 50,
+      "prijs": 79.2,
+      "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 50,
+       "prijs": 79.2,
+       "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 108.48,
+       "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Het frisse van Sauvage zit er ook in, maar deze doet er iets eigens mee.",
+     "Mooi voor een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "burberry-hero",
+    "punten": 4.850649351,
+    "puntenTonen": 4.8,
+    "percentage": 40,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.22510822510822495,
-      "punten": 1.125541126,
+      "punten": 1.350649351,
       "ruw": 0.27878787878787875,
       "niveau": "overlap",
       "met": "dior-sauvage-edt",
@@ -413,207 +600,25 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Hij laat zich ruiken, ook op een paar stappen afstand.",
+     "Je wilde dat het opvalt, en dat doet deze: je ruikt het als hij binnenkomt.",
      "Mooi voor een gewone dag."
     ],
     "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "valentino-uomo-born-in-roma",
-    "punten": 4.619047619,
-    "puntenTonen": 4.6,
-    "percentage": 41,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.02380952380952372,
-      "punten": 0.119047619,
-      "ruw": 0.20833333333333331,
-      "niveau": "geen",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "kruidig",
-       "amber",
-       "bergamot"
-      ],
-      "tekst": "Weinig overlap met Sauvage"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.6666666666666666,
-      "punten": 2,
-      "raak": [
-       "stoer",
-       "modern"
-      ],
-      "mis": [
-       "sportief"
-      ],
-      "tekst": "Past bij stoer en modern, minder bij sportief"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "opvallend",
-      "klasse": "opvallend",
-      "tekst": "Heeft de sterkte die je koos: opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 0.5,
-      "punten": 0.5,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [
-       "uitgaan"
-      ],
-      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
-     }
-    ],
-    "koop": {
-     "vanaf": 80,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 50,
-      "prijs": 80,
-      "url": "https://www.awin1.com/pclick.php?p=31831048305&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 80,
-       "url": "https://www.awin1.com/pclick.php?p=31831048305&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 108.8,
-       "url": "https://www.awin1.com/pclick.php?p=35727847155&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Vooral het stoere en moderne dat je zocht, komt hier goed uit.",
-     "Als hij binnenkomt, ruiken ze het.",
-     "Past goed bij een gewone dag."
-    ],
-    "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "montblanc-legend-spirit",
-    "punten": 4.566326531,
-    "puntenTonen": 4.5,
-    "percentage": 40,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.4132653061224489,
-      "punten": 2.066326531,
-      "ruw": 0.34464285714285714,
-      "niveau": "overlap",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "citrus",
-       "kruidig",
-       "bergamot",
-       "lavendel",
-       "ceder"
-      ],
-      "tekst": "Enige overlap met Sauvage: deelt citrus, kruidig en bergamot"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.6666666666666666,
-      "punten": 2,
-      "raak": [
-       "sportief",
-       "modern"
-      ],
-      "mis": [
-       "stoer"
-      ],
-      "tekst": "Past bij sportief en modern, minder bij stoer"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0,
-      "punten": 0,
-      "sterkte": "opvallend",
-      "klasse": "subtiel",
-      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 0.5,
-      "punten": 0.5,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [
-       "uitgaan"
-      ],
-      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
-     }
-    ],
-    "koop": {
-     "vanaf": 55.2,
-     "vanafMl": 50,
-     "maat": {
-      "ml": 100,
-      "prijs": 76.8,
-      "url": "https://www.awin1.com/pclick.php?p=32512937411&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 50,
-       "prijs": 55.2,
-       "url": "https://www.awin1.com/pclick.php?p=34156555883&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 76.8,
-       "url": "https://www.awin1.com/pclick.php?p=32512937411&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Op zijn best op een gewone dag."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "versace-eros-edt",
-    "punten": 4.512755102,
-    "puntenTonen": 4.5,
-    "percentage": 40,
+    "punten": 4.715306122,
+    "puntenTonen": 4.7,
+    "percentage": 39,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.20255102040816325,
-      "punten": 1.012755102,
+      "punten": 1.215306122,
       "ruw": 0.27089285714285716,
       "niveau": "overlap",
       "met": "dior-sauvage-edt",
@@ -697,56 +702,57 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Hij mag gezien worden, en deze valt op.",
+     "Deze blijft even hangen in de kamer, zoals je vroeg.",
      "Past goed bij een avond uit."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
-    "id": "dior-eau-sauvage",
-    "punten": 4.142857143,
-    "puntenTonen": 4.1,
-    "percentage": 37,
+    "id": "valentino-uomo-born-in-roma",
+    "punten": 4.642857143,
+    "puntenTonen": 4.6,
+    "percentage": 38,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.7285714285714283,
-      "punten": 3.642857143,
-      "ruw": 0.45499999999999996,
-      "niveau": "verwant",
+      "gewicht": 6,
+      "score": 0.02380952380952372,
+      "punten": 0.142857143,
+      "ruw": 0.20833333333333331,
+      "niveau": "geen",
       "met": "dior-sauvage-edt",
       "gedeeld": [
-       "citrus",
-       "aromatisch",
-       "muskus",
+       "kruidig",
+       "amber",
        "bergamot"
       ],
-      "tekst": "Verwant aan Sauvage: deelt citrus, aromatisch en muskus"
+      "tekst": "Weinig overlap met Sauvage"
      },
      {
       "sleutel": "karakter",
       "gewicht": 3,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
-       "sportief",
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
        "stoer",
        "modern"
       ],
-      "tekst": "Past niet bij sportief, stoer en modern"
+      "mis": [
+       "sportief"
+      ],
+      "tekst": "Past bij stoer en modern, minder bij sportief"
      },
      {
       "sleutel": "sterkte",
       "gewicht": 2,
-      "score": 0,
-      "punten": 0,
+      "score": 1,
+      "punten": 2,
       "sterkte": "opvallend",
-      "klasse": "subtiel",
-      "tekst": "Andere sterkte dan je zocht: subtiel in plaats van opvallend"
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
      },
      {
       "sleutel": "moment",
@@ -763,23 +769,23 @@
      }
     ],
     "koop": {
-     "vanaf": 79.2,
+     "vanaf": 80,
      "vanafMl": 50,
      "maat": {
       "ml": 50,
-      "prijs": 79.2,
-      "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+      "prijs": 80,
+      "url": "https://www.awin1.com/pclick.php?p=31831048305&a=879793&m=16319"
      },
      "maten": [
       {
        "ml": 50,
-       "prijs": 79.2,
-       "url": "https://www.awin1.com/pclick.php?p=41802063677&a=879793&m=16319"
+       "prijs": 80,
+       "url": "https://www.awin1.com/pclick.php?p=31831048305&a=879793&m=16319"
       },
       {
        "ml": 100,
-       "prijs": 108.48,
-       "url": "https://www.awin1.com/pclick.php?p=23404446853&a=879793&m=16319"
+       "prijs": 108.8,
+       "url": "https://www.awin1.com/pclick.php?p=35727847155&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
@@ -787,24 +793,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dat fris ken je van Sauvage. Deze doet er iets eigens mee.",
-     "Mooi voor een gewone dag."
+     "Van wat je noemde, zit vooral het stoere en moderne erin.",
+     "Mensen ruiken het nog even als hij voorbijloopt.",
+     "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "ch-212-men",
-    "punten": 4.023809524,
-    "puntenTonen": 4,
-    "percentage": 36,
+    "punten": 4.328571429,
+    "puntenTonen": 4.3,
+    "percentage": 35,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.3047619047619046,
-      "punten": 1.523809524,
+      "punten": 1.828571429,
       "ruw": 0.30666666666666664,
       "niveau": "overlap",
       "met": "dior-sauvage-edt",
@@ -880,43 +888,45 @@
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    },
    {
-    "id": "versace-dylan-blue",
-    "punten": 3.860544218,
-    "puntenTonen": 3.8,
-    "percentage": 34,
+    "id": "davidoff-cool-water",
+    "punten": 4.214285714,
+    "puntenTonen": 4.2,
+    "percentage": 35,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.07210884353741492,
-      "punten": 0.360544218,
-      "ruw": 0.22523809523809524,
-      "niveau": "geen",
+      "gewicht": 6,
+      "score": 0.45238095238095216,
+      "punten": 2.714285714,
+      "ruw": 0.3583333333333333,
+      "niveau": "verwant",
       "met": "dior-sauvage-edt",
       "gedeeld": [
-       "kruidig",
-       "bergamot",
-       "ambergrijs"
+       "aromatisch",
+       "citrus",
+       "lavendel",
+       "geranium",
+       "ceder"
       ],
-      "tekst": "Weinig overlap met Sauvage"
+      "tekst": "Verwant aan Sauvage: deelt aromatisch, citrus en lavendel"
      },
      {
       "sleutel": "karakter",
       "gewicht": 3,
-      "score": 0.6666666666666666,
-      "punten": 2,
-      "raak": [
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
        "sportief",
+       "stoer",
        "modern"
       ],
-      "mis": [
-       "stoer"
-      ],
-      "tekst": "Past bij sportief en modern, minder bij stoer"
+      "tekst": "Past niet bij sportief, stoer en modern"
      },
      {
       "sleutel": "sterkte",
@@ -942,28 +952,28 @@
      }
     ],
     "koop": {
-     "vanaf": 68,
-     "vanafMl": 50,
+     "vanaf": 29.99,
+     "vanafMl": 125,
      "maat": {
-      "ml": 50,
-      "prijs": 68,
-      "url": "https://www.awin1.com/pclick.php?p=46159362308&a=879793&m=16319"
+      "ml": 125,
+      "prijs": 29.99,
+      "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
      },
      "maten": [
       {
-       "ml": 50,
-       "prijs": 68,
-       "url": "https://www.awin1.com/pclick.php?p=46159362308&a=879793&m=16319"
+       "ml": 40,
+       "prijs": 36,
+       "url": "https://www.awin1.com/pclick.php?p=23404448539&a=879793&m=16319"
       },
       {
-       "ml": 100,
-       "prijs": 88,
-       "url": "https://www.awin1.com/pclick.php?p=23404456009&a=879793&m=16319"
+       "ml": 75,
+       "prijs": 53.6,
+       "url": "https://www.awin1.com/pclick.php?p=23404448537&a=879793&m=16319"
       },
       {
-       "ml": 200,
-       "prijs": 116,
-       "url": "https://www.awin1.com/pclick.php?p=31727036811&a=879793&m=16319"
+       "ml": 125,
+       "prijs": 29.99,
+       "url": "https://www.awin1.com/pclick.php?p=23404448541&a=879793&m=16319"
       }
      ],
      "winkel": "ICI Paris XL",
@@ -971,26 +981,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Het sportieve en moderne dat je zocht zit er in.",
-     "Een geur voor een gewone dag."
+     "Op zijn best op een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
    {
     "id": "chanel-allure-sport",
-    "punten": 7.5,
-    "puntenTonen": 7.5,
-    "percentage": 68,
+    "punten": 8.5,
+    "puntenTonen": 8.5,
+    "percentage": 70,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 1,
-      "punten": 5,
+      "punten": 6,
       "ruw": 0.5650000000000001,
       "niveau": "sterk",
       "met": "dior-sauvage-edt",
@@ -1046,91 +1056,22 @@
      "Op zijn best op een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "diesel-only-the-brave-tattoo",
-    "punten": 7.269230769,
-    "puntenTonen": 7.2,
-    "percentage": 65,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.6538461538461539,
-      "punten": 3.269230769,
-      "ruw": 0.4288461538461539,
-      "niveau": "verwant",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "citrus",
-       "kruidig",
-       "muskus",
-       "geranium",
-       "ceder"
-      ],
-      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.6666666666666666,
-      "punten": 2,
-      "raak": [
-       "sportief",
-       "modern"
-      ],
-      "mis": [
-       "stoer"
-      ],
-      "tekst": "Past bij sportief en modern, minder bij stoer"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "uitgaan"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en uitgaan"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Net als Sauvage heeft deze een kruidige kant, maar hij slaat zijn eigen weg in.",
-     "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Mooi voor een gewone dag of een avond uit."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€",
-    "gelijkeStand": false
-   },
-   {
     "id": "issey-miyake-fusion-dissey",
-    "punten": 7.25,
-    "puntenTonen": 7.2,
-    "percentage": 65,
+    "punten": 8,
+    "puntenTonen": 8,
+    "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7499999999999997,
-      "punten": 3.75,
+      "punten": 4.5,
       "ruw": 0.4624999999999999,
       "niveau": "verwant",
       "met": "dior-sauvage-edt",
@@ -1183,26 +1124,98 @@
     ],
     "koop": null,
     "redenen": [
-     "Er zit iets van Sauvage in: fris, in een eigen jasje.",
-     "Vooral het sportieve en moderne dat je zocht, komt hier goed uit.",
+     "Er zit iets van Sauvage in: ook fris, maar niet hetzelfde.",
+     "Van wat je noemde, zit vooral het sportieve en moderne erin.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "adidas-fresh-impact",
-    "punten": 6.818181818,
-    "puntenTonen": 6.8,
-    "percentage": 61,
+    "id": "diesel-only-the-brave-tattoo",
+    "punten": 7.923076923,
+    "puntenTonen": 7.9,
+    "percentage": 65,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.6538461538461539,
+      "punten": 3.923076923,
+      "ruw": 0.4288461538461539,
+      "niveau": "verwant",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "citrus",
+       "kruidig",
+       "muskus",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Verwant aan Sauvage: deelt citrus, kruidig en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern, minder bij stoer"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Net als Sauvage heeft deze een kruidige kant, maar verder is het een eigen geur.",
+     "Vooral het sportieve en moderne dat je noemde, past bij deze geur.",
+     "Mooi voor een gewone dag of een avond uit."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "adidas-fresh-impact",
+    "punten": 7.681818182,
+    "puntenTonen": 7.6,
+    "percentage": 63,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.8636363636363633,
-      "punten": 4.318181818,
+      "punten": 5.181818182,
       "ruw": 0.5022727272727272,
       "niveau": "sterk",
       "met": "dior-sauvage-edt",
@@ -1257,25 +1270,26 @@
     "koop": null,
     "redenen": [
      "Hij draagt Sauvage, en deze heeft datzelfde frisse en poederige.",
-     "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
+     "Vooral het sportieve en moderne dat je noemde, past bij deze geur.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
     "id": "police-to-be-or-not-to-be",
-    "punten": 6.75,
-    "puntenTonen": 6.7,
-    "percentage": 60,
+    "punten": 7.5,
+    "puntenTonen": 7.5,
+    "percentage": 62,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7499999999999997,
-      "punten": 3.75,
+      "punten": 4.5,
       "ruw": 0.4624999999999999,
       "niveau": "verwant",
       "met": "dior-sauvage-edt",
@@ -1327,96 +1341,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Net als Sauvage heeft deze een kruidige kant, maar hij slaat zijn eigen weg in.",
+     "Net als Sauvage heeft deze een kruidige kant, maar verder is het een eigen geur.",
      "Doet het goed op een gewone dag of een avond uit, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "chopard-1000-miglia",
-    "punten": 6.368131868,
-    "puntenTonen": 6.3,
-    "percentage": 57,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5736263736263736,
-      "punten": 2.868131868,
-      "ruw": 0.40076923076923077,
-      "niveau": "verwant",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "citrus",
-       "muskus",
-       "bergamot",
-       "lavendel",
-       "geranium"
-      ],
-      "tekst": "Verwant aan Sauvage: deelt citrus, muskus en bergamot"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.6666666666666666,
-      "punten": 2,
-      "raak": [
-       "sportief",
-       "modern"
-      ],
-      "mis": [
-       "stoer"
-      ],
-      "tekst": "Past bij sportief en modern, minder bij stoer"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "opvallend",
-      "klasse": "gemiddeld",
-      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 0.5,
-      "punten": 0.5,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [
-       "uitgaan"
-      ],
-      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Dat fris ken je van Sauvage. Deze doet er iets eigens mee.",
-     "Vooral het sportieve en moderne dat je zocht, komt hier goed uit.",
-     "Doet het goed op een gewone dag, zoals je zocht."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
     "id": "calvin-klein-eternity-air-for-men",
-    "punten": 6.25,
-    "puntenTonen": 6.2,
-    "percentage": 56,
+    "punten": 7,
+    "puntenTonen": 7,
+    "percentage": 58,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7499999999999997,
-      "punten": 3.75,
+      "punten": 4.5,
       "ruw": 0.4624999999999999,
       "niveau": "verwant",
       "met": "dior-sauvage-edt",
@@ -1469,36 +1413,38 @@
     ],
     "koop": null,
     "redenen": [
-     "Deze heeft iets van Sauvage, ook kruidig, maar niet hetzelfde.",
+     "Ken je Sauvage, dan herken je hier het kruidige. De rest is anders.",
      "Deze heeft het sportieve en moderne dat je zocht.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
-    "id": "paco-rabanne-invictus-platinum",
-    "punten": 5.875,
-    "puntenTonen": 5.8,
-    "percentage": 52,
+    "id": "chopard-1000-miglia",
+    "punten": 6.941758242,
+    "puntenTonen": 6.9,
+    "percentage": 57,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.3749999999999999,
-      "punten": 1.875,
-      "ruw": 0.33125,
-      "niveau": "overlap",
+      "gewicht": 6,
+      "score": 0.5736263736263736,
+      "punten": 3.441758242,
+      "ruw": 0.40076923076923077,
+      "niveau": "verwant",
       "met": "dior-sauvage-edt",
       "gedeeld": [
+       "citrus",
        "muskus",
+       "bergamot",
        "lavendel",
-       "geranium",
-       "ceder"
+       "geranium"
       ],
-      "tekst": "Enige overlap met Sauvage: deelt muskus, lavendel en geranium"
+      "tekst": "Verwant aan Sauvage: deelt citrus, muskus en bergamot"
      },
      {
       "sleutel": "karakter",
@@ -1526,106 +1472,40 @@
      {
       "sleutel": "moment",
       "gewicht": 1,
-      "score": 1,
-      "punten": 1,
+      "score": 0.5,
+      "punten": 0.5,
       "raak": [
-       "dagelijks",
+       "dagelijks"
+      ],
+      "mis": [
        "uitgaan"
       ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en uitgaan"
+      "tekst": "Past bij dagelijks gebruik, minder bij uitgaan"
      }
     ],
     "koop": null,
     "redenen": [
-     "Je ruikt er het sportieve en moderne in, precies waar je om vroeg.",
-     "Past goed bij een gewone dag of een avond uit."
+     "Het frisse van Sauvage zit er ook in, maar deze doet er iets eigens mee.",
+     "Van wat je noemde, zit vooral het sportieve en moderne erin.",
+     "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€€",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€",
     "gelijkeStand": false
    },
    {
-    "id": "paco-rabanne-phantom-legion",
-    "punten": 5.83093692,
-    "puntenTonen": 5.8,
+    "id": "ysl-nuit-homme-bleu-electrique",
+    "punten": 6.324675325,
+    "puntenTonen": 6.3,
     "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.36618738404452683,
-      "punten": 1.83093692,
-      "ruw": 0.3281655844155844,
-      "niveau": "overlap",
-      "met": "dior-sauvage-edt",
-      "gedeeld": [
-       "kruidig",
-       "lavendel",
-       "bergamot",
-       "geranium",
-       "ceder"
-      ],
-      "tekst": "Enige overlap met Sauvage: deelt kruidig, lavendel en bergamot"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.3333333333333333,
-      "punten": 1,
-      "raak": [
-       "modern"
-      ],
-      "mis": [
-       "sportief",
-       "stoer"
-      ],
-      "tekst": "Past bij modern, minder bij sportief en stoer"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "opvallend",
-      "klasse": "opvallend",
-      "tekst": "Heeft de sterkte die je koos: opvallend"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks",
-       "uitgaan"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik en uitgaan"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Dit is een geur waar mensen naar omkijken.",
-     "Een geur voor een gewone dag of een avond uit."
-    ],
-    "goedOmTeWeten": null,
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "ysl-nuit-homme-bleu-electrique",
-    "punten": 5.770562771,
-    "puntenTonen": 5.7,
-    "percentage": 51,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.554112554112554,
-      "punten": 2.770562771,
+      "punten": 3.324675325,
       "ruw": 0.3939393939393939,
       "niveau": "verwant",
       "met": "dior-sauvage-edt",
@@ -1677,10 +1557,150 @@
     ],
     "koop": null,
     "redenen": [
-     "Familie van Sauvage: ook fris, maar met een eigen karakter.",
+     "Een beetje familie van Sauvage: ook fris, maar net anders.",
      "Een geur voor een gewone dag of een avond uit."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "paco-rabanne-invictus-platinum",
+    "punten": 6.25,
+    "puntenTonen": 6.2,
+    "percentage": 51,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.3749999999999999,
+      "punten": 2.25,
+      "ruw": 0.33125,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "muskus",
+       "lavendel",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt muskus, lavendel en geranium"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.6666666666666666,
+      "punten": 2,
+      "raak": [
+       "sportief",
+       "modern"
+      ],
+      "mis": [
+       "stoer"
+      ],
+      "tekst": "Past bij sportief en modern, minder bij stoer"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 0.5,
+      "punten": 1,
+      "sterkte": "opvallend",
+      "klasse": "gemiddeld",
+      "tekst": "Iets minder sterk dan je zocht: gemiddeld in plaats van opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Vooral het sportieve en moderne dat je noemde, past bij deze geur.",
+     "Past goed bij een gewone dag of een avond uit."
+    ],
+    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "paco-rabanne-phantom-legion",
+    "punten": 6.197124304,
+    "puntenTonen": 6.1,
+    "percentage": 50,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.36618738404452683,
+      "punten": 2.197124304,
+      "ruw": 0.3281655844155844,
+      "niveau": "overlap",
+      "met": "dior-sauvage-edt",
+      "gedeeld": [
+       "kruidig",
+       "lavendel",
+       "bergamot",
+       "geranium",
+       "ceder"
+      ],
+      "tekst": "Enige overlap met Sauvage: deelt kruidig, lavendel en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.3333333333333333,
+      "punten": 1,
+      "raak": [
+       "modern"
+      ],
+      "mis": [
+       "sportief",
+       "stoer"
+      ],
+      "tekst": "Past bij modern, minder bij sportief en stoer"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "opvallend",
+      "klasse": "opvallend",
+      "tekst": "Heeft de sterkte die je koos: opvallend"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks",
+       "uitgaan"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik en uitgaan"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Je wilde dat het opvalt, en dat doet deze: je ruikt het als hij binnenkomt.",
+     "Een geur voor een gewone dag of een avond uit."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    }
@@ -1688,16 +1708,16 @@
   "tips": [
    {
     "id": "lattafa-fakhar",
-    "punten": 7.352272727,
-    "puntenTonen": 7.3,
+    "punten": 8.022727273,
+    "puntenTonen": 8,
     "percentage": 66,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.6704545454545451,
-      "punten": 3.352272727,
+      "punten": 4.022727273,
       "ruw": 0.43465909090909083,
       "niveau": "verwant",
       "met": "dior-sauvage-edt",
@@ -1750,11 +1770,12 @@
     ],
     "koop": null,
     "redenen": [
-     "Er zit iets van Sauvage in: fris, in een eigen jasje.",
-     "Een geur die gemerkt wordt, zoals je wilde.",
+     "Er zit iets van Sauvage in: ook fris, maar niet hetzelfde.",
+     "Opvallend mocht, en dat is deze ook.",
      "Een geur voor een gewone dag of een avond uit."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "alternatiefVoor": "dior-sauvage-edt",
     "prijsklasse": "€",
     "gelijkeStand": false
@@ -1854,12 +1875,14 @@
      "label": "Iets steviger"
     },
     {
-     "id": "valentino-uomo-born-in-roma",
-     "label": "Iets warmer"
+     "id": "versace-eros-edt",
+     "label": "Voordeliger"
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "paco-1million",
@@ -2035,6 +2058,41 @@
      "bijgewerkt": "2026-12-09",
      "levertijd": "1 tot 2 werkdagen"
     }
+   },
+   {
+    "id": "armani-acqua-di-gio",
+    "naam": "Acqua di Giò",
+    "merk": "Giorgio Armani",
+    "concentratie": "EDT",
+    "koop": {
+     "vanaf": 67.2,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 100,
+      "prijs": 79.99,
+      "url": "https://www.awin1.com/pclick.php?p=37064876225&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 67.2,
+       "url": "https://www.awin1.com/pclick.php?p=43218874851&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 80,
+       "url": "https://www.awin1.com/pclick.php?p=37064876231&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 79.99,
+       "url": "https://www.awin1.com/pclick.php?p=37064876225&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    }
    }
   ],
   "trechterLeden": {
@@ -2196,6 +2254,28 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
+    "lattafa-ana-abiyedh-dames",
+    "lattafa-velvet-musk",
     "dior-sauvage-eau-de-parfum",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
@@ -2327,7 +2407,6 @@
     "adidas-victory-league",
     "adidas-dynamic-pulse",
     "adidas-fresh-impact",
-    "zara-tuscany-leather",
     "nautica-blue",
     "nautica-voyage-sport",
     "nautica-voyage-n83",
@@ -2345,8 +2424,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -2370,7 +2447,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -2390,7 +2466,6 @@
     "rasasi-hawas-extreme",
     "rasasi-rijaal",
     "rasasi-blu-pour-homme",
-    "rasasi-green-tea",
     "rasasi-al-wisam-evening",
     "armaf-club-de-nuit-untold",
     "armaf-club-de-nuit-intense-man-parfum",
@@ -2402,7 +2477,6 @@
     "lattafa-raghba",
     "lattafa-asad",
     "lattafa-fakhar",
-    "lattafa-badee-al-oud-sport",
     "lattafa-qaed-al-fursan-unlimited",
     "al-haramain-amber-oud-gold-edition",
     "al-haramain-laventure",
@@ -2417,10 +2491,7 @@
     "afnan-supremacy-silver",
     "afnan-turathi-blue",
     "afnan-supremacy-not-only-intense",
-    "swiss-arabian-shaghaf-oud",
-    "swiss-arabian-layali-al-reef",
-    "swiss-arabian-wafi-layali",
-    "swiss-arabian-shaghaf"
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
     "dior-sauvage-elixir",
@@ -2575,6 +2646,26 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "jo-malone-blackberry-bay",
+    "jo-malone-nectarine-blossom-honey",
+    "diptyque-do-son",
+    "diptyque-philosykos",
+    "diptyque-volutes",
+    "byredo-gypsy-water",
+    "byredo-bal-dafrique",
+    "byredo-mojave-ghost",
+    "byredo-rose-of-no-mans-land",
+    "le-labo-santal-33",
+    "le-labo-rose-31",
+    "le-labo-the-noir-29",
+    "le-labo-baie-rose-26",
+    "le-labo-another-13",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "tom-ford-soleil-blanc",
+    "tom-ford-lost-cherry",
+    "kayali-vanilla-28",
     "dior-eau-sauvage-parfum",
     "dior-eau-sauvage-cologne",
     "dior-dior-homme-parfum",
@@ -2722,8 +2813,6 @@
     "parfums-de-marly-greenley",
     "maison-francis-kurkdjian-baccarat-rouge-540",
     "maison-francis-kurkdjian-oud-satin-mood",
-    "maison-francis-kurkdjian-gentleman-only",
-    "maison-francis-kurkdjian-gentleman-boisee",
     "amouage-jubilation-xxv-man",
     "amouage-epic-man",
     "amouage-portrayal-man",
@@ -2747,7 +2836,6 @@
     "hermes-bel-ami",
     "hermes-equipage",
     "hermes-rocabar",
-    "acqua-di-parma-profumo",
     "penhaligons-endymion",
     "penhaligons-sartorial",
     "penhaligons-blenheim-bouquet",
@@ -2862,6 +2950,10 @@
     "ch-men",
     "ch-herrera-for-men",
     "calvin-klein-ck-one",
+    "maison-margiela-replica-lazy-sunday-morning",
+    "maison-margiela-replica-by-the-fireplace",
+    "maison-margiela-replica-jazz-club",
+    "kayali-vanilla-28",
     "dior-eau-sauvage-cologne",
     "dior-higher",
     "dior-higher-energy",
@@ -2982,26 +3074,26 @@
     "azzaro-wanted",
     "davidoff-cool-water-intense",
     "paco-invictus",
-    "burberry-hero",
-    "valentino-uomo-born-in-roma",
     "montblanc-legend-spirit",
-    "versace-eros-edt",
     "dior-eau-sauvage",
+    "burberry-hero",
+    "versace-eros-edt",
+    "valentino-uomo-born-in-roma",
     "ch-212-men",
-    "versace-dylan-blue",
-    "calvin-klein-ck-one",
-    "paco-phantom",
-    "gucci-guilty-homme",
     "davidoff-cool-water",
-    "montblanc-explorer",
+    "calvin-klein-ck-one",
+    "gucci-guilty-homme",
+    "versace-dylan-blue",
+    "paco-phantom",
     "ck-eternity",
     "guerlain-habit-rouge",
+    "montblanc-explorer",
+    "versace-man-eau-fraiche",
     "versace-eros-flame",
     "gucci-guilty-absolute-pour-homme-edp",
-    "versace-man-eau-fraiche",
+    "boss-bottled-night",
     "boss-bottled-infinite",
     "gucci-guilty-pour-homme-edp",
-    "boss-bottled-night",
     "hugo-man",
     "jpg-le-male",
     "paco-1million",
@@ -3009,22 +3101,22 @@
     "joop-homme",
     "hermes-h24",
     "dg-light-blue-homme",
+    "dolce-gabbana-pour-homme",
     "kenzo-homme",
+    "issey-leau-dissey",
     "boss-orange-man",
     "armani-emporio-swy-intensely",
     "dior-homme",
     "boss-the-scent",
     "dior-fahrenheit",
     "jpg-le-beau",
-    "dolce-gabbana-pour-homme",
-    "issey-leau-dissey",
     "armani-acqua-di-gio",
     "montblanc-legend",
     "hermes-terre-dhermes",
     "boss-bottled",
+    "azzaro-chrome",
     "dg-the-one-men",
-    "givenchy-pi",
-    "azzaro-chrome"
+    "givenchy-pi"
    ],
    "goed": []
   }
@@ -3062,22 +3154,6 @@
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-1442314-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTY3NjE0fGltYWdlL2pwZWd8YUdJNEwyZzBOUzh4TWpZeE16WTFNVE0yTlRreE9DOXdjbVF0Wm5KdmJuUXRNVFEwTWpNeE5GODVOVFI0TVRFNU1pNXFjR2N8MTMwNzA1OTk0MzNhODRjOTA1N2ZlYTVhZDU3NGRmODcwM2E1NTkzNWQwYWFiMWU4YjQyNDJhMmZhNzhhMDMwYw"
   },
-  "burberry-hero": {
-   "naam": "Hero",
-   "merk": "Burberry",
-   "concentratie": "EDT",
-   "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
-   "familie_hoofd": "Houtachtig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1198217-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjI2NjMxfGltYWdlL2pwZWd8YURjeEwyZ3hNaTh4TURFd01UVTVPVEF4TURnME5pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJeE4xODVOVFI0TVRFNU1pNXFjR2N8MWVmOGE3ZmRlYjIyNzQ0OTQyNjYxMGFiMDEwNmExNDhlMGZmZTA5NDAxMWE2ZDkzNDM5ZmVhY2M3Mjg0YThmOA"
-  },
-  "valentino-uomo-born-in-roma": {
-   "naam": "Uomo Born in Roma",
-   "merk": "Valentino",
-   "concentratie": "EDT",
-   "beschrijving": "Een eigentijdse, houtig-kruidige geur met Romeinse flair.",
-   "familie_hoofd": "Amber",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1047435-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjM1MjMxfGltYWdlL2pwZWd8YURFeEwyZzFaaTh4TVRjeE5EWTVORGMwTWpBME5pOXdjbVF0Wm5KdmJuUXRNVEEwTnpRek5WODVOVFI0TVRFNU1pNXFjR2N8ODczN2E1YzBlOGRiZTQ5ZGMxNWVjNmFkZjY1NjNkZjZmZWQxYzQ2NGU4MGMyYjBjYmZkMTVlMmQ4YzQyMGEwYw"
-  },
   "montblanc-legend-spirit": {
    "naam": "Legend Spirit",
    "merk": "Montblanc",
@@ -3085,14 +3161,6 @@
    "beschrijving": "Lichte, frisse variant op Legend met groene appel en salie, geschikt voor dagelijks gebruik.",
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-789338-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTUzNzU2fGltYWdlL2pwZWd8YUdRNUwyaGhZaTg1T0RjNE5UVXpOemc0TkRRMkwzQnlaQzFtY205dWRDMDNPRGt6TXpoZk9UVTBlREV4T1RJdWFuQm58ZTBjMDM2MzhhN2E2Mzg5ZGY1Yzg3MWIzMzE4YjRiNjk3M2NjOTEwZjQ2MWUyNGZhYWZkMjYzYTI0MzYwMDk4ZA"
-  },
-  "versace-eros-edt": {
-   "naam": "Eros",
-   "merk": "Versace",
-   "concentratie": "EDT",
-   "beschrijving": "Een krachtige, zoet-frisse geur die opvalt zonder ingewikkeld te zijn - populair bij een jonger publiek.",
-   "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg"
   },
   "dior-eau-sauvage": {
    "naam": "Eau Sauvage",
@@ -3102,6 +3170,30 @@
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-109148-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTg5MTQ5fGltYWdlL2pwZWd8YUdSaEwyZzFNeTh4TURnMk56WXhPVFk1TWpVM05DOXdjbVF0Wm5KdmJuUXRNVEE1TVRRNFh6azFOSGd4TVRreUxtcHdad3wxOTY3MjI4YmMzNmZjN2Q1OTk4MzdiNmRhNWFiZjYyOWY1NWYzMDY0Njc4ZDc2MjA4OGRjZDlhNDY5MThmMmVj"
   },
+  "burberry-hero": {
+   "naam": "Hero",
+   "merk": "Burberry",
+   "concentratie": "EDT",
+   "beschrijving": "Een moderne, houtig-frisse geur die goed past bij een jonge, dynamische ontvanger.",
+   "familie_hoofd": "Houtachtig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1198217-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjI2NjMxfGltYWdlL2pwZWd8YURjeEwyZ3hNaTh4TURFd01UVTVPVEF4TURnME5pOXdjbVF0Wm5KdmJuUXRNVEU1T0RJeE4xODVOVFI0TVRFNU1pNXFjR2N8MWVmOGE3ZmRlYjIyNzQ0OTQyNjYxMGFiMDEwNmExNDhlMGZmZTA5NDAxMWE2ZDkzNDM5ZmVhY2M3Mjg0YThmOA"
+  },
+  "versace-eros-edt": {
+   "naam": "Eros",
+   "merk": "Versace",
+   "concentratie": "EDT",
+   "beschrijving": "Een krachtige, zoet-frisse geur die opvalt zonder ingewikkeld te zijn - populair bij een jonger publiek.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-617138-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8ODU2ODEwfGltYWdlL2pwZWd8YURnM0wyZ3lNaTg1TXpBeU9ESTBNREkyTVRReUwzQnlaQzFtY205dWRDMDJNVGN4TXpoZk9UVTBlREV4T1RJfGQyMTJiNzRlNmVkMjY0MDE3NWQyNzcxNDAyOWYxNDQzZWJmZTFmODQ1YTBkYzJlNGEwMWFiZjBjMTRjNGFmZjg"
+  },
+  "valentino-uomo-born-in-roma": {
+   "naam": "Uomo Born in Roma",
+   "merk": "Valentino",
+   "concentratie": "EDT",
+   "beschrijving": "Een eigentijdse, houtig-kruidige geur met Romeinse flair.",
+   "familie_hoofd": "Amber",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1047435-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjM1MjMxfGltYWdlL2pwZWd8YURFeEwyZzFaaTh4TVRjeE5EWTVORGMwTWpBME5pOXdjbVF0Wm5KdmJuUXRNVEEwTnpRek5WODVOVFI0TVRFNU1pNXFjR2N8ODczN2E1YzBlOGRiZTQ5ZGMxNWVjNmFkZjY1NjNkZjZmZWQxYzQ2NGU4MGMyYjBjYmZkMTVlMmQ4YzQyMGEwYw"
+  },
   "ch-212-men": {
    "naam": "212 Men",
    "merk": "Carolina Herrera",
@@ -3110,13 +3202,13 @@
    "familie_hoofd": "Fris",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-18552-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8OTc4MjR8aW1hZ2UvanBlZ3xhR0kzTDJnNVpDOHhNVFUyTVRjd056TTNNalUzTkM5d2NtUXRabkp2Ym5RdE1UZzFOVEpmT1RVMGVERXhPVEl1YW5CbnxiMmYxZDI0ZjUxMTZmZTVmNTc4OWU2ZjU4ZTg0MzQzNDNhMGY2NGI1YWI2ZWYyZGExNmI0N2JhNTI3YTVhZThk"
   },
-  "versace-dylan-blue": {
-   "naam": "Pour Homme Dylan Blue",
-   "merk": "Versace",
+  "davidoff-cool-water": {
+   "naam": "Cool Water",
+   "merk": "Davidoff",
    "concentratie": "EDT",
-   "beschrijving": "Een schone, watergedreven geur - laagdrempelig en breed inzetbaar cadeau.",
+   "beschrijving": "De klassieker die de hele 'aquatische' herenparfum-categorie lanceerde in 1988 - betaalbaar en tijdloos.",
    "familie_hoofd": "Fris",
-   "foto": "https://www.iciparisxl.nl/medias/zoom-front-831821-954x1192?context=bWFzdGVyfHByZC1pbWFnZXN8NTAxODV8aW1hZ2UvanBlZ3xhRGxqTDJoalpTODRPVGM0TnpZeE9UQTRNalUwTDNwdmIyMHRabkp2Ym5RdE9ETXhPREl4WHprMU5IZ3hNVGt5fGYxM2IxMDQzM2M4NmUzM2IzNDYwZjg5ZjU4YmE1MjhlNzY2ODQ2MjY3YTNlOTExMTljMTlkMWQ0YWUyMWRmNDI"
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-35858-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTE0ODU4fGltYWdlL2pwZWd8YURkbUwyZzJaQzh4TVRJME5UQXdOelV6TmpFMU9DOXdjbVF0Wm5KdmJuUXRNelU0TlRoZk9UVTBlREV4T1RJdWFuQm58YTEzMmY2NGNhNmViNjljM2NlYzg4YWU2YjJhZDg2NGRiODYwMWVjYzdhMGM1MmZmYzdmZjI1MGU1OTM4NGIyMw"
   },
   "chanel-allure-sport": {
    "naam": "Allure Homme Sport",
@@ -3126,19 +3218,19 @@
    "familie_hoofd": "Fris",
    "foto": null
   },
-  "diesel-only-the-brave-tattoo": {
-   "naam": "Only the Brave Tattoo",
-   "merk": "Diesel",
-   "concentratie": "EDT",
-   "beschrijving": "Fris-kruidige geur met mandarijn en kaneel op een muskusbasis, speels en veelzijdig draagbaar.",
-   "familie_hoofd": "Fris",
-   "foto": null
-  },
   "issey-miyake-fusion-dissey": {
    "naam": "Fusion d'Issey",
    "merk": "Issey Miyake",
    "concentratie": "EDT",
    "beschrijving": "Fris-houtachtige geur met bergamot en salie, sportief en modern voor dagelijks gebruik.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
+  "diesel-only-the-brave-tattoo": {
+   "naam": "Only the Brave Tattoo",
+   "merk": "Diesel",
+   "concentratie": "EDT",
+   "beschrijving": "Fris-kruidige geur met mandarijn en kaneel op een muskusbasis, speels en veelzijdig draagbaar.",
    "familie_hoofd": "Fris",
    "foto": null
   },
@@ -3158,6 +3250,14 @@
    "familie_hoofd": "Fris",
    "foto": null
   },
+  "calvin-klein-eternity-air-for-men": {
+   "naam": "Eternity Air for Men",
+   "merk": "Calvin Klein",
+   "concentratie": "EDT",
+   "beschrijving": "Lichte, luchtige fris-kruidige geur met salie en cederhout, ontworpen als alledaagse frisse klassieker.",
+   "familie_hoofd": "Fris",
+   "foto": null
+  },
   "chopard-1000-miglia": {
    "naam": "1000 Miglia",
    "merk": "Chopard",
@@ -3166,11 +3266,11 @@
    "familie_hoofd": "Fris",
    "foto": null
   },
-  "calvin-klein-eternity-air-for-men": {
-   "naam": "Eternity Air for Men",
-   "merk": "Calvin Klein",
+  "ysl-nuit-homme-bleu-electrique": {
+   "naam": "La Nuit de L'Homme Bleu Électrique",
+   "merk": "Yves Saint Laurent",
    "concentratie": "EDT",
-   "beschrijving": "Lichte, luchtige fris-kruidige geur met salie en cederhout, ontworpen als alledaagse frisse klassieker.",
+   "beschrijving": "Frissere, elektrische versie van de klassieke La Nuit de L'Homme - dezelfde kruidige lavendelbasis, maar overdag draagbaar.",
    "familie_hoofd": "Fris",
    "foto": null
   },
@@ -3187,14 +3287,6 @@
    "merk": "Paco Rabanne",
    "concentratie": "EDT",
    "beschrijving": "Fris-houtachtige Phantom-flanker met lavendel en zeezout, moderne variant op het metallic-futuristische origineel.",
-   "familie_hoofd": "Fris",
-   "foto": null
-  },
-  "ysl-nuit-homme-bleu-electrique": {
-   "naam": "La Nuit de L'Homme Bleu Électrique",
-   "merk": "Yves Saint Laurent",
-   "concentratie": "EDT",
-   "beschrijving": "Frissere, elektrische versie van de klassieke La Nuit de L'Homme - dezelfde kruidige lavendelbasis, maar overdag draagbaar.",
    "familie_hoofd": "Fris",
    "foto": null
   },
@@ -3253,6 +3345,14 @@
    "beschrijving": "Herkenbaar aan het matrozenflesje en de lavendel-vanillecombinatie - een tijdloze bestseller.",
    "familie_hoofd": "Amber",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-13926-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjkxMjQwfGltYWdlL2pwZWd8YURCa0wyaGhaQzh4TVRFd01qYzVNalE0TWpnME5pOXdjbVF0Wm5KdmJuUXRNVE01TWpaZk9UVTBlREV4T1RJdWFuQm58MzYyODY5YzAwMzgxNWMxODIyNTY1MDE5OTY0NDNiY2NjZWY2MTI2MzkxMmFmNTVjZGJkMWZkMTg1YWM3MTM0MQ"
+  },
+  "armani-acqua-di-gio": {
+   "naam": "Acqua di Giò",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDT",
+   "beschrijving": "Dé zomerse aquatische klassieker - fris, schoon, en al bijna 30 jaar een vaste waarde.",
+   "familie_hoofd": "Fris",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1315327-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8Njg5Nzl8aW1hZ2UvanBlZ3xhRFkyTDJoaU9TOHhNRGs1T1RJNE1USXlNVFkyTWk5d2NtUXRabkp2Ym5RdE1UTXhOVE15TjE4NU5UUjRNVEU1TWk1cWNHY3w1N2U4OGNmODE1MTdmODU4MTBkMjcwZjhmYmM4M2Y3ZjIyZmM2MjA1MTE3MWY5YjliMmNmZjY0M2QxYjBjYzA5"
   }
  },
  "families": {
@@ -3722,8 +3822,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -3750,7 +3848,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -3760,7 +3857,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -3768,7 +3864,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -3913,7 +4008,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -3931,8 +4025,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -3976,7 +4068,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -3988,7 +4079,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -4003,9 +4093,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }

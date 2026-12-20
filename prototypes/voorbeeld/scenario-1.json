@@ -30,131 +30,33 @@
    }
   ],
   "trechter": {
-   "totaal": 751,
-   "voorWie": 370,
-   "kandidaten": 333,
-   "binnenBudget": 210,
+   "totaal": 738,
+   "voorWie": 402,
+   "kandidaten": 360,
+   "binnenBudget": 208,
    "teKoop": 71,
    "volledig": 0,
    "goed": 0,
    "apartGezet": {
     "zelfdeGeur": 1,
-    "alternatieven": 35
+    "alternatieven": 40
    }
   },
-  "maximum": 11,
+  "maximum": 12,
   "weinigInfo": false,
   "top": [
    {
-    "id": "dior-miss-dior-edp",
-    "punten": 7.142857143,
-    "puntenTonen": 7.1,
+    "id": "vr-flowerbomb",
+    "punten": 7.759340659,
+    "puntenTonen": 7.7,
     "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5285714285714285,
-      "punten": 2.642857143,
-      "ruw": 0.385,
-      "niveau": "verwant",
-      "met": "chanel-coco-mademoiselle-edp",
-      "gedeeld": [
-       "roos",
-       "patchouli",
-       "muskus"
-      ],
-      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.5,
-      "punten": 1.5,
-      "raak": [
-       "elegant"
-      ],
-      "mis": [
-       "klassiek"
-      ],
-      "tekst": "Past bij elegant, minder bij klassiek"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": {
-     "vanaf": 73.2,
-     "vanafMl": 30,
-     "maat": {
-      "ml": 30,
-      "prijs": 73.2,
-      "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 30,
-       "prijs": 73.2,
-       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
-      },
-      {
-       "ml": 50,
-       "prijs": 106,
-       "url": "https://www.awin1.com/pclick.php?p=45697662918&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 146.4,
-       "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
-      },
-      {
-       "ml": 150,
-       "prijs": 180.8,
-       "url": "https://www.awin1.com/pclick.php?p=45697662919&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Er zijn geuren die meer op Coco Mademoiselle lijken, maar deze past het best bij al je andere antwoorden.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
-     "Deze heeft het elegante dat je zocht."
-    ],
-    "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "vr-flowerbomb",
-    "punten": 7.049450549,
-    "puntenTonen": 7,
-    "percentage": 63,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.7098901098901098,
-      "punten": 3.549450549,
+      "punten": 4.259340659,
       "ruw": 0.44846153846153847,
       "niveau": "verwant",
       "met": "chanel-coco-mademoiselle-edp",
@@ -238,25 +140,125 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Net als Coco Mademoiselle heeft deze een houtige kant, maar hij slaat zijn eigen weg in.",
-     "Het elegante dat je noemde, zit hier mooi in.",
+     "Net als Coco Mademoiselle heeft deze een houtige kant, maar verder is het een eigen geur.",
+     "Je noemde iets elegants. Dat ruik je hier terug.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
-    "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+    "goedOmTeWeten": "Eén keer spuiten is genoeg: deze heeft niet veel nodig.",
+    "wetenSoort": "sterktetip",
     "gelijkeStand": false
    },
    {
-    "id": "chloe-chloe",
-    "punten": 6.758928571,
-    "puntenTonen": 6.7,
-    "percentage": 60,
+    "id": "dior-miss-dior-edp",
+    "punten": 7.671428571,
+    "puntenTonen": 7.6,
+    "percentage": 63,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.5285714285714285,
+      "punten": 3.171428571,
+      "ruw": 0.385,
+      "niveau": "verwant",
+      "met": "chanel-coco-mademoiselle-edp",
+      "gedeeld": [
+       "roos",
+       "patchouli",
+       "muskus"
+      ],
+      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant, minder bij klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": {
+     "vanaf": 73.2,
+     "vanafMl": 30,
+     "maat": {
+      "ml": 30,
+      "prijs": 73.2,
+      "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 30,
+       "prijs": 73.2,
+       "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 106,
+       "url": "https://www.awin1.com/pclick.php?p=45697662918&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 146.4,
+       "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
+      },
+      {
+       "ml": 150,
+       "prijs": 180.8,
+       "url": "https://www.awin1.com/pclick.php?p=45697662919&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Ken je Coco Mademoiselle, dan herken je hier het houtige. De rest is anders.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
+     "Deze heeft het elegante dat je zocht."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "chloe-chloe",
+    "punten": 6.910714286,
+    "puntenTonen": 6.9,
+    "percentage": 57,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.15178571428571422,
-      "punten": 0.758928571,
+      "punten": 0.910714286,
       "ruw": 0.253125,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -335,25 +337,26 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: elegant en klassiek.",
-     "Aanwezig, maar nooit te veel.",
+     "Je wilde iets elegants en klassieks, en daar zit je met deze goed.",
+     "Je ruikt het wel, maar het is nooit te veel.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "calvin-klein-eternity",
-    "punten": 6.529761905,
-    "puntenTonen": 6.5,
-    "percentage": 59,
+    "punten": 6.635714286,
+    "puntenTonen": 6.6,
+    "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.10595238095238094,
-      "punten": 0.529761905,
+      "punten": 0.635714286,
       "ruw": 0.23708333333333334,
       "niveau": "geen",
       "met": "chanel-coco-mademoiselle-edp",
@@ -423,25 +426,121 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je vroeg om iets elegants en klassieks, en dat is precies wat deze doet.",
-     "Je merkt hem, zonder dat hij zich opdringt.",
+     "Elegant en klassiek, zei je. Dat past precies bij deze geur.",
+     "Je merkt het, zonder dat het opdringerig wordt.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
-    "id": "elie-saab-le-parfum",
-    "punten": 6.125,
-    "puntenTonen": 6.1,
-    "percentage": 55,
+    "id": "lancome-idole",
+    "punten": 6.593406593,
+    "puntenTonen": 6.5,
+    "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.5989010989010988,
+      "punten": 3.593406593,
+      "ruw": 0.4096153846153846,
+      "niveau": "verwant",
+      "met": "chanel-coco-mademoiselle-edp",
+      "gedeeld": [
+       "roos",
+       "muskus",
+       "patchouli",
+       "bergamot",
+       "jasmijn"
+      ],
+      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, muskus en patchouli"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "elegant",
+       "klassiek"
+      ],
+      "tekst": "Past niet bij elegant en klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": {
+     "vanaf": 64,
+     "vanafMl": 25,
+     "maat": {
+      "ml": 25,
+      "prijs": 64,
+      "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
+     },
+     "maten": [
+      {
+       "ml": 25,
+       "prijs": 64,
+       "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
+      },
+      {
+       "ml": 50,
+       "prijs": 103.2,
+       "url": "https://www.awin1.com/pclick.php?p=35006507169&a=879793&m=16319"
+      },
+      {
+       "ml": 100,
+       "prijs": 138.4,
+       "url": "https://www.awin1.com/pclick.php?p=36628652643&a=879793&m=16319"
+      }
+     ],
+     "winkel": "ICI Paris XL",
+     "bijgewerkt": "2026-12-09",
+     "levertijd": "1 tot 2 werkdagen"
+    },
+    "redenen": [
+     "Er zit iets van Coco Mademoiselle in: ook houtig, maar niet hetzelfde.",
+     "Niet te veel en niet te weinig, precies wat je vroeg.",
+     "Past goed bij een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "gelijkeStand": false
+   },
+   {
+    "id": "elie-saab-le-parfum",
+    "punten": 6.35,
+    "puntenTonen": 6.3,
+    "percentage": 52,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.2250000000000001,
-      "punten": 1.125,
+      "punten": 1.35,
       "ruw": 0.27875000000000005,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -515,22 +614,23 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Elegant en klassiek: dat zocht je, en dat krijg je hier.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller."
+     "Je omschreef haar als elegant en klassiek, en zo is deze geur ook.",
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "jpg-classique",
     "punten": 6,
     "puntenTonen": 6,
-    "percentage": 54,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0,
       "punten": 0,
       "ruw": 0.18636788048552755,
@@ -601,23 +701,24 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Je vroeg om iets elegants en klassieks, en dat is precies wat deze doet.",
+     "Elegant en klassiek, zei je. Dat past precies bij deze geur.",
      "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "issey-miyake-leau-dissey",
     "punten": 6,
     "puntenTonen": 6,
-    "percentage": 54,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0,
       "punten": 0,
       "ruw": 0.1849264705882353,
@@ -687,23 +788,24 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets elegants en klassieks, zei je. Dat is deze geur ten voeten uit.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Vraag je om iets elegants en klassieks in een flesje, dan kom je hier uit.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Op zijn best op een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "dior-jadore-edp",
     "punten": 6,
     "puntenTonen": 6,
-    "percentage": 54,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0,
       "punten": 0,
       "ruw": 0.17041666666666666,
@@ -785,23 +887,24 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Iets elegants en klassieks, zei je. Dat is deze geur ten voeten uit.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Vraag je om iets elegants en klassieks in een flesje, dan kom je hier uit.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    },
    {
     "id": "gucci-bloom",
     "punten": 6,
     "puntenTonen": 6,
-    "percentage": 54,
+    "percentage": 50,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0,
       "punten": 0,
       "ruw": 0.13374999999999998,
@@ -875,121 +978,28 @@
      "levertijd": "1 tot 2 werkdagen"
     },
     "redenen": [
-     "Dit is wat je beschreef: elegant en klassiek.",
-     "Aanwezig, maar nooit te veel.",
+     "Je wilde iets elegants en klassieks, en daar zit je met deze goed.",
+     "Je ruikt het wel, maar het is nooit te veel.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
-    "gelijkeStand": false
-   },
-   {
-    "id": "lancome-idole",
-    "punten": 5.994505495,
-    "puntenTonen": 5.9,
-    "percentage": 53,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.5989010989010988,
-      "punten": 2.994505495,
-      "ruw": 0.4096153846153846,
-      "niveau": "verwant",
-      "met": "chanel-coco-mademoiselle-edp",
-      "gedeeld": [
-       "roos",
-       "muskus",
-       "patchouli",
-       "bergamot",
-       "jasmijn"
-      ],
-      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, muskus en patchouli"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
-       "elegant",
-       "klassiek"
-      ],
-      "tekst": "Past niet bij elegant en klassiek"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": {
-     "vanaf": 64,
-     "vanafMl": 25,
-     "maat": {
-      "ml": 25,
-      "prijs": 64,
-      "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
-     },
-     "maten": [
-      {
-       "ml": 25,
-       "prijs": 64,
-       "url": "https://www.awin1.com/pclick.php?p=24586903927&a=879793&m=16319"
-      },
-      {
-       "ml": 50,
-       "prijs": 103.2,
-       "url": "https://www.awin1.com/pclick.php?p=35006507169&a=879793&m=16319"
-      },
-      {
-       "ml": 100,
-       "prijs": 138.4,
-       "url": "https://www.awin1.com/pclick.php?p=36628652643&a=879793&m=16319"
-      }
-     ],
-     "winkel": "ICI Paris XL",
-     "bijgewerkt": "2026-12-09",
-     "levertijd": "1 tot 2 werkdagen"
-    },
-    "redenen": [
-     "Er zit iets van Coco Mademoiselle in: houtig, in een eigen jasje.",
-     "Niet te veel en niet te weinig, zoals je zocht.",
-     "Past goed bij een gewone dag."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "gelijkeStand": false
    }
   ],
   "zonderPrijs": [
    {
     "id": "montblanc-lady-emblem",
-    "punten": 7.469155844,
-    "puntenTonen": 7.4,
-    "percentage": 67,
+    "punten": 7.762987013,
+    "puntenTonen": 7.7,
+    "percentage": 64,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.29383116883116883,
-      "punten": 1.469155844,
+      "punten": 1.762987013,
       "ruw": 0.3028409090909091,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1038,25 +1048,26 @@
     "koop": null,
     "redenen": [
      "Je zocht iets elegants en klassieks. Dat is deze.",
-     "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
+     "Je ruikt het goed, maar het vult niet de hele kamer.",
      "Een geur voor een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "van-cleef-arpels-van-cleef",
-    "punten": 7.142857143,
-    "puntenTonen": 7.1,
-    "percentage": 64,
+    "punten": 7.371428571,
+    "puntenTonen": 7.3,
+    "percentage": 60,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.2285714285714286,
-      "punten": 1.142857143,
+      "punten": 1.371428571,
       "ruw": 0.28,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1103,26 +1114,95 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: elegant en klassiek.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Je wilde iets elegants en klassieks, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "kenzo-flower-labsolue",
-    "punten": 6.635989011,
-    "puntenTonen": 6.6,
-    "percentage": 60,
+    "id": "azzaro-pour-elle",
+    "punten": 6.785714286,
+    "puntenTonen": 6.7,
+    "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
+      "score": 0.6309523809523807,
+      "punten": 3.785714286,
+      "ruw": 0.4208333333333333,
+      "niveau": "verwant",
+      "met": "chanel-coco-mademoiselle-edp",
+      "gedeeld": [
+       "roos",
+       "patchouli",
+       "vanille",
+       "freesia",
+       "muskus"
+      ],
+      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en vanille"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0,
+      "punten": 0,
+      "raak": [],
+      "mis": [
+       "elegant",
+       "klassiek"
+      ],
+      "tekst": "Past niet bij elegant en klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Het houtige van Coco Mademoiselle zit er ook in, maar deze doet er iets eigens mee.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
+     "Op zijn best op een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "kenzo-flower-labsolue",
+    "punten": 6.763186813,
+    "puntenTonen": 6.7,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
       "score": 0.12719780219780213,
-      "punten": 0.635989011,
+      "punten": 0.763186813,
       "ruw": 0.24451923076923077,
       "niveau": "geen",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1168,26 +1248,94 @@
     ],
     "koop": null,
     "redenen": [
-     "Dit is wat je beschreef: elegant en klassiek.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
+     "Je wilde iets elegants en klassieks, en daar zit je met deze goed.",
+     "Van dichtbij ruik je het goed, verderop wat minder.",
      "Past goed bij een gewone dag."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€",
+    "gelijkeStand": false
+   },
+   {
+    "id": "ysl-parisienne",
+    "punten": 6.642857143,
+    "puntenTonen": 6.6,
+    "percentage": 55,
+    "gelijkMetVorige": false,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.35714285714285693,
+      "punten": 2.142857143,
+      "ruw": 0.32499999999999996,
+      "niveau": "overlap",
+      "met": "chanel-coco-mademoiselle-edp",
+      "gedeeld": [
+       "roos",
+       "patchouli",
+       "muskus"
+      ],
+      "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant, minder bij klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Je ruikt het wel, maar het is nooit te veel.",
+     "Het elegante dat je noemde, zit er duidelijk in.",
+     "Past goed bij een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "boucheron-place-vendome",
-    "punten": 6.529761905,
-    "puntenTonen": 6.5,
-    "percentage": 59,
+    "punten": 6.635714286,
+    "puntenTonen": 6.6,
+    "percentage": 55,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.10595238095238094,
-      "punten": 0.529761905,
+      "punten": 0.635714286,
       "ruw": 0.23708333333333334,
       "niveau": "geen",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1239,87 +1387,22 @@
      "Op zijn best op een gewone dag."
     ],
     "goedOmTeWeten": null,
-    "prijsklasse": "€€",
-    "gelijkeStand": false
-   },
-   {
-    "id": "ysl-parisienne",
-    "punten": 6.285714286,
-    "puntenTonen": 6.2,
-    "percentage": 56,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.35714285714285693,
-      "punten": 1.785714286,
-      "ruw": 0.32499999999999996,
-      "niveau": "overlap",
-      "met": "chanel-coco-mademoiselle-edp",
-      "gedeeld": [
-       "roos",
-       "patchouli",
-       "muskus"
-      ],
-      "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en muskus"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0.5,
-      "punten": 1.5,
-      "raak": [
-       "elegant"
-      ],
-      "mis": [
-       "klassiek"
-      ],
-      "tekst": "Past bij elegant, minder bij klassiek"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Aanwezig, maar nooit te veel.",
-     "Het elegante dat je zocht zit er in.",
-     "Past goed bij een gewone dag."
-    ],
-    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
     "id": "rochas-madame-rochas",
-    "punten": 6.267857143,
-    "puntenTonen": 6.2,
-    "percentage": 56,
+    "punten": 6.521428571,
+    "puntenTonen": 6.5,
+    "percentage": 54,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.25357142857142856,
-      "punten": 1.267857143,
+      "punten": 1.521428571,
       "ruw": 0.28875,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1367,92 +1450,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Elegant en klassiek: dat zocht je, en dat krijg je hier.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller."
+     "Je omschreef haar als elegant en klassiek, en zo is deze geur ook.",
+     "Van dichtbij ruik je het goed, verderop wat minder."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "azzaro-pour-elle",
-    "punten": 6.154761905,
-    "puntenTonen": 6.1,
-    "percentage": 55,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.6309523809523807,
-      "punten": 3.154761905,
-      "ruw": 0.4208333333333333,
-      "niveau": "verwant",
-      "met": "chanel-coco-mademoiselle-edp",
-      "gedeeld": [
-       "roos",
-       "patchouli",
-       "vanille",
-       "freesia",
-       "muskus"
-      ],
-      "tekst": "Verwant aan Coco Mademoiselle Eau de Parfum: deelt roos, patchouli en vanille"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 0,
-      "punten": 0,
-      "raak": [],
-      "mis": [
-       "elegant",
-       "klassiek"
-      ],
-      "tekst": "Past niet bij elegant en klassiek"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 1,
-      "punten": 2,
-      "sterkte": "gemiddeld",
-      "klasse": "gemiddeld",
-      "tekst": "Heeft de sterkte die je koos: gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Dat houtig ken je van Coco Mademoiselle. Deze doet er iets eigens mee.",
-     "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-     "Op zijn best op een gewone dag."
-    ],
-    "goedOmTeWeten": null,
-    "prijsklasse": "€",
-    "gelijkeStand": false
-   },
-   {
     "id": "nina-ricci-premier-jour",
-    "punten": 6.142857143,
-    "puntenTonen": 6.1,
-    "percentage": 55,
+    "punten": 6.371428571,
+    "puntenTonen": 6.3,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.2285714285714286,
-      "punten": 1.142857143,
+      "punten": 1.371428571,
       "ruw": 0.28,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1499,90 +1516,26 @@
     ],
     "koop": null,
     "redenen": [
-     "Elegant en klassiek: dat zocht je, en dat krijg je hier.",
+     "Je omschreef haar als elegant en klassiek, en zo is deze geur ook.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
+    "wetenSoort": "sterkte",
     "prijsklasse": "€€",
     "gelijkeStand": false
    },
    {
-    "id": "lacoste-l1212-pour-elle-elegant",
-    "punten": 6.095238095,
-    "puntenTonen": 6,
-    "percentage": 54,
-    "gelijkMetVorige": false,
-    "criteria": [
-     {
-      "sleutel": "gelijkenis",
-      "gewicht": 5,
-      "score": 0.21904761904761902,
-      "punten": 1.095238095,
-      "ruw": 0.27666666666666667,
-      "niveau": "overlap",
-      "met": "chanel-coco-mademoiselle-edp",
-      "gedeeld": [
-       "bergamot",
-       "roos",
-       "patchouli",
-       "muskus"
-      ],
-      "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt bergamot, roos en patchouli"
-     },
-     {
-      "sleutel": "karakter",
-      "gewicht": 3,
-      "score": 1,
-      "punten": 3,
-      "raak": [
-       "elegant",
-       "klassiek"
-      ],
-      "mis": [],
-      "tekst": "Past bij elegant en klassiek"
-     },
-     {
-      "sleutel": "sterkte",
-      "gewicht": 2,
-      "score": 0.5,
-      "punten": 1,
-      "sterkte": "gemiddeld",
-      "klasse": "subtiel",
-      "tekst": "Iets minder sterk dan je zocht: subtiel in plaats van gemiddeld"
-     },
-     {
-      "sleutel": "moment",
-      "gewicht": 1,
-      "score": 1,
-      "punten": 1,
-      "raak": [
-       "dagelijks"
-      ],
-      "mis": [],
-      "tekst": "Past bij dagelijks gebruik"
-     }
-    ],
-    "koop": null,
-    "redenen": [
-     "Als je elegant en klassiek in een flesje vraagt, kom je hier uit.",
-     "Op zijn best op een gewone dag."
-    ],
-    "goedOmTeWeten": "Deze is wat zachter dan je vroeg. Spuit gerust wat extra.",
-    "prijsklasse": "€",
-    "gelijkeStand": false
-   },
-   {
     "id": "giorgio-armani-my-way-intense",
-    "punten": 6.038461538,
-    "puntenTonen": 6,
-    "percentage": 54,
+    "punten": 6.346153846,
+    "puntenTonen": 6.3,
+    "percentage": 52,
     "gelijkMetVorige": false,
     "criteria": [
      {
       "sleutel": "gelijkenis",
-      "gewicht": 5,
+      "gewicht": 6,
       "score": 0.30769230769230765,
-      "punten": 1.538461538,
+      "punten": 1.846153846,
       "ruw": 0.3076923076923077,
       "niveau": "overlap",
       "met": "chanel-coco-mademoiselle-edp",
@@ -1630,11 +1583,80 @@
     ],
     "koop": null,
     "redenen": [
-     "Niet te veel en niet te weinig, zoals je zocht.",
-     "Het elegante dat je zocht zit er in.",
+     "Niet te veel en niet te weinig, precies wat je vroeg.",
+     "Het elegante dat je noemde, zit er duidelijk in.",
      "Doet het goed op een gewone dag, zoals je zocht."
     ],
     "goedOmTeWeten": null,
+    "wetenSoort": null,
+    "prijsklasse": "€€",
+    "gelijkeStand": true
+   },
+   {
+    "id": "montblanc-signature",
+    "punten": 6.346153846,
+    "puntenTonen": 6.3,
+    "percentage": 52,
+    "gelijkMetVorige": true,
+    "criteria": [
+     {
+      "sleutel": "gelijkenis",
+      "gewicht": 6,
+      "score": 0.30769230769230765,
+      "punten": 1.846153846,
+      "ruw": 0.3076923076923077,
+      "niveau": "overlap",
+      "met": "chanel-coco-mademoiselle-edp",
+      "gedeeld": [
+       "vanille",
+       "muskus",
+       "bergamot",
+       "jasmijn"
+      ],
+      "tekst": "Enige overlap met Coco Mademoiselle Eau de Parfum: deelt vanille, muskus en bergamot"
+     },
+     {
+      "sleutel": "karakter",
+      "gewicht": 3,
+      "score": 0.5,
+      "punten": 1.5,
+      "raak": [
+       "elegant"
+      ],
+      "mis": [
+       "klassiek"
+      ],
+      "tekst": "Past bij elegant, minder bij klassiek"
+     },
+     {
+      "sleutel": "sterkte",
+      "gewicht": 2,
+      "score": 1,
+      "punten": 2,
+      "sterkte": "gemiddeld",
+      "klasse": "gemiddeld",
+      "tekst": "Heeft de sterkte die je koos: gemiddeld"
+     },
+     {
+      "sleutel": "moment",
+      "gewicht": 1,
+      "score": 1,
+      "punten": 1,
+      "raak": [
+       "dagelijks"
+      ],
+      "mis": [],
+      "tekst": "Past bij dagelijks gebruik"
+     }
+    ],
+    "koop": null,
+    "redenen": [
+     "Je ruikt het wel, maar het is nooit te veel.",
+     "Je ruikt er het elegante in, waar je om vroeg.",
+     "Past goed bij een gewone dag."
+    ],
+    "goedOmTeWeten": null,
+    "wetenSoort": null,
     "prijsklasse": "€€",
     "gelijkeStand": true
    }
@@ -1650,15 +1672,11 @@
    }
   ],
   "keuzes": {
-   "eerste": "dior-miss-dior-edp",
+   "eerste": "vr-flowerbomb",
    "anderen": [
     {
-     "id": "vr-flowerbomb",
-     "label": "Lijkt meer op Coco Mademoiselle"
-    },
-    {
-     "id": "elie-saab-le-parfum",
-     "label": "Voordeliger"
+     "id": "dior-miss-dior-edp",
+     "label": "Iets zachter"
     },
     {
      "id": "issey-miyake-leau-dissey",
@@ -1666,7 +1684,9 @@
     }
    ]
   },
+  "standaard": null,
   "tipBovenBudget": null,
+  "eersteVerschoven": null,
   "bekend": [
    {
     "id": "lancome-la-vie-est-belle",
@@ -1901,6 +1921,13 @@
   ],
   "trechterLeden": {
    "voorWie": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -2195,7 +2222,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2211,8 +2237,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2239,7 +2263,6 @@
     "rasasi-hawas-for-her",
     "rasasi-hawas-gold-for-her",
     "rasasi-la-yuqawam-for-her",
-    "rasasi-rare-gold",
     "rasasi-illusion-for-her",
     "rasasi-al-reef-rose",
     "armaf-club-de-nuit-woman-intense",
@@ -2249,7 +2272,6 @@
     "armaf-ladies-night-silver",
     "armaf-odyssey-mademoiselle",
     "armaf-womens-only",
-    "armaf-niche-rose-amor",
     "lattafa-yara",
     "lattafa-yara-candy",
     "lattafa-yara-moi",
@@ -2257,7 +2279,6 @@
     "lattafa-fakhar-rose",
     "lattafa-eclaire",
     "lattafa-ana-abiyedh-dames",
-    "lattafa-ana-abiyedh-sapphire",
     "lattafa-hayaati-gold-edition",
     "lattafa-velvet-musk",
     "ajmal-sahara",
@@ -2270,9 +2291,47 @@
     "afnan-supremacy-in-white",
     "afnan-supremacy-pink",
     "afnan-highness-purple",
-    "afnan-highness-silver"
+    "afnan-highness-silver",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling",
+    "armaf-club-de-nuit-untold",
+    "lattafa-khamrah",
+    "lattafa-raghba",
+    "al-haramain-amber-oud-gold-edition",
+    "al-haramain-amber-oud-black-edition",
+    "ajmal-amber-wood",
+    "ajmal-dahn-al-oudh-mukhallat",
+    "swiss-arabian-shaghaf-oud"
    ],
    "kandidaten": [
+    "tomford-oud-wood",
+    "tomford-tobacco-vanille",
+    "creed-silver-mountain-water",
+    "mfk-grand-soir",
+    "xerjoff-naxos",
+    "nishane-hacivat",
+    "initio-oud-for-greatness",
     "chanel-no5-edp",
     "chanel-no5-edt",
     "chanel-no5-parfum",
@@ -2565,7 +2624,6 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "tom-ford-black-orchid",
     "tom-ford-velvet-orchid",
     "tom-ford-cafe-rose",
@@ -2581,8 +2639,6 @@
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2605,7 +2661,30 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "tom-ford-tuscan-leather",
+    "tom-ford-neroli-portofino",
+    "tom-ford-ombre-leather",
+    "creed-millesime-imperial",
+    "creed-original-santal",
+    "creed-royal-oud",
+    "parfums-de-marly-greenley",
+    "maison-francis-kurkdjian-baccarat-rouge-540",
+    "maison-francis-kurkdjian-oud-satin-mood",
+    "xerjoff-erba-pura",
+    "xerjoff-alexandria-ii",
+    "xerjoff-more-than-words",
+    "nishane-ani",
+    "nishane-hundred-silent-ways",
+    "nishane-ege",
+    "initio-side-effect",
+    "initio-musk-therapy",
+    "initio-rehab",
+    "montale-intense-cafe",
+    "montale-aoud-lime",
+    "montale-blue-amber",
+    "acqua-di-parma-profumo",
+    "penhaligons-juniper-sling"
    ],
    "binnenBudget": [
     "chanel-coco",
@@ -2788,13 +2867,10 @@
     "maison-margiela-replica-beach-walk",
     "maison-margiela-replica-lazy-sunday-morning",
     "maison-margiela-replica-by-the-fireplace",
-    "maison-margiela-replica-jazz-club",
     "kayali-vanilla-28",
     "kayali-yum-pistachio-gelato-29",
     "kayali-yum-pomegranate-vanilla-28",
     "kayali-fleur-de-cactus-rose-33",
-    "kayali-citrus-vanille-33",
-    "kayali-utopia-vanilla-yuzu-21",
     "ariana-grande-cloud",
     "ariana-grande-cloud-pink",
     "ariana-grande-thank-u-next",
@@ -2817,67 +2893,69 @@
     "sol-de-janeiro-cheirosa-40",
     "sol-de-janeiro-cheirosa-68",
     "sol-de-janeiro-cheirosa-71",
-    "sol-de-janeiro-cheirosa-59"
+    "sol-de-janeiro-cheirosa-59",
+    "penhaligons-juniper-sling"
    ],
    "teKoop": [
-    "dior-miss-dior-edp",
     "vr-flowerbomb",
+    "dior-miss-dior-edp",
     "chloe-chloe",
     "calvin-klein-eternity",
+    "lancome-idole",
     "elie-saab-le-parfum",
     "jpg-classique",
     "issey-miyake-leau-dissey",
     "dior-jadore-edp",
     "gucci-bloom",
-    "lancome-idole",
     "prada-paradoxe",
     "giorgio-armani-si",
-    "dolce-gabbana-the-one",
     "moschino-gold-fresh-couture",
-    "dior-pure-poison",
     "lancome-la-vie-est-belle",
+    "dolce-gabbana-the-one",
     "giorgio-armani-my-way",
-    "kenzo-flower-by-kenzo",
-    "dolce-gabbana-dolce",
+    "dior-pure-poison",
     "elie-saab-girl-of-now-forever",
     "narciso-rodriguez-narciso-poudree",
+    "kenzo-flower-by-kenzo",
+    "dolce-gabbana-dolce",
+    "guerlain-shalimar",
     "jpg-divine",
-    "cacharel-anais-anais",
     "kenzo-amour",
     "ysl-libre-edp",
     "dior-miss-dior-blooming-bouquet",
-    "guerlain-shalimar",
+    "cacharel-anais-anais",
+    "guerlain-mon-guerlain",
     "dolce-gabbana-light-blue",
     "guerlain-la-petite-robe-noire",
     "marc-jacobs-perfect",
     "gucci-flora-gorgeous-magnolia",
     "versace-bright-crystal",
     "gucci-flora-gorgeous-gardenia",
-    "guerlain-mon-guerlain",
     "narciso-rodriguez-for-her-eau-de-toilette",
-    "narciso-rodriguez-for-her",
     "givenchy-linterdit",
-    "burberry-her",
     "chloe-eau-de-parfum-intense",
+    "burberry-her",
+    "narciso-rodriguez-for-her",
     "chloe-nomade",
     "kenzo-leau-par-kenzo",
     "versace-crystal-noir",
     "elie-saab-girl-of-now",
     "cacharel-eden",
+    "vr-flowerbomb-extreme",
     "nina-ricci-nina",
     "cacharel-amor-amor",
     "hermes-twilly-d-hermes",
     "lancome-miracle",
     "gucci-guilty-pour-femme",
-    "vr-flowerbomb-extreme",
-    "giorgio-armani-si-passione",
-    "paco-rabanne-lady-million",
     "mugler-angel-nova",
     "ysl-black-opium",
-    "versace-eros-pour-femme",
+    "giorgio-armani-si-passione",
+    "paco-rabanne-lady-million",
     "jpg-scandal",
-    "marc-jacobs-daisy",
     "dior-hypnotic-poison",
+    "versace-eros-pour-femme",
+    "marc-jacobs-daisy",
+    "paco-rabanne-olympea",
     "dolce-gabbana-the-only-one",
     "calvin-klein-ck-one",
     "cacharel-noa",
@@ -2886,7 +2964,6 @@
     "marc-jacobs-daisy-eau-so-fresh",
     "davidoff-cool-water-woman",
     "ralph-lauren-ralph",
-    "paco-rabanne-olympea",
     "valentino-donna-born-in-roma",
     "hugo-boss-the-scent-for-her",
     "carolina-herrera-good-girl",
@@ -2904,14 +2981,6 @@
    "familie_hoofd": "Amber",
    "foto": null
   },
-  "dior-miss-dior-edp": {
-   "naam": "Miss Dior",
-   "merk": "Dior",
-   "concentratie": "EDP",
-   "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
-  },
   "vr-flowerbomb": {
    "naam": "Flowerbomb",
    "merk": "Viktor & Rolf",
@@ -2919,6 +2988,14 @@
    "beschrijving": "Explosief bloemig boeket van jasmijn en orchidee op een zoete patchoulibasis, een van de bestverkochte damesparfums ooit.",
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-444392-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8ODk0NDB8aW1hZ2UvanBlZ3xhREE0TDJobU5TOHhNVE00TWpBME16RTRNVEE0Tmk5d2NtUXRabkp2Ym5RdE5EUTBNemt5WHprMU5IZ3hNVGt5TG1wd1p3fGVhM2JiYTk5Y2IzM2Q3NzUyMGFjOTBmMzY4Yzc0NTc5YTJkNzViMDVkNWMwODdiZjRhZDg1NjBiZjFmZWU4NjE"
+  },
+  "dior-miss-dior-edp": {
+   "naam": "Miss Dior",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "beschrijving": "Modern bloemig-chypre boeket rond roos en patchouli, de hedendaagse opvolger van de klassieke Miss Dior-lijn.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1440739-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MjEzNzM3fGltYWdlL2pwZWd8YURVNUwyaG1aUzh4TWpVM05EVTNNVEUyTnpjM05DOXdjbVF0Wm5KdmJuUXRNVFEwTURjek9WODVOVFI0TVRFNU1pNXFjR2N8YzEwOGM5MzA0MmM4MTEzYTMyYjFhODYwZGI5NTI4MTQ4MTZhZGMxODRmN2FiOTA0ODM4ODQ2ODliMGViYTM5Yw"
   },
   "chloe-chloe": {
    "naam": "Chloé",
@@ -2935,6 +3012,14 @@
    "beschrijving": "Tijdloze witbloemige klassieker die trouw en toewijding symboliseert, schoon en verfijnd voor dagelijks gebruik.",
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-13533-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTczNDAzfGltYWdlL2pwZWd8YUdJeEwyaG1OQzh4TURreU1URTVNVEUzT0RJM01DOXdjbVF0Wm5KdmJuUXRNVE0xTXpOZk9UVTBlREV4T1RJdWFuQm58ZGY3NjVjYjk5ZmFiMDU0NGM2N2I2YTI4ZDY1MWMwYWNmYmU4NWU5M2U1OWQ5MzNjOWI2ZjAwYTI4Y2I0OTc5ZA"
+  },
+  "lancome-idole": {
+   "naam": "Idôle",
+   "merk": "Lancôme",
+   "concentratie": "EDP",
+   "beschrijving": "Moderne, schone bloemig-muskusgeur met roos en peer, gepositioneerd als tijdloos statement voor een nieuwe generatie.",
+   "familie_hoofd": "Bloemig",
+   "foto": "https://www.iciparisxl.nl/medias/prd-front-1036732-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTExMjYzfGltYWdlL2pwZWd8YURSaUwyZzNPQzh4TWpnek1EYzJNVGN4TXpZNU5DOXdjbVF0Wm5KdmJuUXRNVEF6Tmpjek1sODVOVFI0TVRFNU1pNXFjR2N8ZTZkZTJjM2NlZDc3NDBlZmY0NjI2ZmY3MmVlZDAyYmI4NjJhZGE3NWM0OTRjYjA0NjE0NGRkODQ1YmE2ZjdhNw"
   },
   "elie-saab-le-parfum": {
    "naam": "Le Parfum",
@@ -2976,14 +3061,6 @@
    "familie_hoofd": "Bloemig",
    "foto": "https://www.iciparisxl.nl/medias/prd-front-908135-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTEyMjA2fGltYWdlL2pwZWd8YURRNEwyZzJOQzh4TVRBeU5URTVOekUzTURjeE9DOXdjbVF0Wm5KdmJuUXRPVEE0TVRNMVh6azFOSGd4TVRreUxtcHdad3w0ZjcyYWI0YTMxYTU4ZjNjZjEwY2QzZGZkZjkyYjFlYjRkMWQ3MThhZWExOTM0ZTMwN2Y1ZmFkZWIxNDdiZmQ1"
   },
-  "lancome-idole": {
-   "naam": "Idôle",
-   "merk": "Lancôme",
-   "concentratie": "EDP",
-   "beschrijving": "Moderne, schone bloemig-muskusgeur met roos en peer, gepositioneerd als tijdloos statement voor een nieuwe generatie.",
-   "familie_hoofd": "Bloemig",
-   "foto": "https://www.iciparisxl.nl/medias/prd-front-1036732-954x1192.jpg?context=bWFzdGVyfHByZC1pbWFnZXN8MTExMjYzfGltYWdlL2pwZWd8YURSaUwyZzNPQzh4TWpnek1EYzJNVGN4TXpZNU5DOXdjbVF0Wm5KdmJuUXRNVEF6Tmpjek1sODVOVFI0TVRFNU1pNXFjR2N8ZTZkZTJjM2NlZDc3NDBlZmY0NjI2ZmY3MmVlZDAyYmI4NjJhZGE3NWM0OTRjYjA0NjE0NGRkODQ1YmE2ZjdhNw"
-  },
   "montblanc-lady-emblem": {
    "naam": "Lady Emblem",
    "merk": "Montblanc",
@@ -3000,19 +3077,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
+  "azzaro-pour-elle": {
+   "naam": "Pour Elle",
+   "merk": "Azzaro",
+   "concentratie": "EDP",
+   "beschrijving": "Een fruitig-chypre geur met zwarte bes en roos op een warme patchoelibasis.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
   "kenzo-flower-labsolue": {
    "naam": "Flower by Kenzo L'Absolue",
    "merk": "Kenzo",
    "concentratie": "EDP",
    "beschrijving": "Rijkere, honingzoetere uitvoering van Flower by Kenzo met meer vanille en amber voor koudere maanden.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
-  "boucheron-place-vendome": {
-   "naam": "Place Vendôme",
-   "merk": "Boucheron",
-   "concentratie": "EDP",
-   "beschrijving": "Een groen-bloemige jasmijngeur met een vetiverbasis, genoemd naar het beroemde Parijse plein.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3024,19 +3101,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
+  "boucheron-place-vendome": {
+   "naam": "Place Vendôme",
+   "merk": "Boucheron",
+   "concentratie": "EDP",
+   "beschrijving": "Een groen-bloemige jasmijngeur met een vetiverbasis, genoemd naar het beroemde Parijse plein.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
   "rochas-madame-rochas": {
    "naam": "Madame Rochas",
    "merk": "Rochas",
    "concentratie": "EDT",
    "beschrijving": "Verfijnde aldehyde-klassieker uit 1960, genoemd naar de vrouw van oprichter Marcel Rochas, met een zachte sandelhoutbasis.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
-  "azzaro-pour-elle": {
-   "naam": "Pour Elle",
-   "merk": "Azzaro",
-   "concentratie": "EDP",
-   "beschrijving": "Een fruitig-chypre geur met zwarte bes en roos op een warme patchoelibasis.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3048,19 +3125,19 @@
    "familie_hoofd": "Bloemig",
    "foto": null
   },
-  "lacoste-l1212-pour-elle-elegant": {
-   "naam": "Eau de Lacoste L.12.12 Pour Elle Elegant",
-   "merk": "Lacoste",
-   "concentratie": "EDP",
-   "beschrijving": "Poederig-bloemige variant uit de polo-geïnspireerde L.12.12-lijn, subtiel en professioneel oogend.",
-   "familie_hoofd": "Bloemig",
-   "foto": null
-  },
   "giorgio-armani-my-way-intense": {
    "naam": "My Way Intense",
    "merk": "Giorgio Armani",
    "concentratie": "Parfum Intense",
    "beschrijving": "Intensere variant van My Way met extra amber en vanille voor meer warmte en volhoudendheid.",
+   "familie_hoofd": "Bloemig",
+   "foto": null
+  },
+  "montblanc-signature": {
+   "naam": "Signature",
+   "merk": "Montblanc",
+   "concentratie": "EDP",
+   "beschrijving": "Een toegankelijke, zoete bloemengeur met perzik en vanille, ontworpen als eigentijds visitekaartje van het merk.",
    "familie_hoofd": "Bloemig",
    "foto": null
   },
@@ -3572,8 +3649,6 @@
   "kayali-yum-pistachio-gelato-29": "Amber",
   "kayali-yum-pomegranate-vanilla-28": "Amber",
   "kayali-fleur-de-cactus-rose-33": "Bloemig",
-  "kayali-citrus-vanille-33": "Fris",
-  "kayali-utopia-vanilla-yuzu-21": "Fris",
   "ariana-grande-cloud": "Bloemig",
   "ariana-grande-cloud-pink": "Bloemig",
   "ariana-grande-thank-u-next": "Bloemig",
@@ -3600,7 +3675,6 @@
   "rasasi-hawas-for-her": "Bloemig",
   "rasasi-hawas-gold-for-her": "Bloemig",
   "rasasi-la-yuqawam-for-her": "Amber",
-  "rasasi-rare-gold": "Bloemig",
   "rasasi-illusion-for-her": "Amber",
   "rasasi-al-reef-rose": "Bloemig",
   "armaf-club-de-nuit-woman-intense": "Houtachtig",
@@ -3610,7 +3684,6 @@
   "armaf-ladies-night-silver": "Fris",
   "armaf-odyssey-mademoiselle": "Bloemig",
   "armaf-womens-only": "Bloemig",
-  "armaf-niche-rose-amor": "Bloemig",
   "lattafa-yara": "Bloemig",
   "lattafa-yara-candy": "Bloemig",
   "lattafa-yara-moi": "Bloemig",
@@ -3618,7 +3691,6 @@
   "lattafa-fakhar-rose": "Bloemig",
   "lattafa-eclaire": "Bloemig",
   "lattafa-ana-abiyedh-dames": "Bloemig",
-  "lattafa-ana-abiyedh-sapphire": "Bloemig",
   "lattafa-hayaati-gold-edition": "Bloemig",
   "lattafa-velvet-musk": "Bloemig",
   "ajmal-sahara": "Amber",
@@ -3763,7 +3835,6 @@
   "adidas-victory-league": "Fris",
   "adidas-dynamic-pulse": "Fris",
   "adidas-fresh-impact": "Fris",
-  "zara-tuscany-leather": "Houtachtig",
   "nautica-blue": "Fris",
   "nautica-voyage-sport": "Fris",
   "nautica-voyage-n83": "Fris",
@@ -3781,8 +3852,6 @@
   "parfums-de-marly-greenley": "Fris",
   "maison-francis-kurkdjian-baccarat-rouge-540": "Amber",
   "maison-francis-kurkdjian-oud-satin-mood": "Houtachtig",
-  "maison-francis-kurkdjian-gentleman-only": "Fris",
-  "maison-francis-kurkdjian-gentleman-boisee": "Amber",
   "amouage-jubilation-xxv-man": "Amber",
   "amouage-epic-man": "Amber",
   "amouage-portrayal-man": "Houtachtig",
@@ -3826,7 +3895,6 @@
   "rasasi-hawas-extreme": "Amber",
   "rasasi-rijaal": "Houtachtig",
   "rasasi-blu-pour-homme": "Fris",
-  "rasasi-green-tea": "Fris",
   "rasasi-al-wisam-evening": "Amber",
   "armaf-club-de-nuit-untold": "Houtachtig",
   "armaf-club-de-nuit-intense-man-parfum": "Fris",
@@ -3838,7 +3906,6 @@
   "lattafa-raghba": "Amber",
   "lattafa-asad": "Amber",
   "lattafa-fakhar": "Fris",
-  "lattafa-badee-al-oud-sport": "Fris",
   "lattafa-qaed-al-fursan-unlimited": "Houtachtig",
   "al-haramain-amber-oud-gold-edition": "Amber",
   "al-haramain-laventure": "Fris",
@@ -3853,9 +3920,6 @@
   "afnan-supremacy-silver": "Fris",
   "afnan-turathi-blue": "Fris",
   "afnan-supremacy-not-only-intense": "Amber",
-  "swiss-arabian-shaghaf-oud": "Houtachtig",
-  "swiss-arabian-layali-al-reef": "Amber",
-  "swiss-arabian-wafi-layali": "Amber",
-  "swiss-arabian-shaghaf": "Houtachtig"
+  "swiss-arabian-shaghaf-oud": "Houtachtig"
  }
 }
