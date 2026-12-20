@@ -13,3 +13,10 @@ Wat we leerden en niet opnieuw willen uitzoeken. Kort, met datum. Iris vult dit 
 - **Een geur die niet bestaat, schaadt vertrouwen.** Dertien parfums in de data bestonden niet zoals beschreven. Ze zijn weg met doorverwijzing. Nieuwe parfums alleen met een bron.
 - **Productfoto's van ICI Paris XL weigeren scripts** (403) zonder gewone userAgent. Dat is geen kapotte foto.
 - **Gratis en zonder account trekt; de commissiezin niet.** Eén kleine regel in de footer met een link naar de uitleg is genoeg; bij elke knop leidt het af.
+- **De noten heten Topnoten, Middennoten en Basisnoten.** Niet "eerst, daarna, aan het eind" en niet "hartnoten" (besluit Tom). Dat geldt voor de notenblokken, de verhalen, de korte kaartregels en de cadeauteksten. `check_stem.py` meldt hartnoten.
+- **Een bezoeker met een vast bedrag wil dat meteen kwijt.** Het budget pas bij vraag 6 kostte de schoonmoeder-koper twaalf tikken. Nu staan budgetknoppen op de uitslag zelf; zonder gekozen budget bovenaan, met budget onder de koopknop (anders valt de knop op 390 x 664 uit beeld).
+- **Bezoekers zoeken op smaak, de data denkt in families.** "Zoet" was geen familie, dus La Vie Est Belle en Flowerbomb (Bloemig) vielen buiten "warm". Zoete bloemengeuren tellen nu ook bij Zoet en warm. Denk bij een filter vanuit het woord dat de bezoeker typt.
+- **Een link naar een parfum is ook een link weg van de antwoorden.** Wie vanaf een uitslag naar een parfumpagina ging en "verder zoeken" koos, begon opnieuw. Parfumlinks op de uitslag dragen de antwoorden nu mee.
+- **ParfumPicker is voor Nederlandse bezoekers.** Geen werk aan België (besluit Tom, 20 december).
+- **De prijzen komen alleen vers binnen met de sleutel AWIN_FEED_URL.** Zonder die sleutel bouwt de site met de prijzen uit de repo (nu van 9 december). Kijk bij twijfel naar "bijgewerkt" in data/aanbod.json.
+- **Bouwers in een eigen kloon, niet in een worktree.** Een worktree geeft Tom een venster om op te klikken. `git clone` naar een scratchmap en `git fetch <map> <branch>` werkt net zo goed.
