@@ -641,7 +641,7 @@ def budgetstappen():
 
 # ---------- lijstjes: wat er niet verschijnt, en welke de nieuwste zijn ----------
 for _bestand, _n in lijstjes.WEG:
-    print(f"lijstje {_bestand} verschijnt niet: er {'is' if _n == 1 else 'zijn'} nu {_n} geur{'' if _n == 1 else 'en'} te koop die erbij past (minstens {lijstjes.MIN} nodig)")
+    print(f"lijstje {_bestand} verschijnt niet: er {'is' if _n == 1 else 'zijn'} nu {_n} geur{'' if _n == 1 else 'en'} te koop die erbij {'past' if _n == 1 else 'passen'} (minstens {lijstjes.MIN} nodig)")
 
 def nieuwste_lijstjes(n=None, behalve=()):
     """De lijstjes, nieuwste eerst: op het veld datum in de kop (zonder datum telt een lijstje als ouder, dan op bestandsnaam)."""
@@ -1234,7 +1234,7 @@ def prijs_regel(k):
     """'Vanaf € 34,95 · 30 ml', of zonder 'Vanaf' als er maar één maat is."""
     return f'{"Vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} · {fmt_ml(k["maat"]["ml"])}\u00a0ml'
 
-def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klein=False, lui=True, attrs="", kop="h3"):
+def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klein=False, lui=True, attrs="", kop="h3", zin="", klasse_extra=""):
     """Het parfumkaartje. Foto en naam gaan naar de parfumpagina; de knop gaat via AWIN naar de winkel, met de plek als clickref.
     - plek: de plek voor de clickref en de meting koopknop (bijvoorbeeld voor-haar).
     - blok en event: de meting bij een klik op foto of naam (kaart-overzicht, blok situatie, richting, bekend of lijst).
@@ -1242,11 +1242,12 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
     - attrs: extra attributen op het <li> (de data-velden voor filteren en sorteren).
     - Niet te koop: geen knop, grijs 'Nu niet te koop'. Geen foto: het flesje met de naam dat main.js tekent.
     - Een geur met geslacht unisex krijgt een klein label 'Voor haar en hem'.
+    - zin: een extra zin onder de geurregel (in een lijstje: waarom hij erin staat, past_bij). blok=None: geen eigenschap blok bij de meting.
     Is het kaartje smaller dan 180 px, dan wordt de knop 'Naar de winkel' (container query in overzicht.css)."""
     k = koop_info(p["id"])
     href = rel("/parfums/" + p["id"] + "/", base)
     naam = kaart_naam(p)
-    meet = f' data-umami-event="{event}" data-umami-event-blok="{blok}"' if event else ""
+    meet = (f' data-umami-event="{event}"' + (f' data-umami-event-blok="{blok}"' if blok else "")) if event else ""
     label = '<p class="pk-label">Voor haar en hem</p>' if p.get("geslacht") == "unisex" else ""
     if k:
         prijs = (f'<p class="pk-prijs">{"Vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</p>' if klein
@@ -1254,6 +1255,8 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
     else:
         prijs = '<p class="pk-prijs pk-prijs--geen">Nu niet te koop</p>'
     kort = "" if klein else f'<p class="pk-kort">{esc(kort_regel(p))}</p>'
+    if zin and not klein:
+        kort += f'<p class="pk-zin">{esc(zin)}</p>'
     knop = ""
     if k and not klein:
         winkel = esc(k["winkel"] or "de winkel")
@@ -1261,7 +1264,7 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
                 f'data-umami-event="koopknop" data-umami-event-plek="{plek}">'
                 f'<span class="pk-knop-lang">Bekijk bij {winkel}</span><span class="pk-knop-kort">Naar de winkel</span>'
                 f'<span class="vh">: {esc(naam)} van {esc(p["merk"])}</span></a>')
-    klasse = "pk pk--klein" if klein else "pk"
+    klasse = ("pk pk--klein" if klein else "pk") + (" " + klasse_extra if klasse_extra else "")
     return (f'<li class="pk-li"{attrs}><article class="{klasse}">'
             f'<a class="pk-foto" href="{href}" tabindex="-1" aria-hidden="true"{meet}>{pack_html(p, lui)}</a>{label}'
             f'<div class="pk-tekst"><p class="pk-merk">{esc(p["merk"])}</p>'
@@ -2145,21 +2148,25 @@ def build_perfume_page(p):
                                scripts=("meet.js", "maat.js", "koopbalk.js") if keuze else (), ld=ld))
 
 # ---------- subpagina's ----------
-def pagina_kop(titel, lead="", boven="", foto=""):
-    """De kop van een inhoudspagina. Met een foto staat die rechts naast de tekst."""
-    lead_html = f'<p class="lede">{lead}</p>' if lead else ""
+def pagina_kop(titel, lead="", boven="", foto="", na=""):
+    """De kop van een inhoudspagina. Met een foto staat die rechts naast de tekst. na: html onder de inleiding (een kleine regel)."""
+    lead_html = (f'<p class="lede">{lead}</p>' if lead else "") + na
     foto_html_ = f'<figure class="pagina-kop-foto">{foto}</figure>' if foto else ""
     klasse = " pagina-kop-in--foto" if foto else ""
     return f'''<section class="pagina-kop">
   <div class="breed pagina-kop-in{klasse}"><div class="pagina-kop-tekst">{boven}<h1>{titel}</h1>{lead_html}</div>{foto_html_}</div>
 </section>'''
 
-def slot_html(base, titel, tekst=""):
+def slot_html(base, titel, tekst="", van="", query=""):
+    """De uitnodiging onderaan een pagina met de knop naar de keuzehulp. van: de plek voor de meting wizard-gestart
+    (docs/metingen.md); query: antwoorden die al vastliggen, zoals voor=haar&budget=60&stap=2."""
     tekst_html = f'<p class="lede">{tekst}</p>' if tekst else ""
+    q = "&".join(x for x in (query, f"van={van}" if van else "") if x)
+    href = rel("/", base) + ("?" + q if q else "") + "#vak"
     return f'''<section class="slot">
   <div class="breed slot-binnen">
     <h2>{titel}</h2>{tekst_html}
-    <a href="{rel("/#vak", base)}" class="knop knop-groot" data-start>Start de keuzehulp {icon('arrow')}</a>
+    <a href="{href}" class="knop knop-groot" data-start>Start de keuzehulp {icon('arrow')}</a>
   </div>
 </section>'''
 
@@ -2206,7 +2213,7 @@ def build_hoe_het_werkt():
     </div>
   </div>
 </section>
-{slot_html(base, "Klaar om het te proberen?", "Zes korte vragen, daarna weet je welke geur past.")}
+{slot_html(base, "Klaar om het te proberen?", "Zes korte vragen, daarna weet je welke geur past.", van="zo-werkt-het")}
 '''
     html_out = base_page("Zo werkt het | ParfumPicker.nl", "Zo werkt de keuzehulp van ParfumPicker: je vertelt wat je weet, wij zoeken de geur die past. Gratis en zonder account. Je leest ook hoe we rekenen en hoe we geld verdienen.", content, path, active_nav="zo-werkt-het",
                           ld=[breadcrumb_ld(("Zo werkt het", path))])
@@ -2243,7 +2250,7 @@ def build_privacy():
   <p>Stuur een bericht naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>. We gebruiken je e-mailadres alleen om je te antwoorden.</p>
   <p class="bijgewerkt">Bijgewerkt op 20 december 2026.</p>
 </div></div>
-{slot_html(base, "Op zoek naar een parfum?", "Zes korte vragen, daarna weet je welke geur past.")}
+{slot_html(base, "Op zoek naar een parfum?", "Zes korte vragen, daarna weet je welke geur past.", van="privacy")}
 '''
     write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en je antwoorden slaan we niet op.", content, path, ld=[breadcrumb_ld(("Privacy", path))]))
 
@@ -2357,7 +2364,7 @@ def build_over_ons():
     content = f'''
 {kop}
 <div class="breed"><div class="leestekst leestekst--recht">{rest}</div></div>
-{slot_html(base, "Probeer het zelf", "Zes korte vragen, daarna weet je welke geur past.")}
+{slot_html(base, "Probeer het zelf", "Zes korte vragen, daarna weet je welke geur past.", van="over-ons")}
 '''
     html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies op basis van gegevens over ruim 750 parfums, in gewone woorden.", content, path, ld=[breadcrumb_ld(("Over ons", path))])
     write_page(path, html_out)
@@ -2371,7 +2378,7 @@ def build_faq():
 <div class="breed"><div class="leestekst leestekst--recht faq-lijst">
 {items}
 </div></div>
-{slot_html(base, "Nog iets anders?", 'Stuur een mailtje naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>, of probeer de keuzehulp.')}
+{slot_html(base, "Nog iets anders?", 'Stuur een mailtje naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>, of probeer de keuzehulp.', van="faq")}
 '''
     html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen en waar de prijzen vandaan komen.", content, path, ld=[breadcrumb_ld(("Veelgestelde vragen", path))])
     write_page(path, html_out)
@@ -2400,56 +2407,265 @@ def past_bij_zin(p):
                     _PAST_BIJ[d["id"]] = d.get("past_bij", "")
     return _PAST_BIJ.get(p["id"]) or p["beschrijving"]
 
-def lijst_kaart_html(p, base):
-    """Een parfum in een lijstje: grote productfoto, merk, naam, waarom hij erin staat en de prijs vanaf."""
-    p = BY_ID.get(p["id"], p)  # lijstjes.py leest de ruwe gegevens, zonder productfoto
-    k = koop_info(p["id"])
-    wie = {"dames": "voor haar", "heren": "voor hem"}.get(p["geslacht"], "voor haar en hem")
-    prijs = f'<span class="lk-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</span>' if k else ""
-    return f'''    <li><a class="lk" href="{rel("/parfums/" + p["id"] + "/", base)}"{meet_attr("kaart-lijstje")}>
-      <span class="lk-foto">{pack_html(p)}</span>
-      <span class="lk-tekst"><span class="fles-merk">{esc(p["merk"])} &middot; {wie}</span><span class="lk-naam">{esc(p["naam"])}</span><span class="lk-zin">{esc(past_bij_zin(p))}</span>{prijs}</span>
-    </a></li>'''
+FAMILIE_WOORD = {"amber": "warm", "houtachtig": "houtig", "fris": "fris", "bloemig": "bloemig"}   # familie in een lijstje, zoals de site hem noemt
+SEIZOEN_WOORD = {"lente": "de lente", "zomer": "de zomer", "herfst": "de herfst", "winter": "de winter"}
+LIJST_MOMENT = {"kantoor": "voor op kantoor", "dagelijks": "voor elke dag", "avond": "voor 's avonds", "uitgaan": "om mee uit te gaan"}
+LIJST_ZICHTBAAR = lijstjes.MAX   # zoveel geuren staan meteen in beeld, daaronder "Toon er nog ..."
+
+def _of_lijst(delen):
+    delen = list(delen)
+    return delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " of " + delen[-1]
+
+def lijstje_voor(l):
+    return {"dames": "haar", "heren": "hem"}.get(l.get("geslacht", ""), "")
+
+def zo_kozen_we(l):
+    """Eén regel uit de kop van het lijstje: wat erin staat en hoe het op volgorde staat."""
+    wie = lijstje_voor(l)
+    onderwerp = {"haar": "damesgeuren", "hem": "herengeuren"}.get(wie, "geuren")
+    extra = []
+    if l.get("familie"):
+        extra.append("uit de familie " + FAMILIE_WOORD.get(l["familie"].lower(), l["familie"].lower()))
+    if l.get("seizoen"):
+        extra.append("voor " + _of_lijst(SEIZOEN_WOORD.get(x, x) for x in l["seizoen"]))
+    if l.get("moment"):
+        extra.append(_of_lijst(LIJST_MOMENT.get(x, x) for x in l["moment"]))
+    if l.get("max_prijs") is not None:
+        extra.append(f"tot € {fmt_ml(l['max_prijs'])}")
+    if not wie:
+        extra.append("voor haar en voor hem")
+    zinnen = []
+    sterktes = {STERKTE_VAN.get(x) for x in l.get("sillage") or []}
+    if sterktes == {"subtiel"}:
+        zinnen.append("die je alleen van dichtbij ruikt")
+    elif sterktes == {"opvallend"}:
+        zinnen.append("die je ook op een afstand ruikt")
+    elif sterktes:
+        zinnen.append("die niet te sterk zijn")
+    zinnen.append("die je nu kunt bestellen")
+    tekst = onderwerp + (" " + ", ".join(extra) if extra else "") + ", " + " en ".join(zinnen)
+    return f"In dit lijstje: {tekst}. De goedkoopste staat bovenaan."
+
+def lijstje_filter_query(l):
+    """Dezelfde regel als filters op Voor haar of Voor hem (overzicht.js), voor de link onder een kort lijstje."""
+    q = []
+    if l.get("familie"):
+        r = RICHTING_VAN.get({"amber": "Amber", "houtachtig": "Houtachtig", "fris": "Fris", "bloemig": "Bloemig"}.get(l["familie"].lower(), ""))
+        if r:
+            q.append("richting=" + r)
+    seizoenen = sorted({SEIZOEN_GROEP[x] for x in l.get("seizoen") or [] if x in SEIZOEN_GROEP})
+    if seizoenen:
+        q.append("seizoen=" + ",".join(seizoenen))
+    momenten = [x for x in l.get("moment") or [] if x in dict(MOMENTEN)]
+    if momenten:
+        q.append("moment=" + ",".join(momenten))
+    sterktes = sorted({STERKTE_VAN[x] for x in l.get("sillage") or [] if x in STERKTE_VAN})
+    if sterktes:
+        q.append("sterkte=" + ",".join(sterktes))
+    if l.get("max_prijs") is not None:
+        stap = next((b for b in budgetstappen() if b >= l["max_prijs"]), None)
+        if stap:
+            q.append(f"budget={stap}")
+    return "&".join(q)
+
+def budget_stap(max_prijs):
+    """De budgetstap van de keuzehulp die het dichtst bij een bedrag ligt (bij gelijke afstand de hoogste)."""
+    stappen = budgetstappen()
+    return min(stappen, key=lambda b: (abs(b - max_prijs), -b)) if max_prijs is not None else None
+
+def bekend_rang_alle():
+    """Hoe bekend een parfum is: de plek in inhoud/bekende-namen.md (haar en hem samen, de laagste plek telt)."""
+    rang = {}
+    for wie in ("haar", "hem"):
+        for i, pid in enumerate(BEKENDE_NAMEN[wie]):
+            rang[pid] = min(i, rang.get(pid, i))
+    return rang
+
+def gids_kaart_html(a, base, groot=False, tag=""):
+    """Een gids als kaartje: foto, titel, kort en leestijd. Telt als naar-gids."""
+    sizes = "(min-width: 900px) 60vw, 100vw" if groot else "(min-width: 900px) 30vw, 100vw"
+    foto = foto_html(a["foto"], sizes, base, alt="") if a.get("foto") else ""
+    rubriek = '<span class="rubriek">Uitgelicht</span>' if groot else ""
+    kaart = (f'<a class="art-kaart{" art-kaart--groot" if groot else ""}" href="{gids_href(a["slug"], base)}" data-umami-event="naar-gids">'
+             f'<span class="art-kaart-foto{"" if foto else " art-kaart-foto--leeg"}">{foto}</span>'
+             f'<span class="art-kaart-tekst">{rubriek}<span class="art-kaart-titel">{esc(a["title"])}</span>'
+             f'<span class="art-kaart-kort">{esc(a["excerpt"])}</span><span class="leestijd">{a["minuten"]} minuten lezen</span></span></a>')
+    return f"<{tag}>{kaart}</{tag}>" if tag else kaart
+
+def lees_ook_lijstjes(l, n=2):
+    """Andere lijstjes bij een lijstje: eerst hetzelfde geslacht of een gedeeld seizoen, dan de nieuwste."""
+    andere = [x for x in nieuwste_lijstjes() if x["slug"] != l["slug"]]
+    def past(x):
+        return (bool(l.get("geslacht")) and x.get("geslacht") == l.get("geslacht")) or bool(set(x.get("seizoen") or []) & set(l.get("seizoen") or []))
+    return sorted(andere, key=lambda x: not past(x))[:n]
+
+def gidsen_voor(wie, soort_eerst="cadeau", n=1, behalve=()):
+    """Gidsen die bij haar of hem passen (voor: iedereen past altijd), met een soort eerst, dan de nieuwste."""
+    lijst = [a for a in artikelen.ARTIKELEN if a["slug"] not in behalve and (not wie or a.get("voor", "iedereen") in (wie, "iedereen"))]
+    lijst = sorted(lijst, key=lambda a: a["datum"], reverse=True)
+    return sorted(lijst, key=lambda a: a.get("soort") != soort_eerst)[:n]
+
+def lees_ook_html(kop, lijst_kaarten, gids_kaarten, kop_id="lees-ook-kop"):
+    items = [f"<li>{k}</li>" for k in lijst_kaarten + gids_kaarten]
+    if not items:
+        return ""
+    return f'''<section class="lees-ook-blok" aria-labelledby="{kop_id}">
+  <div class="breed">
+    <h2 id="{kop_id}" class="genoemd-kop">{kop}</h2>
+    <ul class="lees-ook-rij" role="list">
+{chr(10).join(items)}
+    </ul>
+  </div>
+</section>'''
 
 def build_lijstjes():
-    # Het overzicht
+    """Het overzicht /lijstjes/ en elk lijstje (docs/plan-indeling.md, Lijstje en Overzicht lijstjes)."""
+    _k, winkel, _d = te_koop_aantal()
+    rang = bekend_rang_alle()
+
+    # ---- Het overzicht ----
     path = "/lijstjes/"
     base = depth_base(path)
-    kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
+    def raster(ls, klasse=""):
+        return f'<ul class="lijstjes lijstjes--licht{klasse}" role="list">\n' + "\n".join(lijstje_kaart_html(l, base) for l in ls) + "\n  </ul>"
+    nu_html = ""
+    al = set()
+    def nu_blok(s, ls, sid, verborgen=False, tot=""):
+        groot, rest = ls[0], ls[1:]
+        attr = (f' data-tot="{tot}" data-terug="nu-terug"' if tot else "") + (" hidden" if verborgen else "")
+        return f'''<section class="breed lo-nu{"" if tot else " seizoen-terug"}" id="{sid}" aria-labelledby="{sid}-kop"{attr}>
+  <div class="lo-kop"><p class="rubriek">Nu</p><h2 id="{sid}-kop">{esc(s["kop"])}</h2><p class="lede">{esc(s["zin"])}</p></div>
+  <div class="lo-nu-rij">
+    {lijstje_kaart_html(groot, base, groot=True, tag="")}
+    {raster(rest, " lo-nu-rest") if rest else ""}
+  </div>
+</section>'''
+    if SEIZOEN and SEIZOEN_LIJSTJES:
+        nu_html = nu_blok(SEIZOEN, SEIZOEN_LIJSTJES, "nu", tot=SEIZOEN["tot"])
+        al = {l["slug"] for l in SEIZOEN_LIJSTJES}
+    # Groepen: zodra een groep minstens twee lijstjes heeft. De rest (en alles als geen groep er twee heeft) staat in één raster.
+    overig = [l for l in nieuwste_lijstjes() if l["slug"] not in al]
+    def groep_van(l):
+        if l.get("geslacht") == "dames":
+            return "haar"
+        if l.get("geslacht") == "heren":
+            return "hem"
+        return "budget" if l.get("max_prijs") is not None else "moment"
+    groep_namen = [("haar", "Voor haar"), ("hem", "Voor hem"), ("budget", "Per budget"), ("moment", "Per moment en seizoen")]
+    groepen = {g: [l for l in overig if groep_van(l) == g] for g, _ in groep_namen}
+    blokken = []
+    los = []
+    for g, naam in groep_namen:
+        if len(groepen[g]) >= 2:
+            blokken.append(f'<section class="breed lo-groep" aria-labelledby="lo-{g}"><h2 id="lo-{g}" class="lo-groep-kop">{naam}</h2>\n  {raster(groepen[g])}\n</section>')
+        else:
+            los += groepen[g]
+    if los:
+        kop = "Meer lijstjes" if (blokken or nu_html) else "Alle lijstjes"
+        blokken.append(f'<section class="breed lo-groep" aria-labelledby="lo-meer"><h2 id="lo-meer" class="lo-groep-kop">{kop}</h2>\n  {raster(los)}\n</section>')
+    # Terugval als het seizoen voorbij is: dan staat bovenaan "Lijstjes om uit te kiezen" met de nieuwste drie (main.js).
+    terug = nu_blok(SEIZOEN_TERUG, TERUG_LIJSTJES, "nu-terug", verborgen=bool(nu_html)) if TERUG_LIJSTJES else ""
+    leeg = "" if lijstjes.LIJSTJES else '<section class="breed lo-groep"><p class="lede">Er staan nu geen lijstjes klaar. Kijk bij <a href="' + rel("/voor-haar/", base) + '">Voor haar</a> of <a href="' + rel("/voor-hem/", base) + '">Voor hem</a>.</p></section>'
     content = f'''
-{pagina_kop("Lijstjes met parfums om uit te kiezen", "Rijtjes met wat er nu te koop is, met foto en prijs. Handig als je liever uit een paar kiest dan uit honderd.", foto=foto_html("cadeau-doos-touw", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
-<section class="breed lijstjes-over" aria-label="Alle lijstjes">
-  <ul class="lijstjes lijstjes--licht lijstjes--raster" role="list">
-{kaarten}
-  </ul>
-</section>
-{slot_html(base, "Liever een geur op maat?", "Vertel wat je weet over de persoon voor wie je zoekt. Daarna zie je welke geur we zouden nemen, en waarom.")}
+{pagina_kop("Lijstjes met parfums om uit te <em>kiezen</em>", "Rijtjes met wat er nu te koop is, met foto en prijs. Handig als je liever uit een paar kiest dan uit honderd.")}
+{nu_html}
+{terug}
+{chr(10).join(blokken)}
+{leeg}
+<p class="breed lo-datum">Prijzen van {esc(winkel)} van {datum_nl(lijstjes.DATUM)}.</p>
+{slot_html(base, "Liever een geur op <em>maat</em>", "Vertel wat je weet over de persoon voor wie je zoekt. Daarna zie je welke geur we zouden nemen, en waarom.", van="lijstjes")}
 '''
-    write_page(path, base_page("Lijstjes met parfums om uit te kiezen | ParfumPicker.nl", "Kant-en-klare parfumlijstjes met foto en prijs, bijvoorbeeld warme wintergeuren of parfum tot 50 euro.", content, path, active_nav="lijstjes", ld=[breadcrumb_ld(("Lijstjes", path))]))
+    lijst_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Lijstjes met parfums om uit te kiezen", "numberOfItems": len(lijstjes.LIJSTJES),
+                "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + f'/lijstjes/{l["slug"]}/', "name": l["title"]} for i, l in enumerate(lijstjes.LIJSTJES, 1)]}
+    write_page(path, base_page("Lijstjes met parfums om uit te kiezen | ParfumPicker.nl", "Kant-en-klare parfumlijstjes met foto en prijs, bijvoorbeeld warme wintergeuren of parfum tot 50 euro.", content, path, active_nav="lijstjes",
+                               ld=[breadcrumb_ld(("Lijstjes", path)), lijst_ld]))
 
-    # Elk lijstje
+    # ---- Elk lijstje ----
     for l in lijstjes.LIJSTJES:
         path = f'/lijstjes/{l["slug"]}/'
         base = depth_base(path)
-        n = len(l["parfums"])
-        telling = (f'De {n} goedkoopste van de {l["gevonden"]} geuren die hierbij passen, van laag naar hoog in prijs.' if l["gevonden"] > n
-                   else f'Alle {n} geuren die hierbij passen, van laag naar hoog in prijs.')
+        ps = [BY_ID.get(p["id"], p) for p, _m in l["parfums"] if koop_info(p["id"])]
+        n = len(ps)
+        wie = lijstje_voor(l)
+        voor_tekst = {"haar": "voor haar", "hem": "voor hem"}.get(wie, "voor haar en hem")
         inleiding = " ".join(re.findall(r"<p>(.*?)</p>", l["inleiding"], re.S)) or esc(l["kort"])
-        rijen = "\n".join(lijst_kaart_html(p, base) for p, _m in l["parfums"])
-        content = f'''
-{pagina_kop(esc(l["title"]), inleiding, f'<a class="terug-link" href="{rel("/lijstjes/", base)}">&larr; Alle lijstjes</a>', foto_html(l["foto"], "(min-width: 900px) 40vw, 100vw", base, eager=True) if l.get("foto") else "")}
-<section class="breed lk-sectie">
-  <p class="lk-noot">{telling} Prijzen van {esc(te_koop_aantal()[1])} van {datum_nl(lijstjes.DATUM)}.</p>
-  <ul class="lk-raster" role="list">
-{rijen}
+        regel = f'<p class="lk-regel">{n} geuren · {voor_tekst} · prijzen van {datum_nl(lijstjes.DATUM)}</p>'
+        boven = f'<a class="terug-link" href="{rel("/lijstjes/", base)}">&larr; Alle lijstjes</a>'
+        kop = pagina_kop(esc(l["title"]), inleiding, boven,
+                         foto_html(l["foto"], "(min-width: 900px) 40vw, 100vw", base, eager=True, alt="") if l.get("foto") else "", na=regel)
+
+        # Onze keuze uit dit lijstje (velden eerste_keuze en eerste_reden). Klopt hij niet, dan valt het blok weg en meldt de bouw het.
+        keuze_html = ""
+        if l.get("eerste_keuze"):
+            kid = ID_ALIAS.get(l["eerste_keuze"], l["eerste_keuze"])
+            if kid not in {p["id"] for p in ps}:
+                print(f'{l["bestand"]}: eerste_keuze {l["eerste_keuze"]} staat nu niet in dit lijstje of is niet te koop; het blok Onze keuze valt weg')
+            elif not l.get("eerste_reden"):
+                print(f'{l["bestand"]}: eerste_keuze staat er, maar eerste_reden is leeg; het blok Onze keuze valt weg')
+            else:
+                kp = BY_ID[kid]
+                k = koop_info(kid)
+                keuze_html = f'''<section class="breed lk-keuze" aria-labelledby="lk-keuze-kop">
+  <h2 id="lk-keuze-kop" class="lk-blok-kop">Onze keuze uit dit lijstje</h2>
+  <div class="lk-keuze-kaart">
+    <a class="lk-keuze-foto" href="{rel("/parfums/" + kid + "/", base)}" tabindex="-1" aria-hidden="true" data-umami-event="kaart-lijstje">{pack_html(kp, lui=False)}</a>
+    <div class="lk-keuze-tekst">
+      <p class="pk-merk">{esc(kp["merk"])}</p>
+      <h3 class="lk-keuze-naam"><a href="{rel("/parfums/" + kid + "/", base)}" data-umami-event="kaart-lijstje">{esc(kaart_naam(kp))}</a></h3>
+      <p class="lk-keuze-reden">{esc(l["eerste_reden"])}</p>
+      <p class="lk-keuze-prijs">{prijs_regel(k)}</p>
+      <a class="knop knop-groot lk-keuze-knop" href="{esc(winkel_link(k["maat"]["url"], "lijstje-keuze"))}" target="_blank" rel="sponsored nofollow noopener" data-umami-event="koopknop" data-umami-event-plek="lijstje-keuze">Bekijk bij {esc(k["winkel"] or "de winkel")} {icon("arrow")}<span class="vh">: {esc(kaart_naam(kp))} van {esc(kp["merk"])}</span></a>
+    </div>
+  </div>
+</section>'''
+
+        # De geuren: het parfumkaartje met de zin waarom hij erin staat. Standaard de goedkoopste eerst; lijst.js wisselt naar bekende namen eerst
+        # en zet alles na de eerste twaalf achter "Toon er nog ...". Zonder JavaScript staan ze er allemaal.
+        kaarten = []
+        for i, p in enumerate(ps):
+            k = koop_info(p["id"])
+            attrs = f' data-prijs="{k["maat"]["prijs"]:.2f}" data-bekend="{rang.get(p["id"], 10_000)}" data-i="{i}"'
+            kaarten.append(parfum_kaart_html(p, base, "lijstje", blok=None, event="kaart-lijstje", lui=i >= 3, attrs=attrs,
+                                             zin=past_bij_zin(p), kop="h3"))
+        meer = n - LIJST_ZICHTBAAR
+        volgorde = ('<div class="lk-bediening" data-lk-bediening hidden><span class="lk-volgorde-label" id="lk-volgorde-label">Volgorde</span>'
+                    '<div class="lk-volgorde" role="group" aria-labelledby="lk-volgorde-label">'
+                    '<button type="button" class="lk-volgorde-knop" data-lk-sort="prijs" aria-pressed="true">Goedkoopste eerst</button>'
+                    '<button type="button" class="lk-volgorde-knop" data-lk-sort="bekend" aria-pressed="false">Bekende namen eerst</button></div></div>')
+        kort_html = ""
+        if n <= 5:
+            q = lijstje_filter_query(l)
+            richting = RICHTING_VAN.get({"amber": "Amber", "houtachtig": "Houtachtig", "fris": "Fris", "bloemig": "Bloemig"}.get((l.get("familie") or "").lower(), ""))
+            bijv = (RICHTING_BIJV.get(richting, "") + " ") if richting else ""
+            links = "".join(f'<a class="lees-link" href="{rel(f"/voor-{w}/", base)}?{q}#alle">Bekijk alle {bijv}geuren voor {w} {icon("arrow")}</a>'
+                            for w in ([wie] if wie else ["haar", "hem"]))
+            kort_html = f'<div class="lk-kort"><p>Een kort lijstje: meer geuren die hieraan voldoen zijn nu niet te koop.</p>{links}</div>'
+        geuren_html = f'''<section class="breed lk-sectie" aria-labelledby="lk-geuren-kop">
+  <h2 id="lk-geuren-kop" class="lk-blok-kop">{"Alle " + str(n) + " geuren" if n > 1 else "De geur"} in dit lijstje</h2>
+  <p class="lk-zo">{esc(zo_kozen_we(l))}</p>
+  {volgorde}
+  <p class="ov-vergoeding lk-vergoeding">{VERGOEDING}</p>
+  <ul class="lk-lijst" role="list" data-lk-lijst data-zichtbaar="{LIJST_ZICHTBAAR}">
+{chr(10).join(kaarten)}
   </ul>
-</section>
-{slot_html(base, "Liever een geur op maat?", "Vertel wat je weet over de persoon voor wie je zoekt. Daarna zie je welke geur we zouden nemen, en waarom.")}
-'''
+  <p class="lk-meer-rij"><button type="button" class="knop knop-stil lk-meer" data-lk-meer hidden>Toon er nog {max(meer, 0)}</button></p>
+  {kort_html}
+</section>'''
+
+        # Lees ook: twee lijstjes en een gids
+        lees = lees_ook_html("Andere lijstjes en een gids", [lijstje_kaart_html(x, base, tag="") for x in lees_ook_lijstjes(l)],
+                             [gids_kaart_html(a, base) for a in gidsen_voor(wie)])
+        # Slot: de keuzehulp, met voor wie en het budget al ingevuld als het lijstje die heeft
+        query = ""
+        if wie:
+            stap = budget_stap(l.get("max_prijs"))
+            query = f"voor={wie}" + (f"&budget={stap}" if stap else "") + "&stap=2"
+        slot = slot_html(base, "Liever een geur op <em>maat</em>", "Vertel wat je van diegene weet. Daarna zie je welke geur we zouden nemen, en waarom.", van="lijstje", query=query)
+        content = "\n".join(x for x in (kop, keuze_html, geuren_html, lees, slot) if x)
         lijst_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": l["title"], "numberOfItems": n, "itemListOrder": "https://schema.org/ItemListOrderAscending",
-                    "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + f'/parfums/{pp["id"]}/', "name": parfum_volnaam(pp)} for i, (pp, _m) in enumerate(l["parfums"], 1)]}
+                    "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + f'/parfums/{pp["id"]}/', "name": parfum_volnaam(pp)} for i, pp in enumerate(ps, 1)]}
         write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} {n} geuren met foto en prijs.', content, path, active_nav="lijstjes",
-                                   ld=[breadcrumb_ld(("Lijstjes", "/lijstjes/"), (l["title"], path)), lijst_ld]))
+                                   scripts=("meet.js", "lijst.js"), ld=[breadcrumb_ld(("Lijstjes", "/lijstjes/"), (l["title"], path)), lijst_ld]))
 
 # ---------- artikelen ----------
 def build_cadeau_inspiratie():

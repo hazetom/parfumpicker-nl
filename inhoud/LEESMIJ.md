@@ -48,7 +48,24 @@ max_prijs: 60
 ---
 ```
 
-Daaronder komt een inleiding van twee of drie zinnen. De parfums zoeken we zelf op en staan op volgorde van prijs. Een lijstje met minder dan drie parfums verschijnt niet.
+Daaronder komt een inleiding van twee of drie zinnen. De parfums zoeken we zelf op en staan op volgorde van prijs. Een lijstje met minder dan drie parfums verschijnt niet; de bouw zegt dan welk bestand het is. Bij drie tot vijf staat er onder de geuren dat het een kort lijstje is, met een link naar Voor haar of Voor hem met dezelfde filters. Meer dan twaalf? Dan staan de eerste twaalf in beeld en de rest achter "Toon er nog ...".
+
+Drie velden mogen erbij, ze zijn niet verplicht:
+
+```
+eerste_keuze: paco-invictus
+eerste_reden: Eén of twee zinnen waarom je deze zou nemen.
+datum: 2026-12-20
+```
+
+- `eerste_keuze` en `eerste_reden` maken bovenaan het blok "Onze keuze uit dit lijstje", met foto, de reden, prijs en knop. Staat dat parfum nu niet in het lijstje of is het niet te koop, dan valt het blok weg en meldt de bouw het.
+- `datum` is de dag dat je het lijstje maakte. De site gebruikt hem om "de nieuwste lijstjes" te kiezen (bijvoorbeeld als het seizoen voorbij is). Zonder datum telt een lijstje als ouder.
+
+De regel "In dit lijstje: ..." onder de kop maakt de site zelf uit de velden. Daar hoef je niets voor te doen.
+
+## Het seizoen
+
+`seizoen.md` bepaalt het blok van het seizoen: op Home onder de video, bovenaan bij Lijstjes en in het menu op de telefoon. Per seizoen een kop met `##` en de velden `kop`, `zin`, `lijstjes` (bestandsnamen met komma's), `foto` en `tot` (de laatste dag). Is de datum voorbij en staat er geen volgend seizoen met een bestaand lijstje klaar, dan staat er "Lijstjes om uit te kiezen" met de nieuwste lijstjes. Maak dus eerst het lijstje (bijvoorbeeld voor Valentijnsdag), en zet het daarna bij het seizoen.
 
 Keuzes: `seizoen` is lente, zomer, herfst of winter. `moment` is dagelijks, kantoor, avond of uitgaan. `sillage` is intiem, licht, gemiddeld, sterk of zeer sterk, en mag een lijstje met komma's zijn.
 

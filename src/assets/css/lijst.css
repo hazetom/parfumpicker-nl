@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Lijstjes: het overzicht /lijstjes/ en elk lijstje (docs/plan-indeling.md).
+   Komt bij de bouw achter style.css, maar vóór overzicht.css en parfum.css (op naam).
+   Die twee hebben ook regels voor het parfumkaartje (.pk); daarom staat hier steeds .lk-lijst ervoor.
+   ========================================================================== */
+
+/* ---------- De kop van een lijstje ---------- */
+.lk-regel { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Blokken ---------- */
+.lk-blok-kop { font: 400 32px/1.08 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+@media (min-width: 900px) { .lk-blok-kop { font-size: 42px; } }
+
+/* Onze keuze uit dit lijstje */
+.lk-keuze { padding-block: 8px 48px; }
+.lk-keuze-kaart {
+  display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 20px;
+  padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-kaart); box-shadow: var(--sch-rij);
+}
+.lk-keuze-foto { display: block; border-radius: var(--r-rij); }
+.lk-keuze-naam { font: 700 21px/1.2 var(--sans); letter-spacing: -.015em; margin: 4px 0 10px; text-wrap: balance; overflow-wrap: anywhere; }
+.lk-keuze-naam a { color: inherit; text-decoration: none; }
+.lk-keuze-naam a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lk-keuze-reden { font-size: 16px; line-height: 1.55; }
+.lk-keuze-prijs { margin-top: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lk-keuze-knop { margin-top: 14px; }
+@media (max-width: 559px) {
+  .lk-keuze-kaart { grid-template-columns: 112px minmax(0, 1fr); padding: 14px; }
+  .lk-keuze-knop { grid-column: 1 / -1; width: 100%; }
+  .lk-keuze-tekst { display: contents; }
+  .lk-keuze-tekst > :not(.lk-keuze-knop) { grid-column: 2; }
+  .lk-keuze-foto { grid-row: 1 / span 4; }
+}
+@media (min-width: 900px) {
+  .lk-keuze-kaart { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; padding: 28px; align-items: center; max-width: 920px; }
+  .lk-keuze-naam { font-size: 28px; }
+  .lk-keuze-reden { font-size: 17.5px; }
+}
+
+/* De geuren */
+.lk-sectie { padding-block: 8px 72px; }
+.lk-zo { margin-top: 12px; max-width: 46em; font-size: 16.5px; line-height: 1.55; color: var(--ink-muted); }
+.lk-bediening { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
+.lk-bediening[hidden] { display: none; }
+.lk-volgorde-label { font-size: 15px; font-weight: 700; }
+.lk-volgorde { display: inline-flex; gap: 4px; padding: 4px; background: var(--sand); border-radius: var(--r-pil); }
+.lk-volgorde-knop {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pil); background: none; cursor: pointer;
+  font: 700 15px/1 var(--sans); color: var(--ink-muted); transition: background-color var(--snel) ease, color var(--snel) ease;
+}
+@media (max-width: 559px) {
+  .lk-volgorde { display: flex; width: 100%; }
+  .lk-volgorde-knop { flex: 1 1 auto; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+}
+.lk-volgorde-knop[aria-pressed="true"] { background: var(--ink); color: var(--white); box-shadow: var(--sch-pil-aan); }
+.lk-volgorde-knop:not([aria-pressed="true"]):hover { color: var(--ink); background: rgba(252, 250, 246, .7); }
+.lk-vergoeding { margin: 14px 0 24px; }
+.lk-lijst { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.lk-lijst > li[hidden] { display: none; }
+.lk-lijst .pk-zin { font-size: 15px; line-height: 1.5; color: var(--ink); margin-bottom: 12px; }
+.lk-lijst .pk .pk-naam { overflow-wrap: anywhere; }
+/* telefoon: één kaartje per rij, foto links */
+@media (max-width: 699px) {
+  .lk-lijst > li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .lk-lijst .pk { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "foto tekst" "knop knop"; gap: 0 16px; }
+  .lk-lijst .pk .pk-foto { grid-area: foto; margin: 0; }
+  .lk-lijst .pk .pack { margin: 0; }
+  .lk-lijst .pk .pk-tekst { grid-area: tekst; }
+  .lk-lijst .pk .pk-knop { grid-area: knop; margin-top: 14px; }
+  .lk-lijst .pk .pk-label { top: 6px; left: 6px; font-size: 10.5px; padding: 4px 7px; }
+  .lk-lijst .pk .pk-kort { margin-bottom: 6px; }
+}
+@media (min-width: 700px) {
+  .lk-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; border-top: 0; }
+}
+@media (min-width: 1000px) {
+  .lk-lijst { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
+}
+.lk-meer-rij { margin-top: 32px; text-align: center; }
+.lk-meer[hidden] { display: none; }
+.lk-kort { margin-top: 32px; padding: 18px 20px; background: var(--sand); border-radius: var(--r-rij); max-width: 46em; }
+.lk-kort p { font-size: 16px; line-height: 1.5; margin-bottom: 6px; }
+.lk-kort .lees-link { margin-right: 20px; }
+
+/* ---------- Andere lijstjes en een gids (ook onder een gids: Lees ook) ---------- */
+.lees-ook-blok { padding-block: 8px 72px; }
+.lees-ook-rij {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 16px; margin-top: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--rand); padding-bottom: 6px;
+}
+.lees-ook-rij::-webkit-scrollbar { display: none; }
+.lees-ook-rij > li { scroll-snap-align: start; min-width: 0; }
+.lees-ook-rij .lijstje-foto, .lo-nu .lijstje-foto, .lo-groep .lijstje-foto { background: var(--sand); }
+.lees-ook-rij .lijstje-kort, .lo-nu .lijstje-kort { color: var(--ink-muted); opacity: 1; }
+.lees-ook-rij .lijstje-prijs, .lo-nu .lijstje-prijs { color: var(--ink); }
+.lees-ook-rij .art-kaart-foto img { aspect-ratio: 5 / 4; }
+.art-kaart-foto--leeg { aspect-ratio: 5 / 4; }
+@media (min-width: 700px) { .lees-ook-rij { grid-auto-columns: 44%; } }
+@media (min-width: 900px) {
+  .lees-ook-blok { padding-block: 24px 104px; }
+  .lees-ook-rij { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; overflow: visible; margin-top: 36px; }
+}
+
+/* ---------- Het overzicht /lijstjes/ ---------- */
+.lo-nu { padding-block: 8px 56px; }
+.lo-kop h2 { font: 400 34px/1.06 var(--display); letter-spacing: -.012em; margin-top: 6px; text-wrap: balance; }
+.lo-kop .lede { margin-top: 10px; }
+.lo-nu .rubriek { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); }
+.lo-nu-rij { display: grid; gap: 28px; margin-top: 24px; }
+.lijstje--groot .lijstje-titel { font: 400 30px/1.08 var(--display); letter-spacing: -.01em; }
+.lo-nu .lijstjes { margin-top: 0; }
+.lo-groep { padding-block: 0 56px; }
+.lo-groep-kop { font: 400 30px/1.08 var(--display); letter-spacing: -.012em; }
+.lo-groep .lijstjes { margin-top: 20px; }
+.lo-datum { font-size: 14px; color: var(--ink-muted); padding-bottom: 48px; }
+@media (min-width: 900px) {
+  .lo-nu { padding-block: 8px 80px; }
+  .lo-kop h2 { font-size: 48px; }
+  .lo-nu-rij { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 36px; }
+  .lijstje--groot .lijstje-titel { font-size: 40px; }
+  .lijstje--groot .lijstje-kort { font-size: 17px; }
+  /* de andere lijstjes van nu: onder elkaar naast het grote, foto links */
+  .lo-nu .lo-nu-rest { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lo-nu .lo-nu-rest .lijstje { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .lo-nu .lo-nu-rest .lijstje-titel { margin-top: 0; }
+  .lo-groep { padding-block: 0 80px; }
+  .lo-groep-kop { font-size: 40px; }
+  .lo-groep .lijstjes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .lk-volgorde-knop { transition: none; } }
