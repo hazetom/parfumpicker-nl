@@ -94,6 +94,9 @@ async function doorloop(page, z, fouten, notities) {
   if (g.chip) {
     await page.click(`[data-wz-bekend]:not([hidden]) .wz-chip[data-id="${g.chip}"]`);
     await page.waitForSelector('.wz-gekozen');
+    // de gekozen naam blijft op zijn plek staan, gevuld (geen verspringende rij)
+    const p = await page.$eval(`[data-wz-bekend]:not([hidden]) .wz-chip[data-id="${g.chip}"]`, e => e.getAttribute('aria-pressed') + (e.offsetParent ? '' : ' verborgen'));
+    if (p !== 'true') fouten.push('vraag 2: de gekozen bekende naam is niet gemarkeerd (' + p + ')');
   } else if (g.zoek) {
     await page.waitForFunction(() => !document.querySelector('#wz-zoekveld').disabled, null, { timeout: 15000 });
     for (let i = 0; i < g.zoek.length; i++) {
@@ -132,7 +135,17 @@ async function doorloop(page, z, fouten, notities) {
     await stap(page, 4);
   }
   await kijk('vraag 4');
-  await page.click(z.sterkte === 'weet' ? '[data-wz-weet="sterkte"]' : `[data-sterkte="${z.sterkte}"]`);   // gaat zelf door naar vraag 5
+  // Kiezen, dan zelf Volgende: de keuzehulp gaat (behalve bij vraag 1) nooit vanzelf door. Eerst een andere sterkte kiezen
+  // en dan van gedachten veranderen: de laatste keuze telt en is gemarkeerd.
+  if (await page.$eval('[data-wz-verder]', b => b.getAttribute('aria-disabled')) !== 'true') fouten.push('vraag 4: Volgende staat aan zonder keuze');
+  const anders = z.sterkte === 'subtiel' ? 'opvallend' : 'subtiel';
+  await page.click(`[data-sterkte="${anders}"]`);
+  await page.waitForTimeout(600);
+  if (await page.$eval('[data-wz]', a => a.dataset.stap) !== '4') fouten.push('vraag 4: de keuzehulp ging vanzelf door na een keuze');
+  await page.click(z.sterkte === 'weet' ? '[data-wz-weet="sterkte"]' : `[data-sterkte="${z.sterkte}"]`);
+  const aan = await page.$$eval('[data-sterkte][aria-pressed="true"], [data-wz-weet="sterkte"][aria-pressed="true"]', l => l.map(e => e.dataset.sterkte || 'weet'));
+  if (aan.length !== 1 || aan[0] !== z.sterkte) fouten.push('vraag 4: gemarkeerd is ' + aan.join(',') + ' in plaats van ' + z.sterkte);
+  await klaarVoorVerder(page); await page.click('[data-wz-verder]');
   await stap(page, 5);
 
   // vraag 5: moment en seizoen

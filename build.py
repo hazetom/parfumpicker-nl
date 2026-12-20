@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-nacht-lezer-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-rustig-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -764,7 +764,7 @@ def wizard_venster(totaal, koop):
     sterkte = lambda w, t, sub, n, attr="": f'''            <li><button class="wz-rij" type="button" data-sterkte="{w}" aria-pressed="false">
               <span class="wz-tegel wz-tegel-zand wz-golf" data-n="{n}" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="wz-rij-tekst"><b>{t}</b><small{attr}>{sub}</small></span>
-              {wz_ico("chevron-right", "wz-chevron")}
+              <span class="wz-rondje" aria-hidden="true">{wz_ico("check")}</span>
             </button></li>'''
     return f'''<section class="vak vak-start wz-vak" id="vak" aria-labelledby="vak-kop" data-stap="1">
   {iconen.sprite(WZ_ICONEN)}
@@ -799,8 +799,10 @@ def wizard_venster(totaal, koop):
         <!-- Vraag 2 -->
         <div class="wz-stap" data-stap="2" role="group" aria-labelledby="wz-v2" hidden>
           <h2 class="wz-vraag" id="wz-v2" tabindex="-1" data-wz-tekst="v2">Draagt hij nu een parfum dat je <em>kent?</em></h2>
-          <p class="wz-hint" id="wz-hint2">Zoek op naam of merk, dan zoeken we geuren die erop lijken. Je mag er twee kiezen.</p>
-          <ul class="wz-gekozen-lijst" role="list" data-wz-gekozen></ul>
+          <div class="wz-slot" data-wz-slot>
+            <p class="wz-hint" id="wz-hint2">Zoek op naam of merk, dan zoeken we geuren die erop lijken. Je mag er twee kiezen.</p>
+            <ul class="wz-gekozen-lijst" role="list" aria-label="Gekozen" data-wz-gekozen hidden></ul>
+          </div>
           <div class="wz-zoek-blok">
             <div class="wz-zoek">
               <label class="vh" for="wz-zoekveld">Zoek een parfum op naam of merk</label>

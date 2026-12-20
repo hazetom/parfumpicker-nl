@@ -33,6 +33,7 @@
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const breed = () => matchMedia('(min-width: 1000px)').matches;
   const UIT = 'cubic-bezier(.22, 1, .36, 1)';
+  const RUSTIG = 'cubic-bezier(.4, 0, .2, 1)';   // het venster groeit en krimpt rustig, zonder schok aan begin of eind
   const titel0 = document.title;
   const html = document.documentElement;
 
@@ -96,7 +97,7 @@
         $$('[data-wz-totaal]', vak).forEach(s => { s.textContent = basis.trechter.totaal; });
         $$('[data-wz-koopbaar]', vak).forEach(s => { s.textContent = basis.trechter.teKoop; });
       } catch (e) { /* de getallen uit de HTML blijven staan */ }
-      zoekVeld.disabled = false; zoekVeld.placeholder = placeholder();
+      zoekVeld.disabled = S.geuren.length >= 2; zoekVeld.placeholder = placeholder();
       return bronnen;
     }).catch(e => { laden = null; zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina en probeer het opnieuw.'; throw e; }));
   const laadRustig = () => {
@@ -234,16 +235,19 @@
   const telling = $('[data-wz-telling]'), bediening = $('.wz-bediening'), balkDelen = $$('.wz-balk i');
   const dok = $('.wz-dok'), terug = $('.wz-terug'), verder = $('[data-wz-verder]'), verderTekst = $('[data-wz-verder-tekst]');
   let groei = null;
-  // Voer een verandering uit en laat de maat van het venster er zacht naartoe bewegen.
-  function glad(verander, duur = 420) {
+  // Voer een verandering uit en laat de hoogte van het venster er zacht naartoe bewegen. De bovenkant blijft staan:
+  // het venster groeit of krimpt alleen aan de onderkant. overflow: clip (geen scrollvak) houdt Volgende op een telefoon
+  // onderin vast tijdens het groeien; oudere browsers vallen terug op hidden.
+  const KNIP = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('overflow', 'clip') ? 'clip' : 'hidden';
+  function glad(verander, duur = 360) {
     if (stil() || !app.animate) { verander(); return Promise.resolve(); }
     if (groei) groei.cancel();
     const r0 = app.getBoundingClientRect();
     verander();
     const r1 = app.getBoundingClientRect();
-    if (Math.abs(r0.height - r1.height) < 2 && Math.abs(r0.width - r1.width) < 2) return Promise.resolve();
-    app.style.overflow = 'hidden';
-    groei = app.animate([{ width: r0.width + 'px', height: r0.height + 'px' }, { width: r1.width + 'px', height: r1.height + 'px' }], { duration: duur, easing: UIT });
+    if (Math.abs(r0.height - r1.height) < 2) return Promise.resolve();
+    app.style.overflow = KNIP;
+    groei = app.animate([{ height: r0.height + 'px' }, { height: r1.height + 'px' }], { duration: duur, easing: RUSTIG });
     const g = groei;
     return g.finished.catch(() => {}).then(() => { if (groei === g) { app.style.overflow = ''; groei = null; } });
   }
@@ -266,10 +270,9 @@
     const kopH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kop-h')) || 60;
     const r = app.getBoundingClientRect();
     const hoe = meteen || stil() ? 'auto' : 'smooth';
-    // Op een groot scherm alleen terugschuiven als de bovenkant van de kaart uit beeld is geraakt.
-    if (breed()) { if (r.top < kopH) scrollBy({ top: r.top - kopH - 16, behavior: hoe }); return; }
-    const zoveel = Math.min(r.top - kopH - 10, r.bottom - innerHeight + 12);
-    if (zoveel > 4) scrollBy({ top: zoveel, behavior: hoe });
+    // Alleen terugschuiven als de bovenkant van de kaart uit beeld is geraakt (wie ver naar beneden scrolde en op Volgende
+    // tikt, ziet de nieuwe vraag dan vanaf het begin). Verder blijft de pagina staan: geen sprong bij het openen.
+    if (r.top < kopH) scrollBy({ top: r.top - kopH - 12, behavior: hoe });
   }
   let volgnr = 0;
   async function gaNaar(n, { push = true, direct = false, focus = true } = {}) {
@@ -290,11 +293,13 @@
       zetBediening(n);
     };
     if (beweeg) {
-      if (oud) await oud.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${vooruit ? -22 : 22}px)` }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+      // Eerst de oude vraag kort uitfaden, dan groeit of krimpt het venster in 360 ms en komt de nieuwe vraag rustig op.
+      if (oud) await oud.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${vooruit ? -12 : 12}px)` }], { duration: 140, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
       if (mijn !== volgnr) return;
-      const groeien = glad(wissel, 480);
-      nieuw.animate([{ opacity: 0, transform: `translateX(${vooruit ? 26 : -26}px)` }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 40, easing: UIT, fill: 'backwards' });
-      $$('.wz-bediening:not([hidden]), .wz-dok:not([hidden])').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' }));
+      const nieuwDok = dok.hidden && n > 1 && n < 7;
+      const groeien = glad(wissel, 360);
+      nieuw.animate([{ opacity: 0, transform: `translateX(${vooruit ? 14 : -14}px)` }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 40, easing: UIT, fill: 'backwards' });
+      if (nieuwDok) $$('.wz-bediening:not([hidden]), .wz-dok:not([hidden])').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }));
       await groeien;
     } else wissel();
     if (mijn !== volgnr) return;
@@ -309,13 +314,18 @@
   function vulVraagTeksten() {
     const v = VOOR[S.voor] || VOOR.hem;
     $$('[data-wz-tekst]').forEach(el => { const t = v[el.dataset.wzTekst]; if (t) el.innerHTML = t; });
-    if (!zoekVeld.disabled) zoekVeld.placeholder = placeholder();
+    if (bronnen) zoekVeld.placeholder = placeholder();
     tekenBekend();
   }
   function tekenBekend() {
     $$('[data-wz-bekend]').forEach(ul => {
       ul.hidden = ul.dataset.wzBekend !== (S.voor || 'hem');
-      $$('.wz-chip', ul).forEach(b => { b.parentElement.hidden = S.geuren.includes(b.dataset.id); });
+      const vol = S.geuren.length >= 2;
+      $$('.wz-chip', ul).forEach(b => {
+        const aan = S.geuren.includes(b.dataset.id);
+        b.setAttribute('aria-pressed', String(aan));
+        if (vol && !aan) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+      });
     });
   }
 
@@ -333,7 +343,8 @@
     tekenAlles(); vulVraagTeksten();
     werkBij();
     zetAdres(false);
-    setTimeout(() => { if (huidig === 1 && S.voor === voor) { meetVerder(1); gaNaar(2); } }, stil() ? 0 : 420);
+    // De eerste keuze opent de keuzehulp: dat is de enige vraag die vanzelf doorgaat. Even wachten, zodat je ziet wat je koos.
+    setTimeout(() => { if (huidig === 1 && S.voor === voor) { meetVerder(1); gaNaar(2); } }, stil() ? 0 : 260);
   }));
 
   /* ---------- vraag 2: zoeken in de echte lijst, of een bekende kiezen ---------- */
@@ -342,7 +353,7 @@
   const zoekBlok = $('.wz-zoek-blok'), gekozenLijst = $('[data-wz-gekozen]'), weetGeur = $('[data-wz-weet="geur"]'), richtingen = $('.wz-richtingen');
   let treffers = [], actief = -1, zoekIndex = null;
   // Het voorbeeld past bij voor wie je zoekt (een damesgeur bij haar, een herengeur bij hem) en past op een telefoon.
-  const placeholder = () => S.geuren.length ? 'Nog een geur erbij? Hoeft niet.' : (VOOR[S.voor] || VOOR.zelf).voorbeeld;
+  const placeholder = () => S.geuren.length >= 2 ? 'Je hebt er twee gekozen' : S.geuren.length ? 'Nog een geur erbij? Hoeft niet.' : (VOOR[S.voor] || VOOR.zelf).voorbeeld;
   if (!window.ParfumEngine) { zoekVeld.disabled = true; zoekVeld.placeholder = 'Even laden…'; }
 
   function zoekParfums(q, max) {
@@ -384,7 +395,7 @@
       const b = document.createElement('b'); b.textContent = p.naam;
       const s = document.createElement('small'); s.textContent = subVan(p);
       li.append(b, s);
-      li.addEventListener('mousedown', e => { e.preventDefault(); kiesGeur(p.id); });
+      li.addEventListener('mousedown', e => { e.preventDefault(); kiesGeur(p.id, { van: li }); });
       lijst.append(li);
     });
     lijst.hidden = !treffers.length;
@@ -396,20 +407,32 @@
   zoekVeld.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' && treffers.length) { e.preventDefault(); zetActief(Math.min(treffers.length - 1, actief + 1)); }
     else if (e.key === 'ArrowUp' && treffers.length) { e.preventDefault(); zetActief(Math.max(0, actief - 1)); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (treffers.length && !lijst.hidden) kiesGeur(treffers[Math.max(0, actief)].id); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (treffers.length && !lijst.hidden) kiesGeur(treffers[Math.max(0, actief)].id, { van: zoekVeld }); }
     else if (e.key === 'Escape' && !lijst.hidden) { e.preventDefault(); e.stopPropagation(); sluitLijst(); }
   });
-  zoekVeld.addEventListener('blur', () => setTimeout(sluitLijst, 120));
+  zoekVeld.addEventListener('blur', () => setTimeout(() => { sluitLijst(); if (bronnen) zoekStatus.textContent = ''; }, 120));
   zoekVeld.addEventListener('focus', () => { laadRekenaar().catch(() => {}); });
 
-  async function kiesGeur(id, { focus = true } = {}) {
+  // van: het element waar de keuze vandaan kwam (een bekende naam of het zoekveld). De gekozen geur beweegt daarvandaan
+  // zacht naar zijn plek onder de vraag; de bekende naam blijft gevuld op zijn plek staan, zodat de rest niet verschuift.
+  async function kiesGeur(id, { focus = true, van = null } = {}) {
     try { await laadRekenaar(); } catch (e) { return; }
     const p = perId.get(id);
     if (!p || S.geuren.includes(id) || S.geuren.length >= 2) return;
+    const r0 = van && !stil() ? van.getBoundingClientRect() : null;
     S.geuren.push(id); S.geurWeetNiet = false; S.richting = undefined; laatst = 'geur';
     zoekVeld.value = ''; sluitLijst(); zoekStatus.textContent = '';
     glad(tekenGeur); werkBij(); zetVerder(); zetAdres(false);
-    if (focus) { const w = gekozenLijst.querySelector('.wz-gekozen:last-child .wz-gekozen-weg'); if (w) w.focus({ preventScroll: true }); }
+    const nieuw = gekozenLijst.querySelector('.wz-gekozen:last-child');
+    if (r0 && nieuw && nieuw.animate) {
+      const r1 = nieuw.getBoundingClientRect();
+      nieuw.animate([{ transform: `translate(${r0.left - r1.left}px, ${r0.top - r1.top}px)`, opacity: .5 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: RUSTIG });
+    }
+    if (focus) { const w = nieuw && nieuw.querySelector('.wz-gekozen-weg'); if (w) w.focus({ preventScroll: true }); }
+  }
+  function haalGeurWeg(id) {
+    S.geuren = S.geuren.filter(x => x !== id); laatst = null;
+    glad(tekenGeur); werkBij(); zetVerder(); zetAdres(false);
   }
   function tekenGeur() {
     gekozenLijst.textContent = '';
@@ -421,21 +444,24 @@
       vink.innerHTML = '<svg><use href="#i-check"/></svg>';
       const tekst = document.createElement('span'); tekst.className = 'wz-gekozen-tekst';
       const b = document.createElement('b'); b.textContent = p ? p.naam : id;
-      const sm = document.createElement('small'); sm.textContent = p ? subVan(p) : '';
-      tekst.append(b, sm);
+      tekst.append(b);
+      if (p) tekst.title = p.naam + ', ' + subVan(p);
       const weg = document.createElement('button'); weg.type = 'button'; weg.className = 'wz-gekozen-weg';
-      weg.setAttribute('aria-label', (p ? p.naam : id) + ' weghalen');
+      weg.setAttribute('aria-label', (p ? p.naam + ' van ' + p.merk : id) + ' weghalen');
       weg.innerHTML = '<svg aria-hidden="true"><use href="#i-x"/></svg>';
       weg.addEventListener('click', () => {
-        S.geuren = S.geuren.filter(x => x !== id); laatst = null;
-        glad(tekenGeur); werkBij(); zetVerder(); zetAdres(false);
+        haalGeurWeg(id);
         zoekVeld.focus({ preventScroll: true });
       });
       li.append(vink, tekst, weg);
       gekozenLijst.append(li);
     });
     gekozenLijst.hidden = !S.geuren.length;
-    zoekBlok.hidden = bekendBlok.hidden = S.geurWeetNiet || S.geuren.length >= 2;
+    hint2.classList.toggle('wz-weg', S.geuren.length > 0);
+    zoekBlok.hidden = bekendBlok.hidden = S.geurWeetNiet;
+    // Twee gekozen: zoeken en de bekende namen blijven staan (dan schuift er niets), maar je kunt er niet meer bij kiezen.
+    const vol = S.geuren.length >= 2;
+    if (bronnen) zoekVeld.disabled = vol;
     zoekVeld.placeholder = placeholder();
     richtingen.hidden = !S.geurWeetNiet;
     weetGeur.setAttribute('aria-pressed', String(S.geurWeetNiet));
@@ -443,7 +469,12 @@
     $$('.wz-richting').forEach(b => b.setAttribute('aria-pressed', String(S.geurWeetNiet && b.dataset.richting === S.richting)));
     tekenBekend();
   }
-  $$('[data-wz-bekend]').forEach(ul => ul.addEventListener('click', e => { const b = e.target.closest('.wz-chip[data-id]'); if (b) kiesGeur(b.dataset.id); }));
+  // Een bekende naam: tik om te kiezen, nog een tik om weg te halen.
+  $$('[data-wz-bekend]').forEach(ul => ul.addEventListener('click', e => {
+    const b = e.target.closest('.wz-chip[data-id]');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (S.geuren.includes(b.dataset.id)) haalGeurWeg(b.dataset.id); else kiesGeur(b.dataset.id, { focus: false, van: b });
+  }));
   weetGeur.addEventListener('click', () => {
     S.geurWeetNiet = !S.geurWeetNiet; S.geuren = []; S.richting = undefined; laatst = S.geurWeetNiet ? 'geur' : null;
     glad(tekenGeur); werkBij(); zetVerder(); zetAdres(false);
@@ -503,10 +534,10 @@
     sterktes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sterkte === S.sterkte)));
     weetSterkte.setAttribute('aria-pressed', String(S.sterkte === 'weetniet'));
   }
+  // Kiezen, dan zelf op Volgende: je kunt nog van gedachten veranderen. Alleen vraag 1 gaat vanzelf door.
   function kiesSterkte(w) {
     S.sterkte = w; laatst = w === 'weetniet' ? null : 'sterkte';
     tekenSterkte(); werkBij(); zetVerder(); zetAdres(false);
-    setTimeout(() => { if (huidig === 4 && S.sterkte === w) { meetVerder(4); gaNaar(5); } }, stil() ? 0 : 420);
   }
   sterktes.forEach(b => b.addEventListener('click', () => kiesSterkte(b.dataset.sterkte)));
   weetSterkte.addEventListener('click', () => kiesSterkte('weetniet'));
