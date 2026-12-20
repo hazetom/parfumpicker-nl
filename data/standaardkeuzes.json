@@ -1,0 +1,21 @@
+{
+ "_uitleg": "Vaste lijsten voor wie (bijna) niets invult: per voor wie (haar = dames, hem = heren, mezelf = voor jezelf zonder voorkeur) en per budgetstap (60, 80, 100, geen = maakt niet uit). Met de hand gekozen op 20 december 2026, waarom per parfum in docs/nacht/standaardkeuzes.md. Alleen parfums die te koop zijn en binnen dat budget vallen; de engine controleert dat opnieuw en schuift door als er een wegvalt. Volgorde = voorkeur: de eerste die te koop is, is de eerste keuze.",
+ "haar": {
+  "60": ["versace-bright-crystal", "narciso-rodriguez-for-her-eau-de-toilette", "cacharel-noa", "kenzo-flower-by-kenzo", "marc-jacobs-daisy-eau-so-fresh", "elie-saab-le-parfum", "versace-crystal-noir", "nina-ricci-nina"],
+  "80": ["dior-miss-dior-blooming-bouquet", "dior-jadore-edp", "dolce-gabbana-light-blue", "narciso-rodriguez-for-her", "lancome-idole", "giorgio-armani-si", "marc-jacobs-daisy"],
+  "100": ["dior-jadore-edp", "prada-paradoxe", "dior-miss-dior-edp", "narciso-rodriguez-for-her", "dolce-gabbana-light-blue", "giorgio-armani-si", "gucci-bloom"],
+  "geen": ["dior-jadore-edp", "prada-paradoxe", "dior-miss-dior-edp", "narciso-rodriguez-for-her", "dolce-gabbana-light-blue", "giorgio-armani-si", "guerlain-idylle"]
+ },
+ "hem": {
+  "60": ["montblanc-legend", "boss-bottled", "davidoff-cool-water", "paco-invictus", "montblanc-explorer", "calvin-klein-ck-one"],
+  "80": ["dior-sauvage-edt", "armani-acqua-di-gio", "hermes-terre-dhermes", "boss-bottled", "montblanc-legend", "dg-light-blue-homme", "montblanc-explorer"],
+  "100": ["dior-sauvage-edt", "ysl-y-edp", "hermes-terre-dhermes", "giorgio-armani-acqua-di-gio-eau-de-parfum", "ysl-lhomme", "dg-the-one-men", "prada-luna-rossa-carbon"],
+  "geen": ["dior-sauvage-edt", "ysl-y-edp", "hermes-terre-dhermes", "prada-lhomme-intense", "giorgio-armani-acqua-di-gio-eau-de-parfum", "dg-the-one-men", "guerlain-vetiver"]
+ },
+ "mezelf": {
+  "60": ["calvin-klein-ck-one", "versace-bright-crystal", "montblanc-legend", "narciso-rodriguez-for-her-eau-de-toilette", "davidoff-cool-water", "kenzo-flower-by-kenzo", "boss-bottled"],
+  "80": ["calvin-klein-ck-one", "dior-miss-dior-blooming-bouquet", "armani-acqua-di-gio", "dolce-gabbana-light-blue", "hermes-terre-dhermes", "narciso-rodriguez-for-her", "dior-sauvage-edt"],
+  "100": ["calvin-klein-ck-one", "dior-jadore-edp", "ysl-y-edp", "prada-paradoxe", "hermes-terre-dhermes", "narciso-rodriguez-for-her", "giorgio-armani-acqua-di-gio-eau-de-parfum"],
+  "geen": ["calvin-klein-ck-one", "dior-jadore-edp", "ysl-y-edp", "prada-paradoxe", "hermes-terre-dhermes", "narciso-rodriguez-for-her", "giorgio-armani-acqua-di-gio-eau-de-parfum"]
+ }
+}

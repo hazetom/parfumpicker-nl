@@ -193,7 +193,7 @@
 
   function toon(r, u) {
     var eerste = u.top[0];
-    if (!u.maximum || !eerste || !eerste.koop || !perId[eerste.id]) { leeg(r, u); return; }
+    if ((!u.maximum && !u.standaard) || !eerste || !eerste.koop || !perId[eerste.id]) { leeg(r, u); return; }
     var a = r.s;
     var wie = a.voor === 'haar' ? 'haar' : a.voor === 'hem' ? 'hem' : a.voor === 'zelf' ? 'jou' : 'diegene';
     var waarBij = a.voor === 'zelf' ? 'jou' : wie;
@@ -203,11 +203,14 @@
       eerste.redenen.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></section>' : '';
     var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt hij</h2><p>' + esc(v.z) + '</p></section>' : '';
     var weten = eerste.goedOmTeWeten || (v && v.g) || '';
+    /* Weinig of niets ingevuld: de eerste keuze komt uit een vaste lijst (data/standaardkeuzes.json). Dat zeggen we eerlijk, met een weg om gerichter te zoeken. */
+    var stap = a.geuren.length || a.geurWeetNiet && a.richting ? 3 : 2;
+    var standaard = u.standaard ? '<div class="keus-standaard"><p>' + esc(u.standaard.tekst) + '</p><a href="' + esc(CFG.home + '?' + A.naarQuery(a, stap) + '#vak') + '">Vertel ons één ding, dan zoeken we gerichter</a></div>' : '';
     var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Goed om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + standaard + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + onderkant(u, r);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
     tel(a);

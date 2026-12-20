@@ -426,7 +426,7 @@ TOP10_DAMES = TOP10.get("ids_dames", [])  # dames
 
 # ---------- gegevens voor de wizard en de uitslag ----------
 # Eén los, cachebaar bestand: dist/assets/data/bronnen.js met window.PP_BRONNEN = { parfums, aanbod,
-# accordMap, kloonmerken, top10, wetenTegen }, dezelfde vorm als tools/maak-voorbeelden.js aan de engine geeft (explain gebruikt
+# accordMap, kloonmerken, top10, wetenTegen, standaardkeuzes }, dezelfde vorm als tools/maak-voorbeelden.js aan de engine geeft (explain gebruikt
 # bronnen.top10 voor de lijst "bekend"). Velden die engine en uitslag niet lezen laten we weg.
 BRON_WEG_PARFUM = ("jaar", "familie_sub", "longevity", "cadeau_gelegenheid", "beschrijving")
 BRON_WEG_MAAT = ("ean",)
@@ -445,7 +445,9 @@ def write_bronnen():
     bronnen = {"parfums": parfums, "aanbod": aanbod, "accordMap": _lees_json("accord-map.json"), "kloonmerken": _lees_json("kloonmerken.json"),
                "top10": {"ids": TOP10_IDS, "ids_dames": TOP10_DAMES},
                # Tegen welk antwoord het "goed om te weten" uit een geurverhaal ingaat (de engine kiest zo'n parfum niet als eerste keuze).
-               "wetenTegen": {"parfums": {k: {"tegen": v["tegen"]} for k, v in _lees_json("weten-tegen.json")["parfums"].items() if v["tegen"]}}}
+               "wetenTegen": {"parfums": {k: {"tegen": v["tegen"]} for k, v in _lees_json("weten-tegen.json")["parfums"].items() if v["tegen"]}},
+               # Vaste lijsten voor wie (bijna) niets invult (de engine kiest daaruit de eerste keuze).
+               "standaardkeuzes": {k: v for k, v in _lees_json("standaardkeuzes.json").items() if not k.startswith("_")}}
     tekst = "window.PP_BRONNEN=" + json.dumps(bronnen, ensure_ascii=False, separators=(",", ":")) + ";" + chr(10)
     map_ = os.path.join(DIST, "assets", "data")
     os.makedirs(map_, exist_ok=True)

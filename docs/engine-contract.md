@@ -235,3 +235,11 @@ Gemeten met `node tools/audit/seizoen.js`; cijfers en afwegingen in `docs/nacht/
 - **`wetenSoort`** op elk item: `"sterkte"`, `"seizoen"`, `"naam"`, `"sterktetip"` of `null`: waar `goedOmTeWeten` over gaat.
 - **Andere keuzes.** Kandidaten die zwaar botsen komen in `keuzes.anderen` pas aan bod als het zonder hen niet lukt.
 - **Bron.** `bronnen.wetenTegen` is `data/weten-tegen.json` (`build.py` geeft alleen de labels mee). Ontbreekt die, dan tellen de verhalen niet mee. `tests/engine-seizoen.test.js` faalt als een verhaal verandert zonder dat de regel opnieuw gelezen is.
+
+## Vaste lijst bij (bijna) niets ingevuld (20 december 2026, voorstel op `nacht-voorstellen`)
+
+- Geen bekende geur, richting, karakter en sterkte (moment en seizoen mogen): de engine kiest uit `bronnen.standaardkeuzes` (`data/standaardkeuzes.json`), lijst `haar` (dames), `hem` (heren) of `mezelf` (alle), stap `60`, `80`, `100` of `geen` via `budgetNaarStap`. Daarna de andere stappen van dezelfde lijst. Alleen wat in `top` staat.
+- Op lijstvolgorde; met moment of seizoen eerst op punten (gelijk: lijstvolgorde), en de eerste botst niet zwaar als het anders kan. Deze parfums gaan vooraan in `top`; de rest volgt op de gewone volgorde. `keuzes.anderen` komen uit de lijst (lukt dat niet met twee, dan gewoon).
+- Uitvoer `standaard: {lijst, stap, tekst}` of `null`. `tekst` is de uitleg voor de uitslag. De redenen van deze parfums beginnen met een zin per geurfamilie, bij een cadeau gevolgd door "Een bekende naam, en dat maakt het als cadeau makkelijk."
+- Blijft er niets over, of ontbreekt het bestand, dan `standaard: null` en het oude gedrag (`bekend` en de lege toestand). `bekend` blijft altijd gevuld.
+- De uitslag toont bij `standaard` gewoon een eerste keuze (ook als `maximum` 0 is), met de uitleg en een link om één ding te vertellen.

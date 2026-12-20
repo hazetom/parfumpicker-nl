@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const parfums = fs.readFileSync(path.join(root, 'data', 'parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 const aanbod = json('aanbod.json');
-const bronnen = { parfums, aanbod, accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json'), top10: json('top10.json'), wetenTegen: json('weten-tegen.json') };
+const bronnen = { parfums, aanbod, accordMap: json('accord-map.json'), kloonmerken: json('kloonmerken.json'), top10: json('top10.json'), wetenTegen: json('weten-tegen.json'), standaardkeuzes: json('standaardkeuzes.json') };
 const perId = Object.fromEntries(parfums.map(p => [p.id, p]));
 
 const uitmap = path.join(root, 'prototypes', 'voorbeeld');

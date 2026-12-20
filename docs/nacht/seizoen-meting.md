@@ -50,3 +50,7 @@ Meting van 20 december 2026 (E4, branch `nacht-voorstellen`). Opnieuw meten: `no
 - Toms geval (tip boven budget Prada L'Homme Intense) en de andere tests bleven ongewijzigd groen.
 - Nieuw: `tests/engine-seizoen.test.js` (seizoenscore, eerste keuze zonder botsing, spuittip, `weten-tegen.json` in de pas met de verhalen, andere keuzes).
 - `prototypes/voorbeeld/` heb ik niet opnieuw gemaakt (`node tools/maak-voorbeelden.js`): dat zijn prototypes, en een tweede sessie verandert tegelijk de teksten in de engine. Na het samenvoegen één keer draaien.
+
+## Na E7 (vaste lijst bij bijna niets ingevuld)
+
+Dezelfde 4000 zoekopdrachten: 27 (0,7 procent) gebruiken de vaste lijst; in de steekproef vult vrijwel iedereen wel iets in. Verder gelijk aan E5: eerste keuze buiten het seizoen 0,0 procent (leunt 1,8), andere keuzes buiten 9,3 procent, "Goed om te weten" tegen een antwoord 0,0 procent, 198 verschillende eerste keuzes, 0 fouten in budget of voor wie, unisex in de eerste drie 13,7 procent. Wizard-check (10 zoekopdrachten, telefoon en desktop): 20 controles, 0 fouten.

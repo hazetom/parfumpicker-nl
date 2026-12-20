@@ -722,6 +722,8 @@
     // Andere keuzes die zwaar met een antwoord botsen (seizoen, sterkte of hun eigen verhaal) komen pas aan bod als het zonder
     // hen niet lukt om er twee te vinden. Verder blijft de volgorde van de ranking.
     if (ctx.zwaar) kandidaten = kandidaten.filter(function(it){ return !ctx.zwaar[it.id]; }).concat(kandidaten.filter(function(it){ return ctx.zwaar[it.id]; }));
+    // Bij de vaste lijst (standaardkeuzes) komen de andere keuzes alleen uit die lijst.
+    if (ctx.alleen) kandidaten = kandidaten.filter(function(it){ return ctx.alleen[it.id]; });
     function label(it){
       var p = ctx.perId[it.id], vrij = function(l){ return l && !gebruikt[l]; };
       var opties = [], g = gelijkenisVan(it);
@@ -875,6 +877,13 @@
       }
     }
     if (top.length && top[0].botsing.licht) { top[0].item.goedOmTeWeten = sterkteTip(top[0].item.criteria, top[0].p.id); top[0].item.wetenSoort = "sterktetip"; }
+    var standaard = maakStandaard(bronnen.standaardkeuzes, top, {refs: refs, richting: richting, karakter: karakter, sterkte: sterkte,
+      seizoenen: seizoenen, momenten: momenten, voorWie: voorWie, budgetMax: budgetMax, cadeau: a.cadeau !== false});
+    if (standaard) {
+      verschoven = null;
+      top = standaard.recs.concat(top.filter(function(x){ return !standaard.ids[x.p.id]; }));
+      markeerGelijk(top);
+    }
     var zwaarBotsend = {};
     top.forEach(function(x){ if (x.botsing.zwaar) zwaarBotsend[x.p.id] = true; });
     top.forEach(function(x){ x.item.koop = koopInfo(idx, x.p, budgetMax); });
@@ -919,11 +928,18 @@
       zonderPrijs: zonder.slice(0, ZONDER_PRIJS_MAX).map(function(x){ return x.item; }),
       tips: tips.slice(0, TIPS_MAX).map(function(x){ return x.item; }),
       zelfdeGeur: zelfdeGeur,
-      keuzes: maakKeuzes(top.slice(0, TOP_MAX).map(function(x){ return x.item; }), {perId: idx.perId, sterkte: sterkte, richting: richting, zwaar: zwaarBotsend}),
+      keuzes: null,
+      standaard: standaard ? {lijst: standaard.lijst, stap: standaard.stap, tekst: standaard.tekst} : null,
       tipBovenBudget: tipBovenBudget,
       eersteVerschoven: verschoven,
       bekend: maakBekend(bronnen.top10, voorWie, idx, refIds, inBudget, budgetMax, top)
     };
+    var topItems = top.slice(0, TOP_MAX).map(function(x){ return x.item; });
+    var keuzeCtx = {perId: idx.perId, sterkte: sterkte, richting: richting, zwaar: zwaarBotsend};
+    if (standaard) {
+      uit.keuzes = maakKeuzes(topItems, Object.assign({alleen: standaard.ids}, keuzeCtx));
+      if (uit.keuzes.anderen.length < 2) uit.keuzes = maakKeuzes(topItems, keuzeCtx);
+    } else uit.keuzes = maakKeuzes(topItems, keuzeCtx);
     // Lijkt een andere keuze of de tip meer op de bekende geur, zeg dan eerlijk waarom deze toch eerst staat.
     if (refs.length && top.length && uit.keuzes.eerste) {
       var e = top[0].item, eg = e.criteria[0];
@@ -945,6 +961,51 @@
       };
     }
     return uit;
+  }
+
+  /* Niets of bijna niets ingevuld (geen bekende geur, richting, karakter of sterkte; moment en seizoen mogen): dan kiest de engine
+     uit een vaste, met de hand gekozen lijst (data/standaardkeuzes.json) in plaats van uit een ranking waarin bijna alles gelijk
+     staat. Lijst per voor wie (haar, hem, mezelf) en budgetstap; daarna de lijsten van de andere stappen van dezelfde voor wie, voor
+     het geval er een wegvalt. Alleen wat in `top` staat (te koop, binnen budget, in de pool). Op volgorde van de lijst; zijn moment
+     of seizoen ingevuld, dan eerst op die punten (bij gelijke punten blijft de lijstvolgorde), en de eerste botst niet zwaar als het
+     anders kan. Geeft null als er niets overblijft: dan geldt het oude gedrag. */
+  var STANDAARD_FAMILIE = {
+    Fris: ["Fris en helder: een geur die bijna iedereen fijn vindt.", "Een frisse geur, en die valt bij bijna iedereen goed."],
+    Bloemig: ["Zacht bloemig, zonder zwaar te worden. Daar houden veel mensen van.", "Bloemig en licht, een geur die bij veel mensen goed valt."],
+    Amber: ["Warm, maar niet zwaar: een geur die veel mensen mooi vinden.", "Een warme geur die niet overheerst, en die veel mensen graag ruiken."],
+    Houtachtig: ["Houtig en rustig, en makkelijk om elke dag te dragen.", "Een rustige houtige geur waar weinig mensen een hekel aan hebben."]
+  };
+  function maakStandaard(lijsten, top, a){
+    if (!lijsten || a.refs.length || a.richting || a.karakter.length || a.sterkte) return null;
+    var lijst = a.voorWie === "dames" ? "haar" : a.voorWie === "heren" ? "hem" : "mezelf";
+    var stap = budgetNaarStap(a.budgetMax);
+    stap = stap == null ? "geen" : String(stap);
+    var perLijst = lijsten[lijst] || {};
+    var volgorde = [stap].concat(["60", "80", "100", "geen"].filter(function(x){ return x !== stap; }));
+    var inTop = {}, gezien = {}, recs = [];
+    top.forEach(function(x){ inTop[x.p.id] = x; });
+    volgorde.forEach(function(k){
+      (perLijst[k] || []).forEach(function(id){ if (inTop[id] && !gezien[id]) { gezien[id] = true; recs.push(inTop[id]); } });
+    });
+    if (!recs.length) return null;
+    var plek = {};
+    recs.forEach(function(x, i){ plek[x.p.id] = i; });
+    recs.sort(function(x, y){ return y.pk !== x.pk ? y.pk - x.pk : plek[x.p.id] - plek[y.p.id]; });
+    if (recs[0].botsing.zwaar) {
+      for (var i = 1; i < recs.length; i++) if (!recs[i].botsing.zwaar) { recs.unshift(recs.splice(i, 1)[0]); break; }
+    }
+    var ids = {};
+    recs.forEach(function(x){
+      ids[x.p.id] = true;
+      var eigen = kies(STANDAARD_FAMILIE[x.p.familie_hoofd] || STANDAARD_FAMILIE.Fris, x.p.id, "standaard");
+      var extra = a.cadeau ? ["Een bekende naam, en dat maakt het als cadeau makkelijk."] : [];
+      x.item.redenen = [eigen].concat(x.item.redenen, extra).slice(0, 3);
+    });
+    var niets = !a.seizoenen.length && !a.momenten.length;
+    var tekst = niets ?
+      "Je liet de vragen open. Daarom kozen we uit geuren die bij heel veel mensen goed vallen: bekende namen, niet te zwaar en niet te zoet." :
+      "Je vertelde nog weinig. Daarom kozen we uit geuren die bij heel veel mensen goed vallen, en daaruit wat het best past bij wat je wel vertelde.";
+    return {recs: recs, ids: ids, lijst: lijst, stap: stap, tekst: tekst};
   }
 
   // Bekende geuren voor wie (bijna) niets invult: 4 tot 6 uit top10.json, te koop en binnen budget.

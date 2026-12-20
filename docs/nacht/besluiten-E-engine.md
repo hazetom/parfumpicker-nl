@@ -22,3 +22,13 @@ Keuzes die ik zonder Tom maakte, met één regel waarom. Branch `nacht-voorstell
 - **Parfums die niet lijken te bestaan niet weggehaald:** dat raakt adressen en doorverwijzingen; lijst staat in `docs/nacht/unisex.md` voor Tom.
 - **Label "Voor haar en hem" op elk kaartje van een unisexgeur,** niet alleen op Voor haar en Voor hem: zo leest het overal hetzelfde. Eén regel in `build.py` en één in de css.
 - **`lijstjes.py` niet aangepast:** unisex in een lijstje voor haar of hem verandert Iris' lijstjes; dat beslist Tom.
+
+## E7: standaardkeuzes
+
+- **"Bijna niets" = geen bekende geur, richting, karakter en sterkte.** Moment en seizoen zeggen te weinig om een ranking op te bouwen (dan staat bijna alles gelijk en beslist het alfabet), maar wel genoeg om uit de vaste lijst te kiezen. Daarom tellen ze daarbinnen mee.
+- **Drie lijsten:** haar, hem en mezelf (bij "voor jezelf" zonder voorkeur). Wie voor zichzelf dames- of herengeuren kiest, krijgt de lijst van haar of hem: die past beter dan een gemengde lijst.
+- **De uitslag toont nu een eerste keuze** in plaats van "Vertel ons nog één ding": de opdracht vraagt een eerste keuze uit de lijst. De vraag om één ding te vertellen blijft als link in het uitlegkader.
+- **Niet te zoet en niet te sterk boven bekend:** La Vie Est Belle, Flowerbomb, 1 Million en Stronger With You bleven eruit, al zijn ze populair; bij een onbekende smaak is zoet en sterk het grootste risico (community).
+- **CK One bovenaan bij mezelf:** de enige unisexgeur die te koop is.
+- **Aanvullen uit de andere stappen van dezelfde lijst** als er te veel wegvalt, en pas als alles weg is het oude gedrag: zo blijft de keuze met de hand gemaakt zolang dat kan.
+- **De uitleg zegt eerlijk wat er gebeurde** ("Je liet de vragen open. Daarom kozen we uit geuren die bij heel veel mensen goed vallen"), zonder "veilige keuze" (staat op de verboden lijst).

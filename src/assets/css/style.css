@@ -642,6 +642,9 @@ button { font: inherit; color: inherit; }
 .fles:hover .pack { background: var(--line); }
 .fles-merk { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-muted); }
 .fles-naam { font: 700 17px/1.25 var(--sans); letter-spacing: -.01em; margin: 4px 0 6px; }
+.keus-standaard { margin: 18px 0 0; padding: 14px 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-tegel); font-size: 15px; line-height: 1.5; }
+.keus-standaard p { margin: 0 0 6px; }
+.keus-standaard a { color: var(--ink); font-weight: 600; }
 .fles-voor { align-self: flex-start; font-size: 12.5px; line-height: 1.3; color: var(--ink-muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin: 0 0 8px; }
 .fles-prijs { font-size: 15px; color: var(--ink); margin-top: auto; }
 .fles-prijs--geen { color: var(--ink-muted); font-size: 13.5px; }
@@ -753,6 +756,7 @@ button { font: inherit; color: inherit; }
 .uk .keus-foto .pack-fles { max-width: 96px; }
 .uk .keus-foto .pack-naam { font-size: 18px; }
 .uk .keus-geur { order: 5; }
+.uk .keus-standaard { order: 6; }
 .uk .keus-waarom { order: 6; }
 .uk .keus-koop { order: 7; }
 .uk .keus-weten { order: 8; }
