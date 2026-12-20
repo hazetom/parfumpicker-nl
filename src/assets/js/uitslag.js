@@ -14,7 +14,16 @@
   var M = window.PPMeet;    // meet.js: tellen en de plek op winkellinks
   var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   var datumNl = function (iso) { var d = String(iso || '').split('-'); return d.length === 3 ? Number(d[2]) + ' ' + MAANDEN[Number(d[1]) - 1] : ''; };
-  var parfumUrl = function (id) { return CFG.base + 'parfums/' + id + '/index.html'; };
+  // Een parfumpagina krijgt de antwoorden mee (zonder geur en deelgegevens): dan zoekt "laat de keuzehulp verder zoeken" daar
+  // verder met dezelfde antwoorden, in plaats van opnieuw te beginnen (main.js, data-verder-geur). Proef ronde 2.
+  var ANTW = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      ['geur', 'gedeeld', 'eerste', 'van', 'stap'].forEach(function (k) { q.delete(k); });
+      return q.toString();
+    } catch (e) { return ''; }
+  })();
+  var parfumUrl = function (id) { return CFG.base + 'parfums/' + id + '/index.html' + (ANTW ? '?' + ANTW : ''); };
   var kort = function (naam) { return String(naam).replace(/ Eau de (Parfum|Toilette)$/, ''); };
   var eerstHoofdletter = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
   var opsomming = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1] : (l[0] || ''); };

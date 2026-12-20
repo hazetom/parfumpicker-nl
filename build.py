@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-uitslag-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-proef2-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -2102,7 +2102,7 @@ def zoek_verder_html(p, naam, base):
         zin = f"Ken je iemand die {esc(naam)} draagt? Dan zoekt de keuzehulp geuren die erop lijken en die diegene nog niet heeft."
     return (f'<section class="pf-verder" aria-labelledby="verder-kop"><div class="breed pf-verder-in">'
             f'<h2 id="verder-kop">Zoek verder vanaf <em>{esc(naam)}</em></h2><p>{zin}</p>'
-            f'<a class="knop knop-groot knop-licht" href="{esc(href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div></section>'), href
+            f'<a class="knop knop-groot knop-licht" href="{esc(href)}" data-verder-geur="{p["id"]}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div></section>'), href
 
 def staat_ook_in_html(p, base):
     """Blok 10: de lijstjes waarin dit parfum staat en de gidsen die het noemen."""
@@ -2210,7 +2210,8 @@ def build_perfume_page(p):
                  f'of <a class="terug-link" href="{rel("/voor-hem/", base)}">hem</a></span>')
 
     verder_html, verder_href = zoek_verder_html(p, naam, base)
-    ids = [i for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID]
+    # Wat te koop is eerst (stabiel), zodat het eerste kaartje bij "lijkt op" altijd een knop heeft. Proef ronde 2.
+    ids = sorted((i for i in VERGELIJKBAAR.get(p["id"], []) if i in BY_ID), key=lambda i: not koop_info(i))
     conc = esc(CONC_VOLUIT.get(p["concentratie"], p["concentratie"]))
     lang = " pf-naam--lang" if len(naam) > 24 else " pf-naam--midden" if len(naam) > 14 else ""
     kort = kort_regel(p)
@@ -2231,10 +2232,10 @@ def build_perfume_page(p):
         if any(koop_info(i) for i in ids):
             koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waarmee wij werken. Hieronder staan geuren die erop lijken en die je wel kunt bestellen.</p>'
                     f'<a class="knop knop-groot pf-geen-knop" href="#lijkt-op">Bekijk geuren die erop lijken {icon("arrow")}</a>'
-                    f'<a class="lees-link" href="{esc(verder_href)}">Of laat de keuzehulp verder zoeken vanaf {esc(naam)} {icon("arrow")}</a></div>')
+                    f'<a class="lees-link" href="{esc(verder_href)}" data-verder-geur="{p["id"]}">Of laat de keuzehulp verder zoeken vanaf {esc(naam)} {icon("arrow")}</a></div>')
         else:
             koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waarmee wij werken. De keuzehulp zoekt geuren die erop lijken.</p>'
-                    f'<a class="knop knop-groot" href="{esc(verder_href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
+                    f'<a class="knop knop-groot" href="{esc(verder_href)}" data-verder-geur="{p["id"]}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
 
     # De feitentabel is klein en staat bij de noten, zodat de pagina eindigt met een volgende stap (check_paden eis 5).
     geslacht = {"heren": "Heren", "dames": "Dames", "unisex": "Unisex"}.get(p["geslacht"], p["geslacht"].capitalize())

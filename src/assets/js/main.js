@@ -112,3 +112,20 @@
     });
   });
 })();
+
+/* Kom je vanaf een uitslag op een parfumpagina (de antwoorden staan in het adres), dan zoekt "verder zoeken" met die antwoorden
+   verder en gaat meteen naar een nieuwe uitslag, met deze geur als vertrekpunt. Zonder antwoorden blijft de gewone link staan. */
+(function () {
+  var links = document.querySelectorAll('[data-verder-geur]');
+  if (!links.length || !window.URLSearchParams) return;
+  var q = new URLSearchParams(location.search);
+  if (!q.get('voor')) return;
+  ['geur', 'gedeeld', 'eerste', 'van', 'stap'].forEach(function (k) { q.delete(k); });
+  Array.prototype.forEach.call(links, function (a) {
+    var thuis = new URL('.', new URL(a.getAttribute('href'), location.href));   // de map van de site (de link wijst naar Home)
+    var n = new URLSearchParams(q.toString());
+    n.set('geur', a.getAttribute('data-verder-geur'));
+    n.set('van', 'parfum-verder');
+    a.href = new URL('uitslag/?' + n.toString(), thuis).href;
+  });
+})();
