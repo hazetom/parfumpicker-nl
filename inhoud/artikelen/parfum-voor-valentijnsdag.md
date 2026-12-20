@@ -3,6 +3,7 @@ titel: Parfum geven met Valentijn: zo kies je er een
 kort: Een parfum voor je vriendin, vriend, man of vrouw op 14 februari. Zo kies je een geur die bij een avond samen past, ook als het haast heeft.
 minuten: 4
 uitgelicht: ja
+uitgelicht_vanaf: 2026-12-27
 foto: avond-tafel-twee
 datum: 2026-12-20
 soort: cadeau

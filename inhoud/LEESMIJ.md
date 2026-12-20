@@ -18,7 +18,7 @@ datum: 2026-12-18
 ---
 ```
 
-3. Schrijf daaronder de tekst. Alle velden zijn verplicht, behalve `foto`. `uitgelicht: ja` zet de gids bovenaan; doe dat maar bij een.
+3. Schrijf daaronder de tekst. Alle velden zijn verplicht, behalve `foto`. `uitgelicht: ja` zet de gids bovenaan; doe dat maar bij een. Wil je dat een gids pas later bovenaan komt (Valentijn na de feestdagen), zet er dan ook `uitgelicht_vanaf: 2026-12-27` onder. Tot die dag telt hij als `nee`. De site bouwt elke maandag opnieuw, dus hij wisselt op de eerste maandag na die datum.
 
 Drie velden mogen erbij, ze zijn niet verplicht:
 

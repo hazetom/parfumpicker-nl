@@ -6,6 +6,7 @@ Zie inhoud/LEESMIJ.md. De body die dit bestand oplevert is HTML met alleen <p>, 
 <li>, <strong> en <a>. {{HOME}} verwijst naar de keuzehulp, {{PARFUM:id}} naar een parfum uit data/parfums.jsonl, {{LIJSTJE:slug}} naar een lijstje.
 """
 import json
+import datetime
 import os
 import re
 
@@ -168,6 +169,13 @@ def _laad_artikel(pad):
     uitgelicht = kop["uitgelicht"].lower()
     if uitgelicht not in ("ja", "nee"):
         fout(bestand, f"'uitgelicht' moet ja of nee zijn, hier staat '{kop['uitgelicht']}'")
+    # uitgelicht_vanaf (optioneel): pas vanaf die dag uitgelicht. De site bouwt elke maandag opnieuw, dus het wisselt op de eerste maandag erna.
+    vanaf = kop.get("uitgelicht_vanaf", "").strip()
+    if vanaf:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", vanaf):
+            fout(bestand, f"'uitgelicht_vanaf' moet er zo uitzien: 2026-12-28, hier staat '{vanaf}'")
+        if uitgelicht == "ja" and vanaf > datetime.date.today().isoformat():
+            uitgelicht = "nee"
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", kop["datum"]):
         fout(bestand, f"'datum' moet er zo uitzien: 2026-12-18, hier staat '{kop['datum']}'")
     if not tekst:

@@ -1215,7 +1215,7 @@ print("componenten geladen")
 RICHTING_WOORD = {"Bloemig": "Bloemig", "Amber": "Warm", "Fris": "Fris", "Houtachtig": "Houtig"}
 # Noten zoals we ze laten zien: de data volgt de winkels, op de site volgen we docs/woordenlijst.md.
 # De uitslag krijgt deze lijst mee via PP_CONFIG (nootWoord), zodat er maar één lijst is.
-NOOT_WOORD = {"musk": "muskus", "witte musk": "witte muskus", "tonka": "tonkaboon", "ambroxan": "ambergrijsgeur", "ambrox": "ambergrijsgeur",
+NOOT_WOORD = {"musk": "muskus", "witte musk": "witte muskus", "tonka": "tonkaboon", "ambroxan": "ambergrijs", "ambrox": "ambergrijs", "cardamom": "kardemom", "witte hout": "wit hout",
               "houtachtig": "hout", "houtachtige noten": "hout", "aquatische noten": "zeelucht", "opoponax": "zoete hars",
               "daisy-accord": "madeliefje", "zilte accord": "zout", "kaviaar-accord": "kaviaar", "fruitig accord": "fruit",
               "mineraal accord": "steen", "houtaccoorden": "hout"}
@@ -1683,7 +1683,10 @@ def build_voor(wie):
 
     # 5. Lijstjes en gidsen erbij
     soort = "dames" if wie == "haar" else "heren"
-    bij_lijstjes = sorted((l for l in lijstjes.LIJSTJES if l.get("geslacht", "") in (soort, "")), key=lambda l: (l.get("geslacht", "") != soort,))[:3]
+    # Lijstjes van het seizoen eerst (rond kerst de wintergeuren, niet Valentijn). Proef ronde 2.
+    _seiz = [l["slug"] for l in SEIZOEN_LIJSTJES] if SEIZOEN else []
+    bij_lijstjes = sorted((l for l in lijstjes.LIJSTJES if l.get("geslacht", "") in (soort, "")),
+                          key=lambda l: (l.get("geslacht", "") != soort, _seiz.index(l["slug"]) if l["slug"] in _seiz else 99))[:3]
     bij_gidsen = [a for a in artikelen.ARTIKELEN if a.get("voor", "iedereen") in (wie, "iedereen")][:2]
     lees = []
     for l in bij_lijstjes:
