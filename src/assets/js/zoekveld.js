@@ -2,8 +2,8 @@
    Elk veld (kop, menuscherm, 404) is een [data-zoek]-blok uit build.py (zoek_html) en werkt als ARIA-combobox:
    pijltjes, Enter, Esc, muis en aanraking; de gekozen regel staat in aria-activedescendant en een live gebied meldt het aantal.
    Het bestand met alle parfums laadt pas als iemand het veld aanraakt of er focus in zet. Meten (docs/metingen.md): bij een gekozen regel alleen
-   de soort (parfum, merk, gids, lijstje, tip), nooit wat iemand typte (zoek-gekozen). Bij een zoekwoord waar niets bij past telt zoek-geen-resultaat
-   dat er niets gevonden werd, zonder het woord (ZOEKWOORD_METEN staat uit tot Tom ja zegt), en alleen als iemand het zelf typte. Zonder JavaScript zijn de velden verborgen (CSS). */
+   de soort (parfum, merk, gids, lijstje, tip) en het zoekwoord (zoek-gekozen). Elk getypt woord telt als zoekwoord, met het aantal resultaten;
+   bij niets ook zoek-geen-resultaat. Zie ZOEKWOORD_METEN hieronder (aan sinds Toms ja, 20 december 2026). Zonder JavaScript zijn de velden verborgen (CSS). */
 (function () {
   'use strict';
   var Z = window.PPZoek;
@@ -39,28 +39,47 @@
   function euro(cent) { return '\u20ac\u00a0' + (cent / 100).toFixed(2).replace('.', ','); }
   var VOOR = { d: 'voor haar', h: 'voor hem', u: 'unisex' };
   function kort(t, n) { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + '\u2026' : t; }
-  function meet(soort) { try { if (window.PPMeet) window.PPMeet.event('zoek-gekozen', { soort: soort }); } catch (e) { /* meten mag nooit iets stukmaken */ } }
+  function meet(soort, term) {
+    try {
+      if (!window.PPMeet) return;
+      var e = { soort: soort }, w = ZOEKWOORD_METEN ? schoon(term) : '';
+      if (w) e.zoekwoord = w;
+      woordSturen();   // het woord dat nog wachtte, eerst
+      window.PPMeet.event('zoek-gekozen', e);
+    } catch (e2) { /* meten mag nooit iets stukmaken */ }
+  }
 
-  /* Zoeken zonder resultaat tellen, om te zien waar bezoekers naar zoeken en wat we missen. Alleen het zoekwoord (kleine letters, 40 tekens),
-     pas als het een moment stil is (niet bij elke letter), hooguit één keer per woord per pagina, en niets wat op een mailadres of nummer lijkt. */
-  // Het zoekwoord zelf meesturen raakt de privacy van bezoekers: dat beslist Tom (hoofdstuk 3 van Iris' werkwijze). Tot dan
-  // tellen we alleen dat zoeken niets opleverde, zonder het woord. Zet dit pas op true met Toms ja en de privacytekst erbij.
-  var ZOEKWOORD_METEN = false;
-  var geenGemeld = {}, geenWoord = '', geenTimer = 0;
-  function geenSturen() {
-    clearTimeout(geenTimer);
-    var w = geenWoord; geenWoord = '';
-    if (!w || geenGemeld[w]) return;
-    geenGemeld[w] = 1;
-    try { if (window.PPMeet) window.PPMeet.event('zoek-geen-resultaat', ZOEKWOORD_METEN ? { zoekwoord: w } : {}); } catch (e) { /* meten mag nooit iets stukmaken */ }
+  /* Zoekwoorden tellen (besluit Tom, 20 december 2026: Iris meet zoveel mogelijk; staat in de privacyverklaring). Het woord zelf gaat mee,
+     schoongemaakt: kleine letters, spaties samengevoegd, hooguit 40 tekens, en niets wat op een mailadres of een lang nummer lijkt.
+     Pas als het een moment stil is (niet bij elke letter), hooguit één keer per woord per pagina.
+     - zoekwoord: elk woord dat iemand typte, met resultaten (aantal regels, 0 = niets) en plek (kop, menu, groot).
+     - zoek-geen-resultaat: als er niets bij past, met zoekwoord (blijft, zodat de oude telling doorloopt).
+     - zoek-gekozen: de soort én het woord waarmee iemand iets koos. */
+  var ZOEKWOORD_METEN = true;
+  function schoon(term) {
+    var w = String(term || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
+    return !w || /@|\d{6,}/.test(w) ? '' : w;
   }
-  function geenResultaat(term) {
-    var w = String(term).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
-    if (!w || /@|\d{6,}/.test(w)) return;
-    geenWoord = w;
-    clearTimeout(geenTimer);
-    geenTimer = setTimeout(geenSturen, 1500);
+  var gemeld = {}, wacht = null, woordTimer = 0;
+  function woordSturen() {
+    clearTimeout(woordTimer);
+    var x = wacht; wacht = null;
+    if (!x || gemeld[x.w + '|' + x.plek]) return;
+    gemeld[x.w + '|' + x.plek] = 1;
+    try {
+      if (!window.PPMeet || !ZOEKWOORD_METEN) return;
+      window.PPMeet.event('zoekwoord', { zoekwoord: x.w, resultaten: x.n, plek: x.plek });
+      if (!x.n) window.PPMeet.event('zoek-geen-resultaat', { zoekwoord: x.w });
+    } catch (e) { /* meten mag nooit iets stukmaken */ }
   }
+  function zoekWoord(term, n, plek) {
+    var w = schoon(term);
+    if (!w) return;
+    wacht = { w: w, n: n, plek: plek || '' };
+    clearTimeout(woordTimer);
+    woordTimer = setTimeout(woordSturen, 1500);
+  }
+  var geenSturen = woordSturen;
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') geenSturen(); });
   window.addEventListener('pagehide', geenSturen);
 
@@ -204,7 +223,7 @@
         leeg.hidden = false; lijst.hidden = true;
         zetOpen(true); invoer.setAttribute('aria-expanded', 'false');
         meld('Geen parfum gevonden met \u2018' + kort(term, 28) + '\u2019.' + (res.bedoelJe ? ' Bedoel je ' + res.bedoelJe + '?' : ''));
-        if (getypt) geenResultaat(term);
+        if (getypt) zoekWoord(term, 0, soort);
         return;
       }
       leeg.hidden = true; lijst.hidden = false;
@@ -215,13 +234,14 @@
       groep('Gidsen en lijstjes', res.gidsen.map(gidsRegel));
       zetOpen(true);
       var n = items.length;
+      if (getypt && !res.uitgeklapt) zoekWoord(term, n, soort);
       meld(n + (n === 1 ? ' resultaat' : ' resultaten') + (n > 1 ? '. Gebruik pijl omlaag en pijl omhoog om te kiezen.' : '.'));
     }
 
     /* ---------- zoeken ---------- */
     function werk() {
       var term = invoer.value;
-      geenWoord = ''; clearTimeout(geenTimer);
+      wacht = null; clearTimeout(woordTimer);
       wis.hidden = !term;
       if (uitgeklapt) uitgeklapt = null;
       if (term.replace(/\s+/g, '').length < 2) { lijst.textContent = ''; items = []; leeg.hidden = true; sluit(); meld(''); return; }
@@ -249,7 +269,7 @@
     }
 
     function kies(a) {
-      meet(a.getAttribute('data-soort') || 'parfum');
+      meet(a.getAttribute('data-soort') || 'parfum', invoer.value);
       if (a.hasAttribute('data-merk') && a.getAttribute('href') === '#') klapUit(a.getAttribute('data-merk'));
     }
 

@@ -106,9 +106,9 @@
       }).join('') + '</div></div>';
   }
 
-  // Waar de budgetrij staat, één keer bepaald bij het laden: bovenaan als er nog geen budget gekozen is (de snelle weg vanaf vraag 2),
-  // anders onder de koopknop, zodat die op een kleine telefoon (390 x 664) in het eerste scherm blijft. Na een tik blijft de rij
-  // waar hij stond, dus er verspringt niets. Review 20-12.
+  // De budgetrij staat er alleen als er bij het laden nog geen budget gekozen is (de snelle weg vanaf vraag 2), en dan bovenaan.
+  // Wie het budget al in de keuzehulp gaf, ziet geen rij: midden in de uitslag zat hij in de weg (Tom, 20-12). Eén keer bepaald
+  // bij het laden, zodat de rij na een tik blijft staan en er niets verspringt.
   var BUDGET_BOVEN = null;
   // Voor jezelf zonder keuze tussen dames- en herengeuren: een korte vraag in de samenvatting (proef ronde 3: een vrouw kreeg Cool Water).
   // Eén keer bepaald bij het laden, zodat de regel na een tik blijft staan.
@@ -457,7 +457,7 @@
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie) + (a.voor === 'zelf' ? ', ' + ({dames: 'damesgeur', heren: 'herengeur', unisex: 'unisex'}[p.geslacht] || '') : '')).replace(/, $/, '') + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie) + (a.voor === 'zelf' ? ', ' + ({dames: 'damesgeur', heren: 'herengeur', unisex: 'unisex'}[p.geslacht] || '') : '')).replace(/, $/, '') + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie, a) + kloonRegel(u) + ideeen(a, p) + hielpBlok() + onderkant(u, r);
     koopbalk(p, eerste.koop, keuze);
     deelKnoppen(p);
@@ -471,6 +471,13 @@
     try {
       var e = { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : a.budget === null ? 'geen' : 'niet-gekozen' };
       if (GEDEELD) e.gedeeld = 'ja';
+      // Alle antwoorden mee (vaste waarden, nooit vrije tekst; besluit Tom 20-12-2026: Iris meet zoveel mogelijk), en de eerste keuze.
+      var s = r.s, lijst = function (v) { return Array.isArray(v) ? v.join(',') : v ? String(v) : ''; };
+      e.geur = s.geuren && s.geuren.length ? s.geuren.join(',') : s.geurWeetNiet ? 'weet-niet' : '';
+      e.richting = lijst(s.richting); e.karakter = lijst(s.karakter); e.sterkte = lijst(s.sterkte);
+      e.moment = lijst(s.moment); e.seizoen = lijst(s.seizoen); e.wie = s.wie || '';
+      e.eerste = eersteNu || '';
+      Object.keys(e).forEach(function (k) { if (e[k] === '') delete e[k]; });
       M.event('uitslag', e);
     } catch (e) { /* de teller mag nooit iets stukmaken */ }
   }

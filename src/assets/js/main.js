@@ -129,3 +129,51 @@
     a.href = new URL('uitslag/?' + n.toString(), thuis).href;
   });
 })();
+
+/* Meer meten voor Iris (besluit Tom, 20 december 2026: zoveel mogelijk meten; staat in de privacyverklaring). Alles zonder cookies en
+   zonder persoonsgegevens, via PPMeet (meet.js) naar Umami. Waar een bezoeker vandaan komt, op welke pagina hij binnenkomt, hoe lang hij
+   blijft, land, apparaat en browser telt Umami zelf al. Hieronder wat Umami niet vanzelf ziet. Zie docs/metingen.md. */
+(function () {
+  var M = window.PPMeet;
+  if (!M) return;
+  var soort = (location.pathname.replace(/^\/+/, '').split('/')[0] || 'home').replace(/\.html$/, '') || 'home';
+
+  // gelezen: hoe ver iemand scrolt (50 en 90 procent), één keer per diepte per paginabezoek.
+  var gehad = {};
+  function diepte() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h < 200) return;
+    var pct = (scrollY / h) * 100;
+    [50, 90].forEach(function (d) {
+      if (pct >= d && !gehad[d]) { gehad[d] = 1; try { M.event('gelezen', { diepte: d, pagina: soort }); } catch (e) {} }
+    });
+  }
+  var wachtScroll = 0;
+  addEventListener('scroll', function () { if (!wachtScroll) wachtScroll = setTimeout(function () { wachtScroll = 0; diepte(); }, 400); }, { passive: true });
+
+  // menu: kliks op links in de kop, het menuscherm en de footer (die geen eigen event hebben), met het pad waar ze heen gaan.
+  // link-buiten: kliks op links naar een andere website dan de winkel (die telt als koopknop), met alleen de domeinnaam.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hasAttribute('data-umami-event') || a.closest('.zoek-paneel, [data-zoek]')) return;   // zoekresultaten tellen al als zoek-gekozen
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    try {
+      if (u.host !== location.host) {
+        if (!/awin1\.com|iciparisxl/.test(u.host)) M.event('link-buiten', { naar: u.host.slice(0, 60) });
+        return;
+      }
+      var plek = a.closest('.voet, footer') ? 'voet' : a.closest('.menu-scherm') ? 'menu' : a.closest('header, .kop') ? 'kop' : '';
+      if (plek) M.event('menu', { plek: plek, naar: u.pathname.replace(/index\.html$/, '').slice(0, 80) });
+    } catch (x) { /* meten mag nooit iets stukmaken */ }
+  });
+
+  // js-fout: een fout in de scripts van de site, hooguit drie per paginabezoek, met het begin van de melding en het bestand.
+  var fouten = 0;
+  addEventListener('error', function (e) {
+    if (fouten >= 3 || !e || !e.message) return;
+    var bron = String(e.filename || '').split('/').pop().split('?')[0];
+    if (bron && !/\.js$/.test(bron)) return;
+    fouten++;
+    try { M.event('js-fout', { bericht: String(e.message).slice(0, 100), bestand: bron.slice(0, 40), pagina: soort }); } catch (x) {}
+  });
+})();

@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-proef3-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-meten-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -2593,19 +2593,20 @@ def build_privacy():
     base = depth_base(path)
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
-  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Dit is wat we tellen:</p>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we wat er op de site gebeurt, met Umami, zodat we de site beter kunnen maken. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
+  <p>Dit is wat we tellen:</p>
   <ul class="tel-groepen">
-    <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan, of er een uitslag komt, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren of delen. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet.</li>
-    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), of zoeken niets opleverde, welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we nooit op.</li>
-    <li><b>Kaartjes en knoppen</b>Op welk kaartje, lijstje of welke gids je klikt, welke ingang je neemt op Home of bij Voor haar en Voor hem, welke flesmaat je kiest, of de balk met de koopknop op je telefoon in beeld komt en of je op een koopknop klikt.</li>
-    <li><b>Een kapotte link</b>Welk adres niet bestond, zonder wat er na het vraagteken staat.</li>
+    <li><b>Je bezoek</b>Welke pagina's je bekijkt, hoe lang en hoe ver je naar beneden leest, van welke website of zoekmachine je kwam (en de campagnenaam in de link, als die er staat), en het soort apparaat, de browser, de taal en het land. Dat laatste haalt Umami uit je IP-adres, dat zelf niet bewaard wordt.</li>
+    <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan of de uitslag meteen willen zien, en je antwoorden: voor wie, welke geur diegene al draagt, de richting, het karakter, hoe sterk, wanneer, het seizoen en het budget. Ook welk parfum we als eerste kozen, of de uitslag hielp en of je de link kopieert of deelt.</li>
+    <li><b>Zoeken</b>Wat je in een zoekveld tikt, hoeveel er gevonden werd en wat je kiest. Zo zien we waar mensen naar zoeken en wat we nog missen. We bewaren hooguit de eerste 40 tekens, in kleine letters, en laten alles weg wat op een e-mailadres of een lang nummer lijkt. Tik dus geen naam of adres in het zoekveld.</li>
+    <li><b>Rondkijken en klikken</b>Welk filter of welke volgorde je kiest, welke vraag je openklapt, op welk kaartje, lijstje of welke gids je klikt, welke links in het menu en onderaan je gebruikt, welke flesmaat je kiest, of je op een koopknop klikt, en naar welke andere website je via een link gaat (alleen de naam van die site).</li>
+    <li><b>Fouten</b>Welk adres niet bestond (zonder wat er na het vraagteken staat) en of er iets misging in de site zelf.</li>
   </ul>
   <p>Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
         if AB_TESTS_AAN:
             teller_blok += """
   <p>Soms proberen we twee versies van een pagina uit om te zien welke beter helpt. Welke versie je ziet, onthoudt je browser zelf, in de opslag van je browser en niet in een cookie. Wij herkennen je daar niet aan; in de telling zien we alleen welke versie het was.</p>"""
-        antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
+        antw_zin = "Je antwoorden tellen we zoals hierboven staat, zonder dat we weten van wie ze zijn."
     else:
         antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."
         teller_blok = """  <h2>Geen cookies, geen teller</h2>
@@ -2631,7 +2632,7 @@ def build_privacy():
 </div></div>
 {slot_html(base, "Op zoek naar een parfum?", "Zes korte vragen, daarna weet je welke geur past.", van="privacy")}
 '''
-    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en je antwoorden slaan we niet op.", content, path, ld=[breadcrumb_ld(("Privacy", path))]))
+    write_page(path, base_page("Privacy | ParfumPicker.nl", "Wat ParfumPicker wel en niet van je weet: geen cookies, geen account, en wat we anoniem tellen om de site beter te maken.", content, path, ld=[breadcrumb_ld(("Privacy", path))]))
 
 def build_404():
     """Eigen foutpagina in dezelfde stijl. GitHub Pages toont dit bestand op elk onbekend adres, op elke diepte.

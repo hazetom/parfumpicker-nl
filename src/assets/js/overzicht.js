@@ -488,10 +488,21 @@
   });
 
   let zoekTimer = null;
+  // Het getypte woord tellen (besluit Tom, 20-12-2026, staat in de privacyverklaring): schoongemaakt, als het even stil is,
+  // één keer per woord per pagina, met het aantal geuren dat overblijft. Zelfde event als het zoekveld bovenin (zoekveld.js).
+  let woordTimer = null; const woordGemeld = {};
+  const meetWoord = () => {
+    const w = String(zoekVeld.value || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!w || /@|\d{6,}/.test(w) || woordGemeld[w]) return;
+    woordGemeld[w] = 1;
+    try { M.event('zoekwoord', { zoekwoord: w, resultaten: gekozen().length, plek: 'overzicht' }); } catch (e) { /* meten mag nooit iets stukmaken */ }
+  };
   zoekVeld.addEventListener('input', () => {
     zoekWis.hidden = !zoekVeld.value;
     clearTimeout(zoekTimer);
     zoekTimer = setTimeout(() => { S.zoek = zoekVeld.value.slice(0, 60); veranderd(); }, 140);
+    clearTimeout(woordTimer);
+    woordTimer = setTimeout(meetWoord, 1500);
   });
   zoekForm.addEventListener('submit', e => {
     e.preventDefault();

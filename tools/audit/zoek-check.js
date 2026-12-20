@@ -89,7 +89,7 @@ let server;
     await p.evaluate(() => { document.addEventListener('click', e => { if (e.target.closest('.zoek-optie')) e.preventDefault(); }, true); });
     await p.locator('.zoek-kop .zoek-optie').first().click();
     let tel = await p.evaluate(() => window.__tel);
-    check('event parfum', JSON.stringify(tel) === JSON.stringify([['zoek-gekozen', { soort: 'parfum' }]]), tel);
+    check('event parfum, met het woord', JSON.stringify(tel.filter(x => x[0] === 'zoek-gekozen')) === JSON.stringify([['zoek-gekozen', { soort: 'parfum', zoekwoord: 'sauvage' }]]), tel);
     await veld.fill(''); await veld.type('dior'); await p.waitForTimeout(500);
     o = await opties(p);
     const merkrij = p.locator('.zoek-kop .zoek-optie--merk');
@@ -102,13 +102,13 @@ let server;
     check('merk klapt alle geuren uit', n > 6, n);
     check('nog op dezelfde pagina', p.url() === U + '/');
     tel = await p.evaluate(() => window.__tel);
-    check('event merk', JSON.stringify(tel[1]) === JSON.stringify(['zoek-gekozen', { soort: 'merk' }]), tel);
+    check('event merk', tel.some(x => x[0] === 'zoek-gekozen' && x[1].soort === 'merk'), tel);
     await p.screenshot({ path: OUT + 'zoek-dior-alle-1280.png' });
     await veld.fill(''); await veld.type('winter'); await p.waitForTimeout(500);
     const g = p.locator('.zoek-kop .zoek-optie--gids, .zoek-kop .zoek-optie--tip');   // winter: de lijstjes staan als regel bovenaan
     check('winter: gids of lijstje', (await g.count()) >= 1);
-    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids/tip', /^(lijstje|gids|tip)$/.test(tel[tel.length - 1][1].soort), tel); }
-    check('geen term in events', !JSON.stringify(await p.evaluate(() => window.__tel)).match(/sauvage|winter|dior"/i));
+    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids/tip', /^(lijstje|gids|tip)$/.test(tel.filter(x => x[0] === 'zoek-gekozen').pop()[1].soort), tel); }
+    check('zoekresultaten tellen niet ook als menuklik', !(await p.evaluate(() => window.__tel)).some(x => x[0] === 'menu'));   // sinds 20-12-2026 gaat het woord wel mee (Tom: zoveel mogelijk meten)
     await c.close();
   }
   // ---- leeg en tikfout ----
@@ -202,29 +202,34 @@ let server;
     await p.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('.zoek-optie')) e.preventDefault(); }, true));
     await p.locator('.zoek-kop .zoek-optie--tip').first().click();
     let tel = await p.evaluate(() => window.__tel);
-    check('tip kiezen telt als zoek-gekozen soort tip, zonder het woord', JSON.stringify(tel) === JSON.stringify([['zoek-gekozen', { soort: 'tip' }]]), tel);
-    // niets gevonden: pas na een korte stilte, alleen het woord, klein, 40 tekens
+    // Sinds 20-12-2026 (Tom: zoveel mogelijk meten) gaat het woord mee: eerst het wachtende zoekwoord, dan zoek-gekozen met het woord.
+    check('tip kiezen: zoekwoord en zoek-gekozen soort tip, met het woord',
+      tel.length === 2 && tel[0][0] === 'zoekwoord' && tel[0][1].zoekwoord === 'moeder' && tel[0][1].resultaten > 0 && tel[0][1].plek === 'kop' &&
+      JSON.stringify(tel[1]) === JSON.stringify(['zoek-gekozen', { soort: 'tip', zoekwoord: 'moeder' }]), tel);
+    // niets gevonden: pas na een korte stilte, het woord klein en hooguit 40 tekens
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill(''); await veld.type('Qxzv'); await p.waitForTimeout(400);
     tel = await p.evaluate(() => window.__tel);
-    check('zoek-geen-resultaat: nog niet bij elke letter', tel.length === 0, tel);
+    check('zoekwoord: nog niet bij elke letter', tel.length === 0, tel);
     await p.waitForTimeout(1800);
     tel = await p.evaluate(() => window.__tel);
-    check('zoek-geen-resultaat: één keer, kleine letters', tel.length === 1 && tel[0][0] === 'zoek-geen-resultaat' && !('zoekwoord' in tel[0][1]), tel);   // het woord gaat pas mee met Toms ja (ZOEKWOORD_METEN)
+    check('niets gevonden: zoekwoord met 0 resultaten en zoek-geen-resultaat, kleine letters',
+      tel.length === 2 && JSON.stringify(tel[0]) === JSON.stringify(['zoekwoord', { zoekwoord: 'qxzv', resultaten: 0, plek: 'kop' }]) &&
+      JSON.stringify(tel[1]) === JSON.stringify(['zoek-geen-resultaat', { zoekwoord: 'qxzv' }]), tel);
     await veld.fill('qxzv'); await p.waitForTimeout(2000);
-    check('zoek-geen-resultaat: hetzelfde woord telt maar één keer per pagina', (await p.evaluate(() => window.__tel)).length === 1);
+    check('zoekwoord: hetzelfde woord telt maar één keer per pagina', (await p.evaluate(() => window.__tel)).length === 2);
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill('Een   heel  lang  woord  dat  nergens  op  lijkt  en  veel  meer  tekens  heeft'); await p.waitForTimeout(2000);
     tel = await p.evaluate(() => window.__tel);
-    check('zoek-geen-resultaat: 40 tekens, spaties samengevoegd', tel.length === 1 && !('zoekwoord' in tel[0][1]), tel);
+    check('zoekwoord: 40 tekens, spaties samengevoegd', tel.length >= 1 && tel[0][1].zoekwoord.length <= 40 && !/\s{2}|[A-Z]/.test(tel[0][1].zoekwoord), tel);
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill('naam@voorbeeld.nl'); await p.waitForTimeout(2000);
     await veld.fill('0612345678'); await p.waitForTimeout(2000);
-    check('zoek-geen-resultaat: geen mailadres of nummer', (await p.evaluate(() => window.__tel)).length === 0);
-    // een woord dat wel iets oplevert telt niet; een tikfout met Bedoel je telt wel (er is geen resultaat)
-    await veld.fill('moeder'); await p.waitForTimeout(2000);
+    check('zoekwoord: geen mailadres of nummer', (await p.evaluate(() => window.__tel)).length === 0);
+    // een woord dat wel iets oplevert telt ook, met het aantal resultaten
     await veld.fill('sauvage'); await p.waitForTimeout(2000);
-    check('gevonden zoekwoorden worden niet geteld', (await p.evaluate(() => window.__tel)).length === 0);
+    tel = await p.evaluate(() => window.__tel);
+    check('gevonden zoekwoord telt met resultaten', tel.length === 1 && tel[0][0] === 'zoekwoord' && tel[0][1].zoekwoord === 'sauvage' && tel[0][1].resultaten > 0, tel);
     await c.close();
   }
   // woorden op de telefoon en op de 404
