@@ -42,6 +42,11 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 - "cardamom" op de uitslag wordt niet vertaald (NOOT_WOORD). Review noten.
 - Kop op 320 px is 6 px te breed; op Home vanaf 1000 px staat het menu dichter op het logo dan elders. Review paden.
 - Acqua di Giò EDP: na de volgende feedrun nakijken of de goede foto er staat (nieuwe listing BP_1340905). armani-adg-profondo staat in de data als EDT, maar Profondo is een EDP. Bouwer 3.
+- Engine: soms wordt een geur eerste keuze terwijl de uitslag zelf eerlijk zegt dat hij niet past (Good Girl bij kantoor, Chrome bij de avond). Laat moment en seizoen zwaarder wegen. Review uitslag.
+- tegenspraak.js vangt nog niet: "Voor winteravonden uit" (Crystal Noir bij elke dag), "vaak 's avonds de stad in" (The Most Wanted bij kantoor), "licht genoeg voor elke zomerdag" (Omnia Coral bij uitgaan), en de korte zinnen bij Andere keuzes. Dubbele zin bij Chloé Nomade onder Handig om te weten. Review uitslag.
+- Laptop: "Laat nu al de uitslag zien" staat bij vraag 2 onder de vouw op 1280 x 800. Review uitslag.
+- Uitslag op de laptop: het koopblok staat alleen met CSS boven; voor schermlezers en Tab staat het nog onder Zo ruikt het. Review uitslag.
+- Taal: "hebben we er nu 1" en "er nu 6 voor haar" lezen beter als "nog maar één geur" en "zes geuren voor haar". Review uitslag.
 
 ## Eerst naar Tom
 
