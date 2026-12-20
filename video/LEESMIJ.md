@@ -1,5 +1,7 @@
 # Productfilm ParfumPicker: de bronbestanden
 
+**Een nieuwe uitlegvideo in deze stijl maak je met het sjabloon in `sjabloon/`. Zie `HOE-MAAK-IK-EEN-VIDEO.md`.** Deze LEESMIJ gaat over de bron van de eerste film.
+
 De uitlegfilm van ongeveer 19,5 seconden (december 2026) bestaat in twee versies: verticaal 1080x1920 en liggend 1920x1080.
 Deze map bevat alles om de film opnieuw te maken. De mp4's zelf staan hier niet in.
 Een webversie van de liggende film staat op de branch `video-op-home`, in `src/assets/video/`.

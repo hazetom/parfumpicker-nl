@@ -4,3 +4,7 @@ __pycache__/
 dist/
 node_modules/
 prototypes/beelden/
+
+# geheimen (o.a. de ElevenLabs-sleutel van het videosjabloon) nooit in git
+.env
+*.env

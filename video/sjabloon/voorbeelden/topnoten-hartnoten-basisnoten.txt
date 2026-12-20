@@ -1,0 +1,39 @@
+# Topnoten, hartnoten en basisnoten: zo verandert een geur. Ongeveer 45 seconden.
+# Feiten: zie inhoud/artikelen/hoe-lang-blijft-parfum-ruiken.md (licht en fris eerst weg, hout, vanille en muskus blijven).
+titel: Topnoten, hartnoten en basisnoten: zo verandert een geur
+
+[titel]
+kop: Topnoten, | hartnoten | en *basisnoten.*
+> Topnoten, hartnoten en *basisnoten.*
+
+[titel]
+kop: Zo *verandert* | een geur
+> Zo *verandert* een geur op je huid.
+
+[tijd]
+fase: Topnoten | de eerste minuten | citroen, bergamot
+fase: Hartnoten | de uren daarna | bloemen, kruiden
+fase: Basisnoten | de rest van de dag | hout, vanille, muskus
+> Eerst ruik je de *topnoten:* / fris en licht, zoals citroen.
+> Die zijn als eerste weer *weg.*
+> Daarna komen de *hartnoten.* / Vaak bloemen of kruiden.
+> Die ruik je *een paar uur.*
+> Wat blijft, zijn de *basisnoten:* / hout, vanille, muskus.
+> Die ruik je soms *'s avonds* nog.
+
+[lijst]
+kop: Zo test je | een *parfum*
+punt: Spuit op je *huid*
+punt: Loop er *een paar uur* mee
+punt: Ruik *'s avonds* nog eens
+> Test een parfum dus op je *huid.*
+> Loop er *een paar uur* mee rond.
+> En ruik aan het eind van de dag *nog eens.*
+
+[telefoon]
+vragen: 4
+> Zoek je een geur voor *iemand anders?*
+> Zes korte vragen, / en je weet welk parfum *past.*
+
+[eind]
+> Probeer het *nu.*

@@ -1,0 +1,28 @@
+# Eau de toilette of eau de parfum: wat is het verschil? Ongeveer 30 seconden.
+# Feiten: zie inhoud/artikelen/wat-betekent-edt-edp-parfum.md (meer geurolie, meestal langer, Sauvage EDP met vanille).
+titel: Eau de toilette of eau de parfum: wat is het verschil?
+
+[titel]
+kop: Eau de toilette | of eau de *parfum?*
+> Eau de toilette, of eau de *parfum?*
+> Wat is nou het *verschil?*
+
+[naast]
+links: Eau de | toilette
+rechts: Eau de | *parfum*
+rij: Geurolie | minder | meer
+rij: Je ruikt het | korter | langer
+rij: Fijn voor | overdag | de avond
+> In een eau de parfum zit *meer geurolie.*
+> Daardoor ruik je het meestal *langer.*
+> Een eau de toilette is *lichter.* / Fijn voor overdag, of op kantoor.
+
+[flessen]
+fles: dior-sauvage-edt | lichtblauw
+fles: dior-sauvage-eau-de-parfum | blauw
+> Soms is het ook echt een *andere geur.*
+> Bij Sauvage ruikt de eau de parfum *zoeter,* / door de *vanille.*
+
+[eind]
+> De gratis keuzehulp zoekt met je uit / welk parfum *past.*
+> Probeer het *nu.*

@@ -1,0 +1,117 @@
+/* Stijl van de uitlegvideo's. Overgenomen uit de productfilm (scripts/bouw_film2.py); niet zomaar veranderen.
+   body.staand = 1080x1920, body.liggend = 1920x1080. */
+@font-face { font-family:"Jakarta"; font-weight:400 800; src:url("/drie/PlusJakartaSans-var.woff2") format("woff2"); }
+@font-face { font-family:"PPSerif"; font-style:normal; src:url("/drie/InstrumentSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family:"PPSerif"; font-style:italic; src:url("/drie/InstrumentSerif-Italic.woff2") format("woff2"); }
+:root { --ink:#1B2340; --muted:#565B70; --gold:#A06B1C; --gold-d:#74500F; --gold-l:#EBCB8B; --cream:#FCFAF6; --lijn:#EDE5D8; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { overflow:hidden; background:var(--cream); }
+body.staand { width:1080px; height:1920px; }
+body.liggend { width:1920px; height:1080px; }
+body { position:relative; color:var(--ink); font-family:Jakarta, sans-serif; -webkit-font-smoothing:antialiased; }
+.abs { position:absolute; left:0; top:0; }
+.serif { font-family:"PPSerif", Georgia, serif; font-weight:400; }
+.scene { position:absolute; inset:0; display:none; }
+em, .serif i { font-style:normal; color:var(--gold); }
+.serif i, .serif em { font-style:italic; }
+#achter { position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 42%, #FFFFFF 0%, #FBF7F1 45%, #EFE5D8 100%); }
+#korrel { position:absolute; inset:-60px; background:url(/media/korrel.png); mix-blend-mode:overlay; opacity:.30; z-index:90; pointer-events:none; }
+#flits { position:absolute; inset:0; background:var(--cream); z-index:80; opacity:0; }
+
+/* ---------- merk ---------- */
+.merk { display:flex; align-items:center; gap:13px; font:800 30px/1 Jakarta; letter-spacing:-.02em; white-space:nowrap; z-index:30; }
+.merk .logo { flex:none; transform:translateY(-4.6px); overflow:visible; }
+#url { font:500 36px/1 Jakarta; color:var(--muted); z-index:30; }
+
+/* ---------- titel ---------- */
+.muur { position:absolute; inset:0; overflow:hidden; }
+.kol { position:absolute; top:0; width:240px; font:600 25px/50px Jakarta; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; }
+.zacht { position:absolute; inset:0; background:radial-gradient(70% 45% at 34% 44%, rgba(252,250,246,.96) 0%, rgba(252,250,246,.7) 55%, rgba(252,250,246,0) 100%); }
+body.liggend .zacht { background:radial-gradient(60% 55% at 30% 45%, rgba(252,250,246,.96) 0%, rgba(252,250,246,.7) 55%, rgba(252,250,246,0) 100%); }
+.groot { position:absolute; left:84px; font-family:"PPSerif"; letter-spacing:-.02em; line-height:.94; white-space:nowrap; }
+body.liggend .groot { left:140px; }
+.groot span { display:inline-block; }
+.groot i { color:var(--gold); }
+
+/* ---------- kaarten (naast elkaar) ---------- */
+.kaart { position:absolute; border-radius:38px; background:rgba(255,255,255,.94);
+  box-shadow:0 30px 70px -28px rgba(27,35,64,.30), 0 2px 6px rgba(27,35,64,.05); }
+.kaart h2 { position:absolute; left:0; right:0; text-align:center; font-family:"PPSerif"; font-weight:400; letter-spacing:-.02em; line-height:.92; }
+.kaart h2 i { color:var(--gold); }
+.cel { position:absolute; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:0 34px; }
+.cel b { font:700 22px/1 Jakarta; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-d); }
+.cel span { font:700 56px/1.1 Jakarta; letter-spacing:-.025em; }
+body.liggend .cel span { font-size:52px; }
+.streep { position:absolute; left:44px; right:44px; height:2px; background:var(--lijn); }
+.of { position:absolute; width:96px; height:96px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+  font:italic 400 52px/1 "PPSerif"; color:var(--gold); box-shadow:0 14px 30px -12px rgba(27,35,64,.35); z-index:3; padding-bottom:8px; }
+
+/* ---------- tijd (piramide in de tijd) ---------- */
+.balk { position:absolute; height:12px; border-radius:6px; background:#E6DCCD; }
+.vul { position:absolute; left:0; top:0; height:12px; border-radius:6px; background:linear-gradient(90deg, #C99A4B, var(--gold)); width:0; }
+.kop-punt { position:absolute; top:6px; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background:var(--gold);
+  border:6px solid #fff; box-shadow:0 0 0 8px rgba(160,107,28,.16), 0 8px 18px -6px rgba(27,35,64,.45); }
+.knip { position:absolute; top:-7px; width:3px; height:26px; border-radius:2px; background:#fff; }
+.blabel { position:absolute; top:46px; text-align:center; font:600 30px/1.15 Jakarta; letter-spacing:-.01em; color:var(--muted); white-space:nowrap; }
+body.liggend .blabel { top:48px; font-size:38px; white-space:nowrap; }
+.fase { position:absolute; }
+.fase .wanneer { display:flex; align-items:center; gap:18px; font:700 26px/1 Jakarta; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-d); }
+.fase .wanneer i { display:block; width:60px; height:2px; background:var(--gold); }
+.fase h2 { font-family:"PPSerif"; font-weight:400; letter-spacing:-.025em; line-height:.9; white-space:nowrap; margin:0 0 64px -6px; }
+.fase h2 i { color:var(--gold); font-style:italic; }
+.noten { display:flex; flex-wrap:wrap; gap:22px; }
+.noot { display:flex; align-items:center; gap:16px; height:112px; padding:0 46px 0 34px; border-radius:999px; background:#fff;
+  font:700 48px/1 Jakarta; letter-spacing:-.02em; white-space:nowrap;
+  box-shadow:0 24px 50px -20px rgba(27,35,64,.35), 0 2px 6px rgba(27,35,64,.05); }
+.noot.zonder { padding-left:46px; }
+body.liggend .noot { height:104px; font-size:44px; }
+
+/* ---------- flessen ---------- */
+.fles { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.fles img { display:block; }
+.fles h3 { font-family:"PPSerif"; font-weight:400; letter-spacing:-.02em; line-height:.95; white-space:nowrap; margin-top:4px; }
+.fles .sub { font:500 25px/1.2 Jakarta; color:var(--muted); margin-top:12px; white-space:nowrap; }
+.fles .prijs { font:800 32px/1 Jakarta; letter-spacing:-.01em; color:var(--gold-d); margin-top:16px; white-space:nowrap; }
+
+/* ---------- lijst ---------- */
+.lkop { position:absolute; font-family:"PPSerif"; font-weight:400; letter-spacing:-.022em; line-height:.92; white-space:nowrap; }
+.lkop i { color:var(--gold); font-style:italic; }
+.punt { position:absolute; display:flex; align-items:center; gap:34px; }
+.punt .nr { flex:none; width:112px; height:112px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+  font:italic 400 76px/1 "PPSerif"; color:var(--gold); padding-bottom:10px;
+  box-shadow:0 20px 44px -18px rgba(27,35,64,.38), 0 2px 6px rgba(27,35,64,.05); }
+.punt span { font:700 54px/1.1 Jakarta; letter-spacing:-.022em; }
+body.liggend .punt span { font-size:50px; }
+.punt span em { color:var(--gold); }
+
+/* ---------- telefoon ---------- */
+#ruimte { position:absolute; inset:0; perspective:2600px; z-index:10; }
+body.staand #ruimte { perspective-origin:540px 900px; }
+body.liggend #ruimte { perspective-origin:960px 540px; }
+#vloer { position:absolute; width:620px; height:120px; border-radius:50%; background:radial-gradient(closest-side, rgba(27,35,64,.32), rgba(27,35,64,0)); filter:blur(20px); z-index:9; }
+#tel { position:absolute; left:0; top:0; width:510px; height:1103px; border-radius:92px; padding:14px; transform-style:preserve-3d;
+  background:linear-gradient(135deg, #3a3f4d 0%, #1b1e26 30%, #4a4f5c 52%, #16181e 75%, #2c303a 100%);
+  box-shadow: 0 2px 0 1px rgba(255,255,255,.25) inset, 0 60px 120px -20px rgba(27,35,64,.42), 0 30px 50px -30px rgba(27,35,64,.5); }
+.scherm { position:relative; width:100%; height:100%; border-radius:80px; overflow:hidden; background:#FCFAF6; }
+.scherm img { position:absolute; top:0; left:50%; height:100%; width:auto; transform:translateX(-50%); }
+.eiland { position:absolute; left:50%; top:24px; width:150px; height:44px; margin-left:-75px; border-radius:22px; background:#0b0c10; z-index:6; }
+.status { position:absolute; left:0; right:0; top:22px; height:50px; padding:0 52px 0 60px; display:flex; justify-content:space-between; align-items:center;
+  font:700 27px/1 Jakarta; z-index:5; }
+.status .rechts { display:flex; gap:8px; align-items:center; }
+#glans { position:absolute; inset:0; border-radius:80px; z-index:7; pointer-events:none; }
+#tik { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; z-index:8; opacity:0;
+  background:radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,.35) 45%, rgba(255,255,255,0) 70%); border:3px solid rgba(255,255,255,.9); }
+.mark { position:absolute; width:2px; height:2px; }
+.pil { position:absolute; left:0; top:0; display:flex; align-items:center; gap:14px; height:92px; padding:0 38px 0 28px; border-radius:999px;
+  background:var(--ink); color:#fff; font:700 35px/1 Jakarta; letter-spacing:-.01em; white-space:nowrap; z-index:20; opacity:0;
+  box-shadow: 0 34px 60px -18px rgba(27,35,64,.55), 0 10px 20px -8px rgba(27,35,64,.35), inset 0 1px 0 rgba(255,255,255,.18); }
+
+/* ---------- ondertitel ---------- */
+#ot { position:absolute; left:0; top:0; width:max-content; text-align:center; border-radius:38px; z-index:60;
+  background:rgba(255,255,255,.96); box-shadow:0 20px 48px -14px rgba(27,35,64,.30), 0 2px 6px rgba(27,35,64,.06);
+  font:800 88px/1.06 Jakarta; letter-spacing:-.025em; color:var(--ink); padding:24px 44px 28px; white-space:nowrap; }
+#ot.groot { font-size:124px; padding:28px 52px 34px; border-radius:44px; }
+body.liggend #ot { font-size:74px; padding:20px 42px 24px; border-radius:34px; }
+body.liggend #ot.groot { font-size:108px; padding:24px 52px 30px; }
+#ot em { font-style:normal; color:var(--gold); }
+#ot .kn { margin-left:-.07em; }   /* komma of punt na een t of f staat anders los */

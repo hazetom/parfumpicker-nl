@@ -94,7 +94,7 @@ function maakFles(o) {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d');
     x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 1024, 256);
     x.fillStyle = '#1B2340'; x.globalAlpha = .72; x.font = '400 62px "Instrument Serif"'; x.textAlign = 'center';
-    x.letterSpacing = '22px'; x.fillText('EAU DE PARFUM', 512, 150);
+    const tekst = o.etikettekst || 'EAU DE PARFUM'; x.letterSpacing = tekst.length > 13 ? '14px' : '22px'; x.fillText(tekst, 512, 150);
     x.globalAlpha = .5; x.fillRect(372, 64, 280, 3); x.fillRect(452, 200, 120, 3);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const et = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
