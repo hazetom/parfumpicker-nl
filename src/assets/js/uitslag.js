@@ -80,26 +80,71 @@
   var PLEK_EERSTE = 'uitslag-1';
 
   /* ---------- koopblok: maten om uit te kiezen, de knop volgt de gekozen maat ---------- */
-  function koopblok(koop) {
-    var winkel = koop.winkel || '';
+  var PM = window.PPMaat;   // maat.js: de maat die vooraf klaarstaat, de maattip, en alles wat de gekozen maat volgt
+  var fmtMl = function (ml) { return String(ml).replace('.', ','); };
+  /* Welke maat er vooraf gekozen staat: wat de engine koos (de grootste binnen het budget, anders de goedkoopste), tenzij een grotere fles
+     even veel of minder kost en binnen het budget blijft (PPMaat.voorkeur). Geeft { maten, gekozen, goedkoopste }. */
+  function keuzeVan(koop, budget) {
     var maten = koop.maten && koop.maten.length ? koop.maten : [koop.maat];
-    var gekozen = koop.maat;
-    var radios = '';
+    var ml = PM ? PM.voorkeur(maten, koop.maat.ml, typeof budget === 'number' ? budget : null) : koop.maat.ml;
+    var gekozen = maten.filter(function (m) { return m.ml === ml; })[0] || koop.maat;
+    var goedkoopste = maten.reduce(function (a, x) { return x.prijs < a.prijs || (x.prijs === a.prijs && x.ml < a.ml) ? x : a; });
+    return { maten: maten, gekozen: gekozen, goedkoopste: goedkoopste };
+  }
+  function leverZin(koop, id) {
+    var delen = [];
+    if (koop.levertijd) delen.push('Levertijd ' + koop.levertijd + '.');
+    var vk = (CFG.verzend || {})[id];
+    if (typeof vk === 'number') delen.push(vk === 0 ? 'Gratis verzonden.' : 'Verzendkosten ' + euro(vk) + '.');
+    return delen.join(' ');
+  }
+  function koopblok(koop, keuze, id) {
+    var winkel = koop.winkel || '';
+    var maten = keuze.maten, gekozen = keuze.gekozen;
+    var radios = '', tipHtml = '';
     if (maten.length > 1) {
       radios = '<fieldset class="maten"><legend>Kies een maat</legend><div class="maten-rij">' + maten.map(function (m) {
-        return '<label class="maat"><input type="radio" name="maat" value="' + m.ml + '" data-ml="' + m.ml + '" data-prijs="' + esc(euro(m.prijs)) + '" data-url="' + esc(M.winkelLink(m.url, PLEK_EERSTE)) + '"' +
-          (m.ml === gekozen.ml ? ' checked' : '') + '><span><b>' + m.ml + ' ml</b><em>' + euro(m.prijs) + '</em></span></label>';
+        return '<label class="maat"><input type="radio" name="maat" value="' + m.ml + '" data-ml="' + m.ml + '" data-bedrag="' + Number(m.prijs).toFixed(2) + '" data-prijs="' + esc(euro(m.prijs)) + '" data-url="' + esc(M.winkelLink(m.url, PLEK_EERSTE)) + '"' +
+          (m.ml === gekozen.ml ? ' checked' : '') + '><span><b>' + fmtMl(m.ml) + ' ml</b><em>' + euro(m.prijs) + '</em></span></label>';
       }).join('') + '</div></fieldset>';
+      tipHtml = '<p class="maat-tip" data-maat-tip aria-live="polite">' + esc(PM ? PM.tip(maten, gekozen.ml) : '') + '</p>';
     }
+    var lever = leverZin(koop, id);
     var klein = [];
-    if (koop.levertijd) klein.push('Levertijd ' + koop.levertijd + '.' + (koop.bijgewerkt ? ' Prijs van ' + datumNl(koop.bijgewerkt) + '.' : ''));
-    else if (koop.bijgewerkt) klein.push('Prijs van ' + datumNl(koop.bijgewerkt) + '.');
+    if (koop.bijgewerkt) klein.push('Prijs van ' + datumNl(koop.bijgewerkt) + '.');
     klein.push(CFG.commissie);
-    return '<div class="koop keus-koop" data-koop>' + radios +
-      '<div class="koop-rij"><p class="prijs" aria-live="polite">' + euro(gekozen.prijs) + ' <small>' + gekozen.ml + ' ml</small></p>' +
+    return '<div class="koop keus-koop" data-koop>' + radios + tipHtml +
+      '<div class="koop-rij"><p class="prijs" aria-live="polite">' + euro(gekozen.prijs) + ' <small>' + fmtMl(gekozen.ml) + ' ml</small></p>' +
       '<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="' + PLEK_EERSTE + '" href="' + esc(M.winkelLink(gekozen.url, PLEK_EERSTE)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
       ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></div>' +
-      klein.map(function (k) { return '<p class="koop-klein">' + esc(k) + '</p>'; }).join('') + '</div>';
+      (lever ? '<p class="koop-lever"><svg aria-hidden="true"><use href="#levering"/></svg><span>' + esc(lever) + '</span></p>' : '') +
+      klein.map(function (k) { return '<p class="koop-klein">' + esc(k) + '</p>'; }).join('') +
+      (CFG.tegenvalt ? '<p class="koop-tegenvalt"><a class="lees-link" href="' + esc(CFG.tegenvalt) + '" data-umami-event="naar-gids">Wat je doet als het parfum toch niet bevalt <svg aria-hidden="true"><use href="#pijl"/></svg></a></p>' : '') + '</div>';
+  }
+
+  /* De korte prijsregel met knop direct onder naam en merk, alleen op de telefoon (CSS). Volgt de gekozen maat (maat.js). */
+  var PLEK_BOVEN = 'uitslag-1-boven', PLEK_BALK = 'koopbalk-uitslag';
+  function snelkoop(koop, keuze) {
+    var g = keuze.gekozen, s = keuze.goedkoopste, meer = keuze.maten.length > 1;
+    var ook = g.ml !== s.ml ? 'De ' + fmtMl(s.ml) + ' ml kost ' + euro(s.prijs) + '.' : '';
+    return '<div class="uk-snel" data-maat-volg data-koop-zone><p class="uk-snel-prijs" data-volg-prijs="regel">' + (meer && g.ml === s.ml ? 'Vanaf ' : '') + '<b>' + euro(g.prijs) + '</b> voor ' + fmtMl(g.ml) + ' ml</p>' +
+      '<p class="pf-snel-ook" data-volg-ook' + (ook ? '' : ' hidden') + '>' + esc(ook) + '</p>' +
+      '<a class="knop knop-groot" data-volg-knop data-plek="' + PLEK_BOVEN + '" data-umami-event="koopknop" data-umami-event-plek="' + PLEK_BOVEN + '" href="' + esc(M.winkelLink(g.url, PLEK_BOVEN)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(koop.winkel || '') +
+      ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></div>';
+  }
+
+  /* De koopbalk onderin op de telefoon (koopbalk.js). Hij hangt aan body, zodat hij boven alles ligt. */
+  function koopbalk(p, koop, keuze) {
+    var oud = document.querySelector('[data-koopbalk]');
+    if (oud) oud.remove();
+    var g = keuze.gekozen;
+    var balk = document.createElement('div');
+    balk.className = 'koopbalk';
+    balk.setAttribute('data-koopbalk', ''); balk.setAttribute('data-maat-volg', ''); balk.setAttribute('aria-hidden', 'true'); balk.setAttribute('inert', '');
+    balk.innerHTML = '<div class="koopbalk-in"><p class="koopbalk-tekst"><span class="koopbalk-naam">' + esc(kort(p.naam)) + '</span><span class="koopbalk-prijs" data-volg-prijs="kort"><b>' + euro(g.prijs) + '</b> ' + fmtMl(g.ml) + ' ml</span></p>' +
+      '<a class="knop koopbalk-knop" data-volg-knop data-plek="' + PLEK_BALK + '" data-umami-event="koopknop" data-umami-event-plek="' + PLEK_BALK + '" href="' + esc(M.winkelLink(g.url, PLEK_BALK)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(koop.winkel || '') + '</a></div>';
+    document.body.append(balk);
+    if (window.PPKoopbalk) window.PPKoopbalk.start();
   }
 
   /* Noten zoals we ze laten zien ("musk" wordt "muskus"): de lijst NOOT_WOORD uit build.py, via PP_CONFIG. */
@@ -122,7 +167,9 @@
   function naamKlasse(naam) { return naam.length > 24 ? ' keus-naam--lang' : naam.length > 14 ? ' keus-naam--midden' : ''; }
 
   /* ---------- andere mooie keuzes ---------- */
-  var ANDER = 'data-umami-event="uitslag-andere-keuze"';   // Umami telt de klik; zie docs/metingen.md
+  var ANDER = 'data-umami-event="uitslag-andere-keuze"';
+  var PLEK_ANDER = 'uitslag-alt';   // de winkelknop bij een andere keuze, als AWIN-clickref
+  var VERGOEDING = 'Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.';   // Umami telt de klik; zie docs/metingen.md
   function anderen(u, wie) {
     var lijst = (u.keuzes && u.keuzes.anderen) || [];
     var perItem = {}; u.top.forEach(function (t) { perItem[t.id] = t; });
@@ -135,10 +182,14 @@
       return '<li class="ander"><a class="ander-foto" href="' + href + '" ' + ANDER + ' tabindex="-1" aria-hidden="true">' + pack(p) + '</a>' +
         '<p class="ander-label">' + esc(k.label) + '</p><h3><a href="' + href + '" ' + ANDER + '>' + esc(kort(p.naam)) + '</a></h3><p class="ander-merk">' + esc(p.merk) + '</p>' +
         (zin ? '<p class="ander-zin">' + esc(zin) + '</p>' : '') +
-        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b></p><a class="knop knop-stil" href="' + href + '" ' + ANDER + ' aria-label="Bekijk ' + esc(kort(p.naam)) + '">Bekijk</a></div></li>';
+        '<div class="ander-koop"><p class="ander-prijs">Vanaf <b>' + euro(it.koop.vanaf) + '</b> voor ' + fmtMl(it.koop.vanafMl) + ' ml</p>' +
+        '<div class="ander-knoppen"><a class="knop ander-winkel" href="' + esc(M.winkelLink(it.koop.maat.url, PLEK_ANDER)) + '" target="_blank" rel="sponsored nofollow noopener" data-umami-event="koopknop" data-umami-event-plek="' + PLEK_ANDER + '">' +
+        'Naar de winkel<span class="vh"> (' + esc(kort(p.naam)) + ')</span></a>' +
+        '<a class="lees-link ander-meer" href="' + href + '" ' + ANDER + '>Meer over deze geur<span class="vh"> (' + esc(kort(p.naam)) + ')</span> <svg aria-hidden="true"><use href="#pijl"/></svg></a></div></div></li>';
     }).filter(Boolean);
     if (!kaarten.length) return '';
-    return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere keuzes, elk net anders</h2><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
+    return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere keuzes, elk net anders</h2>' +
+      '<p class="anders-vergoeding">' + esc(VERGOEDING) + '</p><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
   }
 
   /* ---------- iets boven het budget ---------- */
@@ -169,7 +220,47 @@
       var p = perId[x.id]; return '<li><a href="' + esc(parfumUrl(x.id)) + '">' + esc(kort(p.naam)) + ' van ' + esc(p.merk) + '</a></li>';
     }).join('') + '</ul></details>' : '<span></span>';
     return '<footer class="blad-onder">' + details + '<p class="acties"><a href="' + esc(CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak') + '">Antwoorden aanpassen</a>' +
-      '<button type="button" data-kopieer>Link kopiëren</button><a href="' + esc(CFG.home + '#vak') + '">Opnieuw beginnen</a></p></footer>';
+      '<button type="button" data-kopieer>Link kopiëren</button><span class="delen" data-delen></span><a href="' + esc(CFG.home + '#vak') + '">Opnieuw beginnen</a></p></footer>';
+  }
+
+  /* ---------- meer ideeën in deze richting: hooguit twee lijstjes en één gids ---------- */
+  function ideeen(a, p) {
+    var I = CFG.ideeen || {};
+    var geslacht = a.voor === 'haar' ? 'dames' : a.voor === 'hem' ? 'heren' : a.wie === 'dames' || a.wie === 'heren' ? a.wie : '';
+    var lijst = (I.lijstjes || []).filter(function (l) {
+      var wie = !l.geslacht || !geslacht || l.geslacht === geslacht;
+      var familie = l.familie && p.familie_hoofd && l.familie.toLowerCase() === String(p.familie_hoofd).toLowerCase();
+      var budget = typeof a.budget === 'number' && typeof l.max_prijs === 'number' && l.max_prijs <= a.budget;
+      return wie && (familie || budget);
+    }).slice(0, 2).map(function (l) { return l.html; });
+    var gids = (I.gidsen || {})[a.geurWeetNiet ? 'weetniet' : 'anders'];
+    if (gids) lijst.push(gids);
+    if (!lijst.length) return '';
+    return '<section class="ideeen" aria-labelledby="ideeen-kop"><h2 id="ideeen-kop">Meer ideeën in deze richting</h2><ul class="ideeen-rij" role="list">' + lijst.join('') + '</ul></section>';
+  }
+
+  /* ---------- doorsturen: het deelmenu van de telefoon, anders WhatsApp en mail. De bezoeker verstuurt zelf. ---------- */
+  function deelKnoppen(p) {
+    var plek = wortel.querySelector('[data-delen]');
+    if (!plek) return;
+    var tekst = 'Wat vind jij van deze? ' + kort(p.naam) + ' van ' + p.merk + ', gevonden met de keuzehulp van ParfumPicker.';
+    var url = location.href;
+    if (navigator.share) {
+      plek.innerHTML = '<button type="button" data-deel><svg aria-hidden="true"><use href="#delen"/></svg>Stuur door</button>';
+      plek.querySelector('[data-deel]').addEventListener('click', function () {
+        navigator.share({ title: 'Wat vind jij van dit parfum?', text: tekst, url: url })
+          .then(function () { M.event('link-gedeeld', { via: 'deelmenu' }); })
+          .catch(function () { /* weggeklikt: niets aan de hand */ });
+      });
+      return;
+    }
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(tekst + ' ' + url);
+    var mail = 'mailto:?subject=' + encodeURIComponent('Wat vind jij van dit parfum?') + '&body=' + encodeURIComponent(tekst + '\n\n' + url);
+    plek.innerHTML = '<a href="' + esc(wa) + '" target="_blank" rel="noopener" data-deel="whatsapp"><svg aria-hidden="true"><use href="#bericht"/></svg>Via WhatsApp</a>' +
+      '<a href="' + esc(mail) + '" data-deel="mail"><svg aria-hidden="true"><use href="#mail"/></svg>Per mail</a>';
+    Array.prototype.forEach.call(plek.querySelectorAll('[data-deel]'), function (x) {
+      x.addEventListener('click', function () { M.event('link-gedeeld', { via: x.dataset.deel }); });
+    });
   }
 
   function zetKop(titel, beschrijving) {
@@ -213,12 +304,16 @@
       eerste.redenen.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></section>' : '';
     var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>' + esc(v.z) + '</p></section>' : '';
     var weten = eerste.goedOmTeWeten || (v && v.g) || '';
+    var keuze = keuzeVan(eerste.koop, a.budget);
+    var cadeau = (a.voor === 'haar' || a.voor === 'hem') && v && v.c ? '<section class="keus-deel pf-cadeau uk-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2><p>' + esc(v.c) + '</p></section>' : '';
     var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + geur + redenen + koopblok(eerste.koop) + wetenHtml + '</div></div>' +
-      tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + onderkant(u, r);
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze) + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + wetenHtml + '</div></div>' +
+      tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + ideeen(a, p) + onderkant(u, r);
+    koopbalk(p, eerste.koop, keuze);
+    deelKnoppen(p);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
     tel(a);
   }

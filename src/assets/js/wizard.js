@@ -15,7 +15,19 @@
   const M = window.PPMeet;   // meet.js: anonieme tellingen (Umami), zie docs/metingen.md
   // wizard-gestart: één keer per paginabezoek, bij het eerste antwoord. wizard-verder: een vraag is beantwoord en we gaan door
   // (vraag = het nummer van die vraag, 1 tot 6). Alleen als de bezoeker zelf doorgaat, niet bij terug of een gedeelde link.
-  const meetVerder = vraag => { M.eenmaal('wizard-gestart'); M.event('wizard-verder', { vraag }); };
+  // van: waar de bezoeker de keuzehulp startte (&van=parfum in het adres, zie docs/metingen.md). We lezen het één keer en halen het
+  // meteen uit het adres, zodat het niet in een gedeelde link of in de uitslag terechtkomt. Zonder van: home.
+  const VAN = (() => {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('van')) return '';
+    const v = (q.get('van') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+    q.delete('van');
+    const rest = q.toString().replace(/%2C/g, ',');
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    return v;
+  })();
+  const gestart = () => M.eenmaal('wizard-gestart', { van: VAN || 'home' });
+  const meetVerder = vraag => { gestart(); M.event('wizard-verder', { vraag }); };
   const $ = (s, el = app) => el.querySelector(s);
   const $$ = (s, el = app) => [...el.querySelectorAll(s)];
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,7 +320,7 @@
   function tekenVoor() { tegels.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.voor === S.voor))); }
   tegels.forEach(t => t.addEventListener('click', () => {
     laadRekenaar().catch(() => {});
-    M.eenmaal('wizard-gestart');
+    gestart();
     const voor = t.dataset.voor;
     if (S.voor && S.voor !== voor) { zetLeeg(); }
     S.voor = voor;
@@ -621,6 +633,8 @@
     if (eerste) requestAnimationFrame(() => { html.classList.remove('wz-laadt'); if (doel > 1) inBeeld(true); });
   }
 
+  // Een adres met van (bijvoorbeeld vanaf een parfumpagina) is een start, ook al staan er al antwoorden in.
+  if (VAN) gestart();
   const adres0 = uitAdres();
   const metToestand = adres0.stap !== null || !!adres0.s.voor || adres0.s.geuren.length > 0;
   if (metToestand) {
