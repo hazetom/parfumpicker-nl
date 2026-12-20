@@ -4,9 +4,11 @@ Eenmalig `npm install` in de repo-root (haalt `playwright-core`). Voor de browse
 `C:/Program Files/Google/Chrome/Application/chrome.exe` (anders via het laatste argument of de omgevingsvariabele `CHROME`).
 Bouw eerst de site: `python build.py`.
 
-- `wizard-check.js`: de belangrijkste controle. Loopt tien verschillende zoekopdrachten van begin tot eind door op Home door echt
-  te klikken (voor haar, hem en jezelf; met en zonder bekende geur; verschillende karakters, sterktes, momenten, seizoenen en alle
-  budgetstappen; "Weet ik niet"; de terugknop in het venster en die van de browser), op telefoon (390x844) en desktop (1440x900).
+- `wizard-check.js`: de belangrijkste controle. Loopt twaalf verschillende zoekopdrachten van begin tot eind door op Home door echt
+  te klikken (voor haar, hem en jezelf; met en zonder bekende geur; verschillende karakters, sterktes, momenten, seizoenen en
+  budgetstappen; "Weet ik niet"; de terugknop in het venster en die van de browser; de uitweg "Laat nu al de uitslag zien" bij
+  vraag 2 en vraag 4, die in beeld moet staan, de rest als Weet ik niet meegeeft en met Umami telt), op telefoon (390x844) en
+  desktop (1440x900). De echte teller laadt het script niet; een nepteller vangt de events op.
   Per zoekopdracht moet de uitslag op `/uitslag/` laden met een eerste keuze met naam, prijs en koopknop, zonder `%`, "punten",
   `undefined`, `NaN` of `null`, zonder consolefouten en zonder horizontale overloop, en de link opnieuw openen moet dezelfde
   eerste keuze geven. De server (`python -m http.server <poort> --bind 127.0.0.1 --directory dist`) start en stopt het script zelf.

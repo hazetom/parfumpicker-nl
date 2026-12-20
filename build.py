@@ -904,6 +904,7 @@ def wizard_venster(totaal, koop):
             <p class="wz-zin" data-wz-zin hidden></p>
             <p class="wz-tal"><b class="wz-getal" data-wz-getal>{koop}</b> <span class="wz-tal-tekst" data-wz-tekst-aantal data-start="parfums, nu te koop bij {{WINKEL}}">parfums, nu te koop bij {{WINKEL}}</span></p>
             <p class="wz-profiel" data-wz-richting>Bij elk antwoord kleurt dit flesje mee.</p>
+            <p class="wz-nu"><button class="wz-nu-knop" type="button" data-wz-nu>Laat nu al de uitslag zien</button></p>
           </div>
           <p class="vh" aria-live="polite" data-wz-meld></p>
         </div>

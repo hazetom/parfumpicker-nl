@@ -634,6 +634,28 @@
     if (mijn === rekenVolgorde) naarUitslag();
   }
   $('.wz-overslaan').addEventListener('click', naarUitslag);
+
+  /* ---------- de uitweg: vanaf vraag 2 meteen de uitslag, met de antwoorden tot nu toe ----------
+     Wat nog open staat, telt als Weet ik niet (bij het budget: maakt niet uit). Het rekenmoment slaan we over: wie dit kiest, wil snel.
+     De toestand in de wizard zelf blijft zoals hij was, zodat de terugknop van de browser hier weer uitkomt. */
+  const nuKnop = $('[data-wz-nu]');
+  nuKnop.addEventListener('click', () => {
+    if (huidig < 2 || huidig > 5) return;
+    const T = Object.assign({}, S, { geuren: S.geuren.slice(), seizoen: S.seizoen.slice() });
+    if (!A.beantwoord[2](T)) { T.geurWeetNiet = true; T.richting = undefined; }
+    if (!A.beantwoord[3](T)) T.karakter = [];
+    if (!A.beantwoord[4](T)) T.sterkte = 'weetniet';
+    if (!A.beantwoord[5](T)) T.moment = [];
+    if (!A.beantwoord[6](T)) T.budget = null;
+    gestart();
+    M.event('wizard-nu-uitslag', { vraag: huidig });
+    stopRekenen();
+    try { sessionStorage.setItem('pp-gerekend', '1'); } catch (e) { /* stil */ }
+    const q = A.naarQuery(T);
+    const doel = (location.protocol === 'file:' ? CFG.uitslagIndex : CFG.uitslag) + (q ? '?' + q : '');
+    // Heel even wachten, zodat de teller zijn tik kan versturen voordat de pagina wisselt.
+    setTimeout(() => { location.href = doel; }, 120);
+  });
   async function startRekenen() {
     if (stil()) { naarUitslag(); return; }   // met beperkte beweging meteen door
     await gaNaar(7);
