@@ -4,6 +4,9 @@ Wat er live ging, nieuwste bovenaan. Eén regel per wijziging: datum, wat, waaro
 
 ## 20 december 2026
 
+- Parfumpagina: blokje "Andere versies van deze geur" direct onder Zo ruikt het (zelfde merk en dezelfde naam, andere sterkte of Elixir, Intense, Parfum; eigen flankers als Eau Sauvage of Daisy Eau So Fresh niet). Per versie de naam met link, de sterkte voluit, één regel wat er anders is (alleen als dat uit de gegevens volgt) en de prijs vanaf. Umami `versie`. Waarom: wie na de gids EDT en EDP wil vergelijken, moest zoeken.
+- Parfumpagina: geuren die in de cadeautekst en het geurverhaal genoemd worden, krijgen een link (ook van andere merken, bijvoorbeeld "Black Opium" en "Si van Armani" bij La Vie Est Belle), hooguit één keer per tekst. Waarom: een genoemde geur zonder link is een doodlopend pad.
+- Maattip: "Voor € 13,19 meer krijg je de dubbele hoeveelheid: 150 ml in plaats van 75 ml." in plaats van "kost nu bijna hetzelfde" (build.py en maat.js, getest). Waarom: "bijna hetzelfde" zei niet hoeveel.
 - Budget tot € 40 en tot € 50 in de keuzehulp (vraag 6) en de budgetfilters van Voor haar en Voor hem; oude adressen met budget=40 of 50 gaan nu naar die stap. Waarom: onder € 60 viel er niets te kiezen, terwijl er wel geuren zijn.
 - Alle geuren op Voor haar en Voor hem staat standaard op Bekende namen eerst, niet meer op A tot Z. Waarom: bovenaan stonden onbekende namen.
 - Keuzehulp: vanaf vraag 2 een rustige link "Laat nu al de uitslag zien" (Umami `wizard-nu-uitslag`). Waarom: wie geen zin heeft in zes vragen, kan eerder stoppen.

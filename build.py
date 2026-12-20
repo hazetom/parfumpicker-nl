@@ -1329,24 +1329,81 @@ def prijs_regel(k):
     """'Vanaf € 34,95 · 30 ml', of zonder 'Vanaf' als er maar één maat is."""
     return f'{"Vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} · {fmt_ml(k["maat"]["ml"])}\u00a0ml'
 
-def zin_met_links(tekst, p, base):
+MERK_ALIAS = {"Giorgio Armani": ["Armani"], "Yves Saint Laurent": ["YSL", "Saint Laurent"], "Jean Paul Gaultier": ["Gaultier", "JPG"],
+              "Dolce & Gabbana": ["D&G", "Dolce"], "Paco Rabanne": ["Rabanne"], "Hugo Boss": ["Boss"], "Calvin Klein": ["Calvin"],
+              "Carolina Herrera": ["Herrera"], "Ralph Lauren": ["Lauren"], "Marc Jacobs": ["Jacobs"], "Viktor & Rolf": ["Viktor&Rolf"]}
+
+def _andere_merken_patronen():
+    """Wat in een tekst naar een parfum wijst als (tekst, id), voor teksten op een parfumpagina: 'Si van Armani', 'Armani Si', 'Dior Sauvage',
+    en de volledige naam zonder merk als die uit twee of meer woorden bestaat en bij één parfum hoort ('Black Opium'). Een kale naam van
+    één woord telt niet mee (Perfect, Bad en Legend zijn ook gewone woorden). Hoort een naam bij een merk bij meer dan één parfum, dan
+    linkt hij alleen als er één is die exact zo heet (Sauvage is de eau de toilette); anders blijft hij ongelinkt. Eén keer gemaakt."""
+    per_merk, kaal = {}, {}
+    for q in PERFUMES:
+        per_merk.setdefault((q["merk"], naam_kort(q)), []).append(q)
+        kaal.setdefault(naam_kort(q), []).append(q)
+    def kies(lijst, kort):
+        exact = [q for q in lijst if q["naam"] == kort]
+        return lijst[0] if len(lijst) == 1 else exact[0] if len(exact) == 1 else None
+    uit = {}
+    for (merk, kort), lijst in per_merk.items():
+        q = kies(lijst, kort)
+        if q is None:
+            continue
+        for m in [merk] + MERK_ALIAS.get(merk, []):
+            for tekst in (f"{kort} van {m}", f"{m} {kort}"):
+                uit.setdefault(tekst, q["id"])
+    for kort, lijst in kaal.items():
+        q = kies(lijst, kort) if " " in kort and len(kort) >= 8 else None
+        if q is not None:
+            uit.setdefault(kort, q["id"])
+    return uit
+
+_ANDERE_MERKEN = None
+_TWEELING = {}
+
+def _heeft_tweeling(q):
+    """Is er bij hetzelfde merk een parfum van het andere geslacht dat met deze naam begint? The One (dames) en The One for Men, Eternity en
+    Eternity for Men, Light Blue en Light Blue Pour Homme. Wie 'The One' schrijft op de pagina van een herengeur, bedoelt vaak die
+    van de heren: dan linken we niet."""
+    if q["id"] not in _TWEELING:
+        kort = naam_kort(q)
+        _TWEELING[q["id"]] = q["geslacht"] in ("dames", "heren") and any(
+            r["merk"] == q["merk"] and r["geslacht"] in ("dames", "heren") and r["geslacht"] != q["geslacht"] and naam_kort(r).startswith(kort + " ")
+            for r in PERFUMES)
+    return _TWEELING[q["id"]]
+
+def zin_met_links(tekst, p, base, andere_merken=False):
     """Een zin op een kaartje (past_bij) met een link naar een ander parfum van hetzelfde merk dat erin genoemd wordt,
     zoals "de gewone Cool Water" bij Cool Water Intense (check_paden eis 4: elke parfumnaam in een lijstje linkt).
-    Alleen namen die bij dat merk maar bij één parfum horen; de eigen naam linkt niet. Geeft veilige HTML."""
+    Alleen namen die bij dat merk maar bij één parfum horen; de eigen naam linkt niet. Geeft veilige HTML.
+    andere_merken=True (de teksten op een parfumpagina: cadeau en geurverhaal): ook parfums van andere merken, zie
+    _andere_merken_patronen(). Dan linkt elke geur hooguit één keer in de tekst, nooit naar de pagina zelf, en niet naar een
+    parfum van het andere geslacht als dat een tweeling heeft (zie _heeft_tweeling)."""
+    global _ANDERE_MERKEN
     namen = {}
     for q in PERFUMES:
         if q["merk"] == p["merk"]:
             namen.setdefault(naam_kort(q), []).append(q["id"])
-    patroon = "|".join(re.escape(n) for n in sorted(namen, key=len, reverse=True) if len(n) >= 4)
-    if not patroon:
+    kandidaten = {n: (ids[0] if len(ids) == 1 else None) for n, ids in namen.items() if len(n) >= 4}   # None: niet eenduidig, blijft ongelinkt
+    if andere_merken:
+        if _ANDERE_MERKEN is None:
+            _ANDERE_MERKEN = _andere_merken_patronen()
+        for n, pid in _ANDERE_MERKEN.items():
+            kandidaten.setdefault(n, pid)
+    if not kandidaten:
         return esc(tekst)
-    uit, vorige = [], 0
-    for m in re.finditer(rf"(?<![\w'])(?:{patroon})(?![\w'])", tekst):
-        ids = namen[m.group(0)]
-        if len(ids) != 1 or ids[0] == p["id"]:
+    patroon = "|".join(re.escape(n) for n in sorted(kandidaten, key=len, reverse=True))
+    uit, vorige, gelinkt = [], 0, set()
+    for m in re.finditer(rf"(?<![\w'])(?:{patroon})(?![\w'])(?!-\w)", tekst):
+        pid = kandidaten[m.group(0)]
+        if pid is None or pid == p["id"]:
             continue
+        if andere_merken and (pid in gelinkt or (BY_ID[pid]["geslacht"] != p["geslacht"] and _heeft_tweeling(BY_ID[pid]))):
+            continue
+        gelinkt.add(pid)
         uit.append(esc(tekst[vorige:m.start()]))
-        uit.append(f'<a href="{rel("/parfums/" + ids[0] + "/", base)}">{esc(m.group(0))}</a>')
+        uit.append(f'<a href="{rel("/parfums/" + pid + "/", base)}">{esc(m.group(0))}</a>')
         vorige = m.end()
     uit.append(esc(tekst[vorige:]))
     return "".join(uit)
@@ -1943,7 +2000,12 @@ def _tip_zin(groot, klein):
         return f"De {g} ml kost nu even veel als de {k} ml."
     if groot["prijs"] < klein["prijs"]:
         return f"De {g} ml is nu goedkoper dan de {k} ml."
-    return f"De {g} ml kost nu bijna hetzelfde als de {k} ml."
+    # Kost hij een beetje meer: zeg hoeveel meer en wat je ervoor krijgt (Proef 2, bezoeker 4: "bijna hetzelfde" was te vaag).
+    cent = round(groot["prijs"] * 100) - round(klein["prijs"] * 100)
+    meer = "€\u00a0" + f"{cent // 100},{cent % 100:02d}"
+    verhouding = groot["ml"] / klein["ml"]
+    krijg = "de dubbele hoeveelheid: " if 1.95 <= verhouding <= 2.05 else ""
+    return f"Voor {meer} meer krijg je {krijg}{g} ml in plaats van {k} ml."
 
 def maat_tip(maten, gekozen_ml):
     """Eén korte zin als een grotere fles even veel, minder of hooguit 10 procent meer kost dan een kleinere, anders "".
@@ -2167,6 +2229,88 @@ def parfum_kruimel(p, naam, path):
         tussen = [(f"Voor {wie}", f"/voor-{wie}/")]
     return breadcrumb_ld(*tussen, (parfum_volnaam(p), path))
 
+# ---------- andere versies van deze geur ----------
+# Dezelfde geur in een andere sterkte: Sauvage als eau de toilette, eau de parfum, parfum en elixir. De regel is bewust eng:
+# zelfde merk, en na het weghalen van de woorden die alleen de sterkte aanduiden (eau de parfum, eau de toilette, eau de cologne,
+# parfum, le parfum, extrait, elixir, intense, extrême, absolu, cologne, intensément) blijft precies dezelfde naam over.
+# Een flanker met een eigen naam hoort er niet bij (Daisy Eau So Fresh, Black Opium Nuit Blanche, Good Girl Suprême, Eros Flame, Light Blue
+# en The One zijn elk een eigen lijn), ook niet Eau Sauvage bij Sauvage. Een naam die alleen uit sterktewoorden bestaat (Elie Saab Le Parfum)
+# geeft geen stam en dus ook geen versies. Parfums voor haar en voor hem komen niet bij elkaar; unisex past bij allebei.
+STERKTE_WOORDEN = ("eau de parfum", "eau de toilette", "eau de cologne", "extrait de parfum", "le parfum", "intensement", "parfum", "extrait",
+                   "elixir", "intense", "extreme", "absolu", "cologne", "edp", "edt")
+
+def versie_stam(p):
+    n = " " + sorteersleutel(p["naam"]).replace("\u2019", "'") + " "
+    for w in STERKTE_WOORDEN:
+        n = re.sub(rf"(?<![\w']){w}(?![\w'])", " ", n)
+    return " ".join(re.sub(r"\s+eau\s*$", " ", n).split())
+
+def _versies_maken():
+    groepen = {}
+    for q in PERFUMES:
+        stam = versie_stam(q)
+        if stam:
+            groepen.setdefault((q["merk"], stam), []).append(q)
+    uit = {}
+    for lijst in groepen.values():
+        for q in lijst:
+            andere = [r for r in lijst if r["id"] != q["id"] and not {q["geslacht"], r["geslacht"]} == {"dames", "heren"}]
+            if andere:
+                uit[q["id"]] = [r["id"] for r in sorted(andere, key=lambda r: (STERKTE_VOLGORDE.get(r["concentratie"], 9), len(r["naam"]), r["naam"]))]
+    return uit
+
+STERKTE_VOLGORDE = {"EDT": 0, "EDP": 1, "Parfum Intense": 2, "Parfum": 3, "Extrait de Parfum": 4}
+VERSIES = _versies_maken()
+_SILLAGE_RANG = {"intiem": 0, "licht": 1, "gemiddeld": 2, "sterk": 3, "zeer sterk": 4}
+_DUUR_RANG = {"kort": 0, "gemiddeld": 1, "lang": 2, "zeer lang": 3}
+
+def versie_conc(q):
+    """De sterkte voluit, met een hoofdletter vooraan: 'Eau de parfum'."""
+    c = "eau de cologne" if "cologne" in q["naam"].lower() else CONC_VOLUIT.get(q["concentratie"], q["concentratie"].lower())
+    return c[:1].upper() + c[1:]
+
+def versie_verschil(p, q):
+    """Wat q anders doet dan p, alleen als het uit de gegevens volgt: hoe ver je het ruikt, hoe lang het blijft en of het zoeter is.
+    'Ruikt sterker en blijft langer hangen dan deze.' Volgt er niets uit, dan geeft dit ''."""
+    delen = []
+    sp, sq = _SILLAGE_RANG.get(p.get("sillage")), _SILLAGE_RANG.get(q.get("sillage"))
+    if sp is not None and sq is not None and sp != sq:
+        delen.append("ruikt sterker" if sq > sp else "ruikt minder sterk")
+    dp, dq = _DUUR_RANG.get(p.get("longevity")), _DUUR_RANG.get(q.get("longevity"))
+    if dp is not None and dq is not None and dp != dq:
+        delen.append("blijft langer hangen" if dq > dp else "blijft minder lang hangen")
+    zp, zq = "zoet" in (p.get("accords") or []), "zoet" in (q.get("accords") or [])
+    if zp != zq:
+        delen.append("is zoeter" if zq else "is minder zoet")
+    if not delen:
+        return ""
+    tekst = delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " en " + delen[-1]
+    return tekst[:1].upper() + tekst[1:] + " dan deze."
+
+def versies_html(p, base):
+    """Het blokje 'Andere versies van deze geur' op een parfumpagina: per versie de naam (een link naar zijn pagina), de sterkte voluit met
+    in één regel wat er anders is, en de prijs vanaf als hij te koop is. Zonder andere versie in de gegevens: geen blok."""
+    ids = VERSIES.get(p["id"])
+    if not ids:
+        return ""
+    allen = [BY_ID[i] for i in ids] + [p]
+    dubbel = {}
+    for q in allen:
+        dubbel[q["naam"]] = dubbel.get(q["naam"], 0) + 1
+    rijen = []
+    for i in ids:
+        q = BY_ID[i]
+        naam_q = q["naam"] if dubbel[q["naam"]] == 1 else q["naam"] + ", " + " ".join(w if w == "de" else w[:1].upper() + w[1:] for w in versie_conc(q).lower().split())
+        k = koop_info(i)
+        prijs = prijs_regel(k) if k else "Nu niet te koop"
+        verschil = versie_verschil(p, q)
+        rijen.append(
+            f'<li class="pv-rij"><a class="pv-naam" href="{rel("/parfums/" + i + "/", base)}" data-umami-event="versie" data-umami-event-van="{p["id"]}">{esc(naam_q)}</a>'
+            f'<p class="pv-regel"><b>{esc(versie_conc(q))}.</b>{" " + esc(verschil) if verschil else ""}</p>'
+            f'<p class="pv-prijs{"" if k else " pv-prijs--geen"}">{prijs}</p></li>')
+    return (f'<section class="keus-deel pf-versies" aria-labelledby="versies-kop"><h2 id="versies-kop">Andere versies van deze geur</h2>'
+            f'<ul class="pv-lijst" role="list">{"".join(rijen)}</ul></section>')
+
 ZONDER_VERHAAL_TE_KOOP = []   # te koop, maar nog zonder geurverhaal: build.py meldt ze (Iris schrijft ze)
 
 def build_perfume_page(p):
@@ -2182,9 +2326,9 @@ def build_perfume_page(p):
 
     # Zo ruikt het, Past bij, Handig om te weten (alleen met verhaal). Zonder verhaal: familie en seizoen, rustig.
     if v:
-        geur = f'<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>{esc(v["z"])}</p></section>'
-        past = f'<section class="keus-deel keus-waarom" aria-labelledby="past-kop"><h2 id="past-kop">Past bij</h2><p class="past-bij">{esc(v["p"])}</p></section>' if v["p"] else ""
-        weten = f'<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>{esc(v["g"])}</p></aside>' if v["g"] else ""
+        geur = f'<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>{zin_met_links(v["z"], p, base, True)}</p></section>'
+        past = f'<section class="keus-deel keus-waarom" aria-labelledby="past-kop"><h2 id="past-kop">Past bij</h2><p class="past-bij">{zin_met_links(v["p"], p, base, True)}</p></section>' if v["p"] else ""
+        weten = f'<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>{zin_met_links(v["g"], p, base, True)}</p></aside>' if v["g"] else ""
     else:
         bijv = FAMILIE_BIJV.get(p.get("familie_hoofd"))
         zinnen = []
@@ -2202,7 +2346,7 @@ def build_perfume_page(p):
         past = weten = ""
     als_cadeau = CADEAU.get(p["id"], {}).get("als_cadeau")
     cadeau = (f'<section class="keus-deel pf-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2>'
-              f'<p>{esc(als_cadeau)}</p></section>') if als_cadeau else ""
+              f'<p>{zin_met_links(als_cadeau, p, base, True)}</p></section>') if als_cadeau else ""
 
     # Terug naar het overzicht waar hij staat. Unisex staat in allebei.
     wie = {"dames": ["haar"], "heren": ["hem"]}.get(p["geslacht"], ["haar", "hem"])
@@ -2259,7 +2403,7 @@ def build_perfume_page(p):
   </div>
 </section>
 <div class="breed pf-meer uk">
-  <div class="pf-tekst">{geur}{past}{cadeau}{weten}</div>
+  <div class="pf-tekst">{geur}{versies_html(p, base)}{past}{cadeau}{weten}</div>
   <div class="pf-noten">{noten_html(p)}{feiten_html}</div>
 </div>"""
 

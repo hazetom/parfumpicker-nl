@@ -20,6 +20,7 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `uitslag-andere-keuze` | geen | klik op een van de andere keuzes op de uitslag (foto, naam of Bekijk) | `uitslag.js`, `anderen()` |
 | `tip-boven-budget` | geen | klik op de tip iets boven het budget | `uitslag.js`, `tip()` |
 | `vergelijkbaar` | geen | klik op foto of naam van een vergelijkbare geur op een parfumpagina | `vergelijk_kaart_html()` (het gewone parfumkaartje) in build.py |
+| `versie` | `van` (het id van de parfumpagina waar het blokje staat) | klik op de naam van een versie in het blokje Andere versies van deze geur op een parfumpagina | `versies_html()` in build.py |
 | `kaart-lijstje` | geen | klik op foto of naam van een parfumkaartje in een lijstje, ook bij Onze keuze uit dit lijstje | `parfum_kaart_html(event="kaart-lijstje")` en `build_lijstjes()` in build.py |
 | `kaart-gids` | `blok` (`boven` bij In deze gids bovenaan; anders geen) | klik op foto of naam van een parfumkaartje in een gids: bij In deze gids, onder Genoemd in deze gids of als kaartje in de tekst (`[[parfum:id]]`) | `parfum_kaart_html(event="kaart-gids")` in `build_gidsen()` en `in_deze_gids_html()` |
 | `video-afgespeeld` | `start` (`vanzelf` als de video begon doordat hij in beeld kwam, `zelf` als de bezoeker op afspelen drukte) | de uitlegvideo op Home speelt, hooguit één keer per paginabezoek | `uitleg.js` |
