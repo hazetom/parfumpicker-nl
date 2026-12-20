@@ -20,13 +20,13 @@ Let wel op de sterkte. Je zit dicht bij elkaar, dus een geur die de hele kamer v
 
 ## Voor haar
 
-[Narciso Rodriguez For Her](parfum:narciso-rodriguez-for-her) draait om muskus, met in het begin zachte perzik. Het ruikt alsof het van haar eigen huid komt, maar dan net wat mooier. Wie iets zoeters zoekt, kijkt naar [La Vie Est Belle](parfum:lancome-la-vie-est-belle), dat naar praline en vanille ruikt. Houdt ze van warm en kruidig, dan past [Crystal Noir](parfum:versace-crystal-noir) van Versace, met gember, peper en gardenia.
+[Narciso Rodriguez For Her](parfum:narciso-rodriguez-for-her) draait om muskus. Zachte perzik zit in de topnoten, die je meteen ruikt, en de muskus in de basisnoten, die het langst blijven. Het ruikt alsof het van haar eigen huid komt, maar dan net wat mooier. Wie iets zoeters zoekt, kijkt naar [La Vie Est Belle](parfum:lancome-la-vie-est-belle), dat naar praline en vanille ruikt. Houdt ze van warm en kruidig, dan past [Crystal Noir](parfum:versace-crystal-noir) van Versace, met gember, peper en gardenia.
 
 [[parfum:narciso-rodriguez-for-her]]
 
 ## Voor hem
 
-[Stronger With You](parfum:armani-stronger-with-you) van Armani ruikt zoet en warm, een beetje als kruidkoek, en is na een uurtje vooral zachte vanille. Een tikje chiquer is [Dior Homme Intense](parfum:dior-homme-intense), met veel iris, dat zacht en poederig ruikt. Wil je iets droogs en houtigs, dan is [Boss Bottled Night](parfum:boss-bottled-night) een goede keus: eerst lavendel, daarna ceder- en sandelhout.
+[Stronger With You](parfum:armani-stronger-with-you) van Armani ruikt zoet en warm, een beetje als kruidkoek, en als basisnoot blijft zachte vanille over. Een tikje chiquer is [Dior Homme Intense](parfum:dior-homme-intense), met veel iris, dat zacht en poederig ruikt. Wil je iets droogs en houtigs, dan is [Boss Bottled Night](parfum:boss-bottled-night) een goede keus: lavendel in de topnoten, ceder- en sandelhout in de basisnoten.
 
 [[parfum:armani-stronger-with-you]]
 

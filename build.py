@@ -1756,9 +1756,15 @@ def _opsomming(delen):
     delen = list(delen)
     return delen[0] if len(delen) == 1 else ", ".join(delen[:-1]) + " en " + delen[-1]
 
-def _eerste_zin(tekst, max_len=160):
-    m = re.match(r".*?[.!?](?=\s|$)", tekst, re.S)
-    zin = (m.group(0) if m else tekst).strip()
+def _eerste_zin(tekst, max_len=160, min_len=70):
+    """De eerste zin, voor een meta-omschrijving. Is die korter dan min_len (zoals "Citroen en bergamot in de topnoten."),
+    dan komt de volgende zin erbij, zolang het onder max_len blijft."""
+    zinnen = [z.strip() for z in re.findall(r".*?[.!?](?=\s|$)", tekst, re.S)] or [tekst.strip()]
+    zin = zinnen[0]
+    for volgende in zinnen[1:]:
+        if len(zin) >= min_len:
+            break
+        zin = zin + " " + volgende   # te lang? Dan kort de regel hieronder hem netjes in.
     if len(zin) > max_len:
         zin = re.sub(r"\s+\S*$", "", zin[:max_len - 3]) + "..."
     return zin

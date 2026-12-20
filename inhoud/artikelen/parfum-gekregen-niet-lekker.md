@@ -16,7 +16,7 @@ Dat gebeurt vaker dan je denkt. Geur is persoonlijk, en wat de gever prachtig vo
 
 ## Geef de geur eerst een eerlijke kans
 
-Ruik je alleen aan de fles of de dop, dan ruik je alleen het begin. Dat begin is vaak het scherpst, met veel citrus, kruiden of alcohol. Na een half uur tot een uur verandert een parfum op je huid, en dan komen de bloemen, het hout of de vanille naar voren.
+Ruik je alleen aan de fles of de dop, dan ruik je alleen de topnoten: wat je meteen ruikt, en ook het eerst weer weg is. Die zijn vaak het scherpst, met veel citrus, kruiden of alcohol. Na een half uur tot een uur verandert een parfum op je huid. Dan komen de middennoten en de basisnoten naar voren, zoals bloemen, hout of vanille, en de basisnoten blijven het langst.
 
 Wil je de fles misschien ruilen, maak de doos dan nog niet open. Test met een monstertje als je dat hebt, of vraag in de winkel of je de geur op je huid mag proberen.
 

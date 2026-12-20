@@ -26,7 +26,7 @@ Bloemig past waarschijnlijk bij je als je van verse bloemen houdt, van zeep die 
 
 Deze familie heette vroeger oosters. Amber is een verzamelnaam voor warme, zwaardere geuren met vanille, hars, kruiden, tonkaboon of wierook. Je ruikt ze meestal lang.
 
-[Shalimar](parfum:guerlain-shalimar) van Guerlain, uit 1925, is de bekendste klassieker van deze familie. Het begint met bergamot, daarna komen iris en jasmijn, en aan het eind ruik je vanille, hars en een beetje rokerig leer. Ook de zoete geuren die naar iets eetbaars ruiken, rekenen wij tot amber. [Black Opium](parfum:ysl-black-opium) van Yves Saint Laurent is daar een bekend voorbeeld van, met koffie, vanille en witte bloemen.
+[Shalimar](parfum:guerlain-shalimar) van Guerlain, uit 1925, is de bekendste klassieker van deze familie. Elke geur verandert terwijl je hem draagt: de topnoten ruik je meteen, de middennoten na een tijdje, en de basisnoten blijven het langst. Bij Shalimar is bergamot de topnoot, iris en jasmijn zijn de middennoten, en als basisnoten ruik je vanille, hars en een beetje rokerig leer. Ook de zoete geuren die naar iets eetbaars ruiken, rekenen wij tot amber. [Black Opium](parfum:ysl-black-opium) van Yves Saint Laurent is daar een bekend voorbeeld van, met koffie, vanille en witte bloemen.
 
 Amber past bij je als je van warme geuren houdt, als frisse geuren je al gauw te licht zijn, of als je in de winter iets gezelligs wilt. In de zomer of in een kleine ruimte kan amber te veel worden, dus spuit dan wat minder.
 
@@ -34,7 +34,7 @@ Amber past bij je als je van warme geuren houdt, als frisse geuren je al gauw te
 
 Frisse geuren zijn licht. Ze draaien om citrus, zoals citroen, bergamot en grapefruit, om groene geuren zoals gras en kruiden, of om geuren die aan de zee doen denken. Ze ruiken schoon en zijn makkelijk te dragen: op kantoor, bij het sporten en op warme dagen. Omdat die lichte geurstoffen snel verdampen, ruik je frisse geuren meestal minder lang.
 
-[Light Blue](parfum:dolce-gabbana-light-blue) van Dolce & Gabbana is een bekende frisse damesgeur, met citroen en appel, en aan het eind cederhout.
+[Light Blue](parfum:dolce-gabbana-light-blue) van Dolce & Gabbana is een bekende frisse damesgeur, met citroen en appel als topnoten, en cederhout als basisnoot.
 
 Fris past bij je als je houdt van de geur van schone was of een net doorgesneden citroen, en als zware geuren je benauwen.
 
@@ -42,7 +42,7 @@ Fris past bij je als je houdt van de geur van schone was of een net doorgesneden
 
 Houtige geuren draaien om cederhout, sandelhout, vetiver, patchouli of eikenmos. Ze zijn warmer dan frisse geuren en droger dan ambergeuren. Veel mannen dragen houtige geuren, maar er zijn ook mooie voor vrouwen.
 
-In [Terre d'Hermès](parfum:hermes-terre-dhermes) ruik je goed hoe hout in een parfum ruikt. Het begint met grapefruit en sinaasappel, daarna komt peper, en aan het eind ruik je droge vetiver, een aards, wat grasachtig hout, en cederhout. [Chloé Nomade](parfum:chloe-nomade) is een houtige geur voor vrouwen. Die begint met sappige mirabelle, en daarna ruik je eikenmos en sandelhout.
+In [Terre d'Hermès](parfum:hermes-terre-dhermes) ruik je goed hoe hout in een parfum ruikt. De topnoten zijn grapefruit en sinaasappel, de middennoot is peper, en als basisnoten ruik je droge vetiver, een aards, wat grasachtig hout, en cederhout. [Chloé Nomade](parfum:chloe-nomade) is een houtige geur voor vrouwen. Die heeft sappige mirabelle als topnoot, en eikenmos en sandelhout als basisnoten.
 
 Houtig past bij je als je houdt van een boswandeling of een houtvuur, of gewoon van een rustige geur.
 
@@ -50,7 +50,7 @@ Houtig past bij je als je houdt van een boswandeling of een houtvuur, of gewoon 
 
 Weinig parfums passen netjes in één vakje. Een bloemige geur kan eindigen op vanille, een frisse geur op hout. Daarom zie je vaak combinaties als bloemig-fruitig of fris-kruidig. Wij geven elk parfum één hoofdfamilie, naar wat je het meest ruikt.
 
-Soms verrast dat. Een geur die jij bloemig zou noemen, kan bij ons onder amber staan, omdat je aan het eind vooral iets zoets of kruidigs ruikt.
+Soms verrast dat. Een geur die jij bloemig zou noemen, kan bij ons onder amber staan, omdat je in de basisnoten vooral iets zoets of kruidigs ruikt.
 
 ## Zo vind je jouw familie
 

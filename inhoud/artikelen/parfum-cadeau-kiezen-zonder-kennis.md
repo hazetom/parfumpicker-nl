@@ -29,7 +29,7 @@ Deze geuren laat je beter liggen:
 
 Voor een vrouw zit je met een lichte bloemengeur meestal goed. [Miss Dior Blooming Bouquet](parfum:dior-miss-dior-blooming-bouquet) draait om pioenroos en roos met wat mandarijn. Het is zacht en niet opdringerig, dus ook fijn op kantoor. [Narciso Rodriguez For Her Eau de Toilette](parfum:narciso-rodriguez-for-her-eau-de-toilette) is net zo rustig, met perzik, roos en muskus. Wil je een naam die bijna iedereen kent, neem dan [J'adore Eau de Toilette](parfum:dior-jadore-edt). Dat is de lichtere J'adore, met bergamot en witte bloemen.
 
-Voor een man kom je met fris en een beetje hout een heel eind. [Acqua di Giò](parfum:armani-acqua-di-gio) van Armani ruikt naar citroen, zee en rozemarijn. Schoon en niet te zwaar. [L'Homme](parfum:ysl-lhomme) van Yves Saint Laurent is wat netter, met bergamot, gember en cederhout. Geef je het cadeau in de winter, dan past [Boss Bottled](parfum:boss-bottled) goed. Die begint met appel en kaneel, en daarna ruik je sandelhout en vanille.
+Voor een man kom je met fris en een beetje hout een heel eind. [Acqua di Giò](parfum:armani-acqua-di-gio) van Armani ruikt naar citroen, zee en rozemarijn. Schoon en niet te zwaar. [L'Homme](parfum:ysl-lhomme) van Yves Saint Laurent is wat netter, met bergamot, gember en cederhout. Geef je het cadeau in de winter, dan past [Boss Bottled](parfum:boss-bottled) goed. Die heeft appel als topnoot, die je meteen ruikt, en kaneel als middennoot. Sandelhout en vanille zijn de basisnoten: die blijven het langst.
 
 ## Eau de toilette of eau de parfum?
 

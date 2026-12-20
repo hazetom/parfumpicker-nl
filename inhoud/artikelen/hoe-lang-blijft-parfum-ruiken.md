@@ -16,13 +16,13 @@ Meestal een beetje van alles. Hoe lang een geur blijft, hangt vooral af van wat 
 
 ## Het begint bij de geur zelf
 
-In elk parfum zitten lichte en zware geurstoffen. De lichte, zoals citroen, bergamot en grapefruit, ruik je meteen na het spuiten, en ze zijn ook als eerste weer weg. Daarna komen de bloemen en kruiden. Als laatste blijven de zware stoffen over, zoals hout, hars, vanille en muskus.
+In elk parfum zitten lichte en zware geurstoffen. De lichte, zoals citroen, bergamot en grapefruit, ruik je meteen na het spuiten. Dat zijn de topnoten, en ze zijn ook als eerste weer weg. Na een tijdje komen de middennoten, vaak bloemen en kruiden. Als laatste blijven de basisnoten over: de zware stoffen, zoals hout, hars, vanille en muskus. Die ruik je het langst.
 
 Een geur met vooral lichte stoffen ruik je dus minder lang. [Light Blue Pour Homme](parfum:dg-light-blue-homme) van Dolce & Gabbana is zo'n geur, met frisse citrus, jeneverbes en een beetje muskus. Heerlijk op een zomerdag, maar na een paar uur ruik je het alleen nog als je dichtbij komt. Bij [L'Eau par Kenzo pour Femme](parfum:kenzo-leau-par-kenzo) is dat net zo: mandarijn, pioenroos en lelie. Licht, en snel weer weg. Zo'n geur spuit je in de zomer gerust een keer bij.
 
-Aan de andere kant staan geuren die eindigen op iets zwaars en zoets. [Angel](parfum:mugler-angel) van Mugler, met patchouli, chocolade, vanille en karamel, blijft heel lang hangen en ruik je van ver. Ook [La Vie Est Belle](parfum:lancome-la-vie-est-belle) van Lancôme, met iris, praline en vanille, ruik je aan het eind van de dag vaak nog.
+Aan de andere kant staan geuren met zware, zoete basisnoten. [Angel](parfum:mugler-angel) van Mugler, met patchouli, chocolade, vanille en karamel als basisnoten, blijft heel lang hangen en ruik je van ver. Ook [La Vie Est Belle](parfum:lancome-la-vie-est-belle) van Lancôme, met iris, praline en vanille, ruik je aan het eind van de dag vaak nog.
 
-Daartussen zitten geuren die fris beginnen en op hout eindigen. [Terre d'Hermès](parfum:hermes-terre-dhermes) begint met grapefruit en sinaasappel en eindigt op vetiver en cederhout. Het frisse is na een tijdje weg, het hout blijft.
+Daartussen zitten geuren die fris beginnen en op hout eindigen. [Terre d'Hermès](parfum:hermes-terre-dhermes) heeft grapefruit en sinaasappel als topnoten, en vetiver en cederhout als basisnoten. De frisse topnoten zijn na een tijdje weg, het hout blijft.
 
 ## Eau de toilette of eau de parfum
 
