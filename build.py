@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-proef2-5"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-proef3-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -1476,7 +1476,7 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
 # drie ideeën per situatie, de geurrichtingen, bekende namen, lijstjes en gidsen, alle geuren (zoeken, filters, volgorde:
 # src/assets/js/overzicht.js) en de vragen. Zonder JavaScript staan alle kaartjes er, bekende namen eerst.
 RICHTING_VAN = {"Fris": "fris", "Bloemig": "bloemig", "Amber": "warm", "Houtachtig": "houtig"}
-RICHTING_LABEL = {"fris": "Fris", "bloemig": "Bloemig", "warm": "Warm", "houtig": "Houtig"}
+RICHTING_LABEL = {"fris": "Fris", "bloemig": "Bloemig", "warm": "Zoet en warm", "houtig": "Houtig"}
 ZOET_ACCORDS = {"zoet", "praline", "karamel"}
 
 def richting_kaart(p):
@@ -1485,7 +1485,7 @@ def richting_kaart(p):
     r = RICHTING_VAN.get(p["familie_hoofd"], "")
     zoet = any(a.lower() in ZOET_ACCORDS for a in p.get("accords", [])) or "gourmand" in (p.get("familie_sub") or "").lower()
     return f"{r} warm" if r and r != "warm" and zoet else r
-RICHTING_BIJV = {"fris": "frisse", "bloemig": "bloemige", "warm": "warme", "houtig": "houtige"}
+RICHTING_BIJV = {"fris": "frisse", "bloemig": "bloemige", "warm": "zoete en warme", "houtig": "houtige"}
 STERKTE_VAN = {"intiem": "subtiel", "licht": "subtiel", "gemiddeld": "gemiddeld", "sterk": "opvallend", "zeer sterk": "opvallend"}
 STERKTES = [("subtiel", "Subtiel"), ("gemiddeld", "Gemiddeld"), ("opvallend", "Opvallend")]
 SEIZOEN_GROEP = {"lente": "lente_zomer", "zomer": "lente_zomer", "herfst": "herfst_winter", "winter": "herfst_winter"}
@@ -1735,7 +1735,7 @@ def build_voor(wie):
     # 3. Geurrichtingen: een richting met minder dan drie koopbare geuren valt weg
     tegels = []
     for r in ("fris", "bloemig", "warm", "houtig"):
-        in_richting = [p for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == r]
+        in_richting = [p for p in lijst if r in richting_kaart(p).split()]   # zelfde telling als de lijst (zoete bloemengeuren tellen mee bij warm)
         if len(in_richting) < 3:
             continue
         voorbeelden = kies_voorbeelden([p for p in in_richting if p["id"] in VERHALEN] or in_richting, wie, getoond)

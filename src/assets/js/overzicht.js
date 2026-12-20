@@ -27,7 +27,7 @@
 
   /* ---------- tekst ---------- */
   const LABEL = {
-    richting: { fris: 'Fris', bloemig: 'Bloemig', warm: 'Warm', houtig: 'Houtig' },
+    richting: { fris: 'Fris', bloemig: 'Bloemig', warm: 'Zoet en warm', houtig: 'Houtig' },
     seizoen: { lente_zomer: 'Lente en zomer', herfst_winter: 'Herfst en winter' },
     moment: { dagelijks: 'Elke dag', kantoor: 'Op kantoor', avond: '\u2019s\u00a0Avonds', uitgaan: 'Uitgaan' },
     sterkte: { subtiel: 'Subtiel', gemiddeld: 'Gemiddeld', opvallend: 'Opvallend' }

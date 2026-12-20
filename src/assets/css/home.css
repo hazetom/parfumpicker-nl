@@ -82,10 +82,12 @@
 /* De knop zelf is maar één regel hoog; padding met een even grote negatieve marge maakt het tikvlak 32 px zonder ruimte te kosten. */
 .wz-nu-knop {
   display: inline-block; padding: 6px 0; margin: -6px 0; border: 0; background: none; cursor: pointer; text-align: left;
-  font: 600 14px/1.4 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold);
+  font: 700 15px/1.3 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold);   /* 15 x 1,3 = even hoog als 14 x 1,4: niets verspringt */
   text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
 .wz-nu-knop:hover { text-decoration-color: var(--ink); }
+/* Een pijl erachter, zodat het een stap vooruit leest en niet wegvalt naast Volgende (proef ronde 3). */
+.wz-nu-knop::after { content: "\00a0\2192"; text-decoration: none; display: inline-block; color: var(--gold-dark); }
 .wz-app[data-stap="1"] .wz-nu, .wz-app[data-stap="7"] .wz-nu { display: none; }
 .wz-app[data-stap="6"] .wz-nu { visibility: hidden; }
 /* Op de telefoon staat de band vast onderin. De regel erbij mag hem niet hoger maken, anders schuift de onderste rij antwoorden

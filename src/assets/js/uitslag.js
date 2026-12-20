@@ -63,7 +63,7 @@
     var pron = s.voor === 'hem' ? 'Hij' : s.voor === 'haar' ? 'Ze' : null;
     if (s.voor === 'haar') zin.push('Voor haar.');
     else if (s.voor === 'hem') zin.push('Voor hem.');
-    else if (s.voor === 'zelf') zin.push(s.wie === 'dames' ? 'Voor jezelf, uit de damesgeuren.' : s.wie === 'heren' ? 'Voor jezelf, uit de herengeuren.' : 'Voor jezelf.');
+    else if (s.voor === 'zelf') zin.push(WIE_OPEN ? 'Voor jezelf.' : s.wie === 'dames' ? 'Voor jezelf, uit de damesgeuren.' : s.wie === 'heren' ? 'Voor jezelf, uit de herengeuren.' : 'Voor jezelf.');   // met de vraag erachter blijft de zin gelijk
     var namen = s.geuren.map(function (id) { var p = perId[id]; return p ? kort(p.naam) : null; }).filter(Boolean);
     if (namen.length) zin.push((pron ? pron + ' draagt ' : 'Je draagt ') + opsomming(namen) + '.');
     else if (s.geurWeetNiet && s.richting && RICHTING_ZIN[s.richting]) zin.push(RICHTING_ZIN[s.richting] + '.');
@@ -108,14 +108,22 @@
   // anders onder de koopknop, zodat die op een kleine telefoon (390 x 664) in het eerste scherm blijft. Na een tik blijft de rij
   // waar hij stond, dus er verspringt niets. Review 20-12.
   var BUDGET_BOVEN = null;
+  // Voor jezelf zonder keuze tussen dames- en herengeuren: een korte vraag in de samenvatting (proef ronde 3: een vrouw kreeg Cool Water).
+  // Eén keer bepaald bij het laden, zodat de regel na een tik blijft staan.
+  var WIE_OPEN = null;
+  function wieVraag(s) {
+    var k = function (w, t) { return '<button type="button" class="uk-wie-knop" data-uk-wie="' + w + '" aria-pressed="' + (s.wie === w) + '">' + t + '</button>'; };
+    return ' <span class="uk-wie">Alleen ' + k('dames', 'damesgeuren') + ' of ' + k('heren', 'herengeuren') + '?</span>';
+  }
   function bovenregel(r, p) {
     if (BUDGET_BOVEN === null) BUDGET_BOVEN = r.s.budget === undefined;
+    if (WIE_OPEN === null) WIE_OPEN = r.s.voor === 'zelf' && !r.s.wie;
     var tekst = samenvatting(r.s);
     var href = CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak';
     // Stuur deze uitslag door: hoog op de pagina, doet hetzelfde als de knoppen onderaan (deelKnoppen). De tweede tekst staat
     // op dezelfde plek (CSS), zodat de knop niet breder wordt als hij "Link gekopieerd" zegt.
     var deel = '<button type="button" class="uk-deel-boven" data-deel-boven><svg aria-hidden="true"><use href="#delen"/></svg><span class="uk-deel-tekst"><span data-deel-label>Stuur deze uitslag door</span><span class="uk-deel-klaar" aria-hidden="true">Link gekopieerd</span></span></button>';
-    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') +
+    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + (WIE_OPEN ? wieVraag(r.s) : '') + '</p>' : '<p>Je hebt nog niets verteld.</p>') +
       '<span class="samen-acties"><a href="' + esc(href) + '" aria-label="Antwoorden aanpassen">Aanpassen</a>' + (p ? deel + '<span class="vh" role="status" data-deel-melding></span>' : '') + '</span></div>' +
       (!p || BUDGET_BOVEN ? budgetRij(r.s) : '') +
       (meldingen.length ? '<div class="uk-meldingen">' + meldingen.map(function (m) { return '<p class="uk-melding">' + m + '</p>'; }).join('') + '</div>' : '');
@@ -447,7 +455,7 @@
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie) + (a.voor === 'zelf' ? ', ' + ({dames: 'damesgeur', heren: 'herengeur', unisex: 'voor haar en hem'}[p.geslacht] || '') : '')).replace(/, $/, '') + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie, a) + kloonRegel(u) + ideeen(a, p) + hielpBlok() + onderkant(u, r);
     koopbalk(p, eerste.koop, keuze);
     deelKnoppen(p);
@@ -533,6 +541,9 @@
     toon(r, u, eerste);
     kopieer();
     budgetKnoppen();
+    Array.prototype.forEach.call(wortel.querySelectorAll('[data-uk-wie]'), function (knop) {
+      knop.addEventListener('click', function () { kiesWie(knop.dataset.ukWie); });
+    });
   }
 
   /* Een tik op een budget: zet het in het adres (replaceState, zodat de terugknop de bezoeker niet door elke budgetkeuze laat lopen)
@@ -541,6 +552,25 @@
     Array.prototype.forEach.call(wortel.querySelectorAll('[data-uk-budget]'), function (knop) {
       knop.addEventListener('click', function () { kiesBudget(knop.dataset.ukBudget); });
     });
+  }
+  function kiesWie(w) {
+    var nieuw = r.s.wie === w ? undefined : w;
+    var voor = wortel.querySelector('[data-uk-wie="' + w + '"]');
+    var top0 = voor ? voor.getBoundingClientRect().top : null;
+    r.s.wie = nieuw; EERSTE_LINK = null;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (nieuw) q.set('wie', nieuw); else q.delete('wie');
+      q.delete('eerste');
+      history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q.toString().replace(/%2C/g, ',') : '') + location.hash);
+    } catch (e) { /* zonder adres werkt de uitslag nog steeds */ }
+    if (nieuw) M.event('uitslag-wie', { wie: nieuw });
+    teken(false);
+    var na = wortel.querySelector('[data-uk-wie="' + w + '"]');
+    if (na) {
+      if (top0 !== null) { var d = na.getBoundingClientRect().top - top0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); }
+      na.focus({ preventScroll: true });
+    }
   }
   function kiesBudget(waarde) {
     var w = waarde === 'geen' ? null : Number(waarde);
