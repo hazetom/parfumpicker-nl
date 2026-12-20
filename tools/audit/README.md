@@ -7,7 +7,7 @@ Bouw eerst de site: `python build.py`.
 - `wizard-check.js`: de belangrijkste controle. Loopt twaalf verschillende zoekopdrachten van begin tot eind door op Home door echt
   te klikken (voor haar, hem en jezelf; met en zonder bekende geur; verschillende karakters, sterktes, momenten, seizoenen en
   budgetstappen; "Weet ik niet"; de terugknop in het venster en die van de browser; de uitweg "Laat nu al de uitslag zien" bij
-  vraag 2 en vraag 4, die in beeld moet staan, de rest als Weet ik niet meegeeft en met Umami telt), op telefoon (390x844) en
+  vraag 2 en vraag 4, die in beeld moet staan, de rest als Weet ik niet meegeeft, het budget open laat en met Umami telt; daarna kiest hij op de uitslag "Tot € 40" en haalt dat weer weg, zonder herladen), op telefoon (390x844) en
   desktop (1440x900). De echte teller laadt het script niet; een nepteller vangt de events op.
   Per zoekopdracht moet de uitslag op `/uitslag/` laden met een eerste keuze met naam, prijs en koopknop, zonder `%`, "punten",
   `undefined`, `NaN` of `null`, zonder consolefouten en zonder horizontale overloop, en de link opnieuw openen moet dezelfde

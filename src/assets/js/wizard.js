@@ -136,7 +136,8 @@
   flesVak.innerHTML = Fles.svg({ vulling: .55 });
   const fles = () => flesVak.querySelector('svg');
   const zinEl = $('[data-wz-zin]'), richtingEl = $('[data-wz-richting]'), getalEl = $('[data-wz-getal]'), meld = $('[data-wz-meld]');
-  const aantalTekstEl = $('[data-wz-tekst-aantal]');
+  const aantalTekstEl = $('[data-wz-tekst-aantal]'), talEl = aantalTekstEl.parentElement;
+  const VOLGORDE_ZIN = 'Dit bepaalt de volgorde';
   let getal = Number(getalEl.textContent) || 0, getalAnim = 0;
   function telNaar(doel) {
     cancelAnimationFrame(getalAnim);
@@ -193,7 +194,11 @@
   function toonLive() {
     const start = huidig === 1;
     zinEl.hidden = start || zinEl.classList.contains('wz-leeg');
-    aantalTekstEl.textContent = start ? aantalTekstEl.dataset.start : (laatsteTeKoop === 1 ? 'parfum past nog' : 'parfums passen nog');
+    // Vraag 3 tot en met 5 veranderen de volgorde van de uitslag, niet het aantal dat past. Een getal dat dan stil blijft staan, lijkt
+    // alsof het antwoord niets doet: daar zeggen we wat het antwoord wel doet. De regel is even hoog als het getal (CSS), dus niets verspringt.
+    const volgorde = huidig >= 3 && huidig <= 5;
+    talEl.classList.toggle('wz-tal--volgorde', volgorde);
+    aantalTekstEl.textContent = start ? aantalTekstEl.dataset.start : volgorde ? VOLGORDE_ZIN : (laatsteTeKoop === 1 ? 'parfum past nog' : 'parfums passen nog');
     richtingEl.textContent = start ? 'Bij elk antwoord kleurt dit flesje mee.' : (laatsteRichting || 'Nog alle kanten op');
   }
 
@@ -210,7 +215,7 @@
       toonLive();
       const zin = zinTekst();
       // Pas melden na een antwoord, niet bij het laden van de pagina.
-      if (melden && (zin || meld.textContent)) meld.textContent = (zin ? zin + '. ' : '') + `Nog ${u.teKoop} ${u.teKoop === 1 ? 'parfum past' : 'parfums passen'}. ${laatsteRichting}.`;
+      if (melden && (zin || meld.textContent)) meld.textContent = (zin ? zin + '. ' : '') + (huidig >= 3 && huidig <= 5 ? VOLGORDE_ZIN + '. ' : `Nog ${u.teKoop} ${u.teKoop === 1 ? 'parfum past' : 'parfums passen'}. `) + `${laatsteRichting}.`;
       return u;
     }).catch(() => { laatsteRichting = ''; toonLive(); return null; });
   }
@@ -636,7 +641,7 @@
   $('.wz-overslaan').addEventListener('click', naarUitslag);
 
   /* ---------- de uitweg: vanaf vraag 2 meteen de uitslag, met de antwoorden tot nu toe ----------
-     Wat nog open staat, telt als Weet ik niet (bij het budget: maakt niet uit). Het rekenmoment slaan we over: wie dit kiest, wil snel.
+     Wat nog open staat, telt als Weet ik niet (het budget blijft open: kies je op de uitslag). Het rekenmoment slaan we over: wie dit kiest, wil snel.
      De toestand in de wizard zelf blijft zoals hij was, zodat de terugknop van de browser hier weer uitkomt. */
   const nuKnop = $('[data-wz-nu]');
   nuKnop.addEventListener('click', () => {
@@ -646,7 +651,7 @@
     if (!A.beantwoord[3](T)) T.karakter = [];
     if (!A.beantwoord[4](T)) T.sterkte = 'weetniet';
     if (!A.beantwoord[5](T)) T.moment = [];
-    if (!A.beantwoord[6](T)) T.budget = null;
+    // Het budget blijft open als de bezoeker het nog niet gaf: de uitslag zegt dat eerlijk en laat het daar kiezen.
     gestart();
     M.event('wizard-nu-uitslag', { vraag: huidig });
     stopRekenen();
