@@ -1,0 +1,158 @@
+{
+ "stappen": [
+  {
+   "teKoop": 110,
+   "fam": {
+    "fris": 16,
+    "bloemig": 66,
+    "warm": 21,
+    "hout": 7
+   }
+  },
+  {
+   "teKoop": 109,
+   "fam": {
+    "fris": 0,
+    "bloemig": 9,
+    "warm": 0,
+    "hout": 1
+   }
+  },
+  {
+   "teKoop": 109,
+   "fam": {
+    "fris": 0,
+    "bloemig": 10,
+    "warm": 0,
+    "hout": 0
+   }
+  },
+  {
+   "teKoop": 109,
+   "fam": {
+    "fris": 0,
+    "bloemig": 10,
+    "warm": 0,
+    "hout": 0
+   }
+  },
+  {
+   "teKoop": 109,
+   "fam": {
+    "fris": 0,
+    "bloemig": 10,
+    "warm": 0,
+    "hout": 0
+   }
+  },
+  {
+   "teKoop": 70,
+   "fam": {
+    "fris": 0,
+    "bloemig": 10,
+    "warm": 0,
+    "hout": 0
+   }
+  }
+ ],
+ "trechter": {
+  "totaal": 752,
+  "voorWie": 370,
+  "kandidaten": 334,
+  "binnenBudget": 209,
+  "teKoop": 70,
+  "volledig": 0,
+  "goed": 0,
+  "apartGezet": {
+   "zelfdeGeur": 0,
+   "alternatieven": 35
+  }
+ },
+ "winnaar": {
+  "id": "kenzo-amour",
+  "punten": 7.679945055,
+  "puntenTonen": 7.6,
+  "percentage": 69,
+  "gelijkMetVorige": false,
+  "criteria": [
+   {
+    "sleutel": "gelijkenis",
+    "gewicht": 5,
+    "score": 0.3359890109890108,
+    "punten": 1.679945055,
+    "ruw": 0.3175961538461538,
+    "niveau": "overlap",
+    "met": "lancome-la-vie-est-belle",
+    "gedeeld": [
+     "vanille",
+     "jasmijn"
+    ],
+    "tekst": "Enige overlap met La Vie Est Belle: deelt vanille en jasmijn"
+   },
+   {
+    "sleutel": "karakter",
+    "gewicht": 3,
+    "score": 1,
+    "punten": 3,
+    "raak": [
+     "elegant",
+     "speels"
+    ],
+    "mis": [],
+    "tekst": "Past bij elegant en speels"
+   },
+   {
+    "sleutel": "sterkte",
+    "gewicht": 2,
+    "score": 1,
+    "punten": 2,
+    "sterkte": "subtiel",
+    "klasse": "subtiel",
+    "tekst": "Heeft de sterkte die je koos: subtiel"
+   },
+   {
+    "sleutel": "moment",
+    "gewicht": 1,
+    "score": 1,
+    "punten": 1,
+    "raak": [
+     "dagelijks"
+    ],
+    "mis": [],
+    "tekst": "Past bij dagelijks gebruik"
+   }
+  ],
+  "koop": {
+   "vanaf": 58.4,
+   "vanafMl": 30,
+   "maat": {
+    "ml": 30,
+    "prijs": 58.4,
+    "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+   },
+   "maten": [
+    {
+     "ml": 30,
+     "prijs": 58.4,
+     "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+    },
+    {
+     "ml": 50,
+     "prijs": 82.4,
+     "url": "https://www.awin1.com/pclick.php?p=35039340937&a=879793&m=16319"
+    }
+   ],
+   "winkel": "ICI Paris XL",
+   "bijgewerkt": "2026-12-09",
+   "levertijd": "1 tot 2 werkdagen"
+  },
+  "redenen": [
+   "Er zijn geuren die meer op La Vie Est Belle lijken, maar deze past het best bij al je andere antwoorden.",
+   "Je zocht iets elegants en speels. Dat is deze.",
+   "Zacht, en fijn van dichtbij."
+  ],
+  "goedOmTeWeten": null,
+  "gelijkeStand": false
+ },
+ "winnaarFamilie": "Bloemig"
+}

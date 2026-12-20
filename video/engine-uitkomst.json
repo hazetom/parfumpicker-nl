@@ -1,0 +1,1963 @@
+{
+ "referenties": [
+  {
+   "id": "lancome-la-vie-est-belle",
+   "naam": "La Vie Est Belle",
+   "merk": "Lancôme"
+  }
+ ],
+ "trechter": {
+  "totaal": 752,
+  "voorWie": 370,
+  "kandidaten": 334,
+  "binnenBudget": 209,
+  "teKoop": 70,
+  "volledig": 0,
+  "goed": 0,
+  "apartGezet": {
+   "zelfdeGeur": 0,
+   "alternatieven": 35
+  }
+ },
+ "maximum": 11,
+ "weinigInfo": false,
+ "top": [
+  {
+   "id": "kenzo-amour",
+   "punten": 7.679945055,
+   "puntenTonen": 7.6,
+   "percentage": 69,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.3359890109890108,
+     "punten": 1.679945055,
+     "ruw": 0.3175961538461538,
+     "niveau": "overlap",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "jasmijn"
+     ],
+     "tekst": "Enige overlap met La Vie Est Belle: deelt vanille en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 58.4,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 58.4,
+     "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 58.4,
+      "url": "https://www.awin1.com/pclick.php?p=35226099987&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 82.4,
+      "url": "https://www.awin1.com/pclick.php?p=35039340937&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Er zijn geuren die meer op La Vie Est Belle lijken, maar deze past het best bij al je andere antwoorden.",
+    "Je zocht iets elegants en speels. Dat is deze.",
+    "Zacht, en fijn van dichtbij."
+   ],
+   "goedOmTeWeten": null,
+   "gelijkeStand": false
+  },
+  {
+   "id": "giorgio-armani-my-way",
+   "punten": 6.660714286,
+   "puntenTonen": 6.6,
+   "percentage": 60,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.43214285714285694,
+     "punten": 2.160714286,
+     "ruw": 0.35124999999999995,
+     "niveau": "overlap",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "oranjebloesem",
+      "jasmijn"
+     ],
+     "tekst": "Enige overlap met La Vie Est Belle: deelt vanille, oranjebloesem en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 74.4,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 74.4,
+     "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 74.4,
+      "url": "https://www.awin1.com/pclick.php?p=27075281933&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 109.6,
+      "url": "https://www.awin1.com/pclick.php?p=27075281935&a=879793&m=16319"
+     },
+     {
+      "ml": 90,
+      "prijs": 150.4,
+      "url": "https://www.awin1.com/pclick.php?p=27075281931&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Alleen wie vlakbij komt, ruikt hem.",
+    "Het elegante dat je noemde, zit hier mooi in.",
+    "Past goed bij een gewone dag."
+   ],
+   "goedOmTeWeten": null,
+   "gelijkeStand": false
+  },
+  {
+   "id": "cacharel-amor-amor",
+   "punten": 6.30952381,
+   "puntenTonen": 6.3,
+   "percentage": 57,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.5619047619047617,
+     "punten": 2.80952381,
+     "ruw": 0.3966666666666666,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille",
+      "oranjebloesem",
+      "praline"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "speels"
+     ],
+     "mis": [
+      "elegant"
+     ],
+     "tekst": "Past bij speels, minder bij elegant"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 39.2,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 50,
+     "prijs": 60,
+     "url": "https://www.awin1.com/pclick.php?p=23404448159&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 39.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404448157&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 60,
+      "url": "https://www.awin1.com/pclick.php?p=23404448159&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 88,
+      "url": "https://www.awin1.com/pclick.php?p=23404448155&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Dat zoet ken je van La Vie Est Belle. Deze doet er iets eigens mee.",
+    "Je noemde iets speels. Dat ruik je hier terug.",
+    "Doet het goed op een gewone dag, zoals je zocht."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "dior-miss-dior-edp",
+   "punten": 6.29532967,
+   "puntenTonen": 6.2,
+   "percentage": 56,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.25906593406593403,
+     "punten": 1.29532967,
+     "ruw": 0.2906730769230769,
+     "niveau": "overlap",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "patchouli"
+     ],
+     "tekst": "Enige overlap met La Vie Est Belle: deelt patchouli"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 73.2,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 73.2,
+     "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 73.2,
+      "url": "https://www.awin1.com/pclick.php?p=45697662917&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 106,
+      "url": "https://www.awin1.com/pclick.php?p=45697662918&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 146.4,
+      "url": "https://www.awin1.com/pclick.php?p=45697662916&a=879793&m=16319"
+     },
+     {
+      "ml": 150,
+      "prijs": 180.8,
+      "url": "https://www.awin1.com/pclick.php?p=45697662919&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Je zocht iets elegants en speels. Dat is deze.",
+    "Doet het goed op een gewone dag, zoals je zocht."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "dior-pure-poison",
+   "punten": 6.006493506,
+   "puntenTonen": 6,
+   "percentage": 54,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.7012987012987012,
+     "punten": 3.506493506,
+     "ruw": 0.44545454545454544,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille",
+      "oranjebloesem"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 73.16,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 73.16,
+     "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 73.16,
+      "url": "https://www.awin1.com/pclick.php?p=41802063682&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 105.88,
+      "url": "https://www.awin1.com/pclick.php?p=34846111731&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 146.36,
+      "url": "https://www.awin1.com/pclick.php?p=34889618401&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Deze heeft iets van La Vie Est Belle, ook zoet, maar niet hetzelfde.",
+    "Het elegante dat je noemde, zit hier mooi in."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "dior-miss-dior-blooming-bouquet",
+   "punten": 6,
+   "puntenTonen": 6,
+   "percentage": 54,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0,
+     "punten": 0,
+     "ruw": 0.18000000000000002,
+     "niveau": "geen",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [],
+     "tekst": "Geen gedeelde geurnoten met La Vie Est Belle"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 65.44,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 65.44,
+     "url": "https://www.awin1.com/pclick.php?p=35028958057&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 65.44,
+      "url": "https://www.awin1.com/pclick.php?p=35028958057&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 91.24,
+      "url": "https://www.awin1.com/pclick.php?p=35028958055&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 126.52,
+      "url": "https://www.awin1.com/pclick.php?p=35028958051&a=879793&m=16319"
+     },
+     {
+      "ml": 150,
+      "prijs": 151.52,
+      "url": "https://www.awin1.com/pclick.php?p=43156595250&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Je zocht iets elegants en speels. Dat is deze.",
+    "Zacht, en fijn van dichtbij.",
+    "Een geur voor een gewone dag."
+   ],
+   "goedOmTeWeten": null,
+   "gelijkeStand": false
+  },
+  {
+   "id": "cacharel-eden",
+   "punten": 5.928571429,
+   "puntenTonen": 5.9,
+   "percentage": 53,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.4857142857142856,
+     "punten": 2.428571429,
+     "ruw": 0.37,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn en vanille"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "speels"
+     ],
+     "mis": [
+      "elegant"
+     ],
+     "tekst": "Past bij speels, minder bij elegant"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 76,
+    "vanafMl": 50,
+    "maat": {
+     "ml": 50,
+     "prijs": 76,
+     "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 50,
+      "prijs": 76,
+      "url": "https://www.awin1.com/pclick.php?p=31421809587&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Deze heeft het speelse dat je zocht.",
+    "Op zijn best op een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "elie-saab-le-parfum",
+   "punten": 5.746753247,
+   "puntenTonen": 5.7,
+   "percentage": 51,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.6493506493506492,
+     "punten": 3.246753247,
+     "ruw": 0.42727272727272725,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "oranjebloesem",
+      "peer",
+      "jasmijn",
+      "patchouli"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt oranjebloesem, peer en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 57.6,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 57.6,
+     "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 57.6,
+      "url": "https://www.awin1.com/pclick.php?p=31997652435&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 88,
+      "url": "https://www.awin1.com/pclick.php?p=23404450317&a=879793&m=16319"
+     },
+     {
+      "ml": 90,
+      "prijs": 113.6,
+      "url": "https://www.awin1.com/pclick.php?p=35028955377&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Familie van La Vie Est Belle: ook poederig, maar met een eigen karakter.",
+    "Het elegante dat je zocht zit er in."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "gucci-flora-gorgeous-gardenia",
+   "punten": 5.67032967,
+   "puntenTonen": 5.6,
+   "percentage": 50,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.13406593406593406,
+     "punten": 0.67032967,
+     "ruw": 0.24692307692307694,
+     "niveau": "geen",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "zwarte bes"
+     ],
+     "tekst": "Weinig overlap met La Vie Est Belle"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 64.8,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 64.8,
+     "url": "https://www.awin1.com/pclick.php?p=30206327981&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 64.8,
+      "url": "https://www.awin1.com/pclick.php?p=30206327981&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 94.4,
+      "url": "https://www.awin1.com/pclick.php?p=30206301389&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 131.2,
+      "url": "https://www.awin1.com/pclick.php?p=30206300369&a=879793&m=16319"
+     },
+     {
+      "ml": 150,
+      "prijs": 160.8,
+      "url": "https://www.awin1.com/pclick.php?p=37523468196&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Je zocht iets elegants en speels. Dat is deze.",
+    "Mooi voor een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  },
+  {
+   "id": "elie-saab-girl-of-now-forever",
+   "punten": 5.657467532,
+   "puntenTonen": 5.6,
+   "percentage": 50,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.6314935064935064,
+     "punten": 3.157467532,
+     "ruw": 0.42102272727272727,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "zwarte bes",
+      "jasmijn",
+      "oranjebloesem"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt vanille, zwarte bes en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": {
+    "vanaf": 53.6,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 50,
+     "prijs": 77.6,
+     "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 53.6,
+      "url": "https://www.awin1.com/pclick.php?p=23404470155&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 77.6,
+      "url": "https://www.awin1.com/pclick.php?p=33542437961&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   },
+   "redenen": [
+    "Familie van La Vie Est Belle: ook poederig, maar met een eigen karakter.",
+    "Je noemde iets elegants. Dat ruik je hier terug."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "gelijkeStand": false
+  }
+ ],
+ "zonderPrijs": [
+  {
+   "id": "ariana-grande-ari",
+   "punten": 8.160714286,
+   "puntenTonen": 8.1,
+   "percentage": 73,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.43214285714285694,
+     "punten": 2.160714286,
+     "ruw": 0.35124999999999995,
+     "niveau": "overlap",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "peer",
+      "jasmijn"
+     ],
+     "tekst": "Enige overlap met La Vie Est Belle: deelt vanille, peer en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Elegant en speels: dat zocht je, en dat krijg je hier.",
+    "Rustig en dichtbij, precies wat je zocht.",
+    "Doet het goed op een gewone dag, zoals je zocht."
+   ],
+   "goedOmTeWeten": null,
+   "prijsklasse": "€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "juicy-couture-couture-couture",
+   "punten": 7.714285714,
+   "puntenTonen": 7.7,
+   "percentage": 70,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.5428571428571428,
+     "punten": 2.714285714,
+     "ruw": 0.39,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille",
+      "oranjebloesem"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Iets elegants en speels, zei je. Dat is deze geur ten voeten uit.",
+    "Deze heeft iets van La Vie Est Belle, ook poederig, maar niet hetzelfde.",
+    "Op zijn best op een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "azzaro-couture",
+   "punten": 7.5,
+   "puntenTonen": 7.5,
+   "percentage": 68,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 1,
+     "punten": 5,
+     "ruw": 0.5916666666666667,
+     "niveau": "sterk",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "iris",
+      "jasmijn",
+      "vanille",
+      "oranjebloesem"
+     ],
+     "tekst": "Sterk verwant aan La Vie Est Belle: deelt iris, jasmijn en vanille"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Staat La Vie Est Belle al in de kast, dan klopt dit: ook poederig en zoet.",
+    "Je noemde iets elegants. Dat ruik je hier terug."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "chopard-enchanted",
+   "punten": 7.483516484,
+   "puntenTonen": 7.4,
+   "percentage": 67,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.49670329670329655,
+     "punten": 2.483516484,
+     "ruw": 0.37384615384615383,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn en vanille"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Iets elegants en speels, zei je. Dat is deze geur ten voeten uit.",
+    "Past goed bij een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "moschino-couture",
+   "punten": 6.892857143,
+   "puntenTonen": 6.8,
+   "percentage": 61,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.6785714285714285,
+     "punten": 3.392857143,
+     "ruw": 0.4375,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "jasmijn",
+      "vanille",
+      "oranjebloesem"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt jasmijn, vanille en oranjebloesem"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "speels"
+     ],
+     "mis": [
+      "elegant"
+     ],
+     "tekst": "Past bij speels, minder bij elegant"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Je herkent La Vie Est Belle in het poederige, al gaat deze net een andere kant op.",
+    "Deze heeft het speelse dat je zocht.",
+    "Doet het goed op een gewone dag, zoals je zocht."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "azzaro-wanted-girl",
+   "punten": 6.785714286,
+   "puntenTonen": 6.7,
+   "percentage": 60,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.657142857142857,
+     "punten": 3.285714286,
+     "ruw": 0.43,
+     "niveau": "verwant",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "praline",
+      "jasmijn",
+      "peer",
+      "oranjebloesem"
+     ],
+     "tekst": "Verwant aan La Vie Est Belle: deelt vanille, praline en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "speels"
+     ],
+     "mis": [
+      "elegant"
+     ],
+     "tekst": "Past bij speels, minder bij elegant"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Net als La Vie Est Belle heeft deze een zoete kant, maar hij slaat zijn eigen weg in.",
+    "Het speelse dat je noemde, zit hier mooi in.",
+    "Een geur voor een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "montblanc-signature",
+   "punten": 6.679945055,
+   "puntenTonen": 6.6,
+   "percentage": 60,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.3359890109890108,
+     "punten": 1.679945055,
+     "ruw": 0.3175961538461538,
+     "niveau": "overlap",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "vanille",
+      "jasmijn"
+     ],
+     "tekst": "Enige overlap met La Vie Est Belle: deelt vanille en jasmijn"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Dit is wat je beschreef: elegant en speels.",
+    "Past goed bij een gewone dag."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "emporio-armani-diamonds",
+   "punten": 6.285714286,
+   "puntenTonen": 6.2,
+   "percentage": 56,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.057142857142857106,
+     "punten": 0.285714286,
+     "ruw": 0.22,
+     "niveau": "geen",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [],
+     "tekst": "Geen gedeelde geurnoten met La Vie Est Belle"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Je zocht iets elegants en speels. Dat is deze.",
+    "Alleen wie vlakbij komt, ruikt hem.",
+    "Doet het goed op een gewone dag, zoals je zocht."
+   ],
+   "goedOmTeWeten": null,
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "prada-candy-florale",
+   "punten": 6.098901099,
+   "puntenTonen": 6,
+   "percentage": 54,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0.019780219780219772,
+     "punten": 0.098901099,
+     "ruw": 0.20692307692307693,
+     "niveau": "geen",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "oranjebloesem"
+     ],
+     "tekst": "Weinig overlap met La Vie Est Belle"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Iets elegants en speels, zei je. Dat is deze geur ten voeten uit.",
+    "Heel rustig: alleen wie dichtbij staat ruikt hem.",
+    "Een geur voor een gewone dag."
+   ],
+   "goedOmTeWeten": null,
+   "prijsklasse": "€€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "elie-saab-le-parfum-rose-couture",
+   "punten": 6,
+   "puntenTonen": 6,
+   "percentage": 54,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 0,
+     "punten": 0,
+     "ruw": 0.1935897435897436,
+     "niveau": "geen",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "oranjebloesem"
+     ],
+     "tekst": "Weinig overlap met La Vie Est Belle"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 1,
+     "punten": 3,
+     "raak": [
+      "elegant",
+      "speels"
+     ],
+     "mis": [],
+     "tekst": "Past bij elegant en speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 1,
+     "punten": 2,
+     "sterkte": "subtiel",
+     "klasse": "subtiel",
+     "tekst": "Heeft de sterkte die je koos: subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 1,
+     "punten": 1,
+     "raak": [
+      "dagelijks"
+     ],
+     "mis": [],
+     "tekst": "Past bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Als je elegant en speels in een flesje vraagt, kom je hier uit.",
+    "Hij blijft op de achtergrond, zoals je vroeg.",
+    "Op zijn best op een gewone dag."
+   ],
+   "goedOmTeWeten": null,
+   "prijsklasse": "€€",
+   "gelijkeStand": true
+  }
+ ],
+ "tips": [
+  {
+   "id": "armaf-odyssey-mademoiselle",
+   "punten": 7.5,
+   "puntenTonen": 7.5,
+   "percentage": 68,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 1,
+     "punten": 5,
+     "ruw": 0.5797222222222221,
+     "niveau": "sterk",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "praline",
+      "vanille",
+      "zwarte bes",
+      "peer",
+      "jasmijn",
+      "iris",
+      "patchouli"
+     ],
+     "tekst": "Sterk verwant aan La Vie Est Belle: deelt praline, vanille en zwarte bes"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Wie La Vie Est Belle kent, ruikt hier het zoete en houtige terug.",
+    "Je ruikt er het elegante in, precies waar je om vroeg."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "alternatiefVoor": "lancome-la-vie-est-belle",
+   "prijsklasse": "€",
+   "gelijkeStand": false
+  },
+  {
+   "id": "lattafa-hayaati-gold-edition",
+   "punten": 7.5,
+   "puntenTonen": 7.5,
+   "percentage": 68,
+   "gelijkMetVorige": false,
+   "criteria": [
+    {
+     "sleutel": "gelijkenis",
+     "gewicht": 5,
+     "score": 1,
+     "punten": 5,
+     "ruw": 0.5604166666666666,
+     "niveau": "sterk",
+     "met": "lancome-la-vie-est-belle",
+     "gedeeld": [
+      "praline",
+      "vanille",
+      "zwarte bes",
+      "peer",
+      "jasmijn",
+      "iris",
+      "patchouli"
+     ],
+     "tekst": "Sterk verwant aan La Vie Est Belle: deelt praline, vanille en zwarte bes"
+    },
+    {
+     "sleutel": "karakter",
+     "gewicht": 3,
+     "score": 0.5,
+     "punten": 1.5,
+     "raak": [
+      "elegant"
+     ],
+     "mis": [
+      "speels"
+     ],
+     "tekst": "Past bij elegant, minder bij speels"
+    },
+    {
+     "sleutel": "sterkte",
+     "gewicht": 2,
+     "score": 0.5,
+     "punten": 1,
+     "sterkte": "subtiel",
+     "klasse": "gemiddeld",
+     "tekst": "Iets sterker dan je zocht: gemiddeld in plaats van subtiel"
+    },
+    {
+     "sleutel": "moment",
+     "gewicht": 1,
+     "score": 0,
+     "punten": 0,
+     "raak": [],
+     "mis": [
+      "dagelijks"
+     ],
+     "tekst": "Past niet bij dagelijks gebruik"
+    }
+   ],
+   "koop": null,
+   "redenen": [
+    "Staat La Vie Est Belle al in de kast, dan klopt dit: ook zoet en bloemig.",
+    "Het elegante dat je zocht zit er in."
+   ],
+   "goedOmTeWeten": "Deze is wat steviger dan je vroeg. Eén keer spuiten is genoeg.",
+   "alternatiefVoor": "lancome-la-vie-est-belle",
+   "prijsklasse": "€",
+   "gelijkeStand": false
+  }
+ ],
+ "zelfdeGeur": [],
+ "keuzes": {
+  "eerste": "kenzo-amour",
+  "anderen": [
+   {
+    "id": "cacharel-amor-amor",
+    "label": "Lijkt meer op La Vie Est Belle"
+   },
+   {
+    "id": "giorgio-armani-my-way",
+    "label": "Ook mooi"
+   }
+  ]
+ },
+ "tipBovenBudget": null,
+ "bekend": [
+  {
+   "id": "ysl-black-opium",
+   "naam": "Black Opium",
+   "merk": "Yves Saint Laurent",
+   "concentratie": "EDP",
+   "koop": {
+    "vanaf": 74.4,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 74.4,
+     "url": "https://www.awin1.com/pclick.php?p=23404452829&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 74.4,
+      "url": "https://www.awin1.com/pclick.php?p=23404452829&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 109.6,
+      "url": "https://www.awin1.com/pclick.php?p=23404452833&a=879793&m=16319"
+     },
+     {
+      "ml": 90,
+      "prijs": 150.4,
+      "url": "https://www.awin1.com/pclick.php?p=23404452831&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  },
+  {
+   "id": "vr-flowerbomb",
+   "naam": "Flowerbomb",
+   "merk": "Viktor & Rolf",
+   "concentratie": "EDP",
+   "koop": {
+    "vanaf": 29.99,
+    "vanafMl": 20,
+    "maat": {
+     "ml": 30,
+     "prijs": 75.2,
+     "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 20,
+      "prijs": 29.99,
+      "url": "https://www.awin1.com/pclick.php?p=46120927868&a=879793&m=16319"
+     },
+     {
+      "ml": 30,
+      "prijs": 75.2,
+      "url": "https://www.awin1.com/pclick.php?p=31568869361&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 108.84,
+      "url": "https://www.awin1.com/pclick.php?p=23404464471&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 147.24,
+      "url": "https://www.awin1.com/pclick.php?p=23404464469&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  },
+  {
+   "id": "dior-miss-dior-blooming-bouquet",
+   "naam": "Miss Dior Blooming Bouquet",
+   "merk": "Dior",
+   "concentratie": "EDT",
+   "koop": {
+    "vanaf": 65.44,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 65.44,
+     "url": "https://www.awin1.com/pclick.php?p=35028958057&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 65.44,
+      "url": "https://www.awin1.com/pclick.php?p=35028958057&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 91.24,
+      "url": "https://www.awin1.com/pclick.php?p=35028958055&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 126.52,
+      "url": "https://www.awin1.com/pclick.php?p=35028958051&a=879793&m=16319"
+     },
+     {
+      "ml": 150,
+      "prijs": 151.52,
+      "url": "https://www.awin1.com/pclick.php?p=43156595250&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  },
+  {
+   "id": "carolina-herrera-good-girl",
+   "naam": "Good Girl",
+   "merk": "Carolina Herrera",
+   "concentratie": "EDP",
+   "koop": {
+    "vanaf": 65.48,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 65.48,
+     "url": "https://www.awin1.com/pclick.php?p=26269570063&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 65.48,
+      "url": "https://www.awin1.com/pclick.php?p=26269570063&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 95.48,
+      "url": "https://www.awin1.com/pclick.php?p=26269570061&a=879793&m=16319"
+     },
+     {
+      "ml": 80,
+      "prijs": 122.44,
+      "url": "https://www.awin1.com/pclick.php?p=26269570059&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  },
+  {
+   "id": "dior-jadore-edp",
+   "naam": "J'adore Eau de Parfum",
+   "merk": "Dior",
+   "concentratie": "EDP",
+   "koop": {
+    "vanaf": 73.16,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 73.16,
+     "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 73.16,
+      "url": "https://www.awin1.com/pclick.php?p=40305930793&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 105.88,
+      "url": "https://www.awin1.com/pclick.php?p=40305930788&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 146.36,
+      "url": "https://www.awin1.com/pclick.php?p=40305930792&a=879793&m=16319"
+     },
+     {
+      "ml": 150,
+      "prijs": 180.76,
+      "url": "https://www.awin1.com/pclick.php?p=40305930791&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  },
+  {
+   "id": "giorgio-armani-si",
+   "naam": "Si",
+   "merk": "Giorgio Armani",
+   "concentratie": "EDP",
+   "koop": {
+    "vanaf": 75.2,
+    "vanafMl": 30,
+    "maat": {
+     "ml": 30,
+     "prijs": 75.2,
+     "url": "https://www.awin1.com/pclick.php?p=23404451973&a=879793&m=16319"
+    },
+    "maten": [
+     {
+      "ml": 30,
+      "prijs": 75.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404451973&a=879793&m=16319"
+     },
+     {
+      "ml": 50,
+      "prijs": 111.2,
+      "url": "https://www.awin1.com/pclick.php?p=23404451971&a=879793&m=16319"
+     },
+     {
+      "ml": 100,
+      "prijs": 112.99,
+      "url": "https://www.awin1.com/pclick.php?p=23404451977&a=879793&m=16319"
+     }
+    ],
+    "winkel": "ICI Paris XL",
+    "bijgewerkt": "2026-12-09",
+    "levertijd": "1 tot 2 werkdagen"
+   }
+  }
+ ]
+}

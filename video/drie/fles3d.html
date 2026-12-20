@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:"Instrument Serif";src:url("/drie/InstrumentSerif-Regular.woff2") format("woff2")}html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/npm/node_modules/three/build/three.module.js","three/addons/":"/npm/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* Een glazen parfumflesje in de vorm van het ParfumPicker-flesje (facet): rechthoekig lijf, dikke bodem,
+   gouden kraag en dop. render(opties) tekent één beeld; de pagina maakt daar een schermafbeelding van. */
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.12;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+function studio() {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x8a847c, side: THREE.BackSide })));
+  const paneel = (w, h, pos, kleur, sterkte) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(kleur).multiplyScalar(sterkte), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(0, 1, 0); env.add(m);
+  };
+  paneel(7, 9, [-9, 5, 7], '#fff6ea', 5);      // grote softbox links voor
+  paneel(1.4, 12, [9, 3, 2], '#ffffff', 6);    // striplicht rechts
+  paneel(1.4, 12, [-10, 3, -4], '#ffffff', 4); // striplicht links achter
+  paneel(10, 4, [0, 14, 0], '#fffaf2', 3);     // licht van boven
+  paneel(1.1, 14, [-6.5, 2, 12], '#ffffff', 7); // smalle strip voor de lichtstreep op de voorkant
+  paneel(0.5, 14, [-4.6, 2, 12.6], '#ffffff', 5);
+  paneel(4, 12, [6, 3, 10], '#141414', 1);     // zwarte vlag rechts voor
+  paneel(4, 12, [-4, 3, -10], '#1a1a1a', 1);   // zwarte vlag achter
+  return env;
+}
+scene.environment = pmrem.fromScene(studio(), 0.02).texture;
+scene.environmentIntensity = 1.0;
+
+// achterwand en vloer als één gebogen doek (cyclorama)
+function doek(kleurOnder, kleurBoven) {
+  const g = new THREE.PlaneGeometry(40, 30, 1, 90), pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getY(i) + 15;                       // 0..30 langs het doek
+    let Y, Z;
+    if (u < 6) { Y = 0; Z = 6 - u; }                  // vloer
+    else if (u < 9) { const a = (u - 6) / 3 * Math.PI / 2; Y = 3 - 3 * Math.cos(a); Z = -3 * Math.sin(a); }   // holte
+    else { Y = u - 6; Z = -3; }                       // wand
+    pos.setXYZ(i, pos.getX(i), Y, Z);
+  }
+  g.computeVertexNormals();
+  const a = new THREE.Color(kleurOnder), b = new THREE.Color(kleurBoven), cols = [];
+  for (let i = 0; i < pos.count; i++) { const c = a.clone().lerp(b, Math.min(1, pos.getY(i) / 6)); cols.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, envMapIntensity: 0.25, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.position.z = -0.9;
+  return mesh;
+}
+
+function verloopTextuur(stops) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const x = c.getContext('2d'); const gr = x.createLinearGradient(0, 256, 0, 0);
+  stops.forEach(([o, k]) => gr.addColorStop(o, k)); x.fillStyle = gr; x.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function maakFles(o) {
+  const groep = new THREE.Group();
+  const bw = 1.0, bh = 1.25, bd = 0.6;
+  const glas = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.03, transmission: 1, thickness: 1.1,
+    ior: 1.5, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.7, iridescence: 0.18, iridescenceIOR: 1.3, attenuationColor: new THREE.Color('#F3EEE6'), attenuationDistance: 3 });
+  const lijf = new THREE.Mesh(new RoundedBoxGeometry(bw, bh, bd, 8, 0.07), glas);
+  lijf.position.y = bh / 2; lijf.castShadow = true; groep.add(lijf);
+  // vloeistof
+  const vul = o.vulling ?? 0.82, bodem = 0.16, binnenH = bh - bodem - 0.08;
+  const vh = Math.max(0.02, binnenH * vul);
+  // de vloeistof is zelf niet doorschijnend (glas ziet in three.js geen ander doorschijnend materiaal), maar licht en glanzend
+  const vloei = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: verloopTextuur(o.lagen), emissive: 0xffffff, emissiveMap: verloopTextuur(o.lagen),
+    emissiveIntensity: o.gloei ?? 0.55, metalness: 0, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.45 });
+  const vl = new THREE.Mesh(new RoundedBoxGeometry(bw - 0.12, vh, bd - 0.12, 6, 0.04), vloei);
+  vl.position.y = bodem + vh / 2; groep.add(vl);
+  const rand = new THREE.Mesh(new RoundedBoxGeometry(bw - 0.115, 0.008, bd - 0.115, 2, 0.003), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9 }));
+  rand.position.y = bodem + vh; groep.add(rand);
+  // hals, kraag, dop
+  const goud = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#DDB25E'), metalness: 1, roughness: 0.17, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 1.4 });
+  const hals = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 40), glas); hals.position.y = bh + 0.04; groep.add(hals);
+  const kraag = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.13, 0.34, 4, 0.025), goud); kraag.position.y = bh + 0.12; kraag.castShadow = true; groep.add(kraag);
+  const dop = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.3, 0.26, 5, 0.04), goud); dop.position.y = bh + 0.335; dop.castShadow = true; groep.add(dop);
+  const naad = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.012, 0.35), new THREE.MeshStandardMaterial({ color: 0x5b4216, roughness: .6 })); naad.position.y = bh + 0.165; groep.add(naad);
+  // etiket: een dunne gouden lijn en "EAU DE PARFUM"
+  if (o.etiket !== false) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d');
+    x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 1024, 256);
+    x.fillStyle = '#1B2340'; x.globalAlpha = .72; x.font = '400 62px "Instrument Serif"'; x.textAlign = 'center';
+    x.letterSpacing = '22px'; x.fillText('EAU DE PARFUM', 512, 150);
+    x.globalAlpha = .5; x.fillRect(372, 64, 280, 3); x.fillRect(452, 200, 120, 3);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const et = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    et.position.set(0, bh - 0.2, bd / 2 + 0.002); groep.add(et);
+  }
+  return groep;
+}
+
+function zachteSchaduw(breed, diep, kleur, sterkte) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, kleur.replace('A', sterkte)); g.addColorStop(1, kleur.replace('A', 0));
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(breed, diep), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.002; return m;
+}
+
+window.render = async function (o) {
+  await document.fonts.load('62px "Instrument Serif"');
+  while (scene.children.length) scene.remove(scene.children[0]);
+  scene.background = new THREE.Color(o.achter || '#FCFAF6');
+  if (o.doek) scene.add(doek(o.doek[0], o.doek[1]));
+  const fles = maakFles(o);
+  fles.rotation.y = o.draai ?? -0.45;
+  fles.position.set(...(o.plek || [0, 0, 0]));
+  scene.add(fles);
+  if (o.sokkel) {
+    const [r, h, kleur] = o.sokkel;
+    const sok = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), new THREE.MeshPhysicalMaterial({ color: new THREE.Color(kleur), roughness: .55, clearcoat: .3, envMapIntensity: .5 }));
+    sok.position.set(fles.position.x, h / 2, fles.position.z); sok.castShadow = true; sok.receiveShadow = true; scene.add(sok);
+    fles.position.y = h;
+  }
+  const hY = o.sokkel ? o.sokkel[1] + 0.003 : 0.002, fx = fles.position.x, fz = fles.position.z;
+  const s1 = zachteSchaduw(2.4, 1.5, 'rgba(40,30,30,A)', .32); s1.position.set(fx, hY, fz); scene.add(s1);
+  const s2 = zachteSchaduw(1.3, .9, 'rgba(30,20,25,A)', .45); s2.position.set(fx, hY + .001, fz); scene.add(s2);
+  if (o.gloed) { const gl = zachteSchaduw(2.2, 1.6, o.gloed, .55); gl.position.set(fx + 0.85, hY + .002, fz + 0.5); scene.add(gl); }
+  if (o.sokkel) { const sv = zachteSchaduw(4, 2.4, 'rgba(40,30,30,A)', .3); sv.position.set(fx, 0.002, fz); scene.add(sv); }
+  const zon = new THREE.DirectionalLight(0xfff4e6, 2.2); zon.position.set(-3, 5, 4); zon.castShadow = true;
+  zon.shadow.mapSize.set(2048, 2048); zon.shadow.radius = 18; zon.shadow.blurSamples = 20; zon.shadow.bias = -0.0005;
+  Object.assign(zon.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(zon);
+  const rand = new THREE.DirectionalLight(0xffffff, 1.4); rand.position.set(4, 3, -3); scene.add(rand);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const cam = new THREE.PerspectiveCamera(o.fov || 24, W / H, 0.1, 100);
+  cam.position.set(...(o.cam || [0, 1.25, 6.2])); cam.lookAt(...(o.kijk || [0, 0.8, 0]));
+  cam.setViewOffset(W, H, o.verschuif ? o.verschuif[0] : 0, o.verschuif ? o.verschuif[1] : 0, W, H);
+  renderer.render(scene, cam);
+  return true;
+};
+window.klaar = true;
+</script>
+</body></html>
