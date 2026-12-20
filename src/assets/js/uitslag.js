@@ -155,10 +155,10 @@
   }
 
   function noten(p) {
-    // Topnoten, hartnoten en basisnoten, in de woorden van docs/woordenlijst.md: wat je eerst ruikt, daarna en aan het eind.
-    var rij = [['Eerst', p.noten_top], ['Daarna', p.noten_hart], ['Aan het eind', p.noten_basis]].filter(function (x) { return x[1] && x[1].length; });
+    // Topnoten, middennoten en basisnoten: zo noemt Tom ze (docs/vaste-teksten.md), met één regel uitleg erbij. Gelijk aan noten_html in build.py.
+    var rij = [['Topnoten', p.noten_top], ['Middennoten', p.noten_hart], ['Basisnoten', p.noten_basis]].filter(function (x) { return x[1] && x[1].length; });
     if (!rij.length) return '';
-    return '<section class="keus-deel keus-noten" aria-labelledby="noten-kop"><h2 id="noten-kop">Noten</h2><dl class="noten">' +
+    return '<section class="keus-deel keus-noten" aria-labelledby="noten-kop"><h2 id="noten-kop">Noten</h2><p class="noten-uitleg">Topnoten ruik je meteen, middennoten na een tijdje, en basisnoten blijven het langst.</p><dl class="noten">' +
       rij.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(uniekeNoten(x[1]).join(', ')) + '</dd>'; }).join('') + '</dl>' +
       '<a class="lees-link noten-link" href="' + esc(parfumUrl(p.id)) + '">Alles over ' + esc(kort(p.naam)) + ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></section>';
   }

@@ -839,6 +839,7 @@ button { font: inherit; color: inherit; }
 
 .uk .noten { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 4px 0 0; }
 .uk .noten dt { font: 600 15px/1.5 var(--sans); color: var(--ink-muted); }
+.noten-uitleg { margin: 2px 0 10px; font: 400 14px/1.45 var(--sans); color: var(--ink-muted); }
 .uk .noten dd { margin: 0; font-size: 16.5px; line-height: 1.5; }
 .uk .noten-link { display: inline-flex; margin-top: 14px; font-size: 15px; }
 .uk .pf-match { margin-top: 22px; font-size: 15px; color: var(--ink-muted); }

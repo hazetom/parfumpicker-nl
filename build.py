@@ -1778,13 +1778,13 @@ def koop_maten(pid):
     return sorted((m for m in a.get("maten", []) if m.get("voorraad", 0) > 0 and m.get("prijs", 0) > 0), key=lambda m: m["ml"])
 
 def noten_html(p, kop_id="noten-kop"):
-    # Topnoten, hartnoten en basisnoten, in de woorden van docs/woordenlijst.md: wat je eerst ruikt, daarna en aan het eind.
-    rijen = [(label, p.get(key) or []) for label, key in (("Eerst", "noten_top"), ("Daarna", "noten_hart"), ("Aan het eind", "noten_basis"))]
+    # Topnoten, middennoten en basisnoten: zo noemt Tom ze (docs/vaste-teksten.md), met één regel uitleg erbij.
+    rijen = [(label, p.get(key) or []) for label, key in (("Topnoten", "noten_top"), ("Middennoten", "noten_hart"), ("Basisnoten", "noten_basis"))]
     rijen = [(l, n) for l, n in rijen if n]
     if not rijen:
         return ""
     dl = "".join(f"<dt>{l}</dt><dd>{esc(', '.join(dict.fromkeys(noot_tekst(x) for x in n)))}</dd>" for l, n in rijen)
-    return f'<section class="keus-deel keus-noten" aria-labelledby="{kop_id}"><h2 id="{kop_id}">Noten</h2><dl class="noten">{dl}</dl></section>'
+    return f'<section class="keus-deel keus-noten" aria-labelledby="{kop_id}"><h2 id="{kop_id}">Noten</h2><p class="noten-uitleg">Topnoten ruik je meteen, middennoten na een tijdje, en basisnoten blijven het langst.</p><dl class="noten">{dl}</dl></section>'
 
 
 # ---------- de maat die vooraf gekozen staat, en de maattip ----------
@@ -2060,7 +2060,7 @@ def build_perfume_page(p):
         zinnen = []
         if bijv:
             hart = list(dict.fromkeys(noot_tekst(n) for n in (p.get("noten_hart") or [])))[:2]
-            zinnen.append(f'Een {bijv} geur' + (f' met {esc(_opsomming(hart))}' if hart else "") + ".")
+            zinnen.append(f'Een {bijv} geur' + (f', met {esc(_opsomming(hart))} in de middennoten' if hart else "") + ".")
         seizoenen = p.get("seizoen") or []
         if len(seizoenen) >= 3:
             zinnen.append("Je kunt het in elk seizoen dragen.")

@@ -10,20 +10,20 @@ Wat opviel: winkels schrijven een mengsel van Frans, Engels en reclametaal (akko
 
 **1. Gewone woorden.** Iedereen kent ze. Gebruik ze overal: fris, zoet, warm, zwaar, licht, zacht, schoon, naar zeep, kruidig, bloemig, houtig, poederig, sterk, blijft lang hangen, je ruikt hem van dichtbij.
 
-**2. Parfumwoorden, één keer uitgelegd.** Prima in een artikel als je ze de eerste keer uitlegt: topnoten, hartnoten, basisnoten, eau de parfum, eau de toilette, parfum (de sterkste), geurfamilie, amber als familienaam, muskus, vetiver, patchouli, tonkaboon. In een geurverhaal of een reden in de uitslag gebruik je ze niet: daar zeg je wat je ruikt en wanneer.
+**2. Parfumwoorden, één keer uitgelegd.** Prima in een artikel als je ze de eerste keer uitlegt: eau de parfum, eau de toilette, parfum (de sterkste), geurfamilie, amber als familienaam, muskus, vetiver, patchouli, tonkaboon. In een geurverhaal of een reden in de uitslag gebruik je ze niet: daar zeg je wat je ruikt en wanneer.
 
 **3. Vakjargon dat we niet gebruiken.** Sillage, projectie, longevity, houdbaarheid, accord of akkoord, ambroxan, opoponax, juice, dry down, beast mode, performance, gourmand, chypre, fougère, aquatisch, geurbeleving, geurpiramide, signature scent, blind buy, dupe. Ook niet met uitleg. Liefhebbers op Fragrantica kennen ze, onze bezoeker niet, en zonder die woorden kun je alles zeggen.
 
 ## Per begrip
 
-### De opbouw in de tijd
-**Zeg:** eerst, het begint met, daarna, na een uurtje, later, aan het eind, wat blijft is.
+### De opbouw: topnoten, middennoten, basisnoten
+**Zeg:** topnoten, middennoten, basisnoten (keuze van Tom, 20 december 2026). Zeg erbij wanneer je ze ruikt: topnoten meteen, middennoten na een tijdje, basisnoten het langst. "Na een uurtje" en "wat blijft is" mogen er gewoon bij.
 
-**Niet:** onderin, bovenin, eronder, in de basis, droogt op tot, ontvouwt zich. Een geur heeft geen boven en onder: je ruikt hem in de tijd, en zo vertellen winkels en mensen het ook ("na een uurtje"). "Voorop" mag, maar niet in elk verhaal.
+**Niet:** hartnoten (we zeggen middennoten), onderin, bovenin, eronder, droogt op tot, ontvouwt zich, geurpiramide. "Voorop" mag, maar niet in elk verhaal.
 
-> Het begint met citroen en een beetje peper. Na een uurtje ruik je vooral cederhout.
+> In de topnoten ruik je citroen en een beetje peper. Bij de middennoten komt lavendel, en als basisnoten blijft cederhout over.
 >
-> Eerst is het zoet, met peer. Aan het eind blijft zachte vanille over.
+> De topnoten zijn zoet, met peer. In de basisnoten blijft zachte vanille over, en die ruik je het langst.
 
 ### Hoe lang hij blijft
 **Zeg:** blijft lang hangen, je ruikt hem 's avonds nog, houdt het een werkdag vol, is na een paar uur weg.

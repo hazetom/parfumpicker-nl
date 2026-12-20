@@ -20,9 +20,9 @@ Je spreekt de bezoeker aan met "je". Over de ontvanger zeg je "hij" of "zij" als
 
 Welke woorden we kiezen, staat in `docs/woordenlijst.md`. De belangrijkste:
 
-1. **Een geur verandert in de tijd, niet in de hoogte.** Eerst, daarna, aan het eind. Nooit onderin, bovenin of eronder.
+1. **Topnoten, middennoten en basisnoten noemen we bij naam** (keuze van Tom, 20 december 2026, zie `docs/vaste-teksten.md`). In de specificaties staan ze zo, en in een geurverhaal zeg je ook welke noten het zijn: "In de topnoten ruik je citroen en bergamot. Bij de basisnoten blijven cederhout en muskus over." Zeg erbij wat je ruikt en wanneer (meteen, na een tijdje, het langst). Nooit onderin, bovenin of eronder, en geen "hartnoten" (we zeggen middennoten).
 2. **Hoe lang en hoe ver zeg je gewoon.** Blijft lang hangen, je ruikt hem 's avonds nog, alleen wie dichtbij komt ruikt het. Geen sillage, projectie of houdbaarheid.
-3. **Topnoten, hartnoten, basisnoten en eau de parfum mogen in een artikel, één keer uitgelegd.** In een geurverhaal zeg je wat je ruikt en wanneer.
+3. **Eau de parfum en eau de toilette mogen in een artikel, één keer uitgelegd.** Topnoten, middennoten en basisnoten gebruik je overal (zie punt 1); in een artikel leg je ze de eerste keer kort uit.
 4. **Houtig, warm, muskus, poederig.** Niet houtachtig, oriëntaals, musk of poederachtig. Amber als familienaam, en als noot alleen met erbij wat je ruikt (warm en een beetje zoet, als hars).
 6. **De geur is "het", de drager "hij" of "ze".** Dus "je ruikt het als hij binnenkomt", niet "je ruikt hem als hij binnenkomt".
 5. **Elk beschrijvend woord krijgt iets erbij dat je kunt ruiken.** Fris als citroen, zoet als karamel, kruidig van peper.

@@ -80,7 +80,7 @@ B2C: de bezoekers uit de proef in de marketingbril.
 - "na een kwartier ruik ik niks meer"
 **How they describe us:** (wat we willen horen)
 - "Oh fijn, dit is hem."
-**Words to use:** fris, zoet, warm, houtig, poederig, kruidig, muskus, blijft lang hangen, je ruikt het van dichtbij, eerst, daarna, aan het eind, een proefje, ruikt bijna hetzelfde maar goedkoper, de keuzehulp, gidsen.
+**Words to use:** fris, zoet, warm, houtig, poederig, kruidig, muskus, blijft lang hangen, je ruikt het van dichtbij, topnoten, middennoten, basisnoten (zeg erbij wanneer je ze ruikt), een proefje, ruikt bijna hetzelfde maar goedkoper, de keuzehulp, gidsen.
 **Words to avoid:** perfecte match, veilige keuze, iconisch, tijdloos, must-have, ultiem, onweerstaanbaar, compositie, olfactief, matchscore, sillage, projectie, houdbaarheid, accord, dupe, signature scent, gourmand, onderin, bovenin, "nog maar", "snel". De volledige lijst staat in docs/woordenlijst.md.
 **Glossary:** de keuzehulp (de zes vragen en de uitslag), gidsen (artikelen), lijstjes (geuren rond een thema).
 

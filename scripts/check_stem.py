@@ -63,10 +63,11 @@ PATRONEN = [
 # Een waarschuwing, geen melding: zie de uitleg bovenaan.
 WOORDENLIJST = [
     # Opbouw in de tijd: een geur heeft geen boven en onder, hij verandert in de tijd.
-    (r"\bonderin\b", "'onderin' (zeg: daarna, aan het eind, wat blijft is ...)"),
-    (r"\bbovenin\b", "'bovenin' (zeg: eerst, het begint met ...)"),
-    (r"\beronder\b", "'eronder' bij noten (zeg: daarna, aan het eind)"),
-    (r"\bin de (basis|top)\b|\bin het hart\b", "'in de basis / top / het hart' (zeg wanneer je het ruikt)"),
+    (r"\bonderin\b", "'onderin' (zeg: middennoten, basisnoten, wat blijft is ...)"),
+    (r"\bbovenin\b", "'bovenin' (zeg: topnoten, het begint met ...)"),
+    (r"\beronder\b", "'eronder' bij noten (zeg: middennoten, basisnoten)"),
+    (r"\bin de (basis|top)\b|\bin het hart\b", "'in de basis / top / het hart' (zeg: topnoten, middennoten, basisnoten)"),
+    (r"\bhartno(ot|ten)\b", "'hartnoten' (zeg: middennoten, keuze van Tom)"),
     (r"\bdry ?downs?\b|\bdroogt (\w+ )?op\b|\bopdrogen tot\b", "'dry down / droogt op tot' (zeg: aan het eind, na een uur)"),
     (r"\bontvouw\w*|\bevolue\w*|\bontwikkelt zich\b", "'ontvouwt / evolueert' (zeg: daarna wordt het ...)"),
     # Hoe lang en hoe ver.

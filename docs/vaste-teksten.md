@@ -23,3 +23,14 @@ Bestand: index.html
 Gekozen: 20 december 2026
 
 > Welk parfum past perfect bij hem of haar? ParfumPicker is een gratis tool die je helpt bij je keuze. In deze video leggen we in 20 seconden uit hoe het werkt.
+
+## Parfumpagina en uitslag, de namen van de noten
+
+Bestand: parfums/dior-sauvage-edt/index.html
+Gekozen: 20 december 2026
+
+Tom wil de noten overal bij naam: topnoten, middennoten en basisnoten, in de specificaties en in de geurverhalen. Niet "eerst, daarna, aan het eind" als label, en niet "hartnoten".
+
+> Topnoten
+> Middennoten
+> Basisnoten
