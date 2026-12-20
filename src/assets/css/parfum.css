@@ -10,7 +10,7 @@
 .pf-terug-twee { color: var(--ink); }
 .pf-kop {
   display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: 16px; align-items: start;
-  grid-template-areas: "titel titel" "foto kort" "knop knop" "koop koop" "kenm kenm";
+  grid-template-areas: "titel titel" "foto kort" "knop knop" "lever lever" "koop koop" "kenm kenm";
 }
 .pf-kop--geen { grid-template-areas: "titel titel" "foto kort" "koop koop" "kenm kenm"; }
 .pf-titel { grid-area: titel; margin-bottom: 16px; }
@@ -31,6 +31,7 @@
 .pf-snel-ook[hidden] { display: none; }
 .pf-snel-knop { grid-area: knop; margin-top: 18px; }
 .pf-snel-knop .knop { width: 100%; }
+.pf-kop .pf-snel-lever { grid-area: lever; margin-top: 10px; font-size: 14.5px; }
 
 /* kenmerken: rustige labels die afbreken naar een volgende regel (een rij om opzij te vegen liep rechts het scherm uit) */
 .pf-kenmerken { grid-area: kenm; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
@@ -42,6 +43,8 @@
 @media (max-width: 767px) {
   .uk .keus-koop .koop-rij { display: none; }
   .uk .keus-koop.koop--een .koop-lever { margin-top: 0; }
+  /* de levering staat op de telefoon al direct onder de knop bovenaan (uk-snel op de uitslag, pf-snel-lever op de parfumpagina) */
+  .uk .keus-koop .koop-lever { display: none; }
 }
 
 /* niet te koop: de hoofdklik is een geur die erop lijkt */
@@ -117,7 +120,7 @@
   .pf-merk { font-size: 17px; margin-top: 12px; }
   .pf-kort-blok { align-self: start; margin-top: 18px; }
   .pf-kort { font-size: 20px; line-height: 1.5; font-weight: 400; }
-  .pf-snel, .pf-snel-knop { display: none; }
+  .pf-snel, .pf-snel-knop, .pf-kop .pf-snel-lever { display: none; }
   .pf-kenmerken { margin: 20px 0 0; }
   .pf .koop { margin-top: 26px; }
   .pf-geen { margin-top: 26px; padding: 24px 28px; }
@@ -201,8 +204,37 @@
 .uk .delen { display: contents; }
 .uk .acties svg { width: 18px; height: 18px; margin-right: 8px; color: var(--gold); flex: none; }
 
+/* regels bovenaan de uitslag: gedeelde of oude link, weinig te koop onder het budget */
+.uk-meldingen { display: grid; gap: 6px; margin-top: 12px; padding: 0 4px; }
+.uk-melding { font-size: 15px; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+.uk-melding a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+/* de levering direct onder de knop bovenaan */
+.uk .uk-snel .uk-snel-lever { margin-top: 10px; font-size: 14.5px; }
+
+/* Hielp dit je kiezen? */
+.uk .hielp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 44px; padding: 16px 20px; background: var(--sand); border-radius: var(--r-rij); }
+.uk .hielp h2 { font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.hielp-rij { display: flex; align-items: center; min-height: 44px; }
+.hielp-knoppen { display: flex; gap: 10px; }
+.hielp-knoppen[hidden] { display: none; }
+.hielp-knop {
+  min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: var(--r-pil); cursor: pointer;
+  font: 600 15px/1 var(--sans); color: var(--ink); background: var(--white); box-shadow: var(--sch-pil);
+  transition: border-color var(--snel) ease;
+}
+.hielp-knop:hover { border-color: var(--ink); }
+.hielp-dank { font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.hielp-dank:empty { display: none; }
+
 @media (min-width: 768px) {
   .uk .uk-snel { display: none; }
+  /* Op de laptop staan prijs, maten en knop direct onder naam en merk, nog voor Zo ruikt het, zodat de knop in het eerste scherm
+     staat. De sfeerfoto bovenaan is daarvoor een stuk lager. */
+  .uk .keus-koop { order: 4; margin-top: 24px; }
+  .vak-uitslag .vak-foto { height: 150px; }
+  .vak-uitslag .vak-in { margin-top: -96px; }
+  .vak-uitslag::after { top: 150px; }
+  .uk .hielp { margin-top: 56px; }
   .uk .keus-foto .pack { aspect-ratio: 954 / 1192; height: auto; }
   /* op een groot scherm staat het koopblok vóór Deze geur als cadeau, zodat de koopknop hoog blijft */
   .uk .uk-cadeau { order: 8; }

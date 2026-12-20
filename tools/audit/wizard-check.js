@@ -1,4 +1,4 @@
-// Controle van de keuzehulp en de uitslag: tien verschillende zoekopdrachten, echt doorgeklikt op Home,
+// Controle van de keuzehulp en de uitslag: twaalf verschillende zoekopdrachten, echt doorgeklikt op Home,
 // op telefoon (390x844) en desktop (1440x900).
 //
 // Gebruik: node tools/audit/wizard-check.js <uitvoermap> [poort] [pad-naar-chrome.exe]
@@ -9,6 +9,8 @@
 // Per zoekopdracht wordt gecontroleerd: de uitslag laadt op /uitslag/, er staat een eerste keuze met naam, prijs
 // en koopknop, geen % of "punten" of undefined/NaN/null in de zichtbare tekst, geen consolefouten, geen
 // horizontale overloop (ook tijdens de vragen), en de link van de uitslag opnieuw openen geeft dezelfde eerste keuze.
+// Twee zoekopdrachten nemen de uitweg "Laat nu al de uitslag zien" (bij vraag 2 en 4): die moet in beeld staan, meteen naar de
+// uitslag gaan met de rest als Weet ik niet, en tellen met Umami (wizard-nu-uitslag).
 // Schermbeeld van elke uitslag in de uitvoermap, plus rapport.json. Exit-code 1 bij fouten.
 'use strict';
 const fs = require('fs');
@@ -17,7 +19,8 @@ const http = require('http');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const { chromium } = require(path.join(ROOT, 'node_modules', 'playwright-core'));
+let chromium;   // eerst de eigen node_modules, anders via NODE_PATH (bijvoorbeeld vanuit een git-worktree)
+try { ({ chromium } = require(path.join(ROOT, 'node_modules', 'playwright-core'))); } catch (e) { ({ chromium } = require('playwright-core')); }
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'tools', 'audit', 'uitvoer-wizard'));
 const PORT = Number(process.argv[3] || process.env.PORT) || 4176;
 const EXE = process.argv[4] || process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -29,18 +32,21 @@ const VPS = {
 
 /* ---------- de tien zoekopdrachten ---------- */
 // geur: { chip: id } | { zoek: [tekst, ...] } | { weet: true, richting?: 'fris'|'bloemig'|'warm'|'houtig' }
-// karakter / moment: lijst of 'weet'; sterkte: 'subtiel'|'gemiddeld'|'opvallend'|'weet'; budget: index 0..3 of 'geen'
+// karakter / moment: lijst of 'weet'; sterkte: 'subtiel'|'gemiddeld'|'opvallend'|'weet'; budget: 40, 50, 60, 80, 100 of 'geen'
+// nu: bij die vraag (2 tot 5) op "Laat nu al de uitslag zien" tikken in plaats van verder te gaan; de rest telt als Weet ik niet
 const ZOEKEN = [
-  { naam: 'haar-chip-elegant-avond', voor: 'haar', geur: { chip: 'lancome-la-vie-est-belle' }, karakter: ['elegant', 'verfijnd'], sterkte: 'gemiddeld', moment: ['avond'], seizoen: ['herfst_winter'], budget: 1 },
-  { naam: 'hem-chip-stoer-uitgaan', voor: 'hem', geur: { chip: 'dior-sauvage-edt' }, karakter: ['zelfverzekerd', 'stoer'], sterkte: 'opvallend', moment: ['uitgaan'], seizoen: ['lente_zomer'], budget: 2 },
-  { naam: 'zelf-zoek-fris-sportief', voor: 'zelf', geur: { zoek: ['Bleu de Chanel'] }, karakter: ['fris', 'sportief', 'modern'], sterkte: 'subtiel', moment: ['dagelijks', 'kantoor'], seizoen: ['lente_zomer', 'herfst_winter'], budget: 3, terugknop: true },
-  { naam: 'haar-weet-bloemig-uitgaan', voor: 'haar', geur: { weet: true, richting: 'bloemig' }, karakter: ['warm', 'mysterieus'], sterkte: 'opvallend', moment: ['uitgaan'], seizoen: [], budget: 3 },
+  { naam: 'haar-chip-elegant-avond', voor: 'haar', geur: { chip: 'lancome-la-vie-est-belle' }, karakter: ['elegant', 'verfijnd'], sterkte: 'gemiddeld', moment: ['avond'], seizoen: ['herfst_winter'], budget: 80 },
+  { naam: 'hem-chip-stoer-uitgaan', voor: 'hem', geur: { chip: 'dior-sauvage-edt' }, karakter: ['zelfverzekerd', 'stoer'], sterkte: 'opvallend', moment: ['uitgaan'], seizoen: ['lente_zomer'], budget: 100 },
+  { naam: 'zelf-zoek-fris-sportief', voor: 'zelf', geur: { zoek: ['Bleu de Chanel'] }, karakter: ['fris', 'sportief', 'modern'], sterkte: 'subtiel', moment: ['dagelijks', 'kantoor'], seizoen: ['lente_zomer', 'herfst_winter'], budget: 'geen', terugknop: true },
+  { naam: 'haar-weet-bloemig-uitgaan', voor: 'haar', geur: { weet: true, richting: 'bloemig' }, karakter: ['warm', 'mysterieus'], sterkte: 'opvallend', moment: ['uitgaan'], seizoen: [], budget: 'geen' },
   { naam: 'hem-bijna-alles-weet-ik-niet', voor: 'hem', geur: { weet: true, richting: 'warm' }, karakter: 'weet', sterkte: 'weet', moment: 'weet', seizoen: [], budget: 'geen' },
   { naam: 'zelf-zoek-gedurfd-browserterug', voor: 'zelf', geur: { zoek: ['Libre'] }, karakter: ['gedurfd'], sterkte: 'gemiddeld', moment: ['dagelijks'], seizoen: ['herfst_winter'], budget: 'geen', browserTerug: true },
-  { naam: 'hem-chip-klassiek-kantoor', voor: 'hem', geur: { chip: 'armani-adg-profumo' }, karakter: ['klassiek', 'verfijnd', 'elegant'], sterkte: 'gemiddeld', moment: ['kantoor'], seizoen: [], budget: 2 },
-  { naam: 'haar-twee-geuren-speels', voor: 'haar', geur: { zoek: ['Black Opium', 'Good Girl'] }, karakter: ['speels', 'modern'], sterkte: 'opvallend', moment: ['uitgaan', 'avond'], seizoen: ['herfst_winter'], budget: 3 },
-  { naam: 'hem-weet-houtig-subtiel', voor: 'hem', geur: { weet: true, richting: 'houtig' }, karakter: ['mysterieus', 'stoer'], sterkte: 'subtiel', moment: ['avond'], seizoen: ['herfst_winter'], budget: 1 },
-  { naam: 'haar-weet-fris-zomer', voor: 'haar', geur: { weet: true, richting: 'fris' }, karakter: ['fris', 'speels', 'sportief'], sterkte: 'gemiddeld', moment: ['dagelijks'], seizoen: ['lente_zomer'], budget: 0 }
+  { naam: 'hem-chip-klassiek-kantoor', voor: 'hem', geur: { chip: 'armani-adg-profumo' }, karakter: ['klassiek', 'verfijnd', 'elegant'], sterkte: 'gemiddeld', moment: ['kantoor'], seizoen: [], budget: 100 },
+  { naam: 'haar-twee-geuren-speels', voor: 'haar', geur: { zoek: ['Black Opium', 'Good Girl'] }, karakter: ['speels', 'modern'], sterkte: 'opvallend', moment: ['uitgaan', 'avond'], seizoen: ['herfst_winter'], budget: 'geen' },
+  { naam: 'hem-weet-houtig-subtiel', voor: 'hem', geur: { weet: true, richting: 'houtig' }, karakter: ['mysterieus', 'stoer'], sterkte: 'subtiel', moment: ['avond'], seizoen: ['herfst_winter'], budget: 80 },
+  { naam: 'haar-weet-fris-zomer', voor: 'haar', geur: { weet: true, richting: 'fris' }, karakter: ['fris', 'speels', 'sportief'], sterkte: 'gemiddeld', moment: ['dagelijks'], seizoen: ['lente_zomer'], budget: 40 },
+  { naam: 'haar-nu-uitslag-bij-vraag-2', voor: 'haar', nu: 2 },
+  { naam: 'hem-nu-uitslag-bij-vraag-4', voor: 'hem', geur: { chip: 'dior-sauvage-edt' }, karakter: ['stoer', 'klassiek'], nu: 4 }
 ];
 
 /* ---------- lokale server ---------- */
@@ -70,10 +76,36 @@ function luister(page, lijst) {
   page.on('console', m => {
     if (m.type() !== 'error') return;
     const loc = m.location() && m.location().url || '';
+    if (/umami/.test(loc)) return;   // de teller laden we bewust niet
     lijst.push('console: ' + m.text() + (loc ? ' (' + loc.slice(0, 80) + ')' : ''));
   });
   page.on('requestfailed', r => { if (r.url().startsWith(HOST)) lijst.push('verzoek mislukt: ' + r.url()); });
   page.on('response', r => { if (r.url().startsWith(HOST) && r.status() >= 400) lijst.push('HTTP ' + r.status() + ': ' + r.url()); });
+}
+
+// De uitweg "Laat nu al de uitslag zien": staat in beeld (op de telefoon zonder scrollen), gaat meteen naar de uitslag, met wat nog
+// open stond als Weet ik niet, en telt met Umami (wizard-nu-uitslag met het vraagnummer).
+async function nuUitslag(page, n, fouten, notities) {
+  const k = await page.$eval('[data-wz-nu]', b => { const r = b.getBoundingClientRect(); const s = getComputedStyle(b); return { top: r.top, onder: r.bottom, h: innerHeight, zicht: s.visibility, w: r.width }; });
+  if (!k.w || k.zicht !== 'visible') fouten.push(`vraag ${n}: "Laat nu al de uitslag zien" staat er niet`);
+  else if (k.top < 0 || k.onder > k.h) {
+    // Op de telefoon staat de band met de uitweg vast onderin en moet hij in beeld staan; op een laptop staat hij onder Volgende.
+    const tekst = `vraag ${n}: "Laat nu al de uitslag zien" staat niet in beeld (${Math.round(k.top)} tot ${Math.round(k.onder)} van ${k.h})`;
+    if (page.viewportSize().width < 640) fouten.push(tekst); else notities.push(tekst);
+  }
+  await page.click('[data-wz-nu]');
+  await page.waitForURL(/\/uitslag\/(\?|$)/, { timeout: 15000 });
+  const q = new URL(page.url()).searchParams;
+  const open = [];
+  if (n <= 2 && q.get('geur') !== 'weetniet') open.push('geur');
+  if (n <= 3 && q.get('karakter') !== 'weetniet') open.push('karakter');
+  if (n <= 4 && q.get('sterkte') !== 'weetniet') open.push('sterkte');
+  if (q.get('moment') !== 'weetniet' && !q.get('seizoen')) open.push('moment');
+  if (q.get('budget') !== 'geen') open.push('budget');
+  if (open.length) fouten.push(`vraag ${n}: na de uitweg staan niet als Weet ik niet: ${open.join(', ')}`);
+  const ev = await page.evaluate(() => { try { return JSON.parse(sessionStorage.getItem('__ev') || '[]'); } catch (e) { return []; } });
+  if (!ev.some(e => e[0] === 'wizard-nu-uitslag' && e[1] && e[1].vraag === n)) fouten.push(`vraag ${n}: geen Umami-event wizard-nu-uitslag met vraag ${n}`);
+  notities.push(`uitweg bij vraag ${n}: ${q.toString()}`);
 }
 
 async function doorloop(page, z, fouten, notities) {
@@ -88,6 +120,7 @@ async function doorloop(page, z, fouten, notities) {
   // na het schuiven zet de wizard de focus op de vraagkop: pas daarna typen, anders sluit het zoeklijstje weer
   await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'wz-v2', null, { timeout: 5000 }).catch(() => {});
   await kijk('vraag 2');
+  if (z.nu === 2) return nuUitslag(page, 2, fouten, notities);
 
   // vraag 2: geur
   const g = z.geur;
@@ -121,6 +154,7 @@ async function doorloop(page, z, fouten, notities) {
   else for (const k of z.karakter) await page.click(`[data-karakter="${k}"]`);
   await kijk('vraag 3');
   await klaarVoorVerder(page);
+  if (z.nu === 3) return nuUitslag(page, 3, fouten, notities);
 
   // vraag 4: sterkte. Bij de terugknop-test eerst een vraag terug en weer vooruit.
   await page.click('[data-wz-verder]');
@@ -135,6 +169,7 @@ async function doorloop(page, z, fouten, notities) {
     await stap(page, 4);
   }
   await kijk('vraag 4');
+  if (z.nu === 4) return nuUitslag(page, 4, fouten, notities);
   // Kiezen, dan zelf Volgende: de keuzehulp gaat (behalve bij vraag 1) nooit vanzelf door. Eerst een andere sterkte kiezen
   // en dan van gedachten veranderen: de laatste keuze telt en is gemarkeerd.
   if (await page.$eval('[data-wz-verder]', b => b.getAttribute('aria-disabled')) !== 'true') fouten.push('vraag 4: Volgende staat aan zonder keuze');
@@ -155,6 +190,7 @@ async function doorloop(page, z, fouten, notities) {
     for (const s of z.seizoen) await page.click(`[data-seizoen="${s}"]`);
   }
   await kijk('vraag 5');
+  if (z.nu === 5) return nuUitslag(page, 5, fouten, notities);
   if (z.browserTerug) {
     await page.goBack();
     await stap(page, 4);
@@ -170,8 +206,7 @@ async function doorloop(page, z, fouten, notities) {
   await stap(page, 6);
 
   // vraag 6: budget
-  const knoppen = await page.$$('.wz-budget[data-budget]');
-  const k = z.budget === 'geen' ? await page.$('.wz-budget[data-budget="geen"]') : knoppen[z.budget];
+  const k = await page.$(`.wz-budget[data-budget="${z.budget}"]`);
   if (!k) throw new Error('budgetknop ontbreekt: ' + z.budget);
   notities.push('budget: ' + (await k.getAttribute('data-budget')));
   await k.click();
@@ -208,6 +243,12 @@ async function leesUitslag(page) {
 async function controleer(browser, vpNaam, z, nr, rapport) {
   const res = { vp: vpNaam, nr, zoekopdracht: z.naam, fouten: [], notities: [] };
   const ctx = await browser.newContext({ ...VPS[vpNaam], locale: 'nl-NL' });
+  // De echte teller niet laden (niets naar buiten); een nepteller bewaart de events in sessionStorage, zodat we ze na het wisselen
+  // van pagina nog kunnen lezen.
+  await ctx.route(/umami/, r => r.abort());
+  await ctx.addInitScript(() => {
+    window.umami = { track(n, d) { try { const l = JSON.parse(sessionStorage.getItem('__ev') || '[]'); l.push([n, d || null]); sessionStorage.setItem('__ev', JSON.stringify(l)); } catch (e) { /* stil */ } } };
+  });
   const page = await ctx.newPage();
   const logs = [];
   luister(page, logs);

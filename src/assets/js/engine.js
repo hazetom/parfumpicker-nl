@@ -350,10 +350,11 @@
      ==================================================================================== */
 
   // Budgetstappen van de wizard (euro). "Maakt niet uit" is null en staat er niet bij.
-  var BUDGET_STAPPEN = [60, 80, 100];
+  // Sinds 20 december 2026 ook 40 en 50: wie weinig wil uitgeven, kreeg anders een te dure eerste keuze.
+  var BUDGET_STAPPEN = [40, 50, 60, 80, 100];
 
-  // Zet een oud budget (40, 150, "80") om naar de dichtstbijzijnde stap. Boven de hoogste stap
-  // (en leeg of onbekend) is "maakt niet uit", dus null.
+  // Zet een oud budget (30, 75, 150, "80") om naar de dichtstbijzijnde stap; bij gelijke afstand de lagere. Onder de laagste stap
+  // wordt het de laagste stap (de uitslag zegt dat erbij). Boven de hoogste stap (en leeg of onbekend) is "maakt niet uit", dus null.
   function budgetNaarStap(budget){
     if (budget == null || budget === "") return null;
     var b = Number(budget);
@@ -383,6 +384,7 @@
   var MOMENT_ZIN = {dagelijks: "een gewone dag", kantoor: "een werkdag", avond: "een avond", uitgaan: "een avond uit"};
   var SEIZOEN_ZIN = {lente_zomer: "als het buiten warm is", herfst_winter: "als het buiten koud is"};
   var STERKTE_NAAM = ["subtiel", "gemiddeld", "opvallend"];
+  var FAMILIE_BIJV = {Fris: {p: "fris", a: "frisse"}, Bloemig: {p: "bloemig", a: "bloemige"}, Amber: {p: "warm", a: "warme"}, Houtachtig: {p: "houtig", a: "houtige"}};
   var FAMILIE_LABEL = {Fris: "Iets frisser", Bloemig: "Iets bloemiger", Amber: "Iets warmer", Houtachtig: "Iets houtiger"};
 
   function hoofdletter(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -551,11 +553,15 @@
         "Van het begin tot het eind een " + r.a + " geur."
       ];
     } else {
-      vormen = [
-        "Deze heeft ook een " + r.a + " kant, zoals je vroeg.",
-        "Een deel van de geur is " + r.p + ", de kant die je koos.",
-        "Er zit een " + r.a + " kant in, en daar vroeg je om.",
-        "Het " + r.a + " dat je zocht, zit erin, met nog wat anders erbij.",
+      // Half raak: de geur hoort bij een andere familie en heeft er een kant van wat je koos. Dat zeggen we eerlijk, met wat hij
+      // vooral is, en niet alsof hij "het houtige dat je zocht" is (audit 20 december 2026: zo'n zin stond bij een citrusgeur).
+      var eigen = FAMILIE_BIJV[ctx.p.familie_hoofd];
+      vormen = eigen ? [
+        "Vooral een " + eigen.a + " geur, met ook een " + r.a + " kant.",
+        "Het is vooral " + eigen.p + ", maar er zit ook iets " + r.i + " in.",
+        "Geen echte " + r.a + " geur, maar wel met een " + r.a + " kant. Verder vooral " + eigen.p + "."
+      ] : [
+        "Deze heeft ook een " + r.a + " kant, maar is niet alleen " + r.p + ".",
         "Ook " + r.p + ", maar niet alleen dat."
       ];
     }
@@ -990,7 +996,7 @@
     var stap = budgetNaarStap(a.budgetMax);
     stap = stap == null ? "geen" : String(stap);
     var perLijst = lijsten[lijst] || {};
-    var volgorde = [stap].concat(["60", "80", "100", "geen"].filter(function(x){ return x !== stap; }));
+    var volgorde = [stap].concat(BUDGET_STAPPEN.map(String).concat(["geen"]).filter(function(x){ return x !== stap; }));
     var inTop = {}, gezien = {}, recs = [];
     top.forEach(function(x){ inTop[x.p.id] = x; });
     volgorde.forEach(function(k){

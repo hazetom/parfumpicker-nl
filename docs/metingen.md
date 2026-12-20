@@ -10,7 +10,10 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 
 | Event | Eigenschappen | Gaat af wanneer | Waar in de code |
 | --- | --- | --- | --- |
-| `uitslag` | `voor` (haar, hem, zelf), `budget` (getal of `geen`) | de uitslag is getoond | `uitslag.js`, `tel()` |
+| `uitslag` | `voor` (haar, hem, zelf), `budget` (getal of `geen`), `gedeeld` (`ja`, alleen als de link met Link kopiëren of Stuur door gedeeld was) | de uitslag is getoond | `uitslag.js`, `tel()` |
+| `wizard-nu-uitslag` | `vraag` (2 tot 5: de vraag waar de bezoeker op "Laat nu al de uitslag zien" drukte) | de bezoeker slaat de rest van de vragen over en gaat meteen naar de uitslag | `wizard.js`, de knop `data-wz-nu` |
+| `hielp-dit` | `antwoord` (`ja` of `nee`), `eerste` (het id van de eerste keuze) | op Ja of Niet echt gedrukt onder de uitslag, hooguit één keer per uitslag per tabblad (sessionStorage, geen cookie) | `uitslag.js`, `hielp()` |
+| `gedeeld-opnieuw` | geen | op Begin opnieuw gedrukt in de regel "Iemand stuurde je deze uitslag" | `data-umami-event` in `uitslag.js`, `maakMeldingen()` |
 | `koopknop` | `plek` (zie de tabel met plekken hieronder) | klik op een knop naar de winkel | `data-umami-event` in `uitslag.js`, `koopblok_html()`, `parfum_kaart_html()`, `vergelijk_kaart_html()` en `koopbalk_html()` |
 | `wizard-gestart` | `van` (de plek van de knop die de keuzehulp startte, bijvoorbeeld `voor-haar`, `voor-haar-slot`, `situatie-moeder`, `voor-hem-leeg`, `parfum` vanaf een parfumpagina; `lijstje`, `lijstjes`, `gids`, `zo-werkt-het`, `over-ons`, `faq`, `privacy` en `404` vanaf de knop onderaan die pagina's; `zo-werkt-het-boven`, `over-ons-boven`, `faq-boven`, `privacy-boven`, `gidsen-boven`, `lijstjes-boven`, `gids-boven` (bij In deze gids) en `lijstje-boven` (alleen een lijstje zonder Onze keuze) vanaf de knop of link in het eerste scherm; `home` als er niets in het adres stond) | het eerste antwoord in de keuzehulp, hooguit één keer per paginabezoek. Een gedeelde link met antwoorden telt niet als start, een adres met `&van=` wel (meteen bij het laden). wizard.js haalt `van` daarna uit het adres | `wizard.js`, `gestart()` |
 | `wizard-verder` | `vraag` (1 tot 6: de vraag die net beantwoord is) | de bezoeker gaat zelf door: Volgende, of de automatische stap na vraag 1 en vraag 4. Niet bij Terug | `wizard.js`, `meetVerder()` |
