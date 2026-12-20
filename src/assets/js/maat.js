@@ -5,7 +5,8 @@
    Twee regels, dezelfde als maat_voorkeur() en maat_tip() in build.py (verander ze samen):
    - voorkeur(maten, standaardMl, budget): kost een grotere fles even veel of minder dan de standaardmaat zelf, dan staat
      de grootste zo'n fles vooraf klaar, als hij binnen het budget blijft.
-   - tip(maten, gekozenMl): één korte zin als een grotere fles even veel, minder of hooguit 10 procent meer kost dan een kleinere.
+   - tip(maten, gekozenMl): één korte zin als een grotere fles even veel, minder of hooguit 10 procent meer kost dan een kleinere
+     (kost hij meer: 'Voor € 13,19 meer krijg je de dubbele hoeveelheid: 150 ml in plaats van 75 ml.').
      Eerst vergeleken met de gekozen maat, anders het opvallendste paar. Geen tip: ''.
    maten: [{ml, prijs}], op ml of niet. Draait ook in Node (tests/maat.test.js). */
 (function () {
@@ -22,7 +23,12 @@
     var g = fmtMl(groot.ml), k = fmtMl(klein.ml);
     if (Math.abs(groot.prijs - klein.prijs) < CENT) return 'De ' + g + ' ml kost nu even veel als de ' + k + ' ml.';
     if (groot.prijs < klein.prijs) return 'De ' + g + ' ml is nu goedkoper dan de ' + k + ' ml.';
-    return 'De ' + g + ' ml kost nu bijna hetzelfde als de ' + k + ' ml.';
+    /* Kost hij een beetje meer: zeg hoeveel meer en wat je ervoor krijgt. Rekent in centen, net als build.py. */
+    var cent = Math.round(groot.prijs * 100) - Math.round(klein.prijs * 100);
+    var meer = '\u20ac\u00a0' + Math.floor(cent / 100) + ',' + ('0' + (cent % 100)).slice(-2);
+    var verhouding = groot.ml / klein.ml;
+    var krijg = verhouding >= 1.95 && verhouding <= 2.05 ? 'de dubbele hoeveelheid: ' : '';
+    return 'Voor ' + meer + ' meer krijg je ' + krijg + g + ' ml in plaats van ' + k + ' ml.';
   }
 
   function voorkeur(maten, standaardMl, budget) {
