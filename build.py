@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-rustig-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-paden-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -1781,9 +1781,10 @@ def _eerste_zin(tekst, max_len=160, min_len=70):
     zinnen = [z.strip() for z in re.findall(r".*?[.!?](?=\s|$)", tekst, re.S)] or [tekst.strip()]
     zin = zinnen[0]
     for volgende in zinnen[1:]:
-        if len(zin) >= min_len:
+        # 45 tekens ruimte voor de staart "... van ..., met noten, maten en prijs." Past de volgende zin niet, dan blijft de korte.
+        if len(zin) >= min_len or len(zin) + 1 + len(volgende) > max_len - 45:
             break
-        zin = zin + " " + volgende   # te lang? Dan kort de regel hieronder hem netjes in.
+        zin = zin + " " + volgende
     if len(zin) > max_len:
         zin = re.sub(r"\s+\S*$", "", zin[:max_len - 3]) + "..."
     return zin
