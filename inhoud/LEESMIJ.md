@@ -42,6 +42,7 @@ De oude adressen `/cadeau-inspiratie/...` sturen door naar `/gidsen/...` (zie `d
 - `**vet**` voor nadruk.
 - Link naar een parfum: `[Acqua di Giò](parfum:armani-acqua-di-gio)`. Het id staat in `data/parfums.jsonl`. Een onbekend id geeft bij het bouwen een foutmelding met je bestandsnaam.
 - Link naar de keuzehulp: `[keuzehulp](home)`.
+- Link naar een lijstje: `[parfum tot 50 euro](lijstje:parfum-tot-50-euro)`. Een onbekend lijstje geeft bij het bouwen een foutmelding.
 - Link naar een andere pagina: `[tekst](https://...)`.
 - Een parfum als kaartje in de tekst, met foto, prijs en knop: zet `[[parfum:armani-acqua-di-gio]]` op een eigen regel. Is hij nu niet te koop, dan staat er "Nu niet te koop" en geen knop.
 - Het vlak "Laat de keuzehulp meedenken" met de knop: zet `[[keuzehulp]]` op een eigen regel, één keer per gids. Laat je het weg, dan zet de site het vlak voor de derde tussenkop (of aan het eind als er minder koppen zijn).

@@ -29,6 +29,6 @@ tot: 2026-12-31
 
 kop: Parfum voor Valentijnsdag
 zin: Voor een avond samen, voor haar en voor hem.
-lijstjes:
+lijstjes: valentijn-voor-haar, valentijn-voor-hem, parfum-tot-50-euro
 foto: avond-tafel-twee
 tot: 2027-02-14

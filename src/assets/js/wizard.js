@@ -99,7 +99,7 @@
       } catch (e) { /* de getallen uit de HTML blijven staan */ }
       zoekVeld.disabled = S.geuren.length >= 2; zoekVeld.placeholder = placeholder();
       return bronnen;
-    }).catch(e => { laden = null; zoekStatus.classList.add('wz-vast'); zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina, of kies hieronder een bekende naam of \u2018Weet ik niet\u2019.'; throw e; }));
+    }).catch(e => { laden = null; zoekStatus.classList.add('wz-vast'); zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina, of kies \u2018Weet ik niet\u2019.'; throw e; }));
   const laadRustig = () => {
     if (navigator.connection && navigator.connection.saveData) return;
     (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => laadRekenaar().catch(() => {}));

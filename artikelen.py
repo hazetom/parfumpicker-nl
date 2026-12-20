@@ -3,7 +3,7 @@
 
 Een artikel is een tekstbestand: bovenin een kop tussen twee ---regels, daaronder eenvoudige Markdown.
 Zie inhoud/LEESMIJ.md. De body die dit bestand oplevert is HTML met alleen <p>, <h2>, <h3>, <ul>, <ol>,
-<li>, <strong> en <a>. {{HOME}} verwijst naar de keuzehulp, {{PARFUM:id}} naar een parfum uit data/parfums.jsonl.
+<li>, <strong> en <a>. {{HOME}} verwijst naar de keuzehulp, {{PARFUM:id}} naar een parfum uit data/parfums.jsonl, {{LIJSTJE:slug}} naar een lijstje.
 """
 import json
 import os
@@ -64,6 +64,8 @@ def _inline(s, bestand):
             if pid not in _parfum_ids():
                 fout(bestand, f"onbekend parfum-id '{pid}' in de link [{tekst}]")
             href = "{{PARFUM:%s}}" % pid
+        elif doel.startswith("lijstje:"):
+            href = "{{LIJSTJE:%s}}" % doel[len("lijstje:"):]
         else:
             href = _esc(doel).replace('"', "%22")
         delen.append(f'<a href="{href}">{_vet(tekst)}</a>')
