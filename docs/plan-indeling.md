@@ -433,16 +433,17 @@ De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Z
 
 **Blokken**
 1. **Kop.**
-   - Titel en inleiding uit het bestand, de foto, "← Alle lijstjes".
+   - Titel en inleiding uit het bestand, "← Alle lijstjes". De foto staat alleen op de laptop, klein naast de titel (20 december 2026: zo staat Onze keuze in het eerste scherm).
    - Nieuw onder de inleiding, klein, als regel: "{9} geuren · voor haar · prijzen van {datum}".
+   - Heeft het lijstje geen Onze keuze, dan staat hier een knop naar de keuzehulp.
 2. **Zo kozen we (nieuw).** Eén regel die build.py maakt uit de kop van het bestand. Bijvoorbeeld: "In dit lijstje: damesgeuren uit de familie warm, voor de winter, die je nu kunt bestellen. De goedkoopste staat bovenaan."
 3. **Onze keuze uit dit lijstje (nieuw, als het bestand het noemt).**
    - Twee nieuwe velden in de kop: `eerste_keuze` (een id) en `eerste_reden` (één of twee zinnen).
-   - Kop **Onze keuze uit dit lijstje**. Een groot kaartje met foto, naam, de reden, prijs en knop.
+   - Klein label **Onze keuze uit dit lijstje** (geen h2: de knop moet in het bovenste blok staan, check_paden eis 1). Een kaartje met foto, merk, naam, prijs, de reden en de knop, direct onder de kop, in het eerste scherm op 390 x 844 en 1280 x 800.
    - Iris kiest, de build controleert of het parfum in het lijstje zit en te koop is. Zo niet, dan valt het blok weg en meldt de build het.
 4. **De geuren.**
-   - Het parfumkaartje, met als extra de `past_bij`-zin (zoals nu).
-   - Boven de rij staat de keuze tussen **Goedkoopste eerst** en **Bekende namen eerst**, plus de regel over de vergoeding.
+   - Het parfumkaartje; de ene zin is hier de `past_bij`-zin (waarom hij erin staat).
+   - Boven de rij een filter: **Allebei / Voor haar / Voor hem** als het lijstje damesgeuren en herengeuren heeft (dan heeft elk kaartje ook een label), anders **Alle prijzen / Tot € ...** (stappen 40, 50, 60, 80, 100 waarbij er minstens drie overblijven). Daarnaast de keuze tussen **Goedkoopste eerst** en **Bekende namen eerst**. Filter, volgorde en Toon er nog werken samen (lijst.js).
    - Telefoon: één kaartje per rij, foto links. Desktop: drie naast elkaar.
 5. **Lees ook.**
    - Kop **Andere lijstjes en een gids**: twee lijstjes (bij voorkeur hetzelfde geslacht of hetzelfde seizoen) en één gids.
@@ -473,6 +474,7 @@ De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Z
 1. **Kop.**
    - H1 **Lijstjes met parfums om uit te kiezen**.
    - Zin: "Rijtjes met wat er nu te koop is, met foto en prijs. Handig als je liever uit een paar kiest dan uit honderd."
+   - Een rustige link **Start de keuzehulp**. Op de telefoon een lagere foto bij het eerste lijstje, zodat titel en prijs in het eerste scherm staan.
 2. **Nu.** Kop en lijstjes uit `inhoud/seizoen.md`, de eerste groot.
 3. **Groepen.** Zodra een groep minstens twee lijstjes heeft, deel je ze in op de velden die er al zijn. Met minder lijstjes blijft het één raster.
    - **Voor haar** (`geslacht: dames`)
@@ -499,13 +501,14 @@ De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Z
 
 **Blokken**
 1. **Kop.**
-   - Titel, `kort`, kopfoto.
+   - Titel en `kort`. De kopfoto staat sinds 20 december 2026 klein onder In het kort.
    - Eén regel klein: "← Alle gidsen · {5} minuten lezen · bijgewerkt op {19 december 2026}". De datum komt uit het veld `datum`. Geen naam van een schrijver.
-2. **In het kort (nieuw, optioneel).**
+2. **In deze gids (20 december 2026).** Direct onder de kop: de geuren die de gids noemt (eerst wat te koop is, hooguit zes) als kleine kaartjes met foto, merk, naam en prijs, naar de parfumpagina, en de knop **Start de keuzehulp** (met haar of hem ingevuld als de gids `voor` heeft). Telefoon: een rij om opzij te vegen.
+2b. **In het kort (nieuw, optioneel).**
    - Nieuw veld `samenvatting` met hooguit drie regels.
    - Kop **In het kort**, een lijst met drie punten in een rustig vlak.
    - Op telefoon staat het direct onder de kop. Het antwoord staat zo bovenaan, zoals het stemblad vraagt: eerst het antwoord, dan het waarom.
-3. **In deze gids** (prioriteit 3). Bij vier of meer tussenkoppen een inhoudsopgave. Op telefoon ingeklapt, op desktop vast in een smalle kolom links.
+3. **Inhoud** (prioriteit 3). Bij vier of meer tussenkoppen een inhoudsopgave. Op telefoon ingeklapt, op desktop vast in een smalle kolom links.
 4. **De tekst.** Tussenkoppen, foto's zoals nu.
    - Nieuw: een parfum op een eigen regel als `[[parfum:dior-fahrenheit]]` wordt een klein liggend kaartje in de tekst: foto, naam, merk, geurregel, prijs en knop.
    - `[keuzehulp](home)` blijft een gewone link.
@@ -532,7 +535,7 @@ De opbouw is goed en blijft: wat je vertelde met "Aanpassen", de eerste keuze, Z
 **Prioriteit:**
 1. Verhuizen naar /gidsen/ met doorverwijzingen, de datumregel, en het keuzehulpvlak.
 2. Kaartjes in de tekst, In het kort, en de velden `soort` en `voor`.
-3. In deze gids en `leesdiepte`.
+3. Inhoud en `leesdiepte`.
 
 ---
 
