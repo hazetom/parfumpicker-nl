@@ -52,6 +52,12 @@ Daaronder komt een inleiding van twee of drie zinnen. De parfums zoeken we zelf 
 
 Keuzes: `seizoen` is lente, zomer, herfst of winter. `moment` is dagelijks, kantoor, avond of uitgaan. `sillage` is intiem, licht, gemiddeld, sterk of zeer sterk, en mag een lijstje met komma's zijn.
 
+## Bekende namen en vaste voorbeelden
+
+`bekende-namen.md` heeft twee lijsten ids, Voor haar en Voor hem, bovenaan het bekendst. Die volgorde zie je op Home, op Voor haar en Voor hem (bij "Bekende namen eerst" en de drie ideeën per situatie) en bij vraag 2 van de keuzehulp. Het zijn namen die je in bijna elke parfumerie ziet, geen verkoopcijfers. Een parfum dat nu niet te koop is, slaat de site over.
+
+`situaties.md` is voor als je bij een situatie op Voor haar of Voor hem (je moeder, je vader, je partner, een collega, het budget) zelf een voorbeeld wilt vastzetten. Zet tot drie ids onder de kop. Laat je een kop leeg, dan kiest de site zelf.
+
 ## Schrijfstijl
 
 Het stemblad `docs/stem.md` geldt voor elke tekst. Lees het eerst: er staan verboden woorden in, we gebruiken geen streepje als leesteken, en er staat een tabel met zinnen die naar AI klinken. Goede voorbeelden van de toon: `artikelen/parfum-cadeau-kiezen-zonder-kennis.md` en `artikelen/parfum-gekregen-niet-lekker.md`.
