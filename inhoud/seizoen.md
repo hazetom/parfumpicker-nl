@@ -8,7 +8,7 @@ nog niet voorbij is en dat minstens één lijstje heeft dat bestaat. Dat blok st
 bovenaan bij Lijstjes en in het menu op de telefoon.
 
 - kop: de kop van het blok
-- zin: één zin eronder
+- zin: één zin onder de kop
 - lijstjes: de bestandsnamen van de lijstjes (zonder .md), met komma's, in volgorde. Minder dan drie? Dan vult de site aan met de nieuwste.
 - foto: een foto uit data/fotos.json (mag leeg, dan de foto van het eerste lijstje)
 - tot: de laatste dag, zo: 2026-12-31

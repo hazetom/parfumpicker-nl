@@ -64,6 +64,23 @@
     if (t) t.hidden = false;
   });
 
+  // Veelgestelde vragen (/faq/): tel welke vraag opengaat, met het nummer (docs/metingen.md, faq-open).
+  $$('.faq-item[data-faq]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && window.PPMeet) window.PPMeet.event('faq-open', { nr: Number(d.getAttribute('data-faq')) });
+    });
+  });
+
+  // De 404: tel het kapotte adres, zonder alles na het vraagteken of de # (docs/metingen.md, pagina-niet-gevonden).
+  // De teller laadt later dan deze code; daarom een paar keer proberen, en dan opgeven.
+  if (document.querySelector('[data-niet-gevonden]') && window.PPMeet) {
+    var pogingen = 0;
+    (function stuur() {
+      if (window.PPMeet.event('pagina-niet-gevonden', { pad: location.pathname.slice(0, 200) })) return;
+      if (++pogingen < 6) setTimeout(stuur, 800);
+    })();
+  }
+
   // Bekende geuren: wissel voor haar en voor hem.
   var tabs = $$('.wissel [role="tab"]');
   var kies = function (tab) {

@@ -33,7 +33,8 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `filter-leeg` | geen | de filters geven samen niets (niet bij het laden van een adres) | `overzicht.js`, `tekenLeeg()` |
 | `sorteren` | `op` (`bekend`, `prijs`, `prijs-af`, `naam`) | andere volgorde gekozen in Alle geuren op Voor haar of Voor hem, of in een lijstje (daar alleen `prijs` en `bekend`) | `overzicht.js`, `lijst.js` |
 | `zoeken` | `plek` (`overzicht`), `soort` (`parfum` of `niets`) | in Alle geuren: een klik op een kaartje terwijl er een zoekterm staat (één keer per bezoek), of een zoekterm zonder uitkomst. Nooit de zoekterm zelf | `overzicht.js` |
-| `faq-open` | `nr` (1 tot 7) | een vraag onderaan Voor haar of Voor hem gaat open | `overzicht.js` |
+| `faq-open` | `nr` (op Voor haar en Voor hem 1 tot 7; op `/faq/` 1 tot 10, doorgeteld over de groepen in `inhoud/faq.md`) | een vraag gaat open, onderaan Voor haar of Voor hem of op `/faq/`. Umami ziet op welke pagina | `overzicht.js`, `main.js` |
+| `pagina-niet-gevonden` | `pad` (het adres zonder alles na `?` of `#`, hooguit 200 tekens) | de 404 is getoond | `main.js` |
 | `kaart-home` | geen | klik op een bekende naam op Home | `fles_kaart_html(event="kaart-home")` in `build_homepage()` |
 
 Welke pagina het was, ziet Umami zelf in het adres (de gids of het lijstje, de parfumpagina). Daarom hebben de kaart-events geen eigenschap met de naam.

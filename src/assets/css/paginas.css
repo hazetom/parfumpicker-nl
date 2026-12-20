@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Kleine pagina's: Zo werkt het, Over ons, Veelgestelde vragen, 404 en Privacy (docs/plan-indeling.md).
+   Komt bij de bouw achter style.css (op naam).
+   ========================================================================== */
+
+/* Een knop met alleen een rand, naast de hoofdknop (404) */
+.knop.knop-rand { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.knop.knop-rand:hover { background: var(--ink); color: var(--white); }
+
+/* ---------- Zo werkt het ---------- */
+.zw-blokken { display: grid; gap: 48px; padding-block: 0 72px; }
+.zw-blok { max-width: 40rem; }
+.zw-blok h2 { font: 400 32px/1.08 var(--display); letter-spacing: -.012em; margin-bottom: 14px; text-wrap: balance; }
+.zw-blok p { font-size: 17px; line-height: 1.65; }
+.zw-woorden { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--line); }
+.zw-woorden > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.zw-woorden dt { font-weight: 700; font-size: 16.5px; }
+.zw-woorden dd { margin: 4px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-muted); }
+@media (min-width: 900px) {
+  .zw-blokken { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 56px 72px; padding-block: 8px 104px; }
+  .zw-blok:nth-child(1) { grid-row: 1; grid-column: 1; }
+  .zw-blok h2 { font-size: 40px; }
+  .zw-blok:nth-child(2) { grid-row: 1 / span 2; grid-column: 2; }
+  .zw-blok:nth-child(3) { grid-row: 2; grid-column: 1; align-self: start; }
+  .zw-woorden > div { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 20px; }
+  .zw-woorden dd { margin: 0; }
+}
+
+/* ---------- Over ons: contact ---------- */
+.leestekst .contact-vlak { margin-top: 2.4em; padding: 22px 24px; background: var(--sand); border-radius: var(--r-rij); }
+.leestekst .contact-vlak h2 { margin-top: 0; font-size: 22px; }
+.leestekst .contact-vlak p { margin-top: .5em; }
+
+/* ---------- Veelgestelde vragen ---------- */
+.faq-groep + .faq-groep { margin-top: 44px; }
+.faq-groep-kop { font: 400 30px/1.1 var(--display) !important; letter-spacing: -.01em; margin: 0 0 12px !important; scroll-margin-top: 96px; }
+.faq-inhoud { display: none; }
+@media (min-width: 1000px) {
+  .faq-lijf { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 72px; align-items: start; }
+  .faq-inhoud { display: block; position: sticky; top: 112px; justify-self: start; padding-left: 24px; border-left: 2px solid var(--line); }
+  .faq-inhoud-kop { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
+  .faq-inhoud ul { display: grid; gap: 10px; }
+  .faq-inhoud a { font-weight: 600; color: var(--ink); text-decoration: none; }
+  .faq-inhoud a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ---------- 404 ---------- */
+.fout-verder { margin-top: 20px; }
+.fout-knoppen .knop-rand { min-height: 58px; padding-inline: 24px; font-size: 16px; }
+@media (min-width: 900px) { .fout .fout-knoppen { gap: 12px; max-width: 36rem; } .fout-knoppen .knop-groot { flex: 1 1 100%; } .fout-knoppen .knop-rand { flex: 1 1 0; justify-content: center; } }
+@media (max-width: 899px) {
+  .fout-foto { display: none; }
+  .fout-knoppen .knop { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ---------- Privacy: wat we tellen ---------- */
+.leestekst .tel-groepen { display: grid; gap: 14px; padding: 0; list-style: none; margin-top: 1.2em; }
+.leestekst .tel-groepen > li { padding: 16px 18px; background: var(--sand); border-radius: var(--r-rij); margin: 0; }
+.leestekst .tel-groepen b { display: block; margin-bottom: 4px; }

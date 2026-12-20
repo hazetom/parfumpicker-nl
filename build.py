@@ -2170,6 +2170,33 @@ def slot_html(base, titel, tekst="", van="", query=""):
   </div>
 </section>'''
 
+def zo_werkt_blokken_html(base):
+    """Zo werkt het: wat we van een parfum weten, de woorden in je uitslag (zoals engine.js ze geeft) en wat we niet doen."""
+    n_te_koop, winkel, datum = te_koop_aantal()
+    winkel = esc(winkel or "de winkel")
+    return f'''<section class="breed zw-blokken" aria-label="Meer over de keuzehulp">
+  <div class="zw-blok">
+    <h2 id="wat-we-weten">Wat we van een parfum weten</h2>
+    <p>Van {len(PERFUMES)} parfums weten we de noten, de geurfamilie, hoe sterk ze zijn, hoe lang ze blijven en in welk seizoen en bij welk moment ze passen. {n_te_koop} daarvan kun je nu bestellen bij {winkel}. Alleen die zetten we bovenaan in je uitslag. Waar we een prijs tonen, staat de datum erbij. Die van nu zijn van {datum_nl(datum)}.</p>
+  </div>
+  <div class="zw-blok">
+    <h2 id="woorden-in-je-uitslag">Wat de woorden in je uitslag betekenen</h2>
+    <p>Naast de geur die we zelf zouden nemen, staan een paar andere. Boven elke andere keuze staat een kort woord dat zegt waarin hij verschilt:</p>
+    <dl class="zw-woorden">
+      <div><dt>Lijkt meer op …</dt><dd>Hij ligt dichter bij de geur die de ander al draagt dan de eerste keuze.</dd></div>
+      <div><dt>Iets frisser, warmer, houtiger of bloemiger</dt><dd>Deze keuze zit in een andere geurrichting dan de eerste.</dd></div>
+      <div><dt>Iets zachter of steviger</dt><dd>Je ruikt hem minder, of juist meer, om je heen.</dd></div>
+      <div><dt>Voordeliger</dt><dd>Hij kost duidelijk minder dan de eerste keuze.</dd></div>
+      <div><dt>Past ook goed, Ook het bekijken waard</dt><dd>Hij past bij je antwoorden, zonder een duidelijk verschil met de eerste.</dd></div>
+      <div><dt>Mag het iets meer zijn?</dt><dd>Een geur net boven je budget die duidelijk dichter bij de bekende geur ligt. Die tonen we hooguit één keer.</dd></div>
+    </dl>
+  </div>
+  <div class="zw-blok">
+    <h2 id="wat-we-niet-doen">Wat we niet doen</h2>
+    <p>We tonen geen sterren of reviews, want die hebben we niet. We zetten niets bovenaan omdat een merk of winkel ervoor betaalt. En we noemen niets populair zonder cijfers. Wat bij ons bekende namen heet, is een lijstje dat we zelf bijhouden: geuren die je in bijna elke parfumerie ziet.</p>
+  </div>
+</section>'''
+
 def build_hoe_het_werkt():
     path = "/hoe-het-werkt/"
     base = depth_base(path)
@@ -2188,6 +2215,7 @@ def build_hoe_het_werkt():
 {stap_html}
   </ol>
 </section>
+{zo_werkt_blokken_html(base)}
 <section class="diep" aria-labelledby="diep-kop">
   <div class="breed">
     <p class="rubriek">Voor wie het precies wil weten</p>
@@ -2225,7 +2253,14 @@ def build_privacy():
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
   <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
-  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Bijvoorbeeld hoeveel mensen de keuzehulp beginnen, bij welke vraag ze doorgaan, of ze op een koopknop of een kaartje klikken, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren. Ook welke knoppen, filters en vragen gebruikt worden, zonder wat je intikt. Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
+  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Dit is wat we tellen:</p>
+  <ul class="tel-groepen">
+    <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan, of er een uitslag komt, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren of delen. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet.</li>
+    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), of zoeken niets opleverde, welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we nooit op.</li>
+    <li><b>Kaartjes en knoppen</b>Op welk kaartje, lijstje of welke gids je klikt, welke ingang je neemt op Home of bij Voor haar en Voor hem, welke flesmaat je kiest, of de balk met de koopknop op je telefoon in beeld komt en of je op een koopknop klikt.</li>
+    <li><b>Een kapotte link</b>Welk adres niet bestond, zonder wat er na het vraagteken staat.</li>
+  </ul>
+  <p>Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
         antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
     else:
         antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."
@@ -2261,12 +2296,13 @@ def build_404():
     base = ""
     content = f'''<section class="fout">
   <div class="breed fout-in">
-    <div class="fout-tekst">
+    <div class="fout-tekst" data-niet-gevonden>
       <p class="rubriek">Pagina niet gevonden</p>
       <h1>Deze pagina bestaat niet</h1>
       <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Zoek hieronder verder, of begin bij de keuzehulp.</p>
       {zoek_html("z4", "groot", base, label_zichtbaar=True, extra=' data-vul="adres"')}
-      <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/#vak", base)}">Start de keuzehulp {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-haar/", base)}">Parfum voor haar {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-hem/", base)}">Parfum voor hem {icon("arrow")}</a><a class="lees-link" href="{rel("/lijstjes/", base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
+      <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/", base)}?van=404#vak">Start de keuzehulp {icon("arrow")}</a><a class="knop knop-rand" href="{rel("/voor-haar/", base)}">Parfum voor haar</a><a class="knop knop-rand" href="{rel("/voor-hem/", base)}">Parfum voor hem</a></p>
+      <p class="fout-verder"><a class="lees-link" href="{rel(LIJSTJE_PAD, base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
     </div>
     <figure class="fout-foto">{foto_html("herfst-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True)}</figure>
   </div>
@@ -2333,11 +2369,27 @@ def _relatief(html_tekst, base):
     """Links als /hoe-het-werkt/ in een tekstbestand worden relatief, zoals de rest van de site."""
     return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{rel(m.group(1), base)}"', html_tekst)
 
-def _md_secties(naam, base):
-    """Leest inhoud/<naam> en splitst op koppen met ##. Geeft [(kop, html)]. Een regel <!-- ... --> blijft onzichtbaar."""
+def _md_groepen(naam, base):
+    """Leest inhoud/<naam> met groepen: '# Groep' en daaronder '## Vraag' met het antwoord. Geeft [(groep, [(kop, html)])].
+    Zonder regels met # is het één groep zonder naam."""
     bestand = "inhoud/" + naam
     with open(os.path.join(ROOT, "inhoud", naam), encoding="utf-8") as f:
-        regels = f.read().replace("\r\n", "\n").split("\n")
+        tekst = re.sub(r"<!--.*?-->", "", f.read().replace("\r\n", "\n"), flags=re.S)
+    delen = re.split(r"^# (.+)$", tekst, flags=re.M)
+    groepen = [("", delen[0])] if delen[0].strip() else []
+    groepen += [(delen[i].strip(), delen[i + 1]) for i in range(1, len(delen), 2)]
+    uit = []
+    for groep, stuk in groepen:
+        items = _md_secties(naam, base, stuk.split("\n"))
+        uit.append((groep, items))
+    return uit
+
+def _md_secties(naam, base, regels=None):
+    """Leest inhoud/<naam> en splitst op koppen met ##. Geeft [(kop, html)]. Een regel <!-- ... --> blijft onzichtbaar."""
+    bestand = "inhoud/" + naam
+    if regels is None:
+        with open(os.path.join(ROOT, "inhoud", naam), encoding="utf-8") as f:
+            regels = f.read().replace("\r\n", "\n").split("\n")
     secties, kop, tekst = [], None, []
     for r in regels:
         if r.startswith("## "):
@@ -2363,24 +2415,44 @@ def build_over_ons():
     kop = pagina_kop(esc(titel), lede, foto=foto_html("hand-glas", "(min-width: 900px) 40vw, 100vw", base, eager=True))
     content = f'''
 {kop}
-<div class="breed"><div class="leestekst leestekst--recht">{rest}</div></div>
+<div class="breed"><div class="leestekst leestekst--recht">{rest}
+  <aside class="contact-vlak" aria-labelledby="contact-kop"><h2 id="contact-kop">Contact</h2>
+    <p>Een vraag, een fout gezien of een parfum dat je mist? Mail naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>.</p></aside>
+</div></div>
 {slot_html(base, "Probeer het zelf", "Zes korte vragen, daarna weet je welke geur past.", van="over-ons")}
 '''
     html_out = base_page("Over ons | ParfumPicker.nl", "Waarom ParfumPicker bestaat: gratis parfumadvies op basis van gegevens over ruim 750 parfums, in gewone woorden.", content, path, ld=[breadcrumb_ld(("Over ons", path))])
     write_page(path, html_out)
 
 def build_faq():
+    """Veelgestelde vragen in groepen (inhoud/faq.md: # groep, ## vraag). Op desktop staan de groepen rechts als inhoudsopgave.
+    Elke vraag heeft een nummer voor faq-open (main.js); de nummers lopen door over de groepen."""
     path = "/faq/"
     base = depth_base(path)
-    items = "\n".join(f'  <details class="faq-item"><summary>{esc(q)}</summary><div class="faq-antwoord">{a}</div></details>' for q, a in _md_secties("faq.md", base))
+    groepen = _md_groepen("faq.md", base)
+    nr, blokken, toc = 0, [], []
+    for i, (groep, items) in enumerate(groepen, 1):
+        rijen = []
+        for q, a in items:
+            nr += 1
+            rijen.append(f'  <details class="faq-item" data-faq="{nr}"><summary>{esc(q)}</summary><div class="faq-antwoord">{a}</div></details>')
+        kop = f'<h2 class="faq-groep-kop" id="groep-{i}">{esc(groep)}</h2>' if groep else ""
+        blokken.append(f'<section class="faq-groep"{f" aria-labelledby={chr(34)}groep-{i}{chr(34)}" if groep else ""}>{kop}\n' + "\n".join(rijen) + "\n</section>")
+        if groep:
+            toc.append(f'<li><a href="#groep-{i}">{esc(groep)}</a></li>')
+    inhoud = f'<nav class="faq-inhoud" aria-label="Onderwerpen"><p class="faq-inhoud-kop">Onderwerpen</p><ul>{"".join(toc)}</ul></nav>' if len(toc) > 1 else ""
+    vragen = "\n".join(blokken)
     content = f'''
 {pagina_kop("Veelgestelde vragen", "Kort antwoord op wat je misschien wilt weten.")}
-<div class="breed"><div class="leestekst leestekst--recht faq-lijst">
-{items}
-</div></div>
+<div class="breed faq-lijf">
+<div class="leestekst leestekst--recht faq-lijst">
+{vragen}
+</div>
+{inhoud}
+</div>
 {slot_html(base, "Nog iets anders?", 'Stuur een mailtje naar <a href="mailto:hallo@parfumpicker.nl">hallo@parfumpicker.nl</a>, of probeer de keuzehulp.', van="faq")}
 '''
-    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen en waar de prijzen vandaan komen.", content, path, ld=[breadcrumb_ld(("Veelgestelde vragen", path))])
+    html_out = base_page("Veelgestelde vragen | ParfumPicker.nl", "Antwoorden op vragen over ParfumPicker: wat het kost, hoe we aan een advies komen, waar de prijzen vandaan komen en hoe ruilen werkt.", content, path, ld=[breadcrumb_ld(("Veelgestelde vragen", path))])
     write_page(path, html_out)
 
 ARTICLES = artikelen.ARTIKELEN
@@ -2830,7 +2902,7 @@ print("subpaginas geschreven")
 #  - gidsen: de datum uit de kop van het bestand
 #  - alles wat van de prijzen afhangt (Home, parfums, lijstjes, Voor haar en Voor hem): de datum van de feed (aanbod.json, "bijgewerkt")
 #  - tekstpagina's: hieronder; pas de datum aan als je de tekst echt verandert
-TEKSTPAGINA_GEWIJZIGD = {"/hoe-het-werkt/": "2026-12-19", "/over-ons/": "2026-12-19", "/faq/": "2026-12-19", "/privacy/": "2026-12-20"}
+TEKSTPAGINA_GEWIJZIGD = {"/hoe-het-werkt/": "2026-12-20", "/over-ons/": "2026-12-20", "/faq/": "2026-12-20", "/privacy/": "2026-12-20"}
 
 def build_sitemap():
     feed = _lees_json("aanbod.json")["bijgewerkt"]
