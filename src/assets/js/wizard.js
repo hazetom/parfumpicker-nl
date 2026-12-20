@@ -20,7 +20,7 @@
   const VAN = (() => {
     const q = new URLSearchParams(location.search);
     if (!q.has('van')) return '';
-    const v = (q.get('van') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+    const v = (q.get('van') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
     q.delete('van');
     const rest = q.toString().replace(/%2C/g, ',');
     history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
@@ -633,10 +633,10 @@
     if (eerste) requestAnimationFrame(() => { html.classList.remove('wz-laadt'); if (doel > 1) inBeeld(true); });
   }
 
-  // Een adres met van (bijvoorbeeld vanaf een parfumpagina) is een start, ook al staan er al antwoorden in.
-  if (VAN) gestart();
   const adres0 = uitAdres();
   const metToestand = adres0.stap !== null || !!adres0.s.voor || adres0.s.geuren.length > 0;
+  // Een adres met van is een start (een knop "Start de keuzehulp" op een parfumpagina, Voor haar of Voor hem), ook al staan er antwoorden in.
+  if (VAN) gestart();
   if (metToestand) {
     // Een gedeelde link of een terug in de browser: eerst de rekenmachine, dan de vraag.
     laadRekenaar().then(() => pasAdresToe({ eerste: true })).catch(() => html.classList.remove('wz-laadt'));

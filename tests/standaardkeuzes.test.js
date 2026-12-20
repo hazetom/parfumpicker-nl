@@ -12,7 +12,7 @@ const PER_ID = Object.fromEntries(PARFUMS.map((p) => [p.id, p]));
 const AANBOD = J('aanbod.json');
 const LIJSTEN = J('standaardkeuzes.json');
 const KLOON = new Set(J('kloonmerken.json').merken);
-const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: J('accord-map.json'), kloonmerken: J('kloonmerken.json'), top10: J('top10.json'), wetenTegen: J('weten-tegen.json'), standaardkeuzes: LIJSTEN };
+const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: J('accord-map.json'), kloonmerken: J('kloonmerken.json'), top10: require('../tools/bekende-namen.js').leesBekendeNamen(), wetenTegen: J('weten-tegen.json'), standaardkeuzes: LIJSTEN };
 const maten = (aanbod, id) => ((aanbod.parfums[id] || {}).maten || []).filter((m) => m.voorraad > 0 && m.prijs > 0);
 const binnen = (aanbod, id, budget) => maten(aanbod, id).some((m) => budget == null || m.prijs <= budget);
 const WIE = { haar: 'dames', hem: 'heren', mezelf: 'alle' };

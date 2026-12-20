@@ -28,6 +28,7 @@ Agents in `.claude/agents/` (bouwer, vormgever, reviewer) laden alleen als de se
 - `data/aanbod.json`: wat te koop is, met prijs per flesmaat, link en foto. Gemaakt door `scripts/update_feed.py` uit de AWIN-feed; niet met de hand bewerken. `data/koppelingen.json` bevat de handmatige beslissingen over welk feedproduct bij welk parfum hoort.
 - `src/assets/js/engine.js`: de matching-engine. Pure functies, geen DOM, draait ook in Node. De keuzehulp gebruikt alleen `explain()` (v2); de v1-functies zijn op 20 december 2026 weggehaald.
 - `src/assets/js/adres.js` (antwoorden en adres, gedeeld), `wizard.js` (het venster op Home: vragen, rekenmoment, daarna naar `/uitslag/`), `uitslag.js` (schil van de uitslag), `fles.js`, `ring.js`, `main.js` (menu, tabs). Stijl: één bestand, `src/assets/css/style.css`; lettertypes eigen woff2 in `src/assets/fonts/`. Foto's via `foto_html()` in build.py uit `data/fotos.json`.
+- Voor haar en Voor hem: `build_voor()` en het parfumkaartje `parfum_kaart_html()` in build.py, zoeken en filters in `src/assets/js/overzicht.js`, stijl in `src/assets/css/overzicht.css`. Bekende namen staan in `inhoud/bekende-namen.md` (vervangt `data/top10.json`; Node leest hem met `tools/bekende-namen.js`).
 - `tests/engine.test.js`: gouden tests op de negen scenario's (`tests/fixtures/`). Wie het gedrag van de engine bewust verandert, werkt de gouden uitvoer bewust bij.
 - Eigenaarschap van mappen per agent: zie de tabel in `docs/plan-v2.md`.
 - Push naar `main` deployt automatisch naar GitHub Pages.

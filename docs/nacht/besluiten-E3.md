@@ -55,3 +55,4 @@
 ## Bijgesteld door de dirigent
 
 - **Vooraf gekozen maat, strenger.** Een grotere fles staat alleen klaar als hij even veel of minder kost dan de standaardmaat zelf. Bij Chloé Intense stond eerst 150 ml voor 137,60 euro klaar in plaats van 30 ml voor 69,60 euro, omdat de 150 ml goedkoper was dan de 100 ml. Dat voelt voor een cadeaukoper als een duurdere fles die je niet vroeg. De maattip blijft het wel zeggen.
+- **Samenvoegen met E1.** Beide sessies maakten een `parfum_kaart_html()`. Die van E1 (Voor haar en Voor hem) houdt de naam; die van E3 heet nu `vergelijk_kaart_html()` en gebruikt ook `kaart_naam()` voor dubbele namen. Twee kaartjes met eigen stijl (`ov-*` en `pk-*`) is een punt om later gelijk te trekken.

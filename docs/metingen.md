@@ -11,8 +11,8 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | Event | Eigenschappen | Gaat af wanneer | Waar in de code |
 | --- | --- | --- | --- |
 | `uitslag` | `voor` (haar, hem, zelf), `budget` (getal of `geen`) | de uitslag is getoond | `uitslag.js`, `tel()` |
-| `koopknop` | `plek` (zie de tabel met plekken hieronder) | klik op een knop naar de winkel | `data-umami-event` in `uitslag.js`, `koopblok_html()`, `parfum_kaart_html()` en `koopbalk_html()` |
-| `wizard-gestart` | `van` (`home` als er niets staat, `parfum` vanaf een parfumpagina) | het eerste antwoord in de keuzehulp, hooguit één keer per paginabezoek. Een gedeelde link met antwoorden telt niet als start, een adres met `&van=` wel (meteen bij het laden). wizard.js haalt `van` daarna uit het adres | `wizard.js`, `gestart()` |
+| `koopknop` | `plek` (zie de tabel met plekken hieronder) | klik op een knop naar de winkel | `data-umami-event` in `uitslag.js`, `koopblok_html()`, `parfum_kaart_html()`, `vergelijk_kaart_html()` en `koopbalk_html()` |
+| `wizard-gestart` | `van` (de plek van de knop die de keuzehulp startte, bijvoorbeeld `voor-haar`, `voor-haar-slot`, `situatie-moeder`, `voor-hem-leeg`, `parfum` vanaf een parfumpagina; `home` als er niets in het adres stond) | het eerste antwoord in de keuzehulp, hooguit één keer per paginabezoek. Een gedeelde link met antwoorden telt niet als start, een adres met `&van=` wel (meteen bij het laden). wizard.js haalt `van` daarna uit het adres | `wizard.js`, `gestart()` |
 | `wizard-verder` | `vraag` (1 tot 6: de vraag die net beantwoord is) | de bezoeker gaat zelf door: Volgende, of de automatische stap na vraag 1 en vraag 4. Niet bij Terug | `wizard.js`, `meetVerder()` |
 | `uitslag-andere-keuze` | geen | klik op een van de andere keuzes op de uitslag (foto, naam of Bekijk) | `uitslag.js`, `anderen()` |
 | `tip-boven-budget` | geen | klik op de tip iets boven het budget | `uitslag.js`, `tip()` |
@@ -25,8 +25,15 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `link-gedeeld` | `via` (`deelmenu`, `whatsapp`, `mail`) | de uitslag doorgestuurd: het deelmenu van de telefoon is afgerond (weggeklikt telt niet), of op Via WhatsApp of Per mail gedrukt. Het plan noemde dit `gedeeld` | `uitslag.js`, `deelKnoppen()` |
 | `maat-gekozen` | `ml` (getal) | de bezoeker kiest zelf een andere maat in een koopblok (parfumpagina of uitslag). De maat die vooraf klaarstaat telt niet | `maat.js` |
 | `koopbalk-getoond` | geen | de koopbalk onderin op de telefoon kwam in beeld, hooguit één keer per paginabezoek. Samen met `koopknop` plek `koopbalk-*` zie je hoe vaak hij gebruikt wordt | `koopbalk.js` |
-| `naar-lijstje` | geen | klik op een lijstje onder Staat ook in (parfumpagina) of Meer ideeën in deze richting (uitslag) | `staat_ook_in_html()` en `idee_html()` in build.py |
-| `naar-gids` | geen | klik op een gids onder Staat ook in, Meer ideeën in deze richting, of de regel "Wat je doet als het parfum toch niet bevalt" in de uitslag | build.py en `uitslag.js` |
+| `naar-lijstje` | geen | klik op een lijstje onder Staat ook in (parfumpagina) of Meer ideeën in deze richting (uitslag), en bij "Lijstjes en gidsen" op Voor haar en Voor hem | `staat_ook_in_html()` en `idee_html()` in build.py |
+| `naar-gids` | geen | klik op een gids onder Staat ook in, Meer ideeën in deze richting, of de regel "Wat je doet als het parfum toch niet bevalt" in de uitslag, of bij "Lijstjes en gidsen" op Voor haar en Voor hem | build.py en `uitslag.js` |
+| `kaart-overzicht` | `blok` (`situatie`, `richting`, `bekend` of `lijst`) | klik op foto of naam van een parfumkaartje op Voor haar of Voor hem | `parfum_kaart_html()` in build.py |
+| `ingang` | `soort` (`situatie` of `richting`), `naam` (`moeder`, `vader`, `partner`, `collega`, `budget`, `fris`, `bloemig`, `warm`, `houtig`) | klik op een link bij een situatie of geurrichting die naar de lijst of een lijstje gaat (niet het wisselen van tab op de telefoon; de link naar de keuzehulp telt als `wizard-gestart` met `van`) | `build_voor()` in build.py |
+| `filter-gebruikt` | `filter` (`richting`, `budget`, `seizoen`, `moment`, `sterkte`), `waarde` | een filter gaat aan in Alle geuren | `overzicht.js` |
+| `filter-leeg` | geen | de filters geven samen niets (niet bij het laden van een adres) | `overzicht.js`, `tekenLeeg()` |
+| `sorteren` | `op` (`bekend`, `prijs`, `prijs-af`, `naam`) | andere volgorde gekozen | `overzicht.js` |
+| `zoeken` | `plek` (`overzicht`), `soort` (`parfum` of `niets`) | in Alle geuren: een klik op een kaartje terwijl er een zoekterm staat (één keer per bezoek), of een zoekterm zonder uitkomst. Nooit de zoekterm zelf | `overzicht.js` |
+| `faq-open` | `nr` (1 tot 7) | een vraag onderaan Voor haar of Voor hem gaat open | `overzicht.js` |
 
 Welke pagina het was, ziet Umami zelf in het adres (de gids of het lijstje, de parfumpagina). Daarom hebben de kaart-events geen eigenschap met de naam.
 
@@ -58,6 +65,7 @@ Let op: AWIN beschrijft `clickref` nergens apart voor `pclick.php`-links (de pro
 | `parfum-boven` | de knop in het eerste scherm van een parfumpagina, alleen op de telefoon |
 | `koopbalk-parfum` | de knop in de koopbalk onderin op een parfumpagina (telefoon) |
 | `vergelijkbaar` | de knop op een kaartje bij Geuren die op ... lijken (parfumpagina) |
+| `voor-haar`, `voor-hem` | de knop op elk parfumkaartje op Voor haar en Voor hem (bekende namen en alle geuren) |
 
 De knoppen boven, in het koopblok en in de koopbalk volgen allemaal de gekozen maat, elk met hun eigen plek (`maat.js` zet de clickref opnieuw met `PPMeet.winkelLink`). Komt er een winkellink bij, geef hem dan een eigen plek (bijvoorbeeld `lijstje`) via `winkel_link(url, plek)` in build.py of `PPMeet.winkelLink(url, plek)` in JavaScript.
 

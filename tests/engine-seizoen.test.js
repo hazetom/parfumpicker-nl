@@ -11,7 +11,7 @@ const PARFUMS = fs.readFileSync(D('parfums.jsonl'), 'utf8').split('\n').filter(B
 const PER_ID = Object.fromEntries(PARFUMS.map((p) => [p.id, p]));
 const AANBOD = J('aanbod.json');
 const WETEN = J('weten-tegen.json');
-const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: J('accord-map.json'), kloonmerken: J('kloonmerken.json'), top10: J('top10.json'), wetenTegen: WETEN };
+const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: J('accord-map.json'), kloonmerken: J('kloonmerken.json'), top10: require('../tools/bekende-namen.js').leesBekendeNamen(), wetenTegen: WETEN };
 const VERHALEN = fs.readFileSync(D('verhalen.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const teKoop = (id) => !!AANBOD.parfums[id] && AANBOD.parfums[id].maten.some((m) => m.voorraad > 0 && m.prijs > 0);
 

@@ -12,7 +12,7 @@ DATA_FILE = os.path.join(ROOT, "data", "parfums.jsonl")
 AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
-ASSET_VERSION = "2026-12-20-nacht-voorstellen-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-voorstellen-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -454,9 +454,38 @@ def write_page(rel_path, html_str):
 
 print("layout-functies geladen")
 
-TOP10 = _lees_json("top10.json")
-TOP10_IDS = TOP10["ids"]                  # heren
-TOP10_DAMES = TOP10.get("ids_dames", [])  # dames
+# ---------- bekende namen (inhoud/bekende-namen.md, bijgehouden door Iris) ----------
+# Twee lijsten ids, voor haar en voor hem, in volgorde van bekendheid. Geen verkoopcijfers. Eén lijst voor alles:
+# Home, Voor haar en Voor hem, de knoppen bij vraag 2 van de keuzehulp en de engine (bronnen.top10, lijst "bekend").
+# Vervangt data/top10.json en de lijsten BEKEND_HAAR en BEKEND_HEM (20 december 2026). Node leest hetzelfde bestand met tools/bekende-namen.js.
+def lees_bekende_namen():
+    bestand = "inhoud/bekende-namen.md"
+    with open(os.path.join(ROOT, "inhoud", "bekende-namen.md"), encoding="utf-8") as f:
+        tekst = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
+    lijsten, huidig = {"haar": [], "hem": []}, None
+    for regel in tekst.splitlines():
+        kop = re.match(r"##\s+Voor\s+(haar|hem)\s*$", regel, re.I)
+        if kop:
+            huidig = kop.group(1).lower()
+            continue
+        if regel.startswith("## "):
+            huidig = None
+            continue
+        m = re.match(r"\s*[-*]\s+(\S+)\s*$", regel)
+        if huidig and m:
+            pid = ID_ALIAS.get(m.group(1), m.group(1))
+            if pid not in BY_ID:
+                raise SystemExit(f"{bestand}: '{m.group(1)}' staat niet in data/parfums.jsonl")
+            if pid not in lijsten[huidig]:
+                lijsten[huidig].append(pid)
+    for wie, ids in lijsten.items():
+        if not ids:
+            raise SystemExit(f"{bestand}: de lijst 'Voor {wie}' is leeg")
+    return lijsten
+
+BEKENDE_NAMEN = lees_bekende_namen()
+TOP10_IDS = BEKENDE_NAMEN["hem"]     # heren (de engine noemt het top10.ids)
+TOP10_DAMES = BEKENDE_NAMEN["haar"]  # dames (top10.ids_dames)
 
 # ---------- gegevens voor de wizard en de uitslag ----------
 # Eén los, cachebaar bestand: dist/assets/data/bronnen.js met window.PP_BRONNEN = { parfums, aanbod,
@@ -595,14 +624,9 @@ def budgetstappen():
     return [int(x) for x in m.group(1).split(",")]
 
 # ---------- de Home: hero met het glazen appvenster ----------
-# Bekende parfums om aan te klikken bij vraag 2 (ids uit data/parfums.jsonl).
-BEKEND_HAAR = ["chanel-coco-mademoiselle-edp", "lancome-la-vie-est-belle", "ysl-black-opium", "carolina-herrera-good-girl", "dior-jadore-edp",
-               "ysl-libre-edp", "dior-miss-dior-edp", "giorgio-armani-si", "vr-flowerbomb", "mugler-alien"]
-BEKEND_HEM = ["dior-sauvage-edt", "chanel-bleu-de-chanel-eau-de-parfum", "armani-acqua-di-gio", "dior-homme-intense", "paco-invictus",
-              "versace-eros-edt", "armani-stronger-with-you", "jpg-le-male", "paco-1million", "boss-bottled"]
-for _id in BEKEND_HAAR + BEKEND_HEM:
-    if _id not in BY_ID:
-        raise SystemExit(f"bekende geur '{_id}' staat niet in data/parfums.jsonl")
+# Bekende parfums om aan te klikken bij vraag 2: de eerste tien uit inhoud/bekende-namen.md.
+BEKEND_HAAR = TOP10_DAMES[:10]
+BEKEND_HEM = TOP10_IDS[:10]
 
 KARAKTERS = ["zelfverzekerd", "elegant", "fris", "warm", "modern", "gedurfd", "verfijnd", "speels", "klassiek", "mysterieus", "sportief", "stoer"]
 MOMENTEN = [("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Uitgaan")]
@@ -1034,24 +1058,562 @@ def build_uitslag():
 build_uitslag()
 print("uitslag geschreven")
 
-# ---------- Voor haar en Voor hem: eenvoudige overzichten ----------
+# ---------- het parfumkaartje (Voor haar, Voor hem; later ook lijstjes, zoeken en vergelijkbaar) ----------
+# Zie docs/plan-indeling.md, "Het parfumkaartje". Eén functie, zodat elke pagina hetzelfde kaartje toont:
+# productfoto, merk, naam, één regel hoe het ruikt, "Vanaf € 34,95 · 30 ml" en de knop naar de winkel.
+def _lees_cadeau():
+    """data/cadeau.jsonl: per parfum dat te koop is een korte geurregel (kort) en een zin over het geven (als_cadeau)."""
+    uit = {}
+    pad = os.path.join(ROOT, "data", "cadeau.jsonl")
+    if os.path.exists(pad):
+        with open(pad, encoding="utf-8") as f:
+            for regel in f:
+                if regel.strip():
+                    c = json.loads(regel)
+                    uit[c["id"]] = c
+    return uit
+
+CADEAU = _lees_cadeau()
+
+def kort_regel(p):
+    """Eén regel hoe het ruikt, zonder punt. Uit data/cadeau.jsonl (veld kort). Ontbreekt die, dan maken we hem zelf:
+    het woord van de richting, 'met' en de eerste twee hartnoten (of topnoten), bijvoorbeeld 'Bloemig, met jasmijn en roos'."""
+    k = ((CADEAU.get(p["id"]) or {}).get("kort") or "").strip().rstrip(".")
+    if k:
+        return k
+    woord = RICHTING_WOORD.get(p.get("familie_hoofd"), "")
+    noten = list(dict.fromkeys(noot_tekst(n) for n in (p.get("noten_hart") or p.get("noten_top") or []) if n.strip()))[:2]
+    if woord and noten:
+        return f"{woord}, met {_opsomming(noten)}"
+    if noten:
+        return _opsomming(noten).capitalize()
+    return woord
+
+def _dubbele_namen():
+    """Merk en naam die bij de parfums die te koop zijn vaker voorkomen (Hero als eau de toilette en als parfum)."""
+    tel = {}
+    for p in PERFUMES:
+        if koop_info(p["id"]):
+            sleutel = (p["merk"].lower(), p["naam"].lower())
+            tel[sleutel] = tel.get(sleutel, 0) + 1
+    return {s for s, n in tel.items() if n > 1}
+
+DUBBELE_NAMEN = _dubbele_namen()
+
+def kaart_naam(p):
+    """De naam op een kaartje. Staat dezelfde naam van hetzelfde merk er vaker, dan komt de concentratie erachter
+    ('Hero, Eau de Parfum'), anders lijkt het een dubbel kaartje."""
+    if (p["merk"].lower(), p["naam"].lower()) not in DUBBELE_NAMEN:
+        return p["naam"]
+    conc = CONC_VOLUIT.get(p["concentratie"], p["concentratie"])
+    return p["naam"] + ", " + " ".join(w if w == "de" else w[:1].upper() + w[1:] for w in conc.split())
+
+def prijs_regel(k):
+    """'Vanaf € 34,95 · 30 ml', of zonder 'Vanaf' als er maar één maat is."""
+    return f'{"Vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} · {fmt_ml(k["maat"]["ml"])}\u00a0ml'
+
+def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klein=False, lui=True, attrs="", kop="h3"):
+    """Het parfumkaartje. Foto en naam gaan naar de parfumpagina; de knop gaat via AWIN naar de winkel, met de plek als clickref.
+    - plek: de plek voor de clickref en de meting koopknop (bijvoorbeeld voor-haar).
+    - blok en event: de meting bij een klik op foto of naam (kaart-overzicht, blok situatie, richting, bekend of lijst).
+    - klein: alleen foto, merk, naam en prijs (de drie voorbeelden bij een situatie of richting), zonder geurregel en knop.
+    - attrs: extra attributen op het <li> (de data-velden voor filteren en sorteren).
+    - Niet te koop: geen knop, grijs 'Nu niet te koop'. Geen foto: het flesje met de naam dat main.js tekent.
+    - Een geur met geslacht unisex krijgt een klein label 'Voor haar en hem'.
+    Is het kaartje smaller dan 180 px, dan wordt de knop 'Naar de winkel' (container query in overzicht.css)."""
+    k = koop_info(p["id"])
+    href = rel("/parfums/" + p["id"] + "/", base)
+    naam = kaart_naam(p)
+    meet = f' data-umami-event="{event}" data-umami-event-blok="{blok}"' if event else ""
+    label = '<p class="pk-label">Voor haar en hem</p>' if p.get("geslacht") == "unisex" else ""
+    if k:
+        prijs = (f'<p class="pk-prijs">{"Vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])}</p>' if klein
+                 else f'<p class="pk-prijs">{prijs_regel(k)}</p>')
+    else:
+        prijs = '<p class="pk-prijs pk-prijs--geen">Nu niet te koop</p>'
+    kort = "" if klein else f'<p class="pk-kort">{esc(kort_regel(p))}</p>'
+    knop = ""
+    if k and not klein:
+        winkel = esc(k["winkel"] or "de winkel")
+        knop = (f'<a class="knop pk-knop" href="{esc(winkel_link(k["maat"]["url"], plek))}" target="_blank" rel="sponsored nofollow noopener" '
+                f'data-umami-event="koopknop" data-umami-event-plek="{plek}">'
+                f'<span class="pk-knop-lang">Bekijk bij {winkel}</span><span class="pk-knop-kort">Naar de winkel</span>'
+                f'<span class="vh">: {esc(naam)} van {esc(p["merk"])}</span></a>')
+    klasse = "pk pk--klein" if klein else "pk"
+    return (f'<li class="pk-li"{attrs}><article class="{klasse}">'
+            f'<a class="pk-foto" href="{href}" tabindex="-1" aria-hidden="true"{meet}>{pack_html(p, lui)}</a>{label}'
+            f'<div class="pk-tekst"><p class="pk-merk">{esc(p["merk"])}</p>'
+            f'<{kop} class="pk-naam"><a href="{href}"{meet}>{esc(naam)}</a></{kop}>{kort}{prijs}</div>{knop}</article></li>')
+
+# ---------- Voor haar en Voor hem ----------
+# Zie docs/plan-indeling.md, hoofdstuk "Voor haar en Voor hem". Van boven naar beneden: de belofte met de knop naar de keuzehulp,
+# drie ideeën per situatie, de geurrichtingen, bekende namen, lijstjes en gidsen, alle geuren (zoeken, filters, volgorde:
+# src/assets/js/overzicht.js) en de vragen. Zonder JavaScript staan alle kaartjes er, bekende namen eerst.
+GIDS_PAD = "/cadeau-inspiratie/"          # de gidsen; wordt /gidsen/ als die verhuizing er is
+RICHTING_VAN = {"Fris": "fris", "Bloemig": "bloemig", "Amber": "warm", "Houtachtig": "houtig"}
+RICHTING_LABEL = {"fris": "Fris", "bloemig": "Bloemig", "warm": "Warm", "houtig": "Houtig"}
+RICHTING_BIJV = {"fris": "frisse", "bloemig": "bloemige", "warm": "warme", "houtig": "houtige"}
+STERKTE_VAN = {"intiem": "subtiel", "licht": "subtiel", "gemiddeld": "gemiddeld", "sterk": "opvallend", "zeer sterk": "opvallend"}
+STERKTES = [("subtiel", "Subtiel"), ("gemiddeld", "Gemiddeld"), ("opvallend", "Opvallend")]
+SEIZOEN_GROEP = {"lente": "lente_zomer", "zomer": "lente_zomer", "herfst": "herfst_winter", "winter": "herfst_winter"}
+OVERZICHT_ZICHTBAAR = 24                  # zoveel kaartjes staan meteen in beeld, daaronder "Toon er nog ..."
+
+def merk_sleutel(merk):
+    return re.sub(r"[^a-z0-9]+", "-", sorteersleutel(merk)).strip("-")
+
+def merk_letters(merk):
+    """De beginletters van een merk van twee of meer woorden: Dolce & Gabbana wordt dg, Yves Saint Laurent ysl. Zo vindt 'D&G' of 'YSL' het merk ook."""
+    woorden = [w for w in re.split(r"[^a-z0-9]+", sorteersleutel(merk)) if w]
+    return "".join(w[0] for w in woorden) if len(woorden) > 1 else ""
+
+def zoek_woorden(*teksten):
+    """De woorden waarop het zoekveld zoekt: kleine letters, zonder accenten. Een apostrof of koppelteken telt niet mee:
+    'd'Hermès' geeft zowel 'dhermes' als 'd' en 'hermes'. overzicht.js maakt de zoekterm op dezelfde manier schoon."""
+    uit = []
+    for t in teksten:
+        t = sorteersleutel(t)
+        for variant in (re.sub(r"['\u2019`\-]", "", t), re.sub(r"['\u2019`\-]", " ", t)):
+            for w in re.split(r"[^a-z0-9]+", variant):
+                if w and w not in uit:
+                    uit.append(w)
+    return uit
+
+OVERZICHT = {
+    "haar": {
+        "ander": "hem", "zij": "ze", "haar_zijn": "haar", "foto": "cadeau-zonlicht",
+        "zoek_voorbeeld": "Bijvoorbeeld Libre of Lancôme",
+        "situaties": [
+            ("moeder", "Je moeder", "Voor je moeder",
+             "Kies iets wat ze elke dag kan dragen: zacht en niet te zoet. Draagt ze al jaren hetzelfde parfum? Dan is iets in die richting een goed begin.",
+             [("Bekijk geuren voor elke dag", "moment=dagelijks&sterkte=subtiel,gemiddeld")], ""),
+            ("partner", "Je partner", "Voor je partner",
+             "Weet je wat ze nu draagt, begin dan daar. Zo niet: een geur voor een avond samen mag wat meer opvallen, warm of bloemig.",
+             [("Bekijk geuren voor 's avonds", "moment=avond")], "moment=avond"),
+            ("collega", "Een collega", "Voor een collega",
+             "Houd het licht. Een geur voor op kantoor ruik je van dichtbij, niet aan de andere kant van de kamer. Een kleine fles is genoeg.",
+             [("Bekijk geuren voor op kantoor", "moment=kantoor&sterkte=subtiel,gemiddeld")], "moment=kantoor"),
+        ],
+        "richting_zin": "Weet je welke kant haar smaak op gaat, begin dan hier. Je hoeft geen noten te kennen.",
+        "bloemig": "Roos, jasmijn, oranjebloesem. Van zacht en poederig tot vol en zoet. De meeste damesgeuren horen hierbij.",
+        "vragen": [
+            ("Ik weet niet welk parfum ze nu draagt. Wat dan?",
+             "Kies dan iets wat bijna niemand tegenstaat: niet te zwaar, niet te zoet, iets voor overdag. Weet je hoe je haar zou omschrijven, laat de keuzehulp dan meedenken. Die werkt ook als je bij de geur ‘Weet ik niet’ kiest."),
+        ],
+    },
+    "hem": {
+        "ander": "haar", "zij": "hij", "haar_zijn": "zijn", "foto": "cadeau-openen",
+        "zoek_voorbeeld": "Bijvoorbeeld Sauvage of Hugo Boss",
+        "situaties": [
+            ("vader", "Je vader", "Voor je vader",
+             "Draagt hij al jaren hetzelfde? Zoek dan iets wat daarop lijkt, maar net anders. Weet je het niet, begin dan bij iets fris of houtig voor elke dag.",
+             [("Bekijk geuren voor elke dag", "moment=dagelijks")], ""),
+            ("partner", "Je partner", "Voor je partner",
+             "Weet je wat hij nu draagt, begin dan daar. Zo niet: iets warms voor de avond, met vanille of kruiden, mag wat meer opvallen.",
+             [("Bekijk geuren voor 's avonds", "moment=avond")], "moment=avond"),
+            ("collega", "Een collega", "Voor een collega",
+             "Houd het licht. Een geur voor op kantoor ruik je van dichtbij, niet aan de andere kant van de kamer. Een kleine fles is genoeg.",
+             [("Bekijk geuren voor op kantoor", "moment=kantoor&sterkte=subtiel,gemiddeld")], "moment=kantoor"),
+        ],
+        "richting_zin": "Weet je welke kant zijn smaak op gaat, begin dan hier. Je hoeft geen noten te kennen.",
+        "bloemig": "Roos, jasmijn, oranjebloesem. In een herengeur meestal licht, naast hout of kruiden.",
+        "vragen": [
+            ("Hij draagt al jaren hetzelfde. Moet ik iets anders geven?",
+             "Dat hoeft niet. Je kunt dezelfde geur geven, of iets wat erop lijkt maar net anders is. Vul zijn parfum in bij de keuzehulp, dan zoeken we geuren die in de buurt komen en laten we zijn eigen geur weg."),
+            ("Is een sterke geur een goed cadeau?",
+             "Alleen als je weet dat hij dat mooi vindt. Bij twijfel is een geur die je van dichtbij ruikt makkelijker. Die kan hij overal dragen, ook op kantoor."),
+        ],
+    },
+}
+RICHTING_UITLEG = {
+    "fris": "Citroen, bergamot, iets groens of zeelucht. Licht en schoon, zoals na het douchen. Fijn overdag en als het warm is.",
+    "warm": "Vanille, kaneel en amber, dat warm en een beetje zoet ruikt, als hars. Op zijn best 's avonds en als het buiten koud is.",
+    "houtig": "Ceder, sandelhout, soms wat leer. Droog en rustig, minder zoet dan de rest. Een beetje als een boswandeling.",
+}
+RICHTING_FOTO = {"fris": "fris-citrus", "bloemig": "bloemig-twee-rozen", "warm": "warm-kaneel", "houtig": "hout-rook"}
+
+def _situatie_regels(wie):
+    """De regels uit het plan: welke geuren bij een situatie passen. (p, prijs) -> bool."""
+    def heeft(p, veld, waarden):
+        return bool(set(p.get(veld) or []) & set(waarden))
+    return {
+        "moeder": lambda p, pr: "dagelijks" in p["moment"] and p["sillage"] in ("intiem", "licht", "gemiddeld")
+                  and heeft(p, "persoonlijkheid", ("elegant", "klassiek", "verfijnd")) and pr <= 100,
+        "vader": lambda p, pr: heeft(p, "moment", ("dagelijks", "kantoor")) and p["sillage"] in ("gemiddeld", "sterk")
+                 and heeft(p, "persoonlijkheid", ("klassiek", "verfijnd", "elegant", "volwassen", "betrouwbaar")) and pr <= 100,
+        "partner": lambda p, pr: heeft(p, "moment", ("avond", "uitgaan")) and heeft(p, "cadeau_gelegenheid", ("valentijn", "jubileum"))
+                   and p["sillage"] in ("gemiddeld", "sterk"),
+        "collega": lambda p, pr: "kantoor" in p["moment"] and p["sillage"] in ("intiem", "licht", "gemiddeld") and pr <= 80,
+    }
+
+def _lees_situaties():
+    """inhoud/situaties.md (mag ontbreken): per paneel tot drie ids die voorgaan, als ze nog te koop zijn.
+    Koppen als '## Voor haar: moeder', daaronder '- id'."""
+    pad = os.path.join(ROOT, "inhoud", "situaties.md")
+    uit = {}
+    if not os.path.exists(pad):
+        return uit
+    with open(pad, encoding="utf-8") as f:
+        tekst = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
+    huidig = None
+    for regel in tekst.splitlines():
+        kop = re.match(r"##\s+Voor\s+(haar|hem)\s*:\s*([a-z0-9-]+)\s*$", regel.strip(), re.I)
+        if kop:
+            huidig = (kop.group(1).lower(), kop.group(2).lower())
+            uit.setdefault(huidig, [])
+            continue
+        m = re.match(r"\s*[-*]\s+([a-z0-9-]+)\s*$", regel)
+        if huidig and m:
+            pid = ID_ALIAS.get(m.group(1), m.group(1))
+            if pid not in BY_ID:
+                raise SystemExit(f"inhoud/situaties.md: '{m.group(1)}' staat niet in data/parfums.jsonl")
+            uit[huidig].append(pid)
+    return uit
+
+SITUATIES_VAST = _lees_situaties()
+
+def kies_voorbeelden(kandidaten, wie, al_getoond=(), vast=(), aantal=3):
+    """Drie voorbeelden volgens het plan: eerst wat in inhoud/bekende-namen.md staat (in die volgorde), dan de goedkoopste.
+    Hooguit één per merk, liever een andere familie_sub. Wat al in een eerder blok op de pagina staat, komt alleen als er niets anders is.
+    Vaste ids (inhoud/situaties.md) gaan voor, als ze te koop zijn en bij de pagina horen."""
+    bekend = {pid: i for i, pid in enumerate(BEKENDE_NAMEN[wie])}
+    ids_lijst = {p["id"] for p in voor_lijst(wie)}
+    gekozen = [BY_ID[i] for i in vast if i in ids_lijst][:aantal]
+    volgorde = sorted(kandidaten, key=lambda p: (bekend.get(p["id"], 10_000), koop_info(p["id"])["maat"]["prijs"], p["id"]))
+    for strengheid in (3, 2, 1, 0):
+        for p in volgorde:
+            if len(gekozen) >= aantal:
+                break
+            if p in gekozen:
+                continue
+            if strengheid >= 1 and any(q["merk"] == p["merk"] for q in gekozen):
+                continue
+            if strengheid >= 2 and any(q.get("familie_sub") == p.get("familie_sub") for q in gekozen):
+                continue
+            if strengheid >= 3 and p["id"] in al_getoond:
+                continue
+            gekozen.append(p)
+    return gekozen
+
+def keuzehulp_href(base, wie, van, extra=""):
+    q = f"voor={wie}" + (f"&{extra}" if extra else "") + f"&stap=2&van={van}"
+    return rel("/", base) + "?" + q + "#vak"
+
+def _filter_href(base, path, query):
+    return rel(path, base) + "?" + query + "#alle"
+
 def build_voor(wie):
     path = f"/voor-{wie}/"
     base = depth_base(path)
+    cfg = OVERZICHT[wie]
     lijst = voor_lijst(wie)
-    kaarten = "\n".join(fles_kaart_html(p, base) for p in lijst)
-    winkel = koop_info(lijst[0]["id"])["winkel"]
-    content = f'''
-{pagina_kop(f"Een parfum voor {wie}", f"Alle {len(lijst)} geuren voor {wie} die je nu kunt bestellen bij {esc(winkel)}, met prijs en op alfabet. Weet je nog niet wat je zoekt? Vertel de keuzehulp wat je van {wie} weet, dan zeggen we welke geur we zouden nemen.")}
-<section class="breed rij-sectie">
-  <ul class="flessen flessen--raster" role="list">
-{kaarten}
-  </ul>
-</section>
-{slot_html(base, f"Laat de keuzehulp een geur voor {wie} kiezen", "Zes korte vragen. Daarna zie je welke geur we zouden nemen, en waarom.")}
-'''
-    write_page(path, base_page(f"Parfum voor {wie}: {len(lijst)} geuren met prijs | ParfumPicker.nl", f"Een parfum voor {wie} kiezen: alle {len(lijst)} geuren die je nu kunt bestellen, met foto en prijs. Of laat de keuzehulp kiezen, gratis en zonder account.", content, path, active_nav=f"voor-{wie}",
-                                  ld=[breadcrumb_ld((f"Voor {wie}", path))]))
+    n = len(lijst)
+    plek = f"voor-{wie}"
+    winkel = koop_info(lijst[0]["id"])["winkel"] or "de winkel"
+    datum = koop_info(lijst[0]["id"])["datum"]
+    prijs = {p["id"]: koop_info(p["id"])["maat"]["prijs"] for p in lijst}
+    bekend_rang = {pid: i for i, pid in enumerate(BEKENDE_NAMEN[wie])}
+    met_verhaal = [p for p in lijst if p["id"] in VERHALEN]
+    getoond = set()
+
+    # 1. Kop met de belofte
+    kop = f'''<section class="ov-kop" aria-labelledby="ov-titel">
+  <div class="breed ov-kop-in">
+    <figure class="ov-kop-foto">{foto_html(cfg["foto"], "(min-width: 900px) 46vw, 100vw", base, eager=True, alt="")}</figure>
+    <div class="ov-kop-tekst">
+      <h1 id="ov-titel">Een parfum voor <em>{wie}</em></h1>
+      <p class="lede">Vertel ons wat je van {wie} weet, dan zeggen wij welke geur we zouden nemen. Je kunt ook zelf kijken: hieronder staan ideeën per situatie en alle {n} geuren die je nu kunt bestellen.</p>
+      <div class="ov-kop-actie">
+        <a class="knop knop-groot" href="{keuzehulp_href(base, wie, plek)}">Start de keuzehulp voor {wie} {icon("arrow")}</a>
+        <p class="ov-kop-klein">Voor wie weten we al. Nog vijf korte vragen, gratis en zonder account.</p>
+      </div>
+      <a class="lees-link" href="#alle">Naar alle {n} geuren {icon("arrow")}</a>
+    </div>
+  </div>
+</section>'''
+
+    # 2. Drie ideeën per situatie (moeder of vader, partner, collega, tot € 50)
+    regels = _situatie_regels(wie)
+    panelen = []
+    situaties = list(cfg["situaties"])
+    budget_grens = 50
+    if sum(1 for p in met_verhaal if prijs[p["id"]] <= 50) < 3:
+        budget_grens = 60
+    lijstje50 = next((l for l in lijstjes.LIJSTJES if l["slug"] == "parfum-tot-50-euro"), None)
+    budget_links = ([("Bekijk het lijstje tot € 50", rel("/lijstjes/parfum-tot-50-euro/", base), "lijstje")] if budget_grens == 50 and lijstje50
+                    else [(f"Bekijk geuren tot € {budget_grens}", _filter_href(base, path, f"budget={60 if budget_grens <= 60 else budget_grens}"), "filter")])
+    situaties.append((f"budget", f"Tot € {budget_grens}", f"Tot € {budget_grens}",
+                      "Een goede geur hoeft niet duur te zijn. Kijk wel naar de maat: voor dit bedrag is het soms een fles van 30 ml.",
+                      budget_links, "budget=60"))
+    for sleutel, knop_label, titel, uitleg, links, kh_extra in situaties:
+        if sleutel == "budget":
+            kand = [p for p in met_verhaal if prijs[p["id"]] <= budget_grens]
+        else:
+            kand = [p for p in met_verhaal if regels[sleutel](p, prijs[p["id"]])]
+        voorbeelden = kies_voorbeelden(kand, wie, getoond, SITUATIES_VAST.get((wie, sleutel), ()))
+        if not voorbeelden:
+            continue
+        getoond.update(p["id"] for p in voorbeelden)
+        kaartjes = "".join(parfum_kaart_html(p, base, plek, blok="situatie", klein=True, kop="h4") for p in voorbeelden)
+        link_html = []
+        for tekst, doel, *soort in links:
+            if soort and soort[0] == "lijstje":
+                link_html.append(f'<a class="lees-link" href="{doel}" data-umami-event="ingang" data-umami-event-soort="situatie" data-umami-event-naam="{sleutel}">{esc(tekst)} {icon("arrow")}</a>')
+            else:
+                href = doel if soort else _filter_href(base, path, doel)
+                link_html.append(f'<a class="lees-link" href="{href}" data-ov-filter data-umami-event="ingang" data-umami-event-soort="situatie" data-umami-event-naam="{sleutel}">{esc(tekst)} {icon("arrow")}</a>')
+        link_html.append(f'<a class="lees-link" href="{keuzehulp_href(base, wie, "situatie-" + sleutel, kh_extra)}">Laat de keuzehulp kiezen {icon("arrow")}</a>')
+        panelen.append((sleutel, knop_label, f'''    <section class="ov-sit" id="sit-{sleutel}" aria-labelledby="sit-{sleutel}-kop" data-sit="{sleutel}">
+      <h3 id="sit-{sleutel}-kop">{esc(titel)}</h3>
+      <p class="ov-sit-uitleg">{esc(uitleg)}</p>
+      <ul class="ov-mini" role="list">{kaartjes}</ul>
+      <div class="ov-links">{"".join(link_html)}</div>
+    </section>'''))
+    knoppen = "".join(f'<button type="button" class="ov-sit-knop" data-sit-knop="{s}" aria-controls="sit-{s}">{esc(l)}</button>' for s, l, _ in panelen)
+    situatie_html = f'''<section class="ov-situaties" aria-labelledby="ov-sit-kop">
+  <div class="breed">
+    <div class="ov-sectie-kop">
+      <h2 id="ov-sit-kop">Drie ideeën per <em>situatie</em></h2>
+      <p class="lede">Per situatie zeggen we waar je op kunt letten, met drie geuren die daarbij passen.</p>
+    </div>
+    <div class="ov-sit-knoppen" role="tablist" aria-label="Kies een situatie" hidden>{knoppen}</div>
+    <div class="ov-sit-panelen" data-sit-panelen>
+{chr(10).join(h for _, _, h in panelen)}
+    </div>
+  </div>
+</section>''' if panelen else ""
+
+    # 3. Geurrichtingen: een richting met minder dan drie koopbare geuren valt weg
+    tegels = []
+    for r in ("fris", "bloemig", "warm", "houtig"):
+        in_richting = [p for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == r]
+        if len(in_richting) < 3:
+            continue
+        voorbeelden = kies_voorbeelden([p for p in in_richting if p["id"] in VERHALEN] or in_richting, wie, getoond)
+        getoond.update(p["id"] for p in voorbeelden)
+        uitleg = cfg["bloemig"] if r == "bloemig" else RICHTING_UITLEG[r]
+        kaartjes = "".join(parfum_kaart_html(p, base, plek, blok="richting", klein=True, kop="h4") for p in voorbeelden)
+        tegels.append((r, f'''    <li class="ov-richting ov-richting--{r}">
+      <figure class="ov-richting-foto">{foto_html(RICHTING_FOTO[r], "(min-width: 900px) 25vw, 96px", base, alt="")}</figure>
+      <div class="ov-richting-tekst">
+        <h3>{RICHTING_LABEL[r]}</h3>
+        <p>{esc(uitleg)}</p>
+      </div>
+      <ul class="ov-mini" role="list">{kaartjes}</ul>
+      <a class="lees-link" href="{_filter_href(base, path, "richting=" + r)}" data-ov-filter data-umami-event="ingang" data-umami-event-soort="richting" data-umami-event-naam="{r}">Alle {len(in_richting)} {RICHTING_BIJV[r]} geuren {icon("arrow")}</a>
+    </li>'''))
+    namen = [RICHTING_LABEL[r] for r, _ in tegels]
+    richting_kop = (", ".join(namen[:-1]) + " of " + namen[-1].lower()) if len(namen) > 1 else namen[0] if namen else ""
+    richting_kop = richting_kop[:1].upper() + richting_kop[1:].lower()
+    richting_html = f'''<section class="ov-richtingen" aria-labelledby="ov-richting-kop">
+  <div class="breed">
+    <div class="ov-sectie-kop">
+      <h2 id="ov-richting-kop">{esc(richting_kop)}: zo ruikt elke <em>richting</em></h2>
+      <p class="lede">{esc(cfg["richting_zin"])}</p>
+    </div>
+    <ul class="ov-richting-lijst ov-richting-lijst--{len(tegels)}" role="list">
+{chr(10).join(h for _, h in tegels)}
+    </ul>
+  </div>
+</section>''' if tegels else ""
+
+    # 4. Bekende namen
+    bekend_p = [BY_ID[i] for i in BEKENDE_NAMEN[wie] if i in {p["id"] for p in lijst}][:10]
+    bekend_html = f'''<section class="ov-bekend" aria-labelledby="ov-bekend-kop">
+  <div class="breed">
+    <div class="ov-sectie-kop ov-sectie-kop--rij">
+      <div>
+        <h2 id="ov-bekend-kop">Bekende namen voor <em>{wie}</em></h2>
+        <p class="lede">Geuren die je vast weleens bent tegengekomen, met wat ze nu kosten.</p>
+      </div>
+      <a class="lees-link" href="{_filter_href(base, path, "sort=bekend")}" data-ov-filter>Alle geuren, bekende namen eerst {icon("arrow")}</a>
+    </div>
+    <ul class="ov-bekend-rij" role="list">{"".join(parfum_kaart_html(p, base, plek, blok="bekend") for p in bekend_p)}</ul>
+    <p class="ov-vergoeding">Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.</p>
+  </div>
+</section>''' if len(bekend_p) >= 4 else ""
+
+    # 5. Lijstjes en gidsen erbij
+    soort = "dames" if wie == "haar" else "heren"
+    bij_lijstjes = sorted((l for l in lijstjes.LIJSTJES if l.get("geslacht", "") in (soort, "")), key=lambda l: (l.get("geslacht", "") != soort,))[:3]
+    bij_gidsen = [a for a in artikelen.ARTIKELEN if a.get("voor", "iedereen") in (wie, "iedereen")][:2]
+    lees = []
+    for l in bij_lijstjes:
+        vanaf = min(m["prijs"] for _, m in l["parfums"]) if l["parfums"] else None
+        lees.append(f'''      <li><a class="ov-lees-kaart" href="{rel("/lijstjes/" + l["slug"] + "/", base)}" data-umami-event="naar-lijstje">
+        <span class="ov-lees-foto">{lijstje_foto(l.get("foto"), "(min-width: 900px) 20vw, 70vw", base)}</span>
+        <span class="ov-lees-soort">Lijstje</span><span class="ov-lees-titel">{esc(l["title"])}</span>
+        <span class="ov-lees-kort">{esc(l["kort"])}</span>{f'<span class="ov-lees-prijs">vanaf {euro(vanaf)}</span>' if vanaf else ""}
+      </a></li>''')
+    for a in bij_gidsen:
+        lees.append(f'''      <li><a class="ov-lees-kaart" href="{rel(GIDS_PAD + a["slug"] + "/", base)}" data-umami-event="naar-gids">
+        <span class="ov-lees-foto">{lijstje_foto(a.get("foto"), "(min-width: 900px) 20vw, 70vw", base)}</span>
+        <span class="ov-lees-soort">Gids</span><span class="ov-lees-titel">{esc(a["title"])}</span>
+        <span class="ov-lees-kort">{a["minuten"]} minuten lezen</span>
+      </a></li>''')
+    lees_html = f'''<section class="ov-lees" aria-labelledby="ov-lees-kop">
+  <div class="breed">
+    <div class="ov-sectie-kop">
+      <h2 id="ov-lees-kop">Lijstjes en gidsen bij een cadeau voor <em>{wie}</em></h2>
+    </div>
+    <ul class="ov-lees-rij" role="list">
+{chr(10).join(lees)}
+    </ul>
+  </div>
+</section>''' if lees else ""
+
+    # 6. Alle geuren: kaartjes met data-velden voor overzicht.js. Zonder JavaScript: alles zichtbaar, bekende namen eerst.
+    volgorde = sorted(lijst, key=lambda p: (bekend_rang.get(p["id"], 10_000), sorteersleutel(kaart_naam(p)), p["id"]))
+    kaarten = []
+    for i, p in enumerate(volgorde):
+        seizoenen = sorted({SEIZOEN_GROEP[s] for s in p.get("seizoen", []) if s in SEIZOEN_GROEP})
+        attrs = (f' data-richting="{RICHTING_VAN.get(p["familie_hoofd"], "")}" data-prijs="{prijs[p["id"]]:.2f}"'
+                 f' data-seizoen="{" ".join(seizoenen)}" data-moment="{" ".join(m for m in p.get("moment", []) if m in dict(MOMENTEN))}"'
+                 f' data-sterkte="{STERKTE_VAN.get(p.get("sillage"), "")}" data-merk="{merk_sleutel(p["merk"])}" data-merknaam="{esc(p["merk"])}"'
+                 f' data-bekend="{bekend_rang[p["id"]] if p["id"] in bekend_rang else ""}" data-naam="{esc(sorteersleutel(kaart_naam(p)))}"'
+                 f' data-zoek="{esc(" ".join(zoek_woorden(kaart_naam(p), p["merk"], merk_letters(p["merk"]))))}"')
+        kaarten.append(parfum_kaart_html(p, base, plek, blok="lijst", lui=i >= 8, attrs=attrs))
+
+    def telling(f):
+        return sum(1 for p in lijst if f(p))
+    def optie(groep, soort_input, waarde, label, aantal, checked=False):
+        return (f'<li class="ov-optie"><label><input type="{soort_input}" name="{groep}" value="{waarde}"{" checked" if checked else ""}>'
+                f'<span class="ov-optie-label">{label}</span> <span class="ov-n">({aantal})</span></label></li>')
+    groepen = [
+        ("richting", "Geurrichting", "checkbox", [(r, RICHTING_LABEL[r], telling(lambda p, r=r: RICHTING_VAN.get(p["familie_hoofd"]) == r)) for r in ("fris", "bloemig", "warm", "houtig")]),
+        ("budget", "Budget", "radio", [(str(b), f"Tot € {b}", telling(lambda p, b=b: prijs[p["id"]] <= b)) for b in budgetstappen()] + [("", "Alles", n)]),
+        ("seizoen", "Seizoen", "checkbox", [(s, l, telling(lambda p, s=s: s in {SEIZOEN_GROEP.get(x) for x in p.get("seizoen", [])})) for s, l in SEIZOENEN]),
+        ("moment", "Wanneer", "checkbox", [(m, l, telling(lambda p, m=m: m in p.get("moment", []))) for m, l in MOMENTEN]),
+        ("sterkte", "Sterkte", "checkbox", [(s, l, telling(lambda p, s=s: STERKTE_VAN.get(p.get("sillage")) == s)) for s, l in STERKTES]),
+    ]
+    groep_html = []
+    for g, titel, soort_input, opties in groepen:
+        lis = "".join(optie(g, soort_input, w, l, a, checked=(soort_input == "radio" and w == "")) for w, l, a in opties if a > 0 or w == "")
+        groep_html.append(f'''        <div class="ov-groep" data-groep="{g}">
+          <button type="button" class="ov-groep-knop" aria-expanded="false" aria-controls="ov-groep-{g}"><span data-groep-tekst>{titel}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <fieldset class="ov-groep-inhoud" id="ov-groep-{g}"><legend>{titel}</legend><ul role="list">{lis}</ul></fieldset>
+        </div>''')
+    volgordes = [("bekend", "Bekende namen eerst"), ("prijs", "Prijs, laag naar hoog"), ("prijs-af", "Prijs, hoog naar laag"), ("naam", "Naam, A tot Z")]
+    alle_html = f'''<section class="ov-alle" id="alle" aria-labelledby="ov-alle-kop" data-overzicht="{wie}">
+  <div class="breed">
+    <div class="ov-sectie-kop">
+      <h2 id="ov-alle-kop" tabindex="-1">Alle {n} geuren voor <em>{wie}</em></h2>
+      <p class="lede">Allemaal nu te bestellen bij {esc(winkel)}. Zoek op naam of merk, of maak de lijst kleiner met de filters.</p>
+    </div>
+    <div class="ov-balk" data-ov-balk hidden>
+      <form class="ov-zoek" role="search" data-ov-zoekform>
+        <label for="ov-zoekveld" class="ov-zoek-label">Zoek op naam of merk</label>
+        <div class="ov-zoek-veld">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ov-zoekveld" type="search" name="zoek" placeholder="{esc(cfg["zoek_voorbeeld"])}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" class="ov-zoek-wis" data-ov-zoek-wis hidden><span class="vh">Zoekterm wissen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </form>
+      <div class="ov-bediening">
+        <button type="button" class="ov-filterknop" data-ov-filterknop aria-expanded="false" aria-controls="ov-paneel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Filters<span class="ov-filterknop-n" data-ov-filter-n hidden></span>
+        </button>
+        <div class="ov-volgorde">
+          <label for="ov-volgorde">Volgorde</label>
+          <select id="ov-volgorde" data-ov-volgorde>{"".join(f'<option value="{w}">{l}</option>' for w, l in volgordes)}</select>
+        </div>
+      </div>
+      <div class="ov-paneel" id="ov-paneel" data-ov-paneel aria-labelledby="ov-paneel-kop">
+        <div class="ov-paneel-kop">
+          <h3 id="ov-paneel-kop">Filters</h3>
+          <button type="button" class="ov-paneel-dicht" data-ov-dicht><span class="vh">Filters sluiten</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="ov-groepen">
+{chr(10).join(groep_html)}
+        </div>
+        <div class="ov-paneel-voet">
+          <button type="button" class="ov-wis-tekst" data-ov-wis>Alles wissen</button>
+          <button type="button" class="knop ov-toon" data-ov-toon>Toon {n} geuren</button>
+        </div>
+      </div>
+      <div class="ov-scherm" data-ov-scherm hidden></div>
+    </div>
+    <div class="ov-stand" data-ov-stand hidden>
+      <p class="ov-telling" data-ov-telling aria-live="polite" aria-atomic="true">{n} geuren</p>
+      <ul class="ov-chips" role="list" data-ov-chips></ul>
+      <button type="button" class="ov-wis-tekst" data-ov-wis hidden>Alles wissen</button>
+    </div>
+    <p class="ov-vergoeding">Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.</p>
+    <ul class="ov-raster" role="list" data-ov-raster>
+{chr(10).join(kaarten)}
+    </ul>
+    <div class="ov-leeg" data-ov-leeg hidden tabindex="-1"></div>
+    <p class="ov-meer-rij"><button type="button" class="knop-stil knop ov-meer" data-ov-meer hidden></button></p>
+    <p class="ov-prijsdatum">Prijzen van {esc(winkel)} van {datum_nl(datum)}.</p>
+  </div>
+</section>'''
+
+    # 7. Vragen
+    edt = rel(GIDS_PAD + "wat-betekent-edt-edp-parfum/", base)
+    niet_lekker = rel(GIDS_PAD + "parfum-gekregen-niet-lekker/", base)
+    hz = cfg["haar_zijn"]
+    zij = cfg["zij"]
+    vragen = list(cfg["vragen"]) + [
+        ("Welke maat geef ik?",
+         f"Twijfel je over {hz} smaak, neem dan de kleinste fles. Weet je het zeker, dan is 50 ml een mooi cadeau. Kijk wel even naar de maten: soms kost een grotere fles bijna hetzelfde."),
+        ("Eau de parfum of eau de toilette?",
+         f'Een eau de parfum is steviger en blijft langer. Een eau de toilette is lichter, fijn voor overdag en op kantoor. Meer daarover in <a href="{edt}">de gids over eau de toilette en eau de parfum</a>.'),
+        (f"Wat als {zij} het niet lekker vindt?",
+         f'Laat de fles dicht en bewaar de bon, dan is ruilen het makkelijkst. Hoe dat bij {esc(winkel)} gaat, lees je op hun site. In <a href="{niet_lekker}">deze gids</a> staat wat {zij} verder kan doen.'),
+        ("Waarom staan hier niet alle parfums?",
+         f"Hier staan alleen geuren die je nu kunt bestellen. We kennen er meer, {len(PERFUMES)} in totaal. Zoek je bij alle geuren een naam die nu niet te koop is, dan zeggen we dat erbij, met een link naar geuren die erop lijken."),
+        ("Hoe bepalen jullie de volgorde?",
+         "Bovenaan staan bekende namen: geuren die je in bijna elke parfumerie ziet. Dat lijstje houden we zelf bij, het zijn geen verkoopcijfers. Je kunt ook op prijs sorteren. Wat wij aan een parfum verdienen, telt nergens mee."),
+    ]
+    if wie == "hem":   # de tweede hem-vraag (sterke geur) staat achteraan
+        vragen.append(vragen.pop(1))
+    vragen_html = f'''<section class="ov-vragen" aria-labelledby="ov-vragen-kop">
+  <div class="breed ov-vragen-in">
+    <h2 id="ov-vragen-kop">Vragen over een parfum voor <em>{wie}</em></h2>
+    <div class="faq-lijst ov-faq">
+{chr(10).join(f'      <details class="faq-item" data-faq="{i}"><summary>{esc(v)}</summary><div class="faq-antwoord"><p>{a}</p></div></details>' for i, (v, a) in enumerate(vragen, 1))}
+    </div>
+  </div>
+</section>'''
+
+    # 8. Slot
+    slot = f'''<section class="slot">
+  <div class="breed slot-binnen">
+    <h2>Laat de keuzehulp een geur voor {wie} <em>kiezen</em></h2><p class="lede">Vijf korte vragen. Daarna zie je welke geur we zouden nemen, en waarom.</p>
+    <a href="{keuzehulp_href(base, wie, plek + "-slot")}" class="knop knop-groot">Start de keuzehulp voor {wie} {icon("arrow")}</a>
+  </div>
+</section>'''
+
+    gegevens = json.dumps({
+        "wie": wie, "ander": cfg["ander"], "winkel": winkel,
+        "keuzehulp": rel("/", base), "anderPad": rel(f"/voor-{cfg['ander']}/", base), "base": base,
+        "namen": rel("/assets/data/namen.json", base) + "?v=" + NAMEN_VERSIE,
+        "zichtbaar": OVERZICHT_ZICHTBAAR, "budget": budgetstappen(),
+    }, ensure_ascii=False).replace("<", "\\u003c")
+    content = "\n".join(x for x in (kop, situatie_html, richting_html, bekend_html, lees_html, alle_html, vragen_html, slot) if x)
+    content += f'\n<script type="application/json" id="ov-gegevens">{gegevens}</script>'
+    titel = f"Parfum voor {wie}: {n} geuren met prijs, en hulp bij kiezen | ParfumPicker.nl"
+    beschrijving = (f"Een parfum voor {wie} kiezen: ideeën voor je {'moeder' if wie == 'haar' else 'vader'}, je partner of een collega, "
+                    f"uitleg per geurrichting en alle {n} geuren die je nu kunt bestellen, met prijs.")
+    lijst_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Alle geuren voor {wie}", "numberOfItems": n,
+                "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + "/parfums/" + p["id"] + "/", "name": parfum_volnaam(p)}
+                                    for i, p in enumerate(volgorde, 1)]}
+    write_page(path, base_page(titel, beschrijving, content, path, active_nav=f"voor-{wie}", scripts=("meet.js", "overzicht.js"),
+                               ld=[breadcrumb_ld((f"Voor {wie}", path)), lijst_ld]))
+
+def write_namen():
+    """dist/assets/data/namen.json: alle parfums die we kennen, kort: [id, naam, merk, voor (haar, hem, beide), te koop (1/0), vergelijkbaar (1/0)].
+    Voor Voor haar en Voor hem, alleen geladen als een zoekterm niets geeft: dan zeggen we of de geur bij de ander staat of nu niet te koop is."""
+    import hashlib
+    voor = {"dames": "haar", "heren": "hem", "unisex": "beide"}
+    rijen = [[p["id"], kaart_naam(p), p["merk"], voor.get(p["geslacht"], "beide"), 1 if koop_info(p["id"]) else 0, 1 if VERGELIJKBAAR.get(p["id"]) else 0]
+             for p in PERFUMES]
+    tekst = json.dumps(rijen, ensure_ascii=False, separators=(",", ":")) + chr(10)
+    map_ = os.path.join(DIST, "assets", "data")
+    os.makedirs(map_, exist_ok=True)
+    with open(os.path.join(map_, "namen.json"), "w", encoding="utf-8", newline="") as f:
+        f.write(tekst)
+    return hashlib.sha1(tekst.encode("utf-8")).hexdigest()[:10]
 
 # ---------- parfumpagina's ----------
 # Zelfde verhaal als de uitslag, met meer ruimte. Een parfum met verhaal (209, alle te koop) is een gewone pagina. De overige 543 blijven bestaan
@@ -1250,8 +1812,8 @@ def vergelijk_label(p, q):
         return FAMILIE_LABEL.get(q.get("familie_hoofd"))
     return None
 
-def parfum_kaart_html(q, base, plek, event=None, label=None):
-    """Het parfumkaartje: productfoto, merk, naam, één regel hoe het ruikt, prijs vanaf en een knop naar de winkel.
+def vergelijk_kaart_html(q, base, plek, event=None, label=None):
+    """Het kaartje bij vergelijkbare geuren (parfumpagina): productfoto, merk, naam, één regel hoe het ruikt, prijs vanaf en een knop naar de winkel.
     Foto en naam gaan naar de parfumpagina; de knop via AWIN naar de winkel, met de plek als clickref. Smal kaartje: 'Naar de winkel'."""
     k = koop_info(q["id"])
     href = rel("/parfums/" + q["id"] + "/", base)
@@ -1265,7 +1827,7 @@ def parfum_kaart_html(q, base, plek, event=None, label=None):
     else:
         prijs, knop = '<span class="pk-prijs pk-prijs--geen">Nu niet te koop</span>', ""
     return (f'<li class="pk"><a class="pk-link" href="{href}"{meet_attr(event)}>{label_html}{pack_html(q)}'
-            f'<span class="fles-merk">{esc(q["merk"])}</span><span class="pk-naam">{esc(q["naam"])}</span>'
+            f'<span class="fles-merk">{esc(q["merk"])}</span><span class="pk-naam">{esc(kaart_naam(q))}</span>'
             + (f'<span class="pk-kort">{esc(kort)}</span>' if kort else "") + f'{prijs}</a>{knop}</li>')
 
 TELWOORD = {2: "Allebei", 3: "Alle drie", 4: "Alle vier", 5: "Alle vijf", 6: "Alle zes"}
@@ -1428,7 +1990,7 @@ def build_perfume_page(p):
 </div>"""
 
     # Blok 8: geuren die erop lijken, de 4 meest gelijkende die te koop zijn (data/vergelijkbaar.json), als kaartjes met een knop naar de winkel.
-    kaarten = "".join(parfum_kaart_html(BY_ID[i], base, "vergelijkbaar", event="vergelijkbaar", label=vergelijk_label(p, BY_ID[i])) for i in ids)
+    kaarten = "".join(vergelijk_kaart_html(BY_ID[i], base, "vergelijkbaar", event="vergelijkbaar", label=vergelijk_label(p, BY_ID[i])) for i in ids)
     vergelijkbaar = ""
     if kaarten:
         telzin = f'{TELWOORD[len(ids)]} nu te bestellen.' if len(ids) in TELWOORD else "Nu te bestellen."
@@ -1536,7 +2098,7 @@ def build_privacy():
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
   <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
-  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Bijvoorbeeld hoeveel mensen de keuzehulp beginnen, bij welke vraag ze doorgaan, of ze op een koopknop of een kaartje klikken, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren. Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
+  <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Bijvoorbeeld hoeveel mensen de keuzehulp beginnen, bij welke vraag ze doorgaan, of ze op een koopknop of een kaartje klikken, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren. Ook welke knoppen, filters en vragen gebruikt worden, zonder wat je intikt. Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
         antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
     else:
         antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."
@@ -1625,6 +2187,7 @@ print("doorverwijzing /wizard/ geschreven (gegevens in assets/data/bronnen.js)")
 
 build_privacy()
 build_404()
+NAMEN_VERSIE = write_namen()
 build_voor("haar")
 build_voor("hem")
 print("Voor haar en Voor hem geschreven")

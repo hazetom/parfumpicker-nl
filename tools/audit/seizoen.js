@@ -37,7 +37,7 @@ const bestaat = (f) => fs.existsSync(D(f));
 const PARFUMS = fs.readFileSync(D('parfums.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const PER_ID = Object.fromEntries(PARFUMS.map((p) => [p.id, p]));
 const AANBOD = lees('aanbod.json');
-const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: lees('accord-map.json'), kloonmerken: lees('kloonmerken.json'), top10: lees('top10.json') };
+const BRONNEN = { parfums: PARFUMS, aanbod: AANBOD, accordMap: lees('accord-map.json'), kloonmerken: lees('kloonmerken.json'), top10: require('../bekende-namen.js').leesBekendeNamen() };
 if (bestaat('weten-tegen.json')) BRONNEN.wetenTegen = lees('weten-tegen.json');
 if (bestaat('standaardkeuzes.json')) BRONNEN.standaardkeuzes = lees('standaardkeuzes.json');
 const VERHAAL_G = {};
