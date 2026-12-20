@@ -421,9 +421,13 @@ def geldige_ean13(ean):
     som = sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(e[:12]))
     return e if (10 - som % 10) % 10 == int(e[12]) else None
 
-def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head="", scripts=(), ld=()):
+def base_page(title, description, content, path="/", noindex=False, active_nav="", extra_head="", scripts=(), ld=(), zonder_url=False):
     base = depth_base(path)
     canonical = SITE_URL + path
+    # zonder_url: geen canonical en geen og:url. De uitslag is er een voorbeeld van: elke uitslag heeft zijn eigen antwoorden in het adres,
+    # en een app die het voorbeeld van een gedeelde link leest mag de ontvanger niet naar /uitslag/ zonder antwoorden sturen.
+    kop_url = "" if zonder_url else f'<link rel="canonical" href="{canonical}">'
+    og_url = "" if zonder_url else f'<meta property="og:url" content="{canonical}">\n'
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     v = ASSET_VERSION
     fonts = "".join(
@@ -440,7 +444,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{canonical}">
+{kop_url}
 {robots}
 <link rel="icon" href="{rel("/assets/img/logo/favicon.ico", base)}" sizes="48x48">
 <link rel="icon" href="{rel("/assets/img/logo/favicon.svg", base)}" type="image/svg+xml">
@@ -450,8 +454,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{canonical}">
-<meta property="og:site_name" content="ParfumPicker">
+{og_url}<meta property="og:site_name" content="ParfumPicker">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:image" content="{DEEL_BEELD}">
 <meta property="og:image:width" content="1200">
@@ -1259,6 +1262,8 @@ def build_uitslag():
         "verzend": {pid: a["verzendkosten"] for pid, a in (_AANBOD or {}).get("parfums", {}).items() if isinstance(a.get("verzendkosten"), (int, float))},
         "tegenvalt": gids_href("parfum-gekregen-niet-lekker", base),
         "ideeen": uitslag_ideeen(base),
+        "voorHaar": rel("/voor-haar/", base),
+        "voorHem": rel("/voor-hem/", base),
     })
     content = f'''<section class="vak vak-uitslag" aria-label="Je uitslag">
   <figure class="vak-foto">{foto_html("amber-glas", "100vw", base, eager=True, alt="")}</figure>
@@ -1270,7 +1275,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we zouden nemen, waarom het past en wat het kost.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "koopbalk.js", "tegenspraak.js", "uitslag.js")))
+    write_page(path, base_page("Een parfum dat bij iemand past | ParfumPicker.nl", "Iemand koos dit parfum met de keuzehulp. Bekijk waarom het past en wat het kost.", content, path, noindex=True, zonder_url=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "koopbalk.js", "tegenspraak.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")
