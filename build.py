@@ -1180,7 +1180,7 @@ def build_uitslag():
   </div>
 </section>'''
     extra_head = f"<script>window.PP_CONFIG = {cfg};</script>"
-    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we zouden nemen, waarom het past en wat het kost.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "koopbalk.js", "uitslag.js")))
+    write_page(path, base_page("Je uitslag | ParfumPicker.nl", "Het parfum dat we zouden nemen, waarom het past en wat het kost.", content, path, noindex=True, extra_head=extra_head, scripts=("tekst.js", "meet.js", "adres.js", "fles.js", "maat.js", "koopbalk.js", "tegenspraak.js", "uitslag.js")))
 
 build_uitslag()
 print("uitslag geschreven")
@@ -1850,11 +1850,13 @@ def koop_keuze(pid):
     return {"k": k, "maten": maten, "gekozen": gekozen, "goedkoopste": k["maat"]}
 
 def lever_zin(pid):
-    """'Levertijd 1 tot 2 werkdagen. Gratis verzonden.' uit de feed (data/aanbod.json). Wat er niet is, valt weg."""
+    """'Levertijd bij ICI Paris XL Nederland: 1 tot 2 werkdagen. Gratis verzonden.' uit de feed (data/aanbod.json). Wat er niet is,
+    valt weg. Het gaat om de Nederlandse winkel; over België zeggen we niets wat we niet weten. Dezelfde zin maakt leverZin() in uitslag.js."""
     a = (_AANBOD or {}).get("parfums", {}).get(pid) or {}
+    winkel = (_AANBOD or {}).get("winkel")
     delen = []
     if a.get("levertijd"):
-        delen.append(f'Levertijd {esc(a["levertijd"])}.')
+        delen.append(f'Levertijd bij {esc(winkel)} Nederland: {esc(a["levertijd"])}.' if winkel else f'Levertijd {esc(a["levertijd"])}.')
     vk = a.get("verzendkosten")
     if isinstance(vk, (int, float)):
         delen.append("Gratis verzonden." if vk == 0 else f"Verzendkosten {euro(vk)}.")
@@ -2095,6 +2097,10 @@ def build_perfume_page(p):
         snel = f'<div class="pf-snel" data-maat-volg>{prijs_regel_html(keuze)}</div>'
         snel_knop = (f'<p class="pf-snel-knop" data-maat-volg data-koop-zone><a class="knop knop-groot" data-volg-knop data-plek="parfum-boven" data-umami-event="koopknop" data-umami-event-plek="parfum-boven" '
                      f'href="{esc(winkel_link(keuze["gekozen"]["url"], "parfum-boven"))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></p>')
+        # De levering direct onder de knop bovenaan (alleen op de telefoon, net als de knop zelf); in het koopblok staat hij dan niet nog eens.
+        lever = lever_zin(p["id"])
+        if lever:
+            snel_knop = snel_knop.replace('</a></p>', f'</a></p><p class="koop-lever pf-snel-lever"><svg aria-hidden="true"><use href="#levering"/></svg><span>{lever}</span></p>', 1)
         koop = f'<div class="pf-koop">{koopblok_html(p, base, keuze)}</div>'
     else:
         # Niet te koop: de hoofdklik is een geur die erop lijkt.

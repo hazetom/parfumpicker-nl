@@ -21,6 +21,17 @@
   function script(src) { return new Promise(function (ok, mis) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mis; document.head.append(s); }); }
 
   var bronnen, verhalen = {}, perId = {};
+  var TG = window.PPTegenspraak, namen = null;   // tegenspraak.js: zinnen die tegen een antwoord ingaan, laten we weg
+  var meldingen = [];                              // korte regels bovenaan: gedeelde of oude link, weinig te koop onder het budget
+
+  /* Een tekst uit de geurverhalen of "Deze geur als cadeau" zonder de zinnen die tegen de antwoorden ingaan (tegenspraak.js).
+     Geeft { tekst, weg }. Zonder tegenspraak.js blijft de tekst zoals hij is. */
+  function zuiver(tekst, a, id, seizoen) {
+    if (!tekst || !TG) return { tekst: tekst || '', weg: [] };
+    if (!namen) namen = TG.maakNamen(bronnen.parfums);
+    var refs = a.geuren.map(function (g) { return perId[g] && perId[g].naam; }).filter(Boolean);
+    return TG.zuiver(tekst, { moment: a.moment || [], seizoen: a.seizoen }, { namen: namen, refs: refs, eigen: perId[id] && perId[id].naam, seizoen: seizoen });
+  }
 
   function fotoVan(id) { var x = bronnen.aanbod && bronnen.aanbod.parfums && bronnen.aanbod.parfums[id]; return x && x.foto; }
 
@@ -73,7 +84,8 @@
   function bovenregel(r, p) {
     var tekst = samenvatting(r.s);
     var href = CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak';
-    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '" aria-label="Antwoorden aanpassen">Aanpassen</a></div>';
+    return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') + '<a href="' + esc(href) + '" aria-label="Antwoorden aanpassen">Aanpassen</a></div>' +
+      (meldingen.length ? '<div class="uk-meldingen">' + meldingen.map(function (m) { return '<p class="uk-melding">' + m + '</p>'; }).join('') + '</div>' : '');
   }
 
   /* De plek van de koopknop, als AWIN-clickref en als eigenschap van het event koopknop. */
@@ -91,9 +103,11 @@
     var goedkoopste = maten.reduce(function (a, x) { return x.prijs < a.prijs || (x.prijs === a.prijs && x.ml < a.ml) ? x : a; });
     return { maten: maten, gekozen: gekozen, goedkoopste: goedkoopste };
   }
+  /* Eén regel levering, direct onder de winkelknop. Het gaat om de Nederlandse winkel (de AWIN-feed van ICI Paris XL Nederland);
+     over België zeggen we niets wat we niet weten. */
   function leverZin(koop, id) {
-    var delen = [];
-    if (koop.levertijd) delen.push('Levertijd ' + koop.levertijd + '.');
+    var delen = [], winkel = koop.winkel ? koop.winkel + ' Nederland' : '';
+    if (koop.levertijd) delen.push('Levertijd' + (winkel ? ' bij ' + winkel + ': ' : ' ') + koop.levertijd + '.');
     var vk = (CFG.verzend || {})[id];
     if (typeof vk === 'number') delen.push(vk === 0 ? 'Gratis verzonden.' : 'Verzendkosten ' + euro(vk) + '.');
     return delen.join(' ');
@@ -123,13 +137,14 @@
 
   /* De korte prijsregel met knop direct onder naam en merk, alleen op de telefoon (CSS). Volgt de gekozen maat (maat.js). */
   var PLEK_BOVEN = 'uitslag-1-boven', PLEK_BALK = 'koopbalk-uitslag';
-  function snelkoop(koop, keuze) {
+  function snelkoop(koop, keuze, id) {
     var g = keuze.gekozen, s = keuze.goedkoopste, meer = keuze.maten.length > 1;
     var ook = g.ml !== s.ml ? 'De ' + fmtMl(s.ml) + ' ml kost ' + euro(s.prijs) + '.' : '';
     return '<div class="uk-snel" data-maat-volg data-koop-zone><p class="uk-snel-prijs" data-volg-prijs="regel" aria-live="polite">' + (meer && g.ml === s.ml ? 'Vanaf ' : '') + '<b>' + euro(g.prijs) + '</b> voor ' + fmtMl(g.ml) + ' ml</p>' +
       '<p class="pf-snel-ook" data-volg-ook' + (ook ? '' : ' hidden') + '>' + esc(ook) + '</p>' +
       '<a class="knop knop-groot" data-volg-knop data-plek="' + PLEK_BOVEN + '" data-umami-event="koopknop" data-umami-event-plek="' + PLEK_BOVEN + '" href="' + esc(M.winkelLink(g.url, PLEK_BOVEN)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(koop.winkel || '') +
-      ' <svg aria-hidden="true"><use href="#pijl"/></svg></a></div>';
+      ' <svg aria-hidden="true"><use href="#pijl"/></svg></a>' +
+      (leverZin(koop, id) ? '<p class="koop-lever uk-snel-lever"><svg aria-hidden="true"><use href="#levering"/></svg><span>' + esc(leverZin(koop, id)) + '</span></p>' : '') + '</div>';
   }
 
   /* De koopbalk onderin op de telefoon (koopbalk.js). Hij hangt aan body, zodat hij boven alles ligt. */
@@ -168,14 +183,14 @@
   /* ---------- andere mooie keuzes ---------- */
   var ANDER = 'data-umami-event="uitslag-andere-keuze"';
   var PLEK_ANDER = 'uitslag-alt';   // de winkelknop bij een andere keuze, als AWIN-clickref
-  function anderen(u, wie) {
+  function anderen(u, wie, a) {
     var lijst = (u.keuzes && u.keuzes.anderen) || [];
     var perItem = {}; u.top.forEach(function (t) { perItem[t.id] = t; });
     var kaarten = lijst.map(function (k) {
       var it = perItem[k.id], p = perId[k.id];
       if (!it || !p || !it.koop) return '';
       var v = verhalen[k.id];
-      var zin = (v && v.p) || (it.redenen && it.redenen[0]) || '';
+      var zin = (v && v.p && zuiver(v.p, a, k.id, true).tekst) || (it.redenen && it.redenen[0]) || '';
       var href = esc(parfumUrl(k.id));
       return '<li class="ander"><a class="ander-foto" href="' + href + '" ' + ANDER + ' tabindex="-1" aria-hidden="true">' + pack(p) + '</a>' +
         '<p class="ander-label">' + esc(k.label) + '</p><h3><a href="' + href + '" ' + ANDER + '>' + esc(kort(p.naam)) + '</a></h3><p class="ander-merk">' + esc(p.merk) + '</p>' +
@@ -238,11 +253,20 @@
   }
 
   /* ---------- doorsturen: het deelmenu van de telefoon, anders WhatsApp en mail. De bezoeker verstuurt zelf. ---------- */
+  /* De link die je doorstuurt: dezelfde uitslag, met gedeeld=1 (zodat de ontvanger een regel voor zichzelf ziet) en de eerste keuze
+     van nu (zodat we later eerlijk kunnen zeggen dat die veranderd is). */
+  var eersteNu = '';
+  function deelUrl() {
+    var u = new URL(location.href);
+    u.searchParams.set('gedeeld', '1');
+    if (eersteNu) u.searchParams.set('eerste', eersteNu);
+    return u.toString().replace(/%2C/g, ',');
+  }
   function deelKnoppen(p) {
     var plek = wortel.querySelector('[data-delen]');
     if (!plek) return;
     var tekst = 'Wat vind jij van deze? ' + kort(p.naam) + ' van ' + p.merk + ', gevonden met de keuzehulp van ParfumPicker.';
-    var url = location.href;
+    var url = deelUrl();
     if (navigator.share) {
       plek.innerHTML = '<button type="button" data-deel><svg aria-hidden="true"><use href="#delen"/></svg>Stuur door</button>';
       plek.querySelector('[data-deel]').addEventListener('click', function () {
@@ -290,6 +314,47 @@
     else zetKop('Vertel ons nog één ding', 'Vertel ons nog één ding, dan kunnen we een parfum voor je kiezen.');
   }
 
+  /* De eerste weggelaten zin over moment of seizoen, als de redenen van de engine daar niets over beweren (score onder de helft). */
+  function eerlijkeZin(weg, eerste) {
+    var crit = {};
+    (eerste.criteria || []).forEach(function (c) { crit[c.sleutel] = c; });
+    for (var i = 0; i < weg.length; i++) {
+      var w = weg[i];
+      var ok = w.labels.some(function (l) {
+        var soort = l.split(':')[0];
+        return (soort === 'moment' || soort === 'seizoen') && (!crit[soort] || crit[soort].score < 0.5);
+      });
+      if (ok) return w.zin;
+    }
+    return '';
+  }
+
+  /* ---------- Hielp dit? Een tik telt via Umami (hielp-dit), zonder cookies. sessionStorage onthoudt alleen dat er op deze uitslag al
+     geantwoord is, zodat je niet twee keer telt. Is de teller geblokkeerd, dan zie je gewoon de dank. ---------- */
+  var HIELP_SLEUTEL = 'pp-hielp:' + location.pathname + location.search.replace(/([?&])(gedeeld|eerste)=[^&]*/g, '');
+  var HIELP_DANK = { ja: 'Fijn, dank je wel.', nee: 'Dank je, daar leren we van. Met andere antwoorden kom je misschien verder.' };
+  function hielpBlok() {
+    var al = null;
+    try { al = sessionStorage.getItem(HIELP_SLEUTEL); } catch (e) { /* stil */ }
+    return '<section class="hielp" aria-labelledby="hielp-kop" data-hielp-blok><h2 id="hielp-kop">Hielp dit je kiezen?</h2>' +
+      '<div class="hielp-rij"><div class="hielp-knoppen"' + (al ? ' hidden' : '') + '><button type="button" class="hielp-knop" data-hielp="ja">Ja</button><button type="button" class="hielp-knop" data-hielp="nee">Niet echt</button></div>' +
+      '<p class="hielp-dank" data-hielp-dank aria-live="polite">' + (al && HIELP_DANK[al] ? esc(HIELP_DANK[al]) : '') + '</p></div></section>';
+  }
+  function hielp(eersteId) {
+    var blok = wortel.querySelector('[data-hielp-blok]');
+    if (!blok) return;
+    var knoppen = blok.querySelector('.hielp-knoppen'), dank = blok.querySelector('[data-hielp-dank]');
+    Array.prototype.forEach.call(blok.querySelectorAll('[data-hielp]'), function (b) {
+      b.addEventListener('click', function () {
+        var antwoord = b.dataset.hielp;
+        try { if (sessionStorage.getItem(HIELP_SLEUTEL)) return; sessionStorage.setItem(HIELP_SLEUTEL, antwoord); } catch (e) { /* stil */ }
+        M.event('hielp-dit', { antwoord: antwoord, eerste: eersteId });
+        knoppen.hidden = true;
+        dank.textContent = HIELP_DANK[antwoord];
+      });
+    });
+  }
+
   function toon(r, u) {
     var eerste = u.top[0];
     if ((!u.maximum && !u.standaard) || !eerste || !eerste.koop || !perId[eerste.id]) { leeg(r, u); return; }
@@ -300,21 +365,27 @@
     var naam = kort(p.naam);
     var redenen = (eerste.redenen || []).length ? '<section class="keus-deel keus-waarom" aria-labelledby="waarom-kop"><h2 id="waarom-kop">Waarom deze bij ' + waarBij + ' past</h2><ul class="redenen" role="list">' +
       eerste.redenen.map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul></section>' : '';
-    var geur = v && v.z ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>' + esc(v.z) + '</p></section>' : '';
-    var weten = eerste.goedOmTeWeten || (v && v.g) || '';
+    // Zinnen die tegen een antwoord ingaan, gaan eruit (tegenspraak.js). Ging er een hele zin uit over moment of seizoen, en zeggen
+    // onze redenen daar zelf niets over, dan is die zin eerlijke informatie: die komt erbij onder Handig om te weten.
+    var isCadeau = a.voor === 'haar' || a.voor === 'hem';
+    var geurZ = zuiver(v && v.z, a, p.id, false), cadeauZ = isCadeau ? zuiver(v && v.c, a, p.id, true) : { tekst: '', weg: [] };
+    var geur = geurZ.tekst ? '<section class="keus-deel keus-geur" aria-labelledby="geur-kop"><h2 id="geur-kop">Zo ruikt het</h2><p>' + esc(geurZ.tekst) + '</p></section>' : '';
+    var eerlijk = eerlijkeZin(geurZ.weg.concat(cadeauZ.weg), eerste);
+    var weten = [eerste.goedOmTeWeten || (v && v.g) || '', eerlijk].filter(Boolean).join(' ');
     /* Weinig of niets ingevuld: de eerste keuze komt uit een vaste lijst (data/standaardkeuzes.json). Dat zeggen we eerlijk, met een weg om gerichter te zoeken. */
     var stap = a.geuren.length || a.geurWeetNiet && a.richting ? 3 : 2;
     var standaard = u.standaard ? '<div class="keus-standaard"><p>' + esc(u.standaard.tekst) + '</p><a href="' + esc(CFG.home + '?' + A.naarQuery(a, stap) + '#vak') + '">Vertel ons één ding, dan zoeken we gerichter</a></div>' : '';
     var keuze = keuzeVan(eerste.koop, a.budget);
-    var cadeau = (a.voor === 'haar' || a.voor === 'hem') && v && v.c ? '<section class="keus-deel pf-cadeau uk-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2><p>' + esc(v.c) + '</p></section>' : '';
+    var cadeau = cadeauZ.tekst ? '<section class="keus-deel pf-cadeau uk-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2><p>' + esc(cadeauZ.tekst) + '</p></section>' : '';
     var wetenHtml = weten ? '<aside class="keus-deel keus-weten" aria-labelledby="weten-kop"><h2 id="weten-kop">Handig om te weten</h2><p>' + esc(weten) + '</p></aside>' : '';
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + wetenHtml + '</div></div>' +
-      tip(u, a.budget) + anderen(u, wie) + kloonRegel(u) + ideeen(a, p) + onderkant(u, r);
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + wetenHtml + '</div></div>' +
+      tip(u, a.budget) + anderen(u, wie, a) + kloonRegel(u) + ideeen(a, p) + hielpBlok() + onderkant(u, r);
     koopbalk(p, eerste.koop, keuze);
     deelKnoppen(p);
+    hielp(p.id);
     zetKop('Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk, (v && v.z ? eersteZin(v.z) + ' ' : '') + 'Onze eerste keuze voor ' + wie + ': ' + naam + ' van ' + p.merk + '.');
     tel(a);
   }
@@ -322,7 +393,9 @@
   /* Bezoekersteller (Umami): alleen voor en budget, nooit vrije tekst. Zonder teller gebeurt er niets. */
   function tel(a) {
     try {
-      M.event('uitslag', { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : 'geen' });
+      var e = { voor: String(a.voor || 'onbekend'), budget: typeof a.budget === 'number' ? a.budget : 'geen' };
+      if (GEDEELD) e.gedeeld = 'ja';
+      M.event('uitslag', e);
     } catch (e) { /* de teller mag nooit iets stukmaken */ }
   }
 
@@ -332,21 +405,58 @@
     knop.addEventListener('click', function () {
       var klaar = function () { M.event('link-gekopieerd'); var oud = knop.textContent; knop.textContent = 'Gekopieerd'; setTimeout(function () { knop.textContent = oud; }, 1800); };
       var terugval = function () {
-        var t = document.createElement('textarea'); t.value = location.href; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        var t = document.createElement('textarea'); t.value = deelUrl(); t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
         document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e) { /* stil */ } t.remove(); klaar();
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(klaar, terugval); else terugval();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(deelUrl()).then(klaar, terugval); else terugval();
     });
   }
 
+  /* De regels bovenaan de uitslag. In de volgorde: wie de link kreeg, wat er aan een oude link veranderd is, en weinig te koop. */
+  var WIE_ZIN = { haar: ' voor haar', hem: ' voor hem' };
+  function teKoopNu(id) { var x = bronnen.aanbod && bronnen.aanbod.parfums && bronnen.aanbod.parfums[id]; return !!x && (x.maten || []).some(function (m) { return m.voorraad > 0 && m.prijs > 0; }); }
+  function maakMeldingen(r, u, bekend) {
+    var s = r.s, home = esc(CFG.home + '#vak'), alias = CFG.idAlias || {};
+    if (GEDEELD) meldingen.push('Iemand stuurde je deze uitslag. Zoek je zelf iets? <a href="' + home + '" data-umami-event="gedeeld-opnieuw">Begin opnieuw</a>.');
+    // De eerste keuze in de gedeelde link is niet meer de eerste keuze van nu.
+    var e = EERSTE_LINK && (alias[EERSTE_LINK] || EERSTE_LINK), nu = u.top[0] && u.top[0].id;
+    if (e && nu && e !== nu) {
+      var pe = perId[e];
+      if (!pe) meldingen.push('In de link stond een parfum dat we niet meer kennen. Hieronder zie je wat we nu zouden nemen.');
+      else if (!teKoopNu(e)) meldingen.push('In de link stond ' + esc(kort(pe.naam)) + ' als eerste keuze. Dat is nu niet te koop, dus hieronder zie je wat we nu zouden nemen.');
+      else meldingen.push('In de link stond <a href="' + esc(parfumUrl(e)) + '">' + esc(kort(pe.naam)) + '</a> als eerste keuze. Prijzen en aanbod veranderen, en nu zouden we deze nemen.');
+    }
+    // Een geur uit de link die we niet meer kennen.
+    if (s.geuren.some(function (id) { return !bekend.has(id); })) meldingen.push('Een geur uit deze link kennen we niet meer. We zoeken nu op je andere antwoorden.');
+    // Een budget dat geen stap meer is.
+    if (typeof budgetLink === 'number' && budgetLink !== s.budget) {
+      var stappen = window.ParfumEngine.BUDGET_STAPPEN, laagste = stappen[0];
+      var naar = typeof s.budget === 'number' ? 'je ziet wat er tot ' + T.euroHeel(s.budget) + ' te koop is' : 'je ziet alles, het budget maakt niet uit';
+      if (budgetLink < laagste) {
+        var onder = window.ParfumEngine.explain(bronnen, Object.assign(A.naarAntwoorden(s, bekend), { budgetMax: budgetLink })).trechter.teKoop;
+        meldingen.push('Je link had een budget tot ' + T.euroHeel(budgetLink) + '. Zo laag hebben we ' + (onder ? 'er nu ' + onder : 'nu niets') + ', dus ' + naar + '.');
+      } else meldingen.push('Je link had een budget tot ' + T.euroHeel(budgetLink) + '. We werken nu met vaste stappen, dus ' + naar + '.');
+    } else if (typeof s.budget === 'number' && u.trechter.teKoop > 0 && u.trechter.teKoop <= 10) {
+      // Weinig te koop onder dit budget: dat zeggen we eerlijk, in één zin.
+      meldingen.push('Tot ' + T.euroHeel(s.budget) + ' hebben we er nu ' + u.trechter.teKoop + (WIE_ZIN[s.voor] || '') + '.');
+    }
+  }
+
   var r = A.uitAdres(location.search);
+  var Q = new URLSearchParams(location.search);
+  var GEDEELD = Q.get('gedeeld') === '1';
+  var EERSTE_LINK = /^[a-z0-9-]+$/.test(Q.get('eerste') || '') ? Q.get('eerste') : null;
+  var budgetLink = r.s.budget;   // het budget zoals het in de link stond, voor normaliseer()
   var vraagVerhalen = CFG.verhalen && window.fetch ? fetch(CFG.verhalen).then(function (x) { return x.json(); }).catch(function () { return {}; }) : Promise.resolve({});
   Promise.all([script(CFG.engine).then(function () { return script(CFG.data); }), vraagVerhalen]).then(function (res) {
     verhalen = res[1] || {};
     A.normaliseer(r.s, window.ParfumEngine);
     bronnen = window.PP_BRONNEN;
     bronnen.parfums.forEach(function (p) { perId[p.id] = p; });
-    var u = window.ParfumEngine.explain(bronnen, A.naarAntwoorden(r.s, { has: function (id) { return !!perId[id]; } }));
+    var bekend = { has: function (id) { return !!perId[id]; } };
+    var u = window.ParfumEngine.explain(bronnen, A.naarAntwoorden(r.s, bekend));
+    maakMeldingen(r, u, bekend);
+    if (u.top[0]) eersteNu = u.top[0].id;
     toon(r, u);
     kopieer();
     var kop = document.getElementById('uitslag-kop');
