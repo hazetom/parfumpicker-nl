@@ -262,7 +262,7 @@ def header_html(base, active=""):
     {groot}
   </nav>
   <a class="knop knop-groot" href="{rel("/#vak", base)}" data-start>Start de keuzehulp</a>
-  <a class="menu-uitgelicht" href="{rel("/lijstjes/", base)}">{foto_html("cadeau-doos-touw", "96px", base, "menu-foto")}<span>Cadeau-ideeën voor de feestdagen<small>Lijstjes met wat er nu te koop is</small></span></a>
+  <a class="menu-uitgelicht" href="{rel("/lijstjes/", base)}">{foto_html("cadeau-doos-touw", "96px", base, "menu-foto")}<span>Cadeautips voor de feestdagen<small>Lijstjes met wat er nu te koop is</small></span></a>
 </div>'''
 
 def footer_html(base):
@@ -707,12 +707,12 @@ def build_homepage():
     vak = (wizard_venster(totaal, koop).replace("{BASE}", base)
            .replace("{WINKEL}", esc(winkel).replace(" ", "\u00a0")).replace("{LIJSTJES}", rel("/lijstjes/", base)))
 
-    # Cadeau-ideeën: de lijstjes, elk met een eigen foto.
+    # Cadeautips: de lijstjes, elk met een eigen foto.
     kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijstjes.LIJSTJES)
     cadeaus = f'''<section class="cadeaus" id="lijstjes" aria-labelledby="cadeaus-kop">
   <div class="breed cadeaus-kop">
     <div class="cadeaus-tekst">
-      <h2 id="cadeaus-kop">Cadeau-ideeën voor de feestdagen</h2>
+      <h2 id="cadeaus-kop">Cadeautips voor de feestdagen</h2>
       <p class="lede">Lijstjes met wat er nu te koop is, voor onder de boom.</p>
       <a class="lees-link lees-link-licht" href="{rel("/lijstjes/", base)}">Alle lijstjes {icon("arrow")}</a>
     </div>
@@ -821,7 +821,7 @@ def uitleg_html(base):
     <div class="sectie-kop uitleg-kop">
       <div>
         <h2 id="uitleg-kop">Zo werkt de <em>keuzehulp</em></h2>
-        <p class="lede">Twintig seconden: zes korte vragen, en je ziet welke geur we zouden nemen.</p>
+        <p class="lede">Zes korte vragen, en je ziet welke geur we zouden nemen. De video duurt twintig seconden.</p>
       </div>
       <a class="lees-link" href="{rel("/hoe-het-werkt/", base)}">Meer over hoe we kiezen {icon("arrow")}</a>
     </div>
@@ -968,7 +968,7 @@ def koopblok_html(p, base):
     if not k:
         winkel = esc(_AANBOD.get("winkel", "") or "de winkel")
         verder = " Hieronder staan geuren die erop lijken en die je wel kunt bestellen." if VERGELIJKBAAR.get(p["id"]) else ""
-        return f'<div class="koop keus-koop"><p class="koop-geen">Nu niet te koop bij {winkel}, de winkel waar wij mee werken.{verder}</p></div>'
+        return f'<div class="koop keus-koop"><p class="koop-geen">Nu niet te koop bij {winkel}, de winkel waarmee wij werken.{verder}</p></div>'
     maten = koop_maten(p["id"])
     gekozen = k["maat"]
     radios = ""
@@ -1169,7 +1169,7 @@ def build_privacy():
     base = depth_base(path)
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
   <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Bijvoorbeeld hoeveel mensen de keuzehulp beginnen, bij welke vraag ze doorgaan, of ze op een koopknop of een kaartje klikken, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren. Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
         antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
     else:
@@ -1183,9 +1183,9 @@ def build_privacy():
   <h2>Je antwoorden</h2>
   <p>De keuzehulp rekent in je eigen browser. {antw_zin} Ze staan wel in het adres van de pagina, zodat de terugknop werkt en je de uitslag kunt bewaren. Deel je die link, dan ziet de ander ook wat je hebt ingevuld.</p>
   <h2>Lettertypes en foto's</h2>
-  <p>De lettertypes en alle foto's op de site staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
+  <p>De lettertypes, de uitlegvideo en onze eigen foto's (zoals die bij de gidsen en lijstjes) staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
   <h2>Foto's van de parfumflessen</h2>
-  <p>Alleen de productfoto's komen rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
+  <p>De foto's van de parfumflessen komen wel van buiten: rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
   <h2>Klik je op een koopknop?</h2>
   <p>Dan ga je via AWIN naar ICI Paris XL. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen. AWIN en ICI Paris XL zetten daarbij hun eigen cookies. Vanaf dat moment gelden hun privacyregels, niet de onze.</p>
   <p>In die link zit één ding van ons: op welke plek van onze site je klikte, bijvoorbeeld op je uitslag of op een parfumpagina. Zo zien wij welke plek werkt. Er staat niets over jou in.</p>
@@ -1209,7 +1209,7 @@ def build_404():
     <div class="fout-tekst">
       <p class="rubriek">Pagina niet gevonden</p>
       <h1>Deze pagina bestaat niet</h1>
-      <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Begin bij de keuzehulp, of kijk zelf rond bij de geuren voor haar of voor hem.</p>
+      <p class="lede">Misschien is de pagina verhuisd, of zat er een foutje in de link. Begin bij de keuzehulp, of kijk zelf rond bij de geuren voor haar of voor hem.</p>
       <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/#vak", base)}">Start de keuzehulp {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-haar/", base)}">Parfum voor haar {icon("arrow")}</a><a class="lees-link" href="{rel("/voor-hem/", base)}">Parfum voor hem {icon("arrow")}</a><a class="lees-link" href="{rel("/lijstjes/", base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
     </div>
     <figure class="fout-foto">{foto_html("herfst-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True)}</figure>
@@ -1483,7 +1483,7 @@ print("subpaginas geschreven")
 #  - gidsen: de datum uit de kop van het bestand
 #  - alles wat van de prijzen afhangt (Home, parfums, lijstjes, Voor haar en Voor hem): de datum van de feed (aanbod.json, "bijgewerkt")
 #  - tekstpagina's: hieronder; pas de datum aan als je de tekst echt verandert
-TEKSTPAGINA_GEWIJZIGD = {"/hoe-het-werkt/": "2026-12-19", "/over-ons/": "2026-12-19", "/faq/": "2026-12-19", "/privacy/": "2026-12-20"}
+TEKSTPAGINA_GEWIJZIGD = {"/hoe-het-werkt/": "2026-12-19", "/over-ons/": "2026-12-19", "/faq/": "2026-12-20", "/privacy/": "2026-12-20"}
 
 def build_sitemap():
     feed = _lees_json("aanbod.json")["bijgewerkt"]

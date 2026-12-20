@@ -15,28 +15,28 @@ Toch kun je er prima uitkomen. Kies een geur die weinig mensen tegenstaat, en zo
 
 Sommige parfums vallen bij bijna iedereen goed. Ze ruiken fris of zacht, zijn niet erg zoet of zwaar, en je ruikt ze niet van een afstand. Dat zoek je voor iemand die je weinig kent. Een uitgesproken geur kan prachtig zijn, maar dan moet de ontvanger er maar net van houden.
 
-Deze laat je beter liggen:
+Deze geuren laat je beter liggen:
 
 - Zware, warme geuren met veel wierook, patchouli of hars. Sommige mensen zijn er gek op, anderen vinden ze al snel te veel.
-- Heel zoete geuren met vanille, karamel of koffie. Veel mensen zijn er dol op, anderen worden er misselijk van.
-- Geuren die naar rook, leer of natte aarde ruiken. Mooi voor iemand die veel van parfum weet, vreemd voor wie gewoon lekker wil ruiken.
+- Heel zoete geuren met vanille, karamel of koffie. Wie niet van zoet houdt, wordt er al snel misselijk van.
+- Geuren met rook, leer of natte aarde. Die zijn vooral iets voor wie al veel parfums kent.
 - Je eigen lievelingsgeur. Wat jij lekker vindt, zegt weinig over wat een ander lekker vindt.
 
 ## Geuren die bij veel mensen goed vallen
 
-Voor een vrouw zit je met een lichte bloemengeur meestal goed. [Miss Dior Blooming Bouquet](parfum:dior-miss-dior-blooming-bouquet) draait om pioenroos en roos met wat mandarijn. Hij is zacht en niet opdringerig, dus ook fijn op kantoor. [Narciso Rodriguez For Her Eau de Toilette](parfum:narciso-rodriguez-for-her-eau-de-toilette) is net zo rustig, met perzik, roos en muskus. Wil je een naam die bijna iedereen kent, neem dan [J'adore Eau de Toilette](parfum:dior-jadore-edt). Dat is de lichtere J'adore, met bergamot en witte bloemen.
+Voor een vrouw zit je met een lichte bloemengeur meestal goed. [Miss Dior Blooming Bouquet](parfum:dior-miss-dior-blooming-bouquet) draait om pioenroos en roos met wat mandarijn. Het is zacht en niet opdringerig, dus ook fijn op kantoor. [Narciso Rodriguez For Her Eau de Toilette](parfum:narciso-rodriguez-for-her-eau-de-toilette) is net zo rustig, met perzik, roos en muskus. Wil je een naam die bijna iedereen kent, neem dan [J'adore Eau de Toilette](parfum:dior-jadore-edt). Dat is de lichtere J'adore, met bergamot en witte bloemen.
 
 Voor een man kom je met fris en een beetje hout een heel eind. [Acqua di Giò](parfum:armani-acqua-di-gio) van Armani ruikt naar citroen, zee en rozemarijn. Schoon en niet te zwaar. [L'Homme](parfum:ysl-lhomme) van Yves Saint Laurent is wat netter, met bergamot, gember en cederhout. Geef je het cadeau in de winter, dan past [Boss Bottled](parfum:boss-bottled) goed. Die begint met appel en kaneel, en daarna ruik je sandelhout en vanille.
 
 ## Eau de toilette of eau de parfum?
 
-Kies bij iemand die je niet goed kent liever een eau de toilette of een lichte eau de parfum. Daar spuit je niet zo snel te veel van, en hij past bij een gewone werkdag. Een zware eau de parfum is voor iemand die zelden parfum draagt al snel te veel, en dan blijft de fles in de kast staan.
+Kies bij iemand die je niet goed kent liever een eau de toilette of een lichte eau de parfum. Daar spuit je niet zo snel te veel van, en zo'n geur past bij een gewone werkdag. Een zware eau de parfum is voor iemand die zelden parfum draagt al snel te veel, en dan blijft de fles in de kast staan.
 
 ## Zo maak je het makkelijker
 
 **Kies een kleine fles.** Veel parfums zijn er in 30 of 50 milliliter. Dat is ruim genoeg. Valt de geur toch tegen, dan staat er geen dure grote fles in de kast.
 
-**Vraag om een proefje.** In veel parfumerieën krijg je een monstertje van dezelfde geur mee. Stop het bij het cadeau, met een briefje: probeer hem eerst even uit. Dan blijft de doos dicht, en dat is bij ruilen vaak een voorwaarde.
+**Vraag om een proefje.** In veel parfumerieën krijg je een monstertje van dezelfde geur mee. Stop het bij het cadeau, met een briefje: probeer het eerst even uit. Dan blijft de doos dicht, en dat is bij ruilen vaak een voorwaarde.
 
 **Zorg dat ruilen kan.** Vraag bij het afrekenen om een ruilbon en lees de voorwaarden van de winkel. Zet op het kaartje dat ruilen mag. Dan hoeft niemand zich ongemakkelijk te voelen.
 

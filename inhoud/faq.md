@@ -8,7 +8,7 @@ Nee. Je begint gewoon, zonder account en zonder e-mailadres.
 
 ## Hoe weten jullie welk parfum past?
 
-Jij vertelt ons wat je weet over de persoon voor wie je zoekt. Wij kijken dan naar geuren die daarbij passen: hoe ze ruiken, voor welk moment ze zijn en hoe sterk ze zijn. Bij elke keuze lees je in gewone woorden waarom hij erbij past.
+Jij vertelt ons wat je weet over de persoon voor wie je zoekt. Wij kijken dan naar geuren die daarbij passen: hoe ze ruiken, voor welk moment ze zijn en hoe sterk ze zijn. Bij elke keuze lees je in gewone woorden waarom het erbij past.
 
 ## Verkopen jullie zelf parfum?
 
@@ -16,7 +16,7 @@ Nee, ParfumPicker is geen webshop. Je kiest bij ons, en koopt waar je wilt. Via 
 
 ## Waarom zie ik soms een parfum dat ik niet ken?
 
-Omdat de beste keuze niet altijd de bekendste is. Een minder bekende geur kan precies zijn wat je zoekt. We kijken naar wat past, niet naar wat het meest verkocht wordt.
+We kijken naar wat past bij je antwoorden, niet naar wat bekend is of veel verkocht wordt. Daardoor staat er soms een minder bekende geur bovenaan. Bij elke keuze lees je waarom het past.
 
 ## Waar komen de prijzen vandaan?
 
