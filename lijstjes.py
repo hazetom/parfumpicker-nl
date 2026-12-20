@@ -7,14 +7,16 @@ Elk lijstje is een regel, geen mening. De volgorde is altijd de prijs, laagste e
 """
 import json
 import os
+import re
 
 from artikelen import fout, lees_kop, markdown_naar_html
 
 _HIER = os.path.dirname(os.path.abspath(__file__))
 _DATA = os.path.join(_HIER, "data")
 MAP = os.path.join(_HIER, "inhoud", "lijstjes")
-MAX = 12
-MIN = 3  # een lijstje met minder parfums wordt niet getoond
+MAX = 12  # zoveel staan meteen in beeld op de pagina van een lijstje; de rest komt onder "Toon er nog ..."
+MIN = 3  # een lijstje met minder parfums wordt niet getoond (de bouw meldt welk bestand)
+WEG = []  # lijstjes die nu te weinig parfums hebben: (bestand, aantal). build.py meldt ze.
 
 _GESLACHT = {"dames": "damesgeuren", "heren": "herengeuren"}
 _SEIZOENEN = ("lente", "zomer", "herfst", "winter")
@@ -118,11 +120,16 @@ def _laad_lijstje(pad):
     alle = [(p, m) for p, m in _TE_KOOP if filter_(p, m)]
     return {
         "slug": slug, "title": kop["titel"], "kort": kop["kort"], "regel": zin,
-        "gevonden": len(alle), "parfums": alle[:MAX],
+        "gevonden": len(alle), "parfums": alle,
         "inleiding": markdown_naar_html(tekst, bestand), "foto": kop.get("foto", ""),
         # de regel zelf, voor "Meer ideeën in deze richting" op de uitslag (build.py)
         "geslacht": kop.get("geslacht", "").strip().lower(), "familie": kop.get("familie", "").strip(),
         "max_prijs": float(kop["max_prijs"].replace(",", ".")) if kop.get("max_prijs", "").strip() else None,
+        # voor de pagina: seizoen, moment en sillage van de regel (Zo kozen we, de link naar Voor haar of Voor hem)
+        "seizoen": _lijst(kop.get("seizoen", "")), "moment": _lijst(kop.get("moment", "")), "sillage": _lijst(kop.get("sillage", "")),
+        # optioneel: onze keuze uit dit lijstje (build.py controleert of hij erin staat en te koop is) en de datum (voor "de nieuwste")
+        "eerste_keuze": kop.get("eerste_keuze", "").strip(), "eerste_reden": kop.get("eerste_reden", "").strip(),
+        "datum": kop.get("datum", "").strip(), "bestand": bestand,
     }
 
 
@@ -131,6 +138,11 @@ def _laad_alle():
         return []
     namen = sorted(n for n in os.listdir(MAP) if n.lower().endswith(".md") and not n.startswith(("_", ".")))
     lijst = [_laad_lijstje(os.path.join(MAP, n)) for n in namen]
+    for l in lijst:
+        if l["datum"] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", l["datum"]):
+            fout(l["bestand"], f"'datum' moet er zo uitzien: 2026-12-18, hier staat '{l['datum']}'")
+        if l["gevonden"] < MIN:
+            WEG.append((l["bestand"], l["gevonden"]))
     return [l for l in lijst if l["gevonden"] >= MIN]
 
 

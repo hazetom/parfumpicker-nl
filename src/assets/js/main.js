@@ -53,6 +53,17 @@
     });
   });
 
+  // Het blok van het seizoen (inhoud/seizoen.md): is de dag "tot" voorbij sinds de laatste bouw, dan het vaste blok
+  // "Lijstjes om uit te kiezen" (data-terug wijst het aan). Zo staat er nooit "feestdagen" in januari.
+  var nu = new Date();
+  var vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2);
+  $$('[data-tot]').forEach(function (s) {
+    if (vandaag <= s.getAttribute('data-tot')) return;
+    s.hidden = true;
+    var t = document.getElementById(s.getAttribute('data-terug'));
+    if (t) t.hidden = false;
+  });
+
   // Bekende geuren: wissel voor haar en voor hem.
   var tabs = $$('.wissel [role="tab"]');
   var kies = function (tab) {

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Home (docs/plan-indeling.md, Home): Zelf rondkijken, het blok van het seizoen,
+   de uitlegvideo en de rijen op de telefoon. Komt bij de bouw achter style.css.
+   ========================================================================== */
+
+/* Het blok van het seizoen en zijn terugval (main.js kijkt naar data-tot). Ook het menuscherm gebruikt dit. */
+[data-tot][hidden], .seizoen-terug[hidden] { display: none !important; }
+
+/* ---------- 2. Zelf rondkijken, zonder vragen ---------- */
+.rond { padding-block: 56px 8px; }
+.rond-kop h2 { font: 400 34px/1.06 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.rond-kop h2 em { font-style: italic; color: var(--gold); }
+.rond-kop .lede { margin-top: 10px; font-size: 17px; }
+.rond-tegels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.rond-tegel {
+  display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--ink);
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--r-rij); overflow: hidden;
+  transition: border-color var(--snel) ease, transform var(--snel) ease;
+}
+.rond-tegel:hover { border-color: var(--ink); transform: translateY(-1px); }
+.rond-foto { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--sand); }
+.rond-foto picture { display: block; height: 100%; }
+.rond-foto img { width: 100%; height: 100%; object-fit: cover; }
+.rond-tekst { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.rond-titel { font: 700 16.5px/1.25 var(--sans); letter-spacing: -.01em; }
+.rond-regel { font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+@media (min-width: 640px) {
+  .rond-kop h2 { font-size: 44px; }
+}
+@media (min-width: 900px) {
+  .rond { padding-block: 72px 0; }
+  .rond-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; }
+  .rond-kop .lede { margin: 0; font-size: 18px; }
+  /* laag: foto links, tekst rechts, vier naast elkaar. Zo blijft de keuzehulp het grootste ding op de pagina. */
+  .rond-tegels { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .rond-tegels--3 { --n: 3; }
+  .rond-tegel { flex-direction: row; align-items: center; }
+  .rond-foto { flex: none; width: 96px; aspect-ratio: 1; }
+  .rond-tekst { padding: 12px 16px; }
+  .rond-titel { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .rond-tegel { transition: none; } .rond-tegel:hover { transform: none; } }
+
+/* ---------- 3. De uitlegvideo ----------
+   De afspeelknop stond midden in beeld, precies over de titel in de poster ("Een parfum kiezen voor iemand anders...").
+   Nu staat hij linksonder, onder de titel, waar alleen de vage namen op de achtergrond staan. */
+.uitleg-speel { left: 16px; top: auto; bottom: 16px; translate: none; }
+@media (max-width: 599px) {
+  .uitleg-speel { left: 10px; bottom: 10px; min-height: 48px; padding: 0 18px 0 14px; font-size: 15px; }
+  .uitleg-speel svg { width: 18px; height: 18px; }
+}
+@media (min-width: 900px) { .uitleg-speel { left: 28px; bottom: 28px; } }
+
+/* ---------- 4. Het blok van het seizoen: de lijstjes ---------- */
+.lijstje-tekst { display: flex; flex-direction: column; flex: 1; }
+@media (min-width: 900px) {
+  .cadeaus .lijstjes--3 { grid-template-columns: repeat(3, 1fr); }
+  .cadeaus .lijstjes--2 { grid-template-columns: repeat(2, 1fr); }
+  .cadeaus .lijstjes--1 { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+}
+
+/* ---------- 5. Bekende namen ---------- */
+.bekend-datum { margin-top: 20px; font-size: 14px; color: var(--ink-muted); }
+
+/* ---------- 6. Gidsen: op de telefoon een rij om opzij te vegen ---------- */
+@media (max-width: 599px) {
+  .lezen .artikelen {
+    grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; scroll-padding-inline: var(--rand); padding-bottom: 6px; margin-top: 28px;
+  }
+  .lezen .artikelen::-webkit-scrollbar { display: none; }
+  .lezen .artikelen > li { scroll-snap-align: start; }
+  .lezen .artikel { grid-template-columns: 1fr; align-items: start; gap: 12px; padding: 0; border: 0; }
+  .lezen .artikel-foto img { aspect-ratio: 4 / 3; }
+}
+.lezen { padding-bottom: var(--sectie-y); }
