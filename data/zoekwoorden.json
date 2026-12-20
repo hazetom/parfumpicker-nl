@@ -1,5 +1,5 @@
 {
- "_uitleg": "Woorden waarop het zoekveld een snelle weg aanwijst (zoek.js, zoekveld.js). Bovenaan de resultaten komt dan een regel met een link, boven de parfums. Per groep: 'woorden' (kleine letters of niet, accenten en leestekens tellen niet mee; een term moet een heel woord zijn, geen begin), 'voorrang' (1 gaat voor 3 als iemand twee woorden typt) en 'regels' met een 'titel' en een 'pad'. Het pad is een adres in de site zonder beginstreep. build.py controleert elk pad: een gids, lijstje of situatie die niet bestaat laat de bouw stoppen, een filter zonder geuren valt weg. Zo linkt het zoeken nooit naar iets wat er niet is. Een regel kan een eigen 'sub' hebben; anders maakt build.py er een (aantal geuren, Lijstje, Gids). Adressen: voor-haar/?richting=warm#alle (filters: richting, seizoen, moment, sterkte, budget), voor-haar/#sit-moeder (situatie), lijstjes/<slug>/, gidsen/<slug>/, faq/#<id>. Geen koppeltekens of gedachtestreepjes in de titels.",
+ "_uitleg": "Woorden waarop het zoekveld een snelle weg aanwijst (zoek.js, zoekveld.js). Bovenaan de resultaten komt dan een regel met een link, boven de parfums. Per groep: 'woorden' (kleine letters of niet, accenten en leestekens tellen niet mee; een term moet een heel woord zijn, geen begin), 'voorrang' (1 gaat voor 3 als iemand twee woorden typt) en 'regels' met een 'titel' en een 'pad'. Het pad is een adres in de site zonder beginstreep. build.py controleert elk pad: een gids, lijstje of situatie die niet bestaat laat de bouw stoppen, een filter zonder geuren valt weg. Zo linkt het zoeken nooit naar iets wat er niet is. Een groep met een filter op Voor haar of Voor hem heeft ook een 'lijst': de naam boven de lijst bij zo'n woord (\"Zoete en warme geuren\"), voor het zoekveld in Alle geuren (overzicht.js). Een regel kan een eigen 'sub' hebben; anders maakt build.py er een (aantal geuren, Lijstje, Gids). Adressen: voor-haar/?richting=warm#alle (filters: richting, seizoen, moment, sterkte, budget), voor-haar/#sit-moeder (situatie), lijstjes/<slug>/, gidsen/<slug>/, faq/#<id>. Geen koppeltekens of gedachtestreepjes in de titels.",
  "groepen": [
   {
    "naam": "belgie", "voorrang": 1,
@@ -79,7 +79,7 @@
    ]
   },
   {
-   "naam": "herfst", "voorrang": 2,
+   "naam": "herfst", "voorrang": 2, "lijst": "Geuren voor herfst en winter",
    "woorden": ["herfst", "herfstachtig", "herfstgeur"],
    "regels": [
     {"titel": "Geuren voor herfst en winter: voor haar", "pad": "voor-haar/?seizoen=herfst_winter#alle"},
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "naam": "zomer", "voorrang": 2,
+   "naam": "zomer", "voorrang": 2, "lijst": "Geuren voor lente en zomer",
    "woorden": ["zomer", "zomers", "zomerse", "lente", "voorjaar", "strand", "vakantie"],
    "regels": [
     {"titel": "Geuren voor lente en zomer: voor haar", "pad": "voor-haar/?seizoen=lente_zomer#alle"},
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "naam": "kantoor", "voorrang": 2,
+   "naam": "kantoor", "voorrang": 2, "lijst": "Geuren voor op kantoor",
    "woorden": ["kantoor", "werk", "werken", "op kantoor", "zakelijk"],
    "regels": [
     {"titel": "Zachte geuren voor kantoor", "pad": "lijstjes/zachte-geuren-voor-kantoor/"},
@@ -118,7 +118,7 @@
    "regels": [{"titel": "Parfum tot € 50", "pad": "lijstjes/parfum-tot-50-euro/"}]
   },
   {
-   "naam": "budget-60", "voorrang": 2,
+   "naam": "budget-60", "voorrang": 2, "lijst": "Geuren tot € 60",
    "woorden": ["tot 60", "onder 60", "max 60", "maximaal 60", "hooguit 60"],
    "regels": [
     {"titel": "Geuren tot € 60: voor haar", "pad": "voor-haar/?budget=60#alle"},
@@ -126,7 +126,7 @@
    ]
   },
   {
-   "naam": "budget-80", "voorrang": 2,
+   "naam": "budget-80", "voorrang": 2, "lijst": "Geuren tot € 80",
    "woorden": ["tot 80", "onder 80", "max 80", "maximaal 80", "hooguit 80"],
    "regels": [
     {"titel": "Geuren tot € 80: voor haar", "pad": "voor-haar/?budget=80#alle"},
@@ -134,7 +134,7 @@
    ]
   },
   {
-   "naam": "budget-100", "voorrang": 2,
+   "naam": "budget-100", "voorrang": 2, "lijst": "Geuren tot € 100",
    "woorden": ["tot 100", "onder 100", "max 100", "maximaal 100", "hooguit 100"],
    "regels": [
     {"titel": "Geuren tot € 100: voor haar", "pad": "voor-haar/?budget=100#alle"},
@@ -142,7 +142,7 @@
    ]
   },
   {
-   "naam": "avond", "voorrang": 3,
+   "naam": "avond", "voorrang": 3, "lijst": "Geuren voor 's avonds",
    "woorden": ["avond", "avonds", "uitgaan", "date", "feest", "romantisch", "romantische"],
    "regels": [
     {"titel": "Geuren voor 's avonds: voor haar", "pad": "voor-haar/?moment=avond#alle"},
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "naam": "dagelijks", "voorrang": 3,
+   "naam": "dagelijks", "voorrang": 3, "lijst": "Geuren voor elke dag",
    "woorden": ["dagelijks", "elke dag", "alledaags"],
    "regels": [
     {"titel": "Geuren voor elke dag: voor haar", "pad": "voor-haar/?moment=dagelijks#alle"},
@@ -158,7 +158,7 @@
    ]
   },
   {
-   "naam": "warm", "voorrang": 3,
+   "naam": "warm", "voorrang": 3, "lijst": "Zoete en warme geuren",
    "woorden": ["zoet", "zoete", "zoetig", "suikerzoet", "vanille", "karamel", "honing", "kaneel", "tonka", "tonkaboon", "amber", "gourmand", "warm", "warme"],
    "regels": [
     {"titel": "Warme, zoete geuren voor haar", "pad": "voor-haar/?richting=warm#alle"},
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "naam": "fris", "voorrang": 3,
+   "naam": "fris", "voorrang": 3, "lijst": "Frisse geuren",
    "woorden": ["fris", "frisse", "frisheid", "verfrissend", "citrus", "citroen", "limoen", "bergamot", "grapefruit", "zeelucht", "zee", "schoon", "zeep", "waterig"],
    "regels": [
     {"titel": "Frisse geuren voor haar", "pad": "voor-haar/?richting=fris#alle"},
@@ -174,7 +174,7 @@
    ]
   },
   {
-   "naam": "bloemig", "voorrang": 3,
+   "naam": "bloemig", "voorrang": 3, "lijst": "Bloemige geuren",
    "woorden": ["bloemig", "bloemige", "bloem", "bloemen", "roos", "rozen", "jasmijn", "pioen", "pioenroos", "iris", "viooltje", "lelietje", "orchidee", "oranjebloesem"],
    "regels": [
     {"titel": "Bloemige geuren voor haar", "pad": "voor-haar/?richting=bloemig#alle"},
@@ -182,7 +182,7 @@
    ]
   },
   {
-   "naam": "houtig", "voorrang": 3,
+   "naam": "houtig", "voorrang": 3, "lijst": "Houtige geuren",
    "woorden": ["houtig", "houtige", "hout", "ceder", "cederhout", "sandelhout", "leer", "leder", "vetiver", "patchouli", "droog", "droge"],
    "regels": [
     {"titel": "Houtige geuren voor haar", "pad": "voor-haar/?richting=houtig#alle"},
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "naam": "zacht", "voorrang": 3,
+   "naam": "zacht", "voorrang": 3, "lijst": "Zachte geuren",
    "woorden": ["zacht", "zachte", "muskus", "musk", "poederig", "poederige", "poeder", "rustig", "rustige"],
    "regels": [
     {"titel": "Zachte geuren voor kantoor", "pad": "lijstjes/zachte-geuren-voor-kantoor/"},
@@ -199,7 +199,7 @@
    ]
   },
   {
-   "naam": "licht", "voorrang": 3,
+   "naam": "licht", "voorrang": 3, "lijst": "Lichte geuren",
    "woorden": ["licht", "lichte", "subtiel", "subtiele"],
    "regels": [
     {"titel": "Lichte geuren voor haar", "pad": "voor-haar/?sterkte=subtiel#alle"},
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "naam": "sterk", "voorrang": 3,
+   "naam": "sterk", "voorrang": 3, "lijst": "Opvallende geuren",
    "woorden": ["sterk", "sterke", "opvallend", "opvallende", "intens", "intense", "krachtig", "krachtige"],
    "regels": [
     {"titel": "Opvallende geuren voor haar", "pad": "voor-haar/?sterkte=opvallend#alle"},

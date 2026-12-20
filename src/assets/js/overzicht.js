@@ -7,7 +7,11 @@
      Zo werken delen, de terugknop en de links vanuit de situaties en richtingen. Onbekende waarden negeren we.
    - Per keuze staat tussen haakjes hoeveel geuren die keuze heeft bij de andere filters. Een keuze die niets oplevert, valt weg.
    - Telefoon: Filters opent een paneel van onderen (dialoog, focus blijft erin, Esc sluit). Desktop: elke groep klapt uit onder zijn knop.
-   - Meten (docs/metingen.md): filter-gebruikt, filter-leeg, sorteren, zoeken (plek overzicht), faq-open. Nooit de zoekterm zelf. */
+   - Zoekwoorden (data/zoekwoorden.json, via ov-gegevens): typ je "zoet" of "vanille", dan staat er boven de lijst een regel "Zoete en warme geuren: 28"
+     die met één tik het filter zet. Staat er niets op naam, dan is die regel het antwoord in plaats van "Geen geur gevonden".
+   - De kop boven de lijst gaat mee met de richting die je kiest ("28 zoete en warme geuren voor haar"); de rest van de filters staat in de knopjes eronder.
+   - Meten (docs/metingen.md): filter-gebruikt, filter-leeg, sorteren, zoeken (plek overzicht), ingang (ook de zoekwoordregel; alleen de naam van de groep), faq-open.
+     Nooit de zoekterm zelf. */
 (() => {
   'use strict';
   const sectie = document.querySelector('[data-overzicht]');
@@ -231,7 +235,7 @@
     toon.textContent = lijst.length ? `Toon ${geuren(lijst.length)}` : 'Geen geuren, haal een filter weg';
     raster.hidden = lijst.length === 0;
     if (vergoeding) vergoeding.hidden = lijst.length === 0;
-    zetInvoer(); zetAantallen(); zetChips();
+    zetInvoer(); zetAantallen(); zetChips(); zetKop(lijst.length); zetTips(lijst.length);
     // Het aantal voor een schermlezer: bij typen pas als het even stil is.
     const tekst = lijst.length ? geuren(lijst.length) : 'Geen geuren';
     clearTimeout(telTimer);
@@ -243,8 +247,90 @@
     return lijst;
   }
 
-  /* ---------- lege toestand ---------- */
   const el = (tag, klasse, tekst) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (tekst != null) e.textContent = tekst; return e; };
+
+  /* ---------- de kop boven de lijst ---------- */
+  // "Alle 110 geuren voor haar", en na een richting "28 zoete en warme geuren voor haar". Alleen de richting (en bij niets "Zachte") staat in de kop,
+  // de rest van de keuzes staat in de knopjes eronder. Op de telefoon staat "geuren voor haar" op een eigen regel (CSS, .ov-kop-b): de kop is dan
+  // altijd twee regels hoog, hoeveel woorden de richting ook heeft, en de lijst eronder verspringt niet.
+  const kopEl = $('#ov-alle-kop');
+  const RICHTING_ADJ = { fris: 'frisse', bloemig: 'bloemige', warm: 'zoete en warme', houtig: 'houtige' };
+  const STERKTE_ADJ = { subtiel: 'zachte', opvallend: 'opvallende' };
+  function zetKop(aantal) {
+    if (!kopEl) return;
+    // Geeft alleen de zoekterm niets, dan beschrijft de kop de pagina zonder die term: het antwoord op de term staat in het vak eronder.
+    let st = S, n = aantal;
+    if (aantal === 0 && termWoorden(S.zoek).length) { st = zonder(S, 'zoek'); n = tel(st); }
+    const metFilter = MULTI.some(g => st[g].length) || st.budget || st.merk || termWoorden(st.zoek).length;
+    const adj = st.richting.length && st.richting.length <= 2
+      ? st.richting.map(r => RICHTING_ADJ[r]).join(' of ')
+      : (!st.richting.length && st.sterkte.length === 1 ? STERKTE_ADJ[st.sterkte[0]] || '' : '');
+    const geurWoord = n === 1 ? 'geur' : 'geuren';
+    const voor = !metFilter ? `Alle ${n}` : n === 0 ? 'Geen' : `${n}${adj ? ' ' + adj : ''}`;
+    const tekst = `${voor} ${geurWoord}`;
+    if (kopEl.dataset.tekst === tekst) return;
+    kopEl.dataset.tekst = tekst;
+    const b = document.createElement('span');
+    b.className = 'ov-kop-b';
+    const em = document.createElement('em');
+    em.textContent = WIE;
+    kopEl.textContent = voor + ' ';
+    b.append(`${geurWoord} voor `, em);
+    kopEl.appendChild(b);
+  }
+
+  /* ---------- zoekwoorden: "zoet" wijst naar Zoete en warme geuren ---------- */
+  const GROEPEN = CFG.woorden || [];
+  const SLEUTEL = Object.create(null);
+  GROEPEN.forEach((g, i) => g.w.forEach(w => { if (!(w in SLEUTEL)) SLEUTEL[w] = i; }));
+  // Woordjes die een zoekterm niet anders maken: "zoet parfum dames" zoekt op "zoet".
+  const STOP = new Set('de het een voor mijn jouw je jij van euro eur naar bij met en of parfum parfums geur geuren dames heren haar hem'.split(' '));
+  const zoekDelen = t => schoon(t).replace(/['\u2019`]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const filterState = f => uitQuery('?' + f);
+  const filterActief = f => {
+    const t = filterState(f);
+    return MULTI.every(g => t[g].every(v => S[g].includes(v))) && (t.budget == null || S.budget === t.budget)
+      && (MULTI.some(g => t[g].length) || t.budget != null);
+  };
+  // Welke groepen hoort deze term bij? Eerst de hele term; alleen als er niets op naam past (losse) ook elk woord los.
+  function zoekwoordTips(term, losse) {
+    if (!GROEPEN.length) return [];
+    const delen = zoekDelen(term);
+    const vol = delen.join(' '), kern = delen.filter(w => !STOP.has(w)).join(' ');
+    let nrs = [];
+    if (vol in SLEUTEL) nrs = [SLEUTEL[vol]];
+    else if (kern in SLEUTEL) nrs = [SLEUTEL[kern]];
+    else if (losse) kern.split(' ').forEach(w => { if (w in SLEUTEL && !nrs.includes(SLEUTEL[w])) nrs.push(SLEUTEL[w]); });
+    return nrs.sort((a, b) => a - b).slice(0, 2).map(i => GROEPEN[i])
+      .map(g => ({ g, n: tel(filterState(g.f)) })).filter(x => x.n > 0 && !filterActief(x.g.f));
+  }
+  function tipKnop(x, groot) {
+    const b = el('button', 'ov-tip' + (groot ? ' ov-tip--groot' : ''));
+    b.type = 'button';
+    b.append(el('span', 'ov-tip-tekst', `${x.g.t}: ${x.n}`), el('span', 'ov-tip-actie', 'Toon ze'));
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+    b.addEventListener('click', () => {
+      M.event('ingang', { soort: 'zoekwoord', naam: x.g.n });
+      S = filterState(x.g.f);
+      veranderd({ meldMeteen: true });
+      kopEl.focus({ preventScroll: true });
+    });
+    return b;
+  }
+  const tipsEl = el('div', 'ov-tips');
+  tipsEl.hidden = true;
+  stand.after(tipsEl);
+  function zetTips(aantal) {
+    const tips = aantal > 0 && termWoorden(S.zoek).length ? zoekwoordTips(S.zoek, false) : [];
+    const sleutel = tips.map(x => x.g.n + x.n).join();
+    if (tipsEl.dataset.sleutel === sleutel) return;
+    tipsEl.dataset.sleutel = sleutel;
+    tipsEl.textContent = '';
+    tips.forEach(x => tipsEl.appendChild(tipKnop(x, false)));
+    tipsEl.hidden = !tips.length;
+  }
+
+  /* ---------- lege toestand ---------- */
   function keuzehulpLink(van) {
     const q = new URLSearchParams();
     q.set('voor', WIE);
@@ -266,16 +352,29 @@
     leegVak.textContent = '';
     leegVak.hidden = false;
     if (metZoek && zoekAlleen === 0) {
-      // Het zoekwoord zelf geeft niets voor deze pagina.
-      if (!eerste) M.event('zoeken', { plek: 'overzicht', soort: 'niets' });
+      // Het zoekwoord zelf geeft niets voor deze pagina. Is het een woord als "zoet" of "vanille", dan wijzen we de richting aan.
+      const tips = zoekwoordTips(S.zoek, true);
+      if (!eerste) M.event('zoeken', { plek: 'overzicht', soort: tips.length ? 'woord' : 'niets' });
+      const wis = el('button', 'knop knop-stil', 'Wis de zoekterm');
+      wis.type = 'button';
+      wis.addEventListener('click', () => { S.zoek = ''; veranderd(); zoekVeld.focus(); });
+      const knoppen = el('div', 'ov-leeg-knoppen');
+      if (tips.length) {
+        leegVak.appendChild(el('h3', 'ov-leeg-kop', `Geuren voor ${WIE} bij ‘${S.zoek.trim()}’`));
+        const rij = el('div', 'ov-tips ov-tips--leeg');
+        tips.forEach(x => rij.appendChild(tipKnop(x, true)));
+        leegVak.appendChild(rij);
+        knoppen.append(wis);
+        leegVak.appendChild(knoppen);
+        const hint = el('div', 'ov-leeg-hint');
+        leegVak.appendChild(hint);
+        zoekElders(S.zoek, hint, true);
+        return;
+      }
       leegVak.appendChild(el('h3', 'ov-leeg-kop', `Geen geur voor ${WIE} gevonden met ‘${S.zoek.trim()}’`));
       const hint = el('div', 'ov-leeg-hint');
       hint.appendChild(el('p', null, 'We kijken even verder…'));
       leegVak.appendChild(hint);
-      const knoppen = el('div', 'ov-leeg-knoppen');
-      const wis = el('button', 'knop knop-stil', 'Wis de zoekterm');
-      wis.type = 'button';
-      wis.addEventListener('click', () => { S.zoek = ''; veranderd(); zoekVeld.focus(); });
       knoppen.append(wis, keuzehulpLink(`voor-${WIE}-leeg`));
       leegVak.appendChild(knoppen);
       zoekElders(S.zoek, hint);
@@ -326,7 +425,7 @@
     if (!namen) namen = fetch(CFG.namen).then(r => r.ok ? r.json() : []).catch(() => []);
     return namen;
   }
-  function zoekElders(term, hint) {
+  function zoekElders(term, hint, alleenTreffers) {
     const woorden = termWoorden(term);
     laadNamen().then(rijen => {
       if (!hint.isConnected || S.zoek !== term) return;
@@ -352,7 +451,7 @@
         p.append(a, '.');
         hint.appendChild(p);
       });
-      if (!bijAnder.length && !nietTeKoop.length) hint.appendChild(el('p', null, 'Kijk of het anders gespeld wordt, of zoek alleen op het merk.'));
+      if (!bijAnder.length && !nietTeKoop.length && !alleenTreffers) hint.appendChild(el('p', null, 'Kijk of het anders gespeld wordt, of zoek alleen op het merk.'));
     });
   }
 

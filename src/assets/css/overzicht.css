@@ -3,7 +3,7 @@
    375 en 390 px, dan 900 (desktop-indeling) en 1200 en breder. */
 
 /* wat het script verbergt, blijft verborgen, ook als een regel hieronder display zet */
-.ov-kop [hidden], .ov-situaties [hidden], .ov-alle [hidden], .pk-li[hidden], .ov-scherm[hidden] { display: none !important; }
+.ov-kop [hidden], .ov-tips[hidden], .ov-situaties [hidden], .ov-alle [hidden], .pk-li[hidden], .ov-scherm[hidden] { display: none !important; }
 html.ov-paneel-open { overflow: hidden; }
 
 /* =====================================================================
@@ -70,12 +70,22 @@ html.ov-paneel-open { overflow: hidden; }
 .ov-kop h1 { font: 400 46px/1 var(--display); letter-spacing: -.015em; text-wrap: balance; }
 .ov-kop h1 em { font-style: italic; color: var(--gold); }
 .ov-kop .lede { margin-top: 14px; font-size: 17.5px; max-width: 32em; }
+/* Een rij korte knoppen per geurrichting, in het eerste scherm. Gewone links: zonder JavaScript laadt de lijst met het filter. */
+.ov-snel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ov-snel-knop {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pil);
+  background: var(--white); border: 1px solid var(--line); color: var(--ink); box-shadow: var(--sch-pil);
+  font: 700 15px/1 var(--sans); text-decoration: none; transition: border-color var(--snel) ease, background-color var(--snel) ease;
+}
+.ov-snel-knop:hover { border-color: var(--ink); }
+.ov-snel-knop:active { background: var(--sand); }
 .ov-kop-actie { margin-top: 24px; display: grid; gap: 10px; justify-items: start; }
 .ov-kop-actie .knop { width: 100%; }
 .ov-kop-klein { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); }
 .ov-kop .lees-link { margin-top: 14px; }
 @media (min-width: 600px) { .ov-kop-actie .knop { width: auto; } }
 @media (min-width: 900px) {
+  .ov-snel { margin-top: 24px; }
   .ov-kop { padding: 56px 0 88px; }
   .ov-kop-in { grid-template-columns: 1.08fr 1fr; gap: 64px; align-items: center; }
   .ov-kop-foto { order: 2; margin: 0; height: auto; border-radius: var(--r-kaart); }
@@ -204,6 +214,8 @@ html.ov-paneel-open { overflow: hidden; }
 /* ---------- 6. alle geuren ---------- */
 .ov-alle { padding-block: 72px 56px; }
 .ov-alle h2:focus { outline: none; }
+/* Op de telefoon staat "geuren voor haar" op een eigen regel: de kop is altijd twee regels, ook als de richting erbij komt ("28 zoete en warme / geuren voor haar") */
+@media (max-width: 767.98px) { .ov-alle .ov-kop-b { display: block; } }
 .ov-alle h2:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
 .ov-balk { display: grid; gap: 12px; }
 .ov-zoek-label { display: block; font: 700 15px/1.3 var(--sans); margin-bottom: 8px; }
@@ -339,6 +351,20 @@ html.ov-paneel-open { overflow: hidden; }
 .ov-prijsdatum { margin-top: 32px; font-size: 14px; color: var(--ink-muted); }
 
 /* lege toestand */
+/* "Zoete en warme geuren: 28": de regel boven de lijst bij een zoekwoord, en in de lege toestand als antwoord */
+.ov-tips { display: grid; gap: 8px; margin-top: 14px; }
+.ov-tip {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; border-radius: var(--r-tegel); cursor: pointer; text-align: left;
+  background: var(--sand); border: 1px solid var(--line); color: var(--ink); font: 700 16px/1.25 var(--sans);
+  transition: border-color var(--snel) ease;
+}
+.ov-tip:hover { border-color: var(--ink); }
+.ov-tip-tekst { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+.ov-tip-actie { flex: none; font-size: 14px; font-weight: 600; color: var(--gold-dark); }
+.ov-tip svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--gold-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ov-tips--leeg { margin-top: 20px; }
+.ov-tip--groot { background: var(--white); min-height: 56px; box-shadow: var(--sch-pil); }
+@media (min-width: 900px) { .ov-tips { grid-template-columns: repeat(auto-fit, minmax(300px, max-content)); } }
 .ov-leeg { background: var(--sand); border-radius: var(--r-kaart); padding: 28px 22px 30px; }
 .ov-leeg:focus { outline: none; }
 .ov-leeg-kop { font: 400 30px/1.1 var(--display); letter-spacing: -.01em; text-wrap: balance; }
