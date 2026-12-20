@@ -105,9 +105,9 @@ let server;
     check('event merk', JSON.stringify(tel[1]) === JSON.stringify(['zoek-gekozen', { soort: 'merk' }]), tel);
     await p.screenshot({ path: OUT + 'zoek-dior-alle-1280.png' });
     await veld.fill(''); await veld.type('winter'); await p.waitForTimeout(500);
-    const g = p.locator('.zoek-kop .zoek-optie--gids');
+    const g = p.locator('.zoek-kop .zoek-optie--gids, .zoek-kop .zoek-optie--tip');   // winter: de lijstjes staan als regel bovenaan
     check('winter: gids of lijstje', (await g.count()) >= 1);
-    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids', /^(lijstje|gids)$/.test(tel[tel.length - 1][1].soort), tel); }
+    if (await g.count()) { await g.first().click(); tel = await p.evaluate(() => window.__tel); check('event lijstje/gids/tip', /^(lijstje|gids|tip)$/.test(tel[tel.length - 1][1].soort), tel); }
     check('geen term in events', !JSON.stringify(await p.evaluate(() => window.__tel)).match(/sauvage|winter|dior"/i));
     await c.close();
   }
