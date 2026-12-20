@@ -124,22 +124,22 @@ Wat er voor Iris nog niet klopt, en wat ik zou regelen:
 5. **Haar opdracht is verouderd op één punt.** Er staat "een quiz die voelt als een echte berekening". Het nieuwe kompas is juist: een vriend met verstand van parfum, geen rekenmachine. Haar team moet het stemblad (`docs/stem.md`) en `PRODUCT.md` uit de site-repo volgen.
 6. **De vangrail bestaat al.** Elke wijziging naar `main` gaat eerst door de controles (gegevens, pagina's, links, tests). Gaat er iets stuk, dan komt het niet live.
 
-**Wie mag wat, mijn voorstel:**
+**Wie mag wat** (bijgewerkt 20 december 2026: Iris werkt nu volgens `teams/iris/werkwijze.md` in de datarepo; de regels hieronder zijn daarop aangepast, het ritme staat daar ook):
 
 | Wat | Wie beslist |
 |---|---|
-| Gidsen, lijstjes, het seizoensblok op Home | Iris. Eerste tien keurt Tom in #content, daarna zelf |
+| Gidsen, lijstjes, het seizoensblok op Home | Iris, zelf (sinds 20 december 2026: na haar controles en een frisse reviewer) |
 | Prijzen verversen, twijfelgevallen in de feed | Iris, elke week, het script doet het zware werk |
 | Geurverhalen voor de overige 543 parfums, in porties | Iris, met Redacteur. Daarmee komen die pagina's één voor één vrij voor Google |
-| Kleine verbeteringen aan pagina's | Bouwer van Iris, via werkbranch en de controles |
-| De wizard, de uitslag, de engine, het ontwerp | Alleen met een besluitkaart naar Tom |
+| Verbeteringen aan pagina's | Iris, zelf, na de controles en een frisse reviewer |
+| De keuzehulp, de uitslag, de engine, indeling binnen de huisstijl | Iris, zelf. Alleen merk, geld, accounts, vaste teksten, juridisch en onomkeerbare stappen vraagt ze eerst aan Tom |
 
 **Ritme, drie runs per week:**
 - **Maandag:** cijfers lezen, feedrapport, weekplan. Eén keer per maand bijsturen.
 - **Woensdag:** Schrijver maakt de gids, Redacteur controleert.
 - **Vrijdag:** eindredactie, gids klaarzetten of publiceren, klein onderhoud aan de site.
 
-**Eerste weken na live:** haar eerste run blijft zoals hij in `team.md` staat (rondkijken, meten regelen, tien gidsen voorstellen). Daar komt bij: het seizoensblok op Home zegt nu "Cadeau-ideeën voor de feestdagen". Dat is na december verouderd, dus dat wordt haar eerste kleine klus. Moederdag blijft het eerste echte seizoen.
+**Eerste weken na live:** (vervallen op 20 december 2026: Tom keurt de eerste tien gidsen niet meer; zie werkwijze.md) Daar komt bij: het seizoensblok op Home zegt nu "Cadeau-ideeën voor de feestdagen". Dat is na december verouderd, dus dat wordt haar eerste kleine klus. Moederdag blijft het eerste echte seizoen.
 
 ## 7. Eerste bericht voor de uitvoerende chat
 

@@ -111,3 +111,7 @@ python scripts/check_stem.py
 Staat er een foutmelding, dan noemt die het bestand en wat er niet klopt.
 
 Over ons en de veelgestelde vragen staan in `inhoud/over-ons.md` en `inhoud/faq.md`.
+
+## Live zetten
+
+Klaar? Bouw (`python build.py`) en draai alle controles uit `CLAUDE.md`, ook `python scripts/check_stem.py` en `python scripts/check_paden.py`. Laat een frisse reviewer meelezen. Zijn ze groen, zet het dan naar `main`; GitHub Pages zet het binnen een paar minuten live. Schrijf een regel in `docs/wijzigingen.md`. Tom hoeft niets goed te keuren, behalve de teksten in `docs/vaste-teksten.md`: die verandert alleen hij.
