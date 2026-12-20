@@ -184,6 +184,45 @@ SCHERM_BEWUST = [
      "het script van de voice-over in de uitlegvideo op Home: de tekst moet gelijk blijven aan het geluid (zie docs/nacht/c/scherm-log.md)"),
 ]
 
+# De vaste teksten van Tom (docs/vaste-teksten.md): ze mogen woorden bevatten die het stemblad niet wil, en ze moeten
+# letterlijk op hun plek blijven staan. Geeft een lijst van (bestand in dist/, tekst).
+def vaste_teksten():
+    pad = os.path.join(ROOT, "docs", "vaste-teksten.md")
+    if not os.path.exists(pad):
+        return []
+    uit, bestand = [], None
+    with open(pad, encoding="utf-8") as f:
+        for regel in f:
+            if regel.startswith("## "):
+                bestand = None
+            elif regel.lower().startswith("bestand:"):
+                bestand = regel.split(":", 1)[1].strip()
+            elif regel.startswith("> ") and bestand:
+                uit.append((bestand, " ".join(regel[2:].split())))
+    return uit
+
+
+VASTE = vaste_teksten()
+
+
+def controleer_vaste_teksten():
+    """Meldingen als een vaste tekst niet meer letterlijk in de gebouwde pagina staat."""
+    fouten = []
+    dist = os.path.join(ROOT, "dist")
+    if not os.path.isdir(dist):
+        return fouten
+    for bestand, tekst in VASTE:
+        pad = os.path.join(dist, bestand)
+        if not os.path.exists(pad):
+            fouten.append(f"docs/vaste-teksten.md: {bestand} bestaat niet in dist/")
+            continue
+        with open(pad, encoding="utf-8") as f:
+            stukken = _html_teksten(f.read())
+        if not any(tekst in st for st in stukken):
+            fouten.append(f"docs/vaste-teksten.md: deze vaste tekst van Tom staat niet meer letterlijk in {bestand}: \"{tekst}\" (alleen Tom verandert hem)")
+    return fouten
+
+
 # Attributen waarvan de waarde in beeld komt of wordt voorgelezen. data-start is de tekst die wizard.js terugzet.
 _ATTR_TEKST = ("alt", "title", "aria-label", "placeholder", "data-start")
 _META_TEKST = ("description", "og:title", "og:description", "twitter:title", "twitter:description")
@@ -319,6 +358,11 @@ def controleer_scherm():
     namen = _parfumnamen()
 
     def noteer(plek, tekst):
+        tekst = " ".join(tekst.split())
+        for _b, vast in VASTE:
+            if vast in tekst:
+                bewust["een vaste tekst van Tom (docs/vaste-teksten.md): die blijft zoals hij is"] += 1
+                tekst = tekst.replace(vast, " ")
         laag = tekst.lower()
         for patroon, reden in SCHERM_PATRONEN:
             for m in re.finditer(patroon, laag):
@@ -379,6 +423,8 @@ def main():
         woorden = []
 
     scherm, bewust = controleer_scherm() if met_scherm else ([], Counter())
+    if met_scherm:
+        fouten += controleer_vaste_teksten()
     if zonder_woorden:
         scherm = []
 

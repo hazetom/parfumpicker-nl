@@ -325,7 +325,8 @@ def footer_html(base):
   <div class="breed voet-in">
     <div class="voet-merk">
       <a class="merk merk-licht" href="{rel("/", base)}" aria-label="ParfumPicker, naar de homepage"><img src="{logo}" width="47" height="47" alt=""><span>ParfumPicker</span></a>
-      <p>Gratis parfumadvies, zonder account. Koop je via onze links, dan krijgen we een klein bedrag van de winkel. Dat verandert niets aan ons advies.</p>
+      <p>Gratis parfumadvies, zonder account.</p>
+      <p class="voet-geld">Koop je via een knop naar de winkel, dan krijgen we een klein bedrag. Jij betaalt hetzelfde en ons advies verandert er niet door. <a href="{rel("/hoe-het-werkt/#rekenen-en-verdienen", base)}">Hoe wij rekenen en verdienen</a></p>
     </div>
     <nav class="voet-kolom" aria-labelledby="voet-vinden">
       <h2 id="voet-vinden">Een parfum vinden</h2>
@@ -338,7 +339,7 @@ def footer_html(base):
     <nav class="voet-kolom" aria-labelledby="voet-pp">
       <h2 id="voet-pp">Over ParfumPicker</h2>
       <a href="{rel("/hoe-het-werkt/", base)}">Zo werkt het</a>
-      <a href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a>
+      <a href="{rel("/hoe-het-werkt/#rekenen-en-verdienen", base)}">Hoe wij rekenen en verdienen</a>
       <a href="{rel("/over-ons/", base)}">Over ons</a>
       <a href="{rel("/faq/", base)}">Veelgestelde vragen</a>
       <a href="{rel("/privacy/", base)}">Privacy</a>
@@ -774,7 +775,7 @@ def wizard_venster(totaal, koop):
   <div class="wz-in">
     <div class="wz-omslag">
       <h1 id="vak-kop" class="wz-kop"><span>Vind in</span> <em>één minuut</em> <span>het perfecte</span> <span>parfum.</span></h1>
-      <p class="wz-lede">Zes korte vragen, voor een cadeau of voor jezelf. Daarna weet je welke geur wij zouden kopen, en waarom.</p>
+      <p class="wz-lede">Zes korte vragen en je weet welk parfum een goede match is. Gratis en zonder account!</p>
     </div>
 
     <div class="wz-app" data-wz data-stap="1" role="region" aria-label="Keuzehulp">
@@ -1079,7 +1080,7 @@ def uitleg_html(base):
     <div class="sectie-kop uitleg-kop">
       <div>
         <h2 id="uitleg-kop">Zo werkt de <em>keuzehulp</em></h2>
-        <p class="lede">Zes korte vragen, en je ziet welke geur we zouden nemen. De video duurt twintig seconden.</p>
+        <p class="lede">Welk parfum past perfect bij hem of haar? ParfumPicker is een gratis tool die je helpt bij je keuze. In deze video leggen we in 20 seconden uit hoe het werkt.</p>
       </div>
       <a class="lees-link" href="{rel("/hoe-het-werkt/", base)}">Meer over hoe we kiezen {icon("arrow")}</a>
     </div>
@@ -1133,7 +1134,6 @@ def noot_tekst(n):
     return NOOT_WOORD.get(n, n)
 
 # ---------- /uitslag/: de uitslag ----------
-COMMISSIE = "Koop je via deze knop, dan krijgen wij een klein bedrag van de winkel. Jij betaalt hetzelfde en ons advies verandert er niet door."
 
 def idee_html(soort, titel, kort, href, foto, event, base):
     beeld = foto_html(foto, "112px", base, alt="") if foto in FOTOS else ""
@@ -1163,7 +1163,6 @@ def build_uitslag():
         "engine": rel("/assets/js/engine.js", base) + "?v=" + v,
         "data": base + "assets/data/bronnen.js?v=" + BRONNEN_VERSIE,
         "verhalen": base + "assets/data/verhalen.json?v=" + VERHALEN_VERSIE,
-        "commissie": COMMISSIE,
         "nootWoord": NOOT_WOORD,
         "idAlias": ID_ALIAS,
         "verzend": {pid: a["verzendkosten"] for pid, a in (_AANBOD or {}).get("parfums", {}).items() if isinstance(a.get("verzendkosten"), (int, float))},
@@ -1670,7 +1669,6 @@ def build_voor(wie):
       <ul class="ov-chips" role="list" data-ov-chips></ul>
       <button type="button" class="ov-wis-tekst" data-ov-wis hidden>Alles wissen</button>
     </div>
-    <p class="ov-vergoeding">Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.</p>
     <ul class="ov-raster" role="list" data-ov-raster>
 {chr(10).join(kaarten)}
     </ul>
@@ -1788,7 +1786,6 @@ def noten_html(p, kop_id="noten-kop"):
     dl = "".join(f"<dt>{l}</dt><dd>{esc(', '.join(dict.fromkeys(noot_tekst(x) for x in n)))}</dd>" for l, n in rijen)
     return f'<section class="keus-deel keus-noten" aria-labelledby="{kop_id}"><h2 id="{kop_id}">Noten</h2><dl class="noten">{dl}</dl></section>'
 
-VERGOEDING = "Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door."
 
 # ---------- de maat die vooraf gekozen staat, en de maattip ----------
 # Dezelfde regels staan in src/assets/js/maat.js (voorkeur() en tip()), voor de uitslag. Verander ze samen.
@@ -1889,8 +1886,7 @@ def koopblok_html(p, base, keuze=None, plek="parfum"):
     return (f'<div class="koop keus-koop{een}" data-koop>{radios}{tip}'
             f'<div class="koop-rij"><p class="prijs" aria-live="polite">{euro(gekozen["prijs"])} <small>{fmt_ml(gekozen["ml"])} ml</small></p>'
             f'<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="{plek}" href="{esc(winkel_link(gekozen["url"], plek))}" target="_blank" rel="sponsored nofollow noopener">Bekijk bij {esc(k["winkel"])} {icon("arrow")}</a></div>'
-            f'{lever_html}<p class="koop-klein">Prijs van {datum_nl(k["datum"])}.</p>'
-            f'<p class="koop-klein">{COMMISSIE} <a class="tekstlink-klein" href="{rel("/hoe-het-werkt/#zo-rekenen-we", base)}">Hoe wij rekenen en verdienen</a></p></div>')
+            f'{lever_html}<p class="koop-klein">Prijs van {datum_nl(k["datum"])}.</p></div>')
 
 # ---------- de korte geurregel, kenmerken en het parfumkaartje ----------
 def kort_regel(p):
@@ -2132,7 +2128,7 @@ def build_perfume_page(p):
         telzin = f'{TELWOORD[len(ids)]} nu te bestellen.' if len(ids) in TELWOORD else "Nu te bestellen."
         vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen pf-lijkt" id="lijkt-op" aria-labelledby="vergelijk-kop"><div class="breed">'
                          f'<div class="sectie-kop"><h2 id="vergelijk-kop">Geuren die op {esc(naam)} lijken</h2>'
-                         f'<p class="pf-lijkt-zin">{telzin}</p><p class="pf-vergoeding">{VERGOEDING}</p></div>'
+                         f'<p class="pf-lijkt-zin">{telzin}</p></div>'
                          f'<ul class="flessen pk-rij" role="list">{kaarten}</ul></div></section>')
 
     # De feitentabel is klein en staat onderaan.
@@ -2229,10 +2225,10 @@ def build_hoe_het_werkt():
   </ol>
 </section>
 {zo_werkt_blokken_html(base)}
-<section class="diep" aria-labelledby="diep-kop">
+<section class="diep" aria-labelledby="rekenen-en-verdienen">
   <div class="breed">
     <p class="rubriek">Voor wie het precies wil weten</p>
-    <h2 id="diep-kop" class="diep-titel">De berekening en hoe we verdienen</h2>
+    <h2 id="rekenen-en-verdienen" class="diep-titel">Hoe wij rekenen en verdienen</h2>
     <div class="leestekst">
       <h3 id="zo-rekenen-we">Zo rekenen we</h3>
       <p>Je antwoorden zijn het enige waar we mee rekenen. Elk parfum krijgt punten per onderdeel dat je hebt ingevuld:</p>
@@ -2245,10 +2241,11 @@ def build_hoe_het_werkt():
       <h3>Waarom vragen we niet gewoon welke geur je zelf lekker vindt?</h3>
       <p>Omdat je vaak voor iemand anders zoekt, en dan weet je niet wat die lekker vindt. Daarom vragen we vooral wat je wel weet: hoe je de ander zou omschrijven, hoe opvallend de geur mag zijn en wat het mag kosten.</p>
       <h3 id="zo-verdienen-we">Zo verdienen we</h3>
-      <p>ParfumPicker is gratis en dat blijft zo. Bij veel parfums staat een knop naar de winkel. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een kleine vergoeding van die winkel. Jij betaalt daardoor niets extra.</p>
+      <p>ParfumPicker is gratis en dat blijft zo. Bij elk parfum dat je nu kunt bestellen, staat een knop naar ICI Paris XL. Dat is op dit moment de enige winkel waar we mee werken, via het partnerprogramma AWIN. Koop je iets nadat je op zo'n knop hebt geklikt, dan krijgen wij een klein deel van het bedrag van de winkel. Jij betaalt daardoor niets extra: de prijs is dezelfde als wanneer je zelf naar de winkel gaat.</p>
       <ul>
         <li>De punten komen alleen uit jouw antwoorden. Wat wij ergens aan verdienen telt niet mee. Die bedragen staan niet eens in onze gegevens.</li>
         <li>Aan parfums zonder prijs verdienen we niets.</li>
+        <li>In de link naar de winkel staat alleen op welke plek van onze site je klikte, bijvoorbeeld de uitslag of een lijstje. Zo zien we welke plek helpt. Wie je bent, staat er niet in.</li>
         <li>Prijzen veranderen. Waar we een prijs tonen, staat de datum erbij. De prijs in de winkel zelf is altijd de juiste.</li>
       </ul>
     </div>
@@ -2731,7 +2728,6 @@ def build_lijstjes():
   <h2 id="lk-geuren-kop" class="lk-blok-kop">{"Alle " + str(n) + " geuren" if n > 1 else "De geur"} in dit lijstje</h2>
   <p class="lk-zo">{esc(zo_kozen_we(l))}</p>
   {volgorde}
-  <p class="ov-vergoeding lk-vergoeding">{VERGOEDING}</p>
   <ul class="lk-lijst" role="list" data-lk-lijst data-zichtbaar="{LIJST_ZICHTBAAR}">
 {chr(10).join(kaarten)}
   </ul>
@@ -2871,7 +2867,6 @@ def build_gidsen():
             genoemd = f'''<section class="genoemd" aria-labelledby="genoemd-kop">
   <div class="breed">
     <h2 id="genoemd-kop" class="genoemd-kop">Genoemd in deze gids</h2>
-    <p class="ov-vergoeding gids-vergoeding">{VERGOEDING}</p>
     <ul class="gids-genoemd" role="list">
 {kaartjes}
     </ul>

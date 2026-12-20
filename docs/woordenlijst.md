@@ -1,5 +1,7 @@
 # Woordenlijst ParfumPicker
 
+De teksten in `docs/vaste-teksten.md` gaan voor deze lijst: Tom koos ze zelf, ze blijven zoals ze zijn.
+
 Hoe we over geur praten. Hoort bij `docs/stem.md`: de stem zegt hoe we klinken, deze lijst zegt welke woorden we kiezen. Gebaseerd op wat Nederlandse en Vlaamse winkels, tijdschriften en fora echt schrijven; de bronnen staan in `docs/nacht/bronnen-woordenlijst.md`.
 
 Wat opviel: winkels schrijven een mengsel van Frans, Engels en reclametaal (akkoord, olfactorisch, geurbeleving). Gewone mensen op fora zeggen iets heel anders: "blijft lang hangen", "na een kwartier ruik ik niks meer", "een luchtje", "zoet maar niet weeïg". Wij praten zoals die mensen, met de kennis van de winkel.

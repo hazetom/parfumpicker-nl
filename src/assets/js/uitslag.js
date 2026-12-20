@@ -112,7 +112,6 @@
     var lever = leverZin(koop, id);
     var klein = [];
     if (koop.bijgewerkt) klein.push('Prijs van ' + datumNl(koop.bijgewerkt) + '.');
-    klein.push(CFG.commissie);
     return '<div class="koop keus-koop" data-koop>' + radios + tipHtml +
       '<div class="koop-rij"><p class="prijs" aria-live="polite">' + euro(gekozen.prijs) + ' <small>' + fmtMl(gekozen.ml) + ' ml</small></p>' +
       '<a class="knop knop-groot" data-maat-knop data-umami-event="koopknop" data-umami-event-plek="' + PLEK_EERSTE + '" href="' + esc(M.winkelLink(gekozen.url, PLEK_EERSTE)) + '" target="_blank" rel="sponsored nofollow noopener">Bekijk bij ' + esc(winkel) +
@@ -169,7 +168,6 @@
   /* ---------- andere mooie keuzes ---------- */
   var ANDER = 'data-umami-event="uitslag-andere-keuze"';
   var PLEK_ANDER = 'uitslag-alt';   // de winkelknop bij een andere keuze, als AWIN-clickref
-  var VERGOEDING = 'Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.';   // Umami telt de klik; zie docs/metingen.md
   function anderen(u, wie) {
     var lijst = (u.keuzes && u.keuzes.anderen) || [];
     var perItem = {}; u.top.forEach(function (t) { perItem[t.id] = t; });
@@ -189,7 +187,7 @@
     }).filter(Boolean);
     if (!kaarten.length) return '';
     return '<section class="anders" aria-labelledby="anders-kop"><h2 id="anders-kop">Andere keuzes, elk net anders</h2>' +
-      '<p class="anders-vergoeding">' + esc(VERGOEDING) + '</p><ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
+      '<ul class="anders-rij" role="list">' + kaarten.join('') + '</ul></section>';
   }
 
   /* ---------- iets boven het budget ---------- */

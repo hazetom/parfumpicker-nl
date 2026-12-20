@@ -2,6 +2,8 @@
 
 Eén kant. Voor iedereen die tekst schrijft voor de site: schermteksten, geurverhalen, redenen in de uitslag, lijstjes, artikelen.
 
+**Vaste teksten gaan voor.** De teksten in `docs/vaste-teksten.md` heeft Tom zelf gekozen. Ze blijven letterlijk staan, ook als er een woord in staat dat dit stemblad niet wil (zoals "tool", "match" of een uitroepteken). Niet terugzetten en niet "verbeteren"; alleen Tom verandert ze. `scripts/check_stem.py` slaat ze over en faalt als ze verdwijnen.
+
 ## Wie praat er
 
 Een vriend met verstand van parfum. Iemand die je appt met "ik zoek iets voor mijn vader, hij draagt Terre d'Hermès" en die terugschrijft: "Dan zou ik deze nemen. Hij heeft dat droge, houtige wat je vader kent, maar net wat warmer."
@@ -37,7 +39,7 @@ Welke woorden we kiezen, staat in `docs/woordenlijst.md`. De belangrijkste:
 
 ## Verboden
 
-- Woorden: *veilige keuze*, *iconisch*, *tijdloos*, *populairste ter wereld*, *perfecte match*, *must-have*, *ultiem*, *onweerstaanbaar*, *verleidelijk mysterieus*, *compositie*, *olfactief*, *matchscore*.
+- Woorden (behalve in de vaste teksten van Tom, zie boven): *veilige keuze*, *iconisch*, *tijdloos*, *populairste ter wereld*, *perfecte match*, *must-have*, *ultiem*, *onweerstaanbaar*, *verleidelijk mysterieus*, *compositie*, *olfactief*, *matchscore*.
 - Getallen in de uitslag: percentages, punten, aantallen parfums "in de weging".
 - "Versie van" of "lijkt op" als enige uitleg.
 - Zinnen die op elk parfum passen ("een geur voor elk moment", "voor de moderne man").

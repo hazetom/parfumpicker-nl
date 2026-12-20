@@ -697,6 +697,10 @@ button { font: inherit; color: inherit; }
 .voet-in { display: grid; gap: 40px; }
 .merk-licht { color: var(--cream); }
 .voet-merk p { margin-top: 18px; font-size: 15.5px; line-height: 1.55; color: rgba(252, 250, 246, .8); max-width: 26em; }
+/* De ene regel over geld: klein, met een link naar de volledige uitleg op Zo werkt het. */
+.voet-merk .voet-geld { margin-top: 10px; font-size: 13px; line-height: 1.5; color: rgba(252, 250, 246, .66); }
+.voet-geld a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.voet-geld a:hover { color: var(--white); }
 .voet-kolom { display: flex; flex-direction: column; gap: 10px; }
 .voet-kolom h2 { font: 700 15px/1.2 var(--sans); letter-spacing: .02em; color: var(--gold-light); margin-bottom: 4px; }
 .voet-kolom a { text-decoration: none; font-size: 16px; color: var(--cream); }
