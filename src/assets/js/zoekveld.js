@@ -12,6 +12,9 @@
   if (!Z || !doosjes.length) return;
 
   var index = null, belofte = null;
+  // Op Voor haar en Voor hem eerst wat bij die kant hoort (zoek.js, opties.voor); elders blijft de volgorde zoals hij is.
+  var kant = /(?:^|\/)voor-(haar|hem)(?:\/|$)/.exec(location.pathname);
+  var zoekOpties = kant ? { voor: kant[1] === 'haar' ? 'd' : 'h' } : {};
   var sterk = window.matchMedia('(min-width: 1280px)');
   var smal = window.matchMedia('(max-width: 999.98px)');
   var stil = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
@@ -227,7 +230,7 @@
         laad(bron).then(function () { if (invoer.value === term) werk(); }).catch(fout);
         return;
       }
-      teken(zacht ? Z.zoekZacht(index, term) : Z.zoek(index, term), term);
+      teken(zacht ? Z.zoekZacht(index, term) : Z.zoek(index, term, zoekOpties), term);
     }
     function fout() {
       lijst.textContent = ''; items = []; lijst.hidden = true;

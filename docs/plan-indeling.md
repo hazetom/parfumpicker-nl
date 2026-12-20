@@ -154,7 +154,8 @@ Hieronder de tekst voor haar. Waar hem anders is, staat het erbij. Alle aantalle
 
 **1. Kop met de belofte**
 - H1 **Een parfum voor haar** (hem: **Een parfum voor hem**).
-- Zin: "Vertel ons wat je van haar weet, dan zeggen wij welke geur we zouden nemen. Je kunt ook zelf kijken: hieronder staan ideeën per situatie en alle {110} geuren die je nu kunt bestellen."
+- Zin (sinds 20 december 2026, proef ronde 2: veel bezoekers zoeken voor zichzelf): "Een cadeau, of voor jezelf? Kies een geurrichting, of laat de keuzehulp een geur voor haar kiezen."
+- **Rij korte knoppen** direct onder de zin: Zoet en warm (richting warm), Fris, Bloemig, Houtig, Zacht (sterkte subtiel). Een richting met minder dan drie geuren valt weg. Gewone links naar de filters (`data-ov-filter`): met JavaScript filtert overzicht.js de lijst en springt naar `#alle`, zonder JavaScript laadt de pagina met het filter. Meting: `ingang`, soort `kop`.
 - Knop **Start de keuzehulp voor haar** naar `/?voor=haar&stap=2&van=voor-haar#vak`. Daaronder klein: "Voor wie weten we al. Nog vijf korte vragen, gratis en zonder account."
 - Tweede link: **Naar alle {110} geuren** (springt naar `#alle`).
 - **Telefoon:** geen grote foto; de knop staat in het eerste scherm. Wel een smalle fotostrook van 120 px hoog boven de kop.
@@ -231,7 +232,8 @@ Wil Iris een voorbeeld vastzetten, dan kan ze per paneel tot drie ids noemen in 
 - Telefoon: een rij om opzij te vegen. Desktop: vijf kaartjes naast elkaar.
 
 **6. Alle geuren** (anker `#alle`)
-- Kop **Alle {110} geuren voor haar**. Zin: "Allemaal nu te bestellen bij ICI Paris XL. Zoek op naam of merk, of maak de lijst kleiner met de filters."
+- Kop **Alle {110} geuren voor haar**. Na een richting gaat de kop mee ("28 zoete en warme geuren voor haar"; op de telefoon staat "geuren voor haar" op een eigen regel, zodat de kop altijd twee regels hoog is). Zin: "Allemaal nu te bestellen bij ICI Paris XL." (de rest van de uitleg stond er dubbel: het label en de knop Filters zeggen het al, en zo staat de eerste winkelknop na een tik op de telefoon nog in beeld).
+- Een zoekterm in dit veld die een woord uit `data/zoekwoorden.json` is ("zoet", "vanille", "fris", "tot 60") geeft een regel "Zoete en warme geuren: 28" met één tik naar dat filter. Geeft de term niets op naam, dan is die regel het antwoord in plaats van "Geen geur gevonden". Per groep staat de naam in `lijst` in het JSON-bestand.
 - **Zoekveld** binnen de lijst: label "Zoek op naam of merk", placeholder "Bijvoorbeeld Libre of Lancôme" (hem: "Bijvoorbeeld Sauvage of Hugo Boss").
 - **Filters.** Je mag er meer kiezen binnen een groep. Een keuze die nu niets oplevert, valt weg. Tussen haakjes staat steeds het aantal dat je overhoudt.
 

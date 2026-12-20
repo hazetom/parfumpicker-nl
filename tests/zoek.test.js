@@ -382,3 +382,33 @@ test('een lijstje dat al als regel bovenaan staat komt niet nog eens onder Gidse
   assert.deepEqual(r.tips.map(t => t.pad), ['lijstjes/v-haar/']);
   assert.deepEqual(r.gidsen.map(g => g.pad), ['gidsen/tips/']);
 });
+
+/* Op Voor haar en Voor hem staat de regel voor die kant eerst (opties.voor), en bij de geuren met het woord wat voor de ander is achteraan.
+   Elders (zonder opties.voor) blijft de volgorde zoals hij was. */
+test('opties.voor: de regel voor haar eerst op Voor haar, voor hem eerst op Voor hem, zonder opties zoals eerder', () => {
+  const ix = Z.bouwIndex({ p: [], g: [], w: [[['zoet'], [['Warme geuren voor haar', 'x', 'voor-haar/?richting=warm#alle'], ['Warme geuren voor hem', 'x', 'voor-hem/?richting=warm#alle']], 3]] });
+  assert.deepEqual(Z.zoek(ix, 'zoet').tips.map(t => t.pad), ['voor-haar/?richting=warm#alle', 'voor-hem/?richting=warm#alle']);
+  assert.deepEqual(Z.zoek(ix, 'zoet', { voor: 'd' }).tips.map(t => t.pad), ['voor-haar/?richting=warm#alle', 'voor-hem/?richting=warm#alle']);
+  assert.deepEqual(Z.zoek(ix, 'zoet', { voor: 'h' }).tips.map(t => t.pad), ['voor-hem/?richting=warm#alle', 'voor-haar/?richting=warm#alle']);
+});
+
+test('opties.voor: een lijstje of gids blijft tussen de eigen regel en die van de ander', () => {
+  const ix = Z.bouwIndex({ p: [], g: [['Zachte geuren voor kantoor', 'lijstjes/kantoor/', 'l']],
+    w: [[['zacht'], [['Zachte geuren voor kantoor', 'Lijstje', 'lijstjes/kantoor/'], ['Zachte geuren voor haar', 'x', 'voor-haar/?sterkte=subtiel#alle'], ['Zachte geuren voor hem', 'x', 'voor-hem/?sterkte=subtiel#alle']], 3]] });
+  assert.deepEqual(Z.zoek(ix, 'zacht', { voor: 'd' }).tips.map(t => t.pad), ['voor-haar/?sterkte=subtiel#alle', 'lijstjes/kantoor/', 'voor-hem/?sterkte=subtiel#alle']);
+  assert.deepEqual(Z.zoek(ix, 'zacht', { voor: 'h' }).tips.map(t => t.pad), ['voor-hem/?sterkte=subtiel#alle', 'lijstjes/kantoor/', 'voor-haar/?sterkte=subtiel#alle']);
+});
+
+test('opties.voor: bij de geuren met het woord staan eerst die voor die kant (en unisex), dan die voor de ander', () => {
+  const ix = Z.bouwIndex({
+    n: ['zoet', 'vanille'],
+    p: [['h1', 'Heer Een', 'Merk', 'h', 5000, '', [1, 0]], ['h2', 'Heer Twee', 'Merk', 'h', 5000, '', [1, 0]], ['d1', 'Dame Een', 'Merk', 'd', 5000, '', [1, 0]],
+        ['u1', 'Unisex Een', 'Merk', 'u', 5000, '', [1, 0]]],
+    g: [], w: []
+  });
+  const namen = o => Z.zoek(ix, 'zoet', o).noten.map(p => p.id);
+  assert.deepEqual(namen({ voor: 'd' }).slice(-2), ['h2', 'h1'].sort());   // wat voor hem is, achteraan
+  assert.ok(namen({ voor: 'd' }).indexOf('d1') < namen({ voor: 'd' }).indexOf('h1'));
+  assert.ok(namen({ voor: 'h' }).indexOf('h1') < namen({ voor: 'h' }).indexOf('d1'));
+  assert.deepEqual(namen().length, 4);
+});

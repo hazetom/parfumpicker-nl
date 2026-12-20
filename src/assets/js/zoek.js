@@ -117,7 +117,7 @@
   /* Welke regels met een link bovenaan komen bij deze term. Eerst de hele term ("vanille", "tot 50", "op kantoor"); alleen als
      er geen parfum op naam past (losseWoorden) ook elk woord los, zodat "cadeau voor mijn moeder" werkt maar "Club de Nuit Intense Man"
      niet naar "een parfum voor je vriend" wijst. Hoogstens vier regels: alle regels van de beste groep en de eerste van de volgende. */
-  function zoekTips(index, term, losseWoorden) {
+  function zoekTips(index, term, losseWoorden, voor) {
     if (!index.woordgroepen || !index.woordgroepen.length) return [];
     var vol = normaliseer(String(term == null ? '' : term).replace(/\u20ac/g, ' '));
     if (!vol) return [];
@@ -133,7 +133,16 @@
       .sort(function (a, b) { return a.v - b.v || a.i - b.i; });
     var uit = index.woordgroepen[g[0].nr].regels.slice(0, 3);
     if (g[1]) uit = uit.concat(index.woordgroepen[g[1].nr].regels.slice(0, 1));
-    return uit;
+    return voor ? eigenEerst(uit, voor) : uit;
+  }
+
+  // Op Voor haar eerst de regel voor haar, op Voor hem die voor hem; wat voor de ander is komt achteraan. De volgorde binnen elk deel blijft.
+  function eigenEerst(regels, voor) {
+    var eigen = voor === 'd' ? 'voor-haar/' : 'voor-hem/', ander = voor === 'd' ? 'voor-hem/' : 'voor-haar/';
+    function rang(r) { return r.pad.lastIndexOf(eigen, 0) === 0 ? 0 : r.pad.lastIndexOf(ander, 0) === 0 ? 2 : 1; }
+    return regels.map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return rang(a.r) - rang(b.r) || a.i - b.i; })
+      .map(function (x) { return x.r; });
   }
 
   /* ---------- noten en kenmerken van parfums die te koop zijn ---------- */
@@ -148,7 +157,7 @@
     return t.lengte === 3 && n.w.indexOf(t.a) > -1;
   }
 
-  function zoekNoten(index, t, uitsluit, max) {
+  function zoekNoten(index, t, uitsluit, max, voor) {
     if (t.lengte < 3 || !index.noten.length) return { lijst: [], totaal: 0 };
     var past = index.noten.map(function (n) { return notenPast(n, t); });
     if (past.indexOf(true) < 0) return { lijst: [], totaal: 0 };
@@ -161,8 +170,9 @@
       }
       if (beste > -1) treffers.push([beste, p]);
     });
+    var tegen = voor === 'd' ? 'h' : voor === 'h' ? 'd' : '';
     treffers.sort(function (x, y) {
-      return x[0] - y[0] || (x[1].naamA.length - y[1].naamA.length) || (x[1].sleutel < y[1].sleutel ? -1 : x[1].sleutel > y[1].sleutel ? 1 : x[1].i - y[1].i);
+      return ((tegen && x[1].voor === tegen) - (tegen && y[1].voor === tegen)) || x[0] - y[0] || (x[1].naamA.length - y[1].naamA.length) || (x[1].sleutel < y[1].sleutel ? -1 : x[1].sleutel > y[1].sleutel ? 1 : x[1].i - y[1].i);
     });
     return { lijst: treffers.slice(0, max).map(function (x) { return x[1]; }), totaal: treffers.length };
   }
@@ -230,12 +240,12 @@
     var parfums = alle.slice(0, maxP);
     var merken = zoekMerken(index, t, maxM).filter(function (m) { return m.aantal > parfums.length; });
     var gidsen = zoekGidsen(index, t, maxG);
-    var tips = zoekTips(index, term, !alle.length);
+    var tips = zoekTips(index, term, !alle.length, o.voor);
     // een lijstje of gids dat al als regel bovenaan staat, hoeft niet nog eens in "Gidsen en lijstjes"
     gidsen = gidsen.filter(function (g) { return !tips.some(function (t) { return t.pad === g.pad; }); });
     var gezien = {};
     alle.forEach(function (p) { gezien[p.id] = 1; });
-    var nt = zoekNoten(index, t, gezien, o.maxNoten || (alle.length >= maxP ? 3 : 5));
+    var nt = zoekNoten(index, t, gezien, o.maxNoten || (alle.length >= maxP ? 3 : 5), o.voor);
     var res = { parfums: parfums, totaal: alle.length, merken: merken, gidsen: gidsen, tips: tips, noten: nt.lijst, notenTotaal: nt.totaal, term: leeg.term };
     res.leeg = !parfums.length && !merken.length && !gidsen.length && !tips.length && !nt.lijst.length;
     res.bedoelJe = res.leeg ? bedoelJe(index, term) : null;

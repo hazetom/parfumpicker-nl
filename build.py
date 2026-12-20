@@ -634,6 +634,8 @@ def _lees_zoekwoorden():
     gids_slugs = {a["slug"] for a in artikelen.ARTIKELEN}
     lijstje_slugs = {l["slug"] for l in lijstjes.LIJSTJES}
     groepen, sleutels = [], {}
+    global ZOEK_FILTERS
+    ZOEK_FILTERS = []     # per groep met een filter op Voor haar of Voor hem: voor het zoekveld in de lijst (overzicht.js)
     for g in data["groepen"]:
         naam = g["naam"]
         if not g.get("woorden") or not g.get("regels"):
@@ -659,6 +661,15 @@ def _lees_zoekwoorden():
             else:
                 raise SystemExit(f"data/zoekwoorden.json: groep '{naam}' heeft een pad dat we niet kennen: {pad}")
             regels.append([r["titel"], sub, pad])
+        filters = {}
+        for _t, _s, pad in regels:
+            m = re.fullmatch(r"voor-(haar|hem)/\?([a-z_]+=[a-z0-9_,]+)#alle", pad)
+            if m:
+                filters[m.group(1)] = m.group(2)
+        if filters:
+            if not g.get("lijst"):
+                raise SystemExit(f"data/zoekwoorden.json: groep '{naam}' wijst naar een filter, dus ze heeft een 'lijst' nodig (de naam boven de lijst, bijvoorbeeld 'Frisse geuren')")
+            ZOEK_FILTERS.append({"n": naam, "w": sorted({_zoek_sleutel(w) for w in g["woorden"]}), "t": g["lijst"], "f": filters, "v": g.get("voorrang", 3)})
         groepen.append([g["woorden"], regels, g.get("voorrang", 3)])
     return sorted(groepen, key=lambda g: g[2])   # sorted is stabiel: binnen dezelfde voorrang blijft de volgorde van het bestand
 
@@ -1623,13 +1634,25 @@ def build_voor(wie):
     toon_bekend = len(bekend_p) >= 4
     getoond = {p["id"] for p in bekend_p} if toon_bekend else set()
 
-    # 1. Kop met de belofte
+    # 1. Kop met de belofte, een rij korte knoppen per geurrichting (proef ronde 2: wie "zoet parfum dames" zoekt, moest vijf schermen
+    # scrollen) en de keuzehulp. De knoppen zijn gewone links naar de filters; overzicht.js filtert er de lijst mee zonder herladen.
+    snel = []
+    for sleutel, label, query, aantal in (
+        ("warm", "Zoet en warm", "richting=warm", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "warm")),
+        ("fris", "Fris", "richting=fris", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "fris")),
+        ("bloemig", "Bloemig", "richting=bloemig", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "bloemig")),
+        ("houtig", "Houtig", "richting=houtig", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "houtig")),
+        ("zacht", "Zacht", "sterkte=subtiel", sum(1 for p in lijst if STERKTE_VAN.get(p.get("sillage")) == "subtiel")),
+    ):
+        if aantal >= 3:
+            snel.append(f'<li><a class="ov-snel-knop" href="{_filter_href(base, path, query)}" data-ov-filter data-umami-event="ingang" data-umami-event-soort="kop" data-umami-event-naam="{sleutel}">{label}</a></li>')
+    snel_html = (f'\n      <ul class="ov-snel" role="list" aria-label="Kies een geurrichting">{"".join(snel)}</ul>' if snel else "")
     kop = f'''<section class="ov-kop" aria-labelledby="ov-titel">
   <div class="breed ov-kop-in">
     <figure class="ov-kop-foto">{foto_html(cfg["foto"], "(min-width: 900px) 46vw, 100vw", base, eager=True, alt="")}</figure>
     <div class="ov-kop-tekst">
       <h1 id="ov-titel">Een parfum voor <em>{wie}</em></h1>
-      <p class="lede">Vertel ons wat je van {wie} weet, dan zeggen wij welke geur we zouden nemen. Je kunt ook zelf kijken: hieronder staan ideeën per situatie en alle {n} geuren die je nu kunt bestellen.</p>
+      <p class="lede">Een cadeau, of voor jezelf? Kies een geurrichting, of laat de keuzehulp een geur voor {wie} kiezen.</p>{snel_html}
       <div class="ov-kop-actie">
         <a class="knop knop-groot" href="{keuzehulp_href(base, wie, plek)}">Start de keuzehulp voor {wie} {icon("arrow")}</a>
         <p class="ov-kop-klein">Voor wie weten we al. Nog vijf korte vragen, gratis en zonder account.</p>
@@ -1807,8 +1830,8 @@ def build_voor(wie):
     alle_html = f'''<section class="ov-alle" id="alle" aria-labelledby="ov-alle-kop" data-overzicht="{wie}">
   <div class="breed">
     <div class="ov-sectie-kop">
-      <h2 id="ov-alle-kop" tabindex="-1">Alle {n} geuren voor <em>{wie}</em></h2>
-      <p class="lede">Allemaal nu te bestellen bij {esc(winkel)}. Zoek op naam of merk, of maak de lijst kleiner met de filters.</p>
+      <h2 id="ov-alle-kop" tabindex="-1">Alle {n} <span class="ov-kop-b">geuren voor <em>{wie}</em></span></h2>
+      <p class="lede">Allemaal nu te bestellen bij {esc(winkel)}.</p>
     </div>
     <div class="ov-balk" data-ov-balk hidden>
       <form class="ov-zoek" role="search" data-ov-zoekform>
@@ -1899,6 +1922,8 @@ def build_voor(wie):
         "keuzehulp": rel("/", base), "anderPad": rel(f"/voor-{cfg['ander']}/", base), "base": base,
         "namen": rel("/assets/data/namen.json", base) + "?v=" + NAMEN_VERSIE,
         "zichtbaar": OVERZICHT_ZICHTBAAR, "budget": budgetstappen(),
+        # woordgroepen uit data/zoekwoorden.json die op deze pagina een filter zetten (zoekveld in de lijst: "zoet" wijst naar Zoete en warme geuren)
+        "woorden": [{"n": g["n"], "w": g["w"], "t": g["t"], "f": g["f"][wie]} for g in sorted(ZOEK_FILTERS, key=lambda g: g["v"]) if wie in g["f"]],
     }, ensure_ascii=False).replace("<", "\\u003c")
     content = "\n".join(x for x in (kop, situatie_html, richting_html, bekend_html, lees_html, alle_html, vragen_html, slot) if x)
     content += f'\n<script type="application/json" id="ov-gegevens">{gegevens}</script>'
