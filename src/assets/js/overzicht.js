@@ -493,9 +493,10 @@
   let woordTimer = null; const woordGemeld = {};
   const meetWoord = () => {
     const w = String(zoekVeld.value || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
-    if (!w || /@|\d{6,}/.test(w) || woordGemeld[w]) return;
+    clearTimeout(woordTimer);
+    if (!w || /@/.test(w) || w.replace(/\D/g, '').length >= 6 || woordGemeld[w]) return;
     woordGemeld[w] = 1;
-    try { M.event('zoekwoord', { zoekwoord: w, resultaten: gekozen().length, plek: 'overzicht' }); } catch (e) { /* meten mag nooit iets stukmaken */ }
+    try { M.event('zoekwoord', { zoekwoord: w, resultaten: tel(Object.assign({}, S, { zoek: zoekVeld.value.slice(0, 60) })), plek: 'overzicht' }); } catch (e) { /* meten mag nooit iets stukmaken */ }
   };
   zoekVeld.addEventListener('input', () => {
     zoekWis.hidden = !zoekVeld.value;
@@ -504,6 +505,9 @@
     clearTimeout(woordTimer);
     woordTimer = setTimeout(meetWoord, 1500);
   });
+  // Wie typt en meteen klikt of weggaat, telt ook
+  addEventListener('pagehide', () => { if (zoekVeld.value) meetWoord(); });
+  document.addEventListener('click', e => { if (e.target.closest('a[href]') && zoekVeld.value) meetWoord(); }, true);
   zoekForm.addEventListener('submit', e => {
     e.preventDefault();
     clearTimeout(zoekTimer);

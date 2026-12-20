@@ -158,6 +158,7 @@
     if (!a || a.hasAttribute('data-umami-event') || a.closest('.zoek-paneel, [data-zoek]')) return;   // zoekresultaten tellen al als zoek-gekozen
     var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
     try {
+      if (!/^https?:$/.test(u.protocol) || a.hasAttribute('data-deel') || a.closest('[data-deel]')) return;   // mailto en de deelknoppen niet (die tellen als link-gedeeld)
       if (u.host !== location.host) {
         if (!/awin1\.com|iciparisxl/.test(u.host)) M.event('link-buiten', { naar: u.host.slice(0, 60) });
         return;
@@ -171,9 +172,11 @@
   var fouten = 0;
   addEventListener('error', function (e) {
     if (fouten >= 3 || !e || !e.message) return;
-    var bron = String(e.filename || '').split('/').pop().split('?')[0];
-    if (bron && !/\.js$/.test(bron)) return;
+    var f = String(e.filename || '');
+    if (f.indexOf(location.origin + '/assets/js/') !== 0) return;   // alleen onze eigen scripts, geen extensies of Umami
+    var bron = f.split('/').pop().split('?')[0];
+    var bericht = String(e.message).replace(/\S+@\S+/g, '[mail]').replace(/\d[\d\s.\-\/]{5,}\d/g, '[nummer]').slice(0, 100);
     fouten++;
-    try { M.event('js-fout', { bericht: String(e.message).slice(0, 100), bestand: bron.slice(0, 40), pagina: soort }); } catch (x) {}
+    try { M.event('js-fout', { bericht: bericht, bestand: bron.slice(0, 40), pagina: soort }); } catch (x) {}
   });
 })();

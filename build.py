@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-meten-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-meten-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -77,8 +77,12 @@ for _oud, _nieuw in DOORVERWIJZINGEN.items():
 # ---------- bezoekersteller (data/teller.json): leeg website_id = niets op de pagina's ----------
 TELLER = _lees_json("teller.json")
 TELLER_AAN = bool((TELLER.get("website_id") or "").strip())
-TELLER_TAG = (f'<script defer src="{html.escape(TELLER["script"], quote=True)}" data-website-id="{html.escape(TELLER["website_id"].strip(), quote=True)}" '
-              f'data-domains="parfumpicker.nl"></script>') if TELLER_AAN else ""
+# Voor Umami: de zoekterm uit Alle geuren (?zoek=...) gaat niet mee met de paginaweergave; die telt al schoongemaakt als event zoekwoord.
+# UTM en andere parameters blijven (data-before-send, zie Umami-docs).
+TELLER_VOOR = ('<script>window.ppVoorUmami=function(t,p){try{if(p&&p.url){var u=new URL(p.url,location.origin);if(u.searchParams.has("zoek")){u.searchParams.delete("zoek");'
+               'p.url=u.pathname+(u.search||"")+u.hash}}}catch(e){}return p}</script>')
+TELLER_TAG = (TELLER_VOOR + f'<script defer src="{html.escape(TELLER["script"], quote=True)}" data-website-id="{html.escape(TELLER["website_id"].strip(), quote=True)}" '
+              f'data-domains="parfumpicker.nl" data-before-send="ppVoorUmami"></script>') if TELLER_AAN else ""
 
 # ---------- A/B-tests (data/tests.json, uitleg in docs/tests.md): alles uit = niets op de pagina's ----------
 def _lees_tests():
@@ -2593,12 +2597,12 @@ def build_privacy():
     base = depth_base(path)
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we wat er op de site gebeurt, met Umami, zodat we de site beter kunnen maken. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we wat er op de site gebeurt, met Umami, zodat we de site beter kunnen maken. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent. Umami kan hooguit zien dat bezoeken in dezelfde maand van hetzelfde apparaat komen, niet van wie. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
   <p>Dit is wat we tellen:</p>
   <ul class="tel-groepen">
     <li><b>Je bezoek</b>Welke pagina's je bekijkt, hoe lang en hoe ver je naar beneden leest, van welke website of zoekmachine je kwam (en de campagnenaam in de link, als die er staat), en het soort apparaat, de browser, de taal en het land. Dat laatste haalt Umami uit je IP-adres, dat zelf niet bewaard wordt.</li>
     <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan of de uitslag meteen willen zien, en je antwoorden: voor wie, welke geur diegene al draagt, de richting, het karakter, hoe sterk, wanneer, het seizoen en het budget. Ook welk parfum we als eerste kozen, of de uitslag hielp en of je de link kopieert of deelt.</li>
-    <li><b>Zoeken</b>Wat je in een zoekveld tikt, hoeveel er gevonden werd en wat je kiest. Zo zien we waar mensen naar zoeken en wat we nog missen. We bewaren hooguit de eerste 40 tekens, in kleine letters, en laten alles weg wat op een e-mailadres of een lang nummer lijkt. Tik dus geen naam of adres in het zoekveld.</li>
+    <li><b>Zoeken</b>Wat je in een zoekveld tikt, hoeveel er gevonden werd en wat je kiest. Zo zien we waar mensen naar zoeken en wat we nog missen. We bewaren hooguit de eerste 40 tekens, in kleine letters, en laten alles weg wat op een e-mailadres of een lang nummer lijkt. In het adres van de pagina laten we het zoekwoord voor de teller weg. Tik dus geen naam of adres in het zoekveld.</li>
     <li><b>Rondkijken en klikken</b>Welk filter of welke volgorde je kiest, welke vraag je openklapt, op welk kaartje, lijstje of welke gids je klikt, welke links in het menu en onderaan je gebruikt, welke flesmaat je kiest, of je op een koopknop klikt, en naar welke andere website je via een link gaat (alleen de naam van die site).</li>
     <li><b>Fouten</b>Welk adres niet bestond (zonder wat er na het vraagteken staat) en of er iets misging in de site zelf.</li>
   </ul>

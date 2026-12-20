@@ -68,3 +68,5 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 ## Eerst naar Tom
 
 - **Over ons zonder gezicht.** Eén zin over wie ParfumPicker maakt. Audit 3.13. Tom beslist wat er over hem op de site komt.
+- **Koopknop na een budgettik (390x664).** Zonder budget in het adres zakt de koopknop na een tik op een budget naar 626–684 door de regel "De 30 ml kost ...". Bestond al; oplossen door die regel korter of naast de prijs te zetten. (review 7)
+- **Wie-vraag blijft staan na een keuze, en de kop "Fris, bloemig, zoet en warm of houtig" leest stroef.** (review 6)

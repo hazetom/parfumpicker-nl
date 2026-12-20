@@ -225,6 +225,8 @@ let server;
     await p.evaluate(() => { window.__tel.length = 0; });
     await veld.fill('naam@voorbeeld.nl'); await p.waitForTimeout(2000);
     await veld.fill('0612345678'); await p.waitForTimeout(2000);
+    await veld.fill('06 12 34 56 78'); await p.waitForTimeout(2000);
+    await veld.fill('06 1234 5678'); await p.waitForTimeout(2000);
     check('zoekwoord: geen mailadres of nummer', (await p.evaluate(() => window.__tel)).length === 0);
     // een woord dat wel iets oplevert telt ook, met het aantal resultaten
     await veld.fill('sauvage'); await p.waitForTimeout(2000);

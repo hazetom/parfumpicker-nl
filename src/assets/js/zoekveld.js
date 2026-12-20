@@ -58,7 +58,7 @@
   var ZOEKWOORD_METEN = true;
   function schoon(term) {
     var w = String(term || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
-    return !w || /@|\d{6,}/.test(w) ? '' : w;
+    return !w || /@/.test(w) || w.replace(/\D/g, '').length >= 6 ? '' : w;   // geen mailadres, geen nummer (ook niet met spaties)
   }
   var gemeld = {}, wacht = null, woordTimer = 0;
   function woordSturen() {
@@ -312,7 +312,7 @@
         return;
       }
       var b = e.target.closest && e.target.closest('.zoek-bedoel-knop');
-      if (b) { invoer.value = b.getAttribute('data-merk'); invoer.focus(); werk(); }
+      if (b) { woordSturen(); invoer.value = b.getAttribute('data-merk'); invoer.focus(); werk(); }   // de tikfout eerst tellen
     });
     // De focus blijft in het veld bij een klik in de lijst, zodat de lijst niet dichtgaat voor de klik aankomt
     paneel.addEventListener('mousedown', function (e) {
