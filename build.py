@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-proef2-4"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-proef2-5"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -1389,6 +1389,8 @@ def _heeft_tweeling(q):
             for r in PERFUMES)
     return _TWEELING[q["id"]]
 
+_MERKNAMEN = sorted({q["merk"] for q in PERFUMES}, key=len, reverse=True)
+
 def zin_met_links(tekst, p, base, andere_merken=False):
     """Een zin op een kaartje (past_bij) met een link naar een ander parfum van hetzelfde merk dat erin genoemd wordt,
     zoals "de gewone Cool Water" bij Cool Water Intense (check_paden eis 4: elke parfumnaam in een lijstje linkt).
@@ -1414,6 +1416,10 @@ def zin_met_links(tekst, p, base, andere_merken=False):
     for m in re.finditer(rf"(?<![\w'])(?:{patroon})(?![\w'])(?!-\w)", tekst):
         pid = kandidaten[m.group(0)]
         if pid is None or pid == p["id"]:
+            continue
+        # "Narciso" in "Narciso Rodriguez" is de merknaam, geen parfum (review 20-12).
+        rest = tekst[m.start():].lower()
+        if any(len(mk) > len(m.group(0)) and rest.startswith(mk.lower()) for mk in _MERKNAMEN):
             continue
         if andere_merken and (pid in gelinkt or (BY_ID[pid]["geslacht"] != p["geslacht"] and _heeft_tweeling(BY_ID[pid]))):
             continue
@@ -2336,7 +2342,7 @@ def versies_html(p, base):
     for q in allen:
         dubbel[q["naam"]] = dubbel.get(q["naam"], 0) + 1
     rijen = []
-    for i in ids:
+    for i in sorted(ids, key=lambda i: not koop_info(i)):   # wat te koop is eerst (review 20-12)
         q = BY_ID[i]
         naam_q = q["naam"] if dubbel[q["naam"]] == 1 else q["naam"] + ", " + " ".join(w if w == "de" else w[:1].upper() + w[1:] for w in versie_conc(q).lower().split())
         k = koop_info(i)

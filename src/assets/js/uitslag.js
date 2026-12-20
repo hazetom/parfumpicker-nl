@@ -104,7 +104,12 @@
       }).join('') + '</div></div>';
   }
 
+  // Waar de budgetrij staat, één keer bepaald bij het laden: bovenaan als er nog geen budget gekozen is (de snelle weg vanaf vraag 2),
+  // anders onder de koopknop, zodat die op een kleine telefoon (390 x 664) in het eerste scherm blijft. Na een tik blijft de rij
+  // waar hij stond, dus er verspringt niets. Review 20-12.
+  var BUDGET_BOVEN = null;
   function bovenregel(r, p) {
+    if (BUDGET_BOVEN === null) BUDGET_BOVEN = r.s.budget === undefined;
     var tekst = samenvatting(r.s);
     var href = CFG.home + '?' + A.naarQuery(r.s, 6) + '#vak';
     // Stuur deze uitslag door: hoog op de pagina, doet hetzelfde als de knoppen onderaan (deelKnoppen). De tweede tekst staat
@@ -112,7 +117,7 @@
     var deel = '<button type="button" class="uk-deel-boven" data-deel-boven><svg aria-hidden="true"><use href="#delen"/></svg><span class="uk-deel-tekst"><span data-deel-label>Stuur deze uitslag door</span><span class="uk-deel-klaar" aria-hidden="true">Link gekopieerd</span></span></button>';
     return '<div class="samenvatting">' + flesje(p) + (tekst ? '<p>' + esc(tekst) + '</p>' : '<p>Je hebt nog niets verteld.</p>') +
       '<span class="samen-acties"><a href="' + esc(href) + '" aria-label="Antwoorden aanpassen">Aanpassen</a>' + (p ? deel + '<span class="vh" role="status" data-deel-melding></span>' : '') + '</span></div>' +
-      budgetRij(r.s) +
+      (!p || BUDGET_BOVEN ? budgetRij(r.s) : '') +
       (meldingen.length ? '<div class="uk-meldingen">' + meldingen.map(function (m) { return '<p class="uk-melding">' + m + '</p>'; }).join('') + '</div>' : '');
   }
 
@@ -442,7 +447,7 @@
     wortel.innerHTML = bovenregel(r, p) +
       '<div class="keus"><div class="keus-links"><figure class="keus-foto">' + pack(p, true) + '</figure>' + noten(p) + '</div>' +
       '<div class="keus-rechts"><p class="rubriek">Onze eerste keuze voor ' + wie + '</p><h1 id="uitslag-kop" class="keus-naam' + naamKlasse(naam) + '" tabindex="-1">' + accent(naam) + '</h1>' +
-      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + wetenHtml + '</div></div>' +
+      '<p class="keus-merk">' + esc(p.merk + ', ' + ({EDP: 'eau de parfum', EDT: 'eau de toilette', Parfum: 'parfum', 'Extrait de Parfum': 'extrait de parfum', 'Parfum Intense': 'parfum intense'}[p.concentratie] || p.concentratie)) + '</p>' + snelkoop(eerste.koop, keuze, p.id) + standaard + geur + redenen + cadeau + koopblok(eerste.koop, keuze, p.id) + (BUDGET_BOVEN ? '' : budgetRij(r.s)) + wetenHtml + '</div></div>' +
       tip(u, a.budget) + anderen(u, wie, a) + kloonRegel(u) + ideeen(a, p) + hielpBlok() + onderkant(u, r);
     koopbalk(p, eerste.koop, keuze);
     deelKnoppen(p);

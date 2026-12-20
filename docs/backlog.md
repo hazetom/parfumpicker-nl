@@ -54,6 +54,10 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 - Delen ook op parfumpagina's en lijstjes. Proef ronde 2.
 - Kleine tegenspraak in de data: For Her "Duidelijk aanwezig" en de tekst "zacht"; Sauvage "Het hele jaar" tegen "van de lente tot in de herfst"; bij "lijkt op" heeft alleen één kaartje een label (Iets houtiger). Proef ronde 2.
 - De keuzehulp heeft twee adressen (`/?voor=…` en `index.html?voor=…`). Eén vorm is netter voor delen en tellen. Proef ronde 2.
+- Telzin op de uitslag telt één geur te weinig als de eigen geur onder het budget valt ("vijf", de lijst zegt zes). uitslag.js bij tekortZin. Review 20-12.
+- Op tien parfumpagina's linkt dezelfde geur twee keer (cadeau en Handig om te weten). Bij Chance, Allure en Miss Dior linkt alleen het eerste woord. Review 20-12.
+- Voor haar/hem: bij zoeken zonder resultaat blijft "Alle 110 geuren" staan; het filterknopje heet "Warm" terwijl de rij "Zoet en warm" zegt; de richtingknoppen tonen niet welke aan staat. Review 20-12.
+- Uitslag: "Prijs van 9 december" terwijl de feed nieuwer zou moeten zijn. Nakijken of de prijsdatum uit de feed goed meekomt. Review 20-12.
 
 ## Eerst naar Tom
 
