@@ -212,3 +212,173 @@ test('echte data: elke naam is te vinden met zijn eigen naam', () => {
   }
   assert.deepEqual(mis, []);
 });
+
+/* ---------- woorden en noten ---------- */
+const metWoorden = Z.bouwIndex({
+  v: 1, f: '',
+  p: [
+    ['a-vanille-nu', 'Vanille Nu', 'Lab', 'u', 4000, '', [1, 0, 1]],              // kenmerk vanille, noot cederhout
+    ['b-oud-eau', 'Oud Eau', 'Lab', 'u', 0, '', [0, 2]],                           // niet te koop: noten tellen niet (build.py geeft ze niet mee)
+    ['c-zacht', 'Zacht', 'Lab', 'd', 3000, '', [1, 1, 0]],                         // kenmerk houtig, noot vanille
+    ['d-oud', 'Donker', 'Lab', 'h', 5000, '', [0, 2]],                             // noot oud
+    ['e-man', 'Club de Nuit Intense Man', 'Armaf', 'h', 2500, ''],
+    ['f-chanel', 'Cocoon', 'Chanel', 'd', 9000, '']
+  ],
+  n: ['vanille', 'houtig', 'oud', 'witte muskus'],
+  w: [
+    [['moeder', 'schoonmoeder', 'oma'], [['Een parfum voor je moeder', 'Voor haar', 'voor-haar/#sit-moeder']], 1],
+    [['vriend', 'man'], [['Een parfum voor je vriend', 'Voor hem', 'voor-hem/#sit-partner']], 1],
+    [['valentijn', '14 februari'], [['Voor haar met Valentijn', 'Lijstje', 'lijstjes/v-haar/'], ['Voor hem met Valentijn', 'Lijstje', 'lijstjes/v-hem/'], ['Gids', 'Gids', 'gidsen/v/']], 2],
+    [['tot 50', 'goedkoop', '50'], [['Parfum tot € 50', 'Lijstje', 'lijstjes/50/']], 2],
+    [['vanille', 'zoet'], [['Warme geuren voor haar', 'Filter', 'voor-haar/?richting=warm#alle'], ['Warme geuren voor hem', 'Filter', 'voor-hem/?richting=warm#alle']], 3],
+    [['belgie'], [['Woon je in België?', 'Vraag', 'faq/#belgie']], 1]
+  ]
+});
+const titels = r => r.tips.map(t => t.titel);
+
+test('een woord wijst naar een bestemming, bovenaan', () => {
+  const r = Z.zoek(metWoorden, 'moeder');
+  assert.deepEqual(titels(r), ['Een parfum voor je moeder']);
+  assert.equal(r.tips[0].pad, 'voor-haar/#sit-moeder');
+  assert.equal(r.leeg, false, 'een woord met een bestemming is nooit "niets gevonden"');
+  assert.equal(r.bedoelJe, null);
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'Schoonmoeder')), ['Een parfum voor je moeder']);
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'BELGIË')), ['Woon je in België?']);
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'vlaanderen')), [], 'alleen wat in de lijst staat');
+});
+
+test('een woord telt als hele term: een begin ("moed") of een stuk ("oeder") geeft geen regel', () => {
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'moed')), []);
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'oeder')), []);
+});
+
+test('woordjes als "voor mijn" tellen niet mee, en een bedrag mag met euro of euroteken', () => {
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'voor mijn moeder')), ['Een parfum voor je moeder']);
+  for (const q of ['tot 50', 'tot 50 euro', 'tot € 50', 'tot €50', 'goedkoop'])
+    assert.deepEqual(titels(Z.zoek(metWoorden, q)), ['Parfum tot € 50'], q);
+  assert.deepEqual(titels(Z.zoek(metWoorden, '14 februari')).length, 3);
+});
+
+test('losse woorden uit een zin tellen alleen als er geen parfum op naam past', () => {
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'cadeau voor mijn moeder')), ['Een parfum voor je moeder']);
+  // "man" in de naam van een parfum: geen regel "voor je vriend" boven Club de Nuit Intense Man
+  const r = Z.zoek(metWoorden, 'club de nuit intense man');
+  assert.equal(r.parfums[0].id, 'e-man');
+  assert.deepEqual(titels(r), []);
+  // maar het woord zelf, helemaal, wijst wel
+  assert.deepEqual(titels(Z.zoek(metWoorden, 'man')), ['Een parfum voor je vriend']);
+});
+
+test('twee woorden: de beste groep helemaal, van de volgende de eerste regel; hooguit vier', () => {
+  const r = Z.zoek(metWoorden, 'valentijn en moeder');
+  assert.deepEqual(titels(r), ['Een parfum voor je moeder', 'Voor haar met Valentijn']);
+  assert.ok(titels(Z.zoek(metWoorden, 'valentijn')).length <= 3);
+  assert.ok(Z.zoek(metWoorden, 'moeder oma vriend valentijn').tips.length <= 4);
+});
+
+test('noten en kenmerken: alleen parfums die te koop zijn, een kenmerk gaat voor een noot', () => {
+  const r = Z.zoek(metWoorden, 'vanille');
+  assert.deepEqual(r.noten.map(p => p.id), ['c-zacht'], 'Vanille Nu staat al in de lijst op naam');
+  assert.deepEqual(r.parfums.map(p => p.id), ['a-vanille-nu']);
+  const houtig = Z.zoek(metWoorden, 'houtig');
+  assert.deepEqual(houtig.noten.map(p => p.id), ['c-zacht', 'a-vanille-nu']);
+  assert.equal(houtig.noten[0].id, 'c-zacht', 'kenmerk houtig gaat voor de noot houtig');
+  const oud = Z.zoek(metWoorden, 'oud');
+  assert.deepEqual(oud.noten.map(p => p.id), ['d-oud'], 'Oud Eau is niet te koop en staat dus alleen op naam');
+  assert.equal(oud.parfums[0].id, 'b-oud-eau');
+});
+
+test('noten: drie tekens is een heel woord, en een woord in een noot telt ("muskus" in "witte muskus")', () => {
+  assert.equal(Z.zoek(metWoorden, 'ou').noten.length, 0);
+  assert.equal(Z.zoek(metWoorden, 'oud').noten.length, 1);
+  const ix = Z.bouwIndex({ p: [['m', 'Muskus Zacht', 'X', 'u', 1000, '', [0, 3]], ['n', 'Nacht', 'X', 'u', 1000, '', [0, 3]]], n: ['vanille', 'houtig', 'oud', 'witte muskus'] });
+  assert.deepEqual(Z.zoek(ix, 'muskus').noten.map(p => p.id), ['n']);
+  assert.deepEqual(Z.zoek(ix, 'witte').noten.map(p => p.id), ['n', 'm'], 'beide hebben de noot, kortste naam eerst');
+});
+
+test('"Bedoel je" alleen als het echt op een merk lijkt', () => {
+  const merken = Z.bouwIndex({ p: [['a', 'Alien', 'Mugler', 'd', 1, ''], ['b', 'Boss', 'Hugo Boss', 'h', 1, ''], ['c', 'Si', 'Giorgio Armani', 'd', 1, ''], ['d', 'Zara', 'Zara', 'd', 1, '']] });
+  for (const woord of ['moeder', 'baas', 'zoete', 'mama', 'koud', 'lief', 'neef', 'kado'])
+    assert.equal(Z.zoek(merken, woord).bedoelJe, null, woord);
+  assert.equal(Z.zoek(merken, 'muglr').bedoelJe, 'Mugler');
+  assert.equal(Z.zoek(merken, 'gorgio armani').bedoelJe, 'Giorgio Armani');
+  assert.equal(Z.zoek(klein, 'diro').bedoelJe, 'Dior', 'twee omgewisselde letters');
+});
+
+test('zonder woorden of noten in het bestand werkt alles zoals eerst', () => {
+  const r = Z.zoek(klein, 'moeder');
+  assert.deepEqual(r.tips, []);
+  assert.deepEqual(r.noten, []);
+  assert.equal(r.leeg, true);
+});
+
+/* ---------- de woordenlijst zelf (data/zoekwoorden.json) ---------- */
+const zoekwoorden = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'zoekwoorden.json'), 'utf8'));
+const echtMetWoorden = Z.bouwIndex({
+  p: echt.map(p => [p.id, p.naam, p.merk, 'u', prijsVan(p.id), '']),
+  w: zoekwoorden.groepen.map(g => [g.woorden, g.regels.map(r => [r.titel, r.sub || '', r.pad]), g.voorrang || 3])
+});
+const dieWoorden = ['zoet', 'vanille', 'fris', 'bloemig', 'houtig', 'citrus', 'musk', 'moeder', 'vader', 'vriendin', 'vriend', 'collega', 'schoonmoeder', 'oma',
+  'valentijn', 'kerst', 'kantoor', 'winter', 'zomer', 'belgie', 'belgië', 'vlaanderen', 'goedkoop', 'tot 50', 'onder 50'];
+
+test('de woordenlijst: elk woord uit de opdracht geeft een regel met een bestemming', () => {
+  for (const w of dieWoorden) {
+    const r = Z.zoek(echtMetWoorden, w);
+    assert.ok(r.tips.length > 0, w);
+    assert.ok(r.tips.every(t => t.titel && t.pad && !/^\//.test(t.pad)), w);
+  }
+});
+
+test('de woordenlijst: belgie naar de vraag, valentijn naar de lijstjes en de gids, tot 50 naar het lijstje', () => {
+  assert.equal(Z.zoek(echtMetWoorden, 'belgië').tips[0].pad, 'faq/#belgie');
+  assert.deepEqual(Z.zoek(echtMetWoorden, 'valentijn').tips.map(t => t.pad),
+    ['lijstjes/valentijn-voor-haar/', 'lijstjes/valentijn-voor-hem/', 'gidsen/parfum-voor-valentijnsdag/']);
+  assert.equal(Z.zoek(echtMetWoorden, 'onder 50 euro').tips[0].pad, 'lijstjes/parfum-tot-50-euro/');
+  assert.equal(Z.zoek(echtMetWoorden, 'moeder').tips[0].pad, 'voor-haar/#sit-moeder');
+  assert.equal(Z.zoek(echtMetWoorden, 'vader').tips[0].pad, 'voor-hem/#sit-vader');
+});
+
+test('de woordenlijst: geen dubbele woorden, geen gedachtestreepjes, elke bestemming bestaat', () => {
+  const gezien = {};
+  for (const g of zoekwoorden.groepen) {
+    assert.ok(g.woorden.length && g.regels.length, g.naam);
+    for (const w of g.woorden) {
+      const k = Z.normaliseer(w);
+      assert.ok(!gezien[k] || gezien[k] === g.naam, `${w} staat in ${g.naam} en in ${gezien[k]}`);
+      gezien[k] = g.naam;
+    }
+    for (const r of g.regels) {
+      assert.ok(!/[\u2012-\u2015]| - /.test(r.titel + (r.sub || '')), 'geen gedachtestreepje: ' + r.titel);
+      assert.ok(/^(voor-(haar|hem)\/|lijstjes\/[a-z0-9-]+\/$|gidsen\/[a-z0-9-]+\/$|faq\/#[a-z0-9-]+$)/.test(r.pad), r.pad);
+    }
+  }
+  // lijstjes en gidsen: de bestanden in inhoud/ (build.py controleert dit ook nog eens op wat echt gebouwd wordt)
+  const slugs = { lijstjes: fs.readdirSync(path.join(__dirname, '..', 'inhoud', 'lijstjes')).map(f => f.replace(/\.md$/, '')),
+                  gidsen: fs.readdirSync(path.join(__dirname, '..', 'inhoud', 'artikelen')).map(f => f.replace(/\.md$/, '')) };
+  for (const g of zoekwoorden.groepen) for (const r of g.regels) {
+    const m = /^(lijstjes|gidsen)\/([a-z0-9-]+)\/$/.exec(r.pad);
+    if (m) assert.ok(slugs[m[1]].includes(m[2]), `${r.pad} bestaat niet in inhoud/`);
+  }
+});
+
+const zoekJson = path.join(__dirname, '..', 'dist', 'assets', 'data', 'zoek.json');
+test('het gebouwde zoek.json: noten alleen bij parfums die te koop zijn, woorden mee', { skip: !fs.existsSync(zoekJson) && 'dist/ ontbreekt (draai eerst python build.py)' }, () => {
+  const d = JSON.parse(fs.readFileSync(zoekJson, 'utf8'));
+  assert.ok(Array.isArray(d.w) && d.w.length > 10);
+  assert.ok(Array.isArray(d.n) && d.n.length > 50);
+  assert.ok(d.p.every(r => r.length === 6 || (r.length === 7 && r[4] > 0)), 'noten alleen bij wat te koop is');
+  const ix = Z.bouwIndex(d);
+  const v = Z.zoek(ix, 'vanille');
+  assert.ok(v.noten.length > 0 && v.noten.every(p => p.teKoop));
+  assert.equal(v.tips.length, 2);
+  assert.equal(Z.zoek(ix, 'moeder').leeg, false);
+  assert.equal(Z.zoek(ix, 'moeder').bedoelJe, null);
+});
+
+test('een lijstje dat al als regel bovenaan staat komt niet nog eens onder Gidsen en lijstjes', () => {
+  const ix = Z.bouwIndex({ p: [], g: [['Parfum voor haar met Valentijn', 'lijstjes/v-haar/', 'l'], ['Valentijn tips', 'gidsen/tips/', 'g']],
+    w: [[['valentijn'], [['Voor haar met Valentijn', 'Lijstje', 'lijstjes/v-haar/']], 2]] });
+  const r = Z.zoek(ix, 'valentijn');
+  assert.deepEqual(r.tips.map(t => t.pad), ['lijstjes/v-haar/']);
+  assert.deepEqual(r.gidsen.map(g => g.pad), ['gidsen/tips/']);
+});

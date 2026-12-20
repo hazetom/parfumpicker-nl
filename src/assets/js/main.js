@@ -71,6 +71,18 @@
     });
   });
 
+  // Een link naar één vraag (/faq/#belgie, bijvoorbeeld vanuit het zoeken): die vraag klapt open en komt in beeld.
+  function openVraagUitAdres() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    var d = id && document.getElementById(id);
+    if (!d || !d.matches || !d.matches('.faq-item')) return;
+    d.open = true;
+    var stil = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.scrollIntoView({ block: 'start', behavior: stil ? 'auto' : 'smooth' });
+  }
+  openVraagUitAdres();
+  window.addEventListener('hashchange', openVraagUitAdres);
+
   // De 404: tel het kapotte adres, zonder alles na het vraagteken of de # (docs/metingen.md, pagina-niet-gevonden).
   // De teller laadt later dan deze code; daarom een paar keer proberen, en dan opgeven.
   if (document.querySelector('[data-niet-gevonden]') && window.PPMeet) {

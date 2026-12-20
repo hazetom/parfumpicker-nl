@@ -32,6 +32,10 @@ Van ICI Paris XL. Bij de prijzen zie je van welke dag ze zijn. Prijzen kunnen in
 
 Omdat we daar nu prijzen en foto's van krijgen. Komen er winkels bij, dan zie je dat bij de koopknop.
 
+## Woon je in België? {#belgie}
+
+Ja, dan kun je ParfumPicker gewoon gebruiken: het advies werkt overal. De knoppen gaan naar ICI Paris XL Nederland, met Nederlandse prijzen en een Nederlandse levertijd. Of de winkel ook naar België bezorgt en wat dat kost, staat bij de winkel zelf. Dat weten wij niet zeker, kijk het bij de winkel na voor je bestelt.
+
 ## Kan ik ruilen als het niet bevalt?
 
 Dat regelt de winkel, niet wij. Laat de fles dicht en bewaar de bon, dan is ruilen het makkelijkst. Hoe het bij ICI Paris XL gaat, lees je op hun site. In [deze gids](/gidsen/parfum-gekregen-niet-lekker/) staat wat je verder kunt doen.

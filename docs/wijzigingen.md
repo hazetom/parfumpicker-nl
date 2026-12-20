@@ -1,0 +1,8 @@
+# Wijzigingen
+
+Elke wijziging aan de site krijgt hier een regel: datum, wat, waarom. De nieuwste staat bovenaan.
+
+- **20 december 2026, zoeken op woorden.** Het zoekveld (kop, menuscherm, 404) kent nu ook woorden: smaken (zoet, vanille, fris), personen (moeder, vader, collega), gelegenheden (valentijn, kerst, kantoor, winter, zomer), België en budget (goedkoop, tot 50). Bovenaan staat een regel met een link naar de richting, het lijstje, de gids, de situatie of de vraag. De lijst staat in `data/zoekwoorden.json`; `build.py` controleert dat elke bestemming bestaat. Daaronder staan geuren die je kunt bestellen en waar het woord een noot of kenmerk van is ("Geuren met vanille"). "Bedoel je" komt alleen nog bij een tikfout in een merk. Zoekwoorden zonder uitkomst tellen we met Umami (`zoek-geen-resultaat`), zodat we zien wat mensen missen. Een link naar `/voor-haar/#sit-moeder` kiest nu de situatie.
+- **20 december 2026, vraag over België.** In `inhoud/faq.md` staat de vraag "Woon je in België?", eerlijk: advies werkt overal, de knoppen gaan naar ICI Paris XL Nederland, of de winkel naar België bezorgt weten we niet. De vraag heeft een eigen adres (`/faq/#belgie`, opent vanzelf). De volgende vragen op `/faq/` schuiven één nummer op in `faq-open` (zie `docs/metingen.md`).
+- **20 december 2026, telzin op parfumpagina's.** "Alle vier nu te bestellen" komt uit de gegevens (`te_bestellen_zin()` in `build.py`): alle, "Drie van de vier" of geen zin. Daarvoor klopte het niet bij parfums waarvan een vergelijkbare geur niet meer te koop was.
+- **20 december 2026, foto's.** Acqua di Giò EDP en Flowerbomb kregen de goede foto en koppeling (`data/koppelingen.json`, `foto`), zie de BOUWLOG-regel in het verslag van deze bouwer.

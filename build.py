@@ -592,16 +592,77 @@ def gids_href(slug, base):
     """Het adres van een gids, of "" als die gids er niet (meer) is."""
     return rel(f"{GIDS_PAD}{slug}/", base) if any(a["slug"] == slug for a in artikelen.ARTIKELEN) else ""
 
+# Woorden die naar een richting, lijstje, gids of situatie wijzen (data/zoekwoorden.json). Hier alleen gelezen en op vorm gecontroleerd;
+# controleer_zoekwoorden() kijkt na het bouwen van Voor haar en Voor hem of de filters, situaties en vragen er echt zijn.
+def _zoek_sleutel(w):
+    """Een woord zoals het zoekveld het ziet: kleine letters, zonder accenten, alleen letters en cijfers (zoek.js: normaliseer)."""
+    kaal = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", kaal)).strip()
+
+def _lees_zoekwoorden():
+    data = _lees_json("zoekwoorden.json")
+    gids_slugs = {a["slug"] for a in artikelen.ARTIKELEN}
+    lijstje_slugs = {l["slug"] for l in lijstjes.LIJSTJES}
+    groepen, sleutels = [], {}
+    for g in data["groepen"]:
+        naam = g["naam"]
+        if not g.get("woorden") or not g.get("regels"):
+            raise SystemExit(f"data/zoekwoorden.json: groep '{naam}' heeft geen woorden of geen regels")
+        for w in g["woorden"]:
+            k = _zoek_sleutel(w)
+            if not k:
+                raise SystemExit(f"data/zoekwoorden.json: '{w}' (groep {naam}) blijft na het schoonmaken leeg")
+            if k in sleutels and sleutels[k] != naam:
+                raise SystemExit(f"data/zoekwoorden.json: '{w}' staat in groep '{naam}' en in groep '{sleutels[k]}'")
+            sleutels[k] = naam
+        regels = []
+        for r in g["regels"]:
+            pad = r["pad"]
+            m = re.fullmatch(r"(lijstjes|gidsen)/([a-z0-9-]+)/", pad)
+            if m:
+                bekend = lijstje_slugs if m.group(1) == "lijstjes" else gids_slugs
+                if m.group(2) not in bekend:
+                    raise SystemExit(f"data/zoekwoorden.json: groep '{naam}' wijst naar {pad}, maar die pagina bestaat niet")
+                sub = r.get("sub") or ("Lijstje" if m.group(1) == "lijstjes" else "Gids")
+            elif re.fullmatch(r"voor-(haar|hem)/(\?[a-z_]+=[a-z0-9_,]+)?(#[a-z-]+)?", pad) or re.fullmatch(r"faq/#[a-z0-9-]+", pad):
+                sub = r.get("sub") or "Alle geuren die je nu kunt bestellen"
+            else:
+                raise SystemExit(f"data/zoekwoorden.json: groep '{naam}' heeft een pad dat we niet kennen: {pad}")
+            regels.append([r["titel"], sub, pad])
+        groepen.append([g["woorden"], regels, g.get("voorrang", 3)])
+    return sorted(groepen, key=lambda g: g[2])   # sorted is stabiel: binnen dezelfde voorrang blijft de volgorde van het bestand
+
+ZOEKWOORDEN = _lees_zoekwoorden()
+# Dezelfde noot, twee schrijfwijzen in de data: samenvoegen, zodat "muskus" ook "musk" vindt.
+NOOT_ALIAS = {"musk": "muskus", "cardamom": "kardemom", "patchoeli": "patchouli", "ginger": "gember", "pink pepper": "roze peper", "ambergris": "ambergrijs",
+              "leder": "leer", "tonka": "tonkaboon", "tubereus": "tubereuze", "tubereuse": "tubereuze", "tuberoos": "tubereuze", "houtachtig": "houtig",
+              "poederachtig": "poederig", "jasmijnsambac": "jasmijn sambac", "hout": "houtig", "cypres": "cipres"}
+
 def write_zoek_json():
     import hashlib
     rijen, fotos = [], []
+    vocabulaire = {}   # woord -> nummer, in de volgorde waarin ze voor het eerst voorkomen
+    def woord_nr(w):
+        w = " ".join(str(w).lower().split())
+        w = NOOT_ALIAS.get(w, w)
+        if w not in vocabulaire:
+            vocabulaire[w] = len(vocabulaire)
+        return vocabulaire[w]
     for p in PERFUMES:
         k = koop_info(p["id"])
         foto = p.get("afbeelding_url") if k else ""
         if foto:
             fotos.append(foto)
         voor = {"dames": "d", "heren": "h"}.get(p["geslacht"], "u")
-        rijen.append([p["id"], p["naam"], p["merk"], voor, round(k["maat"]["prijs"] * 100) if k else 0, foto or ""])
+        rij = [p["id"], p["naam"], p["merk"], voor, round(k["maat"]["prijs"] * 100) if k else 0, foto or ""]
+        if k:
+            # kenmerken (zoet, houtig) en noten, alleen van wat te koop is: zoeken op "vanille" laat geuren zien die je kunt kopen
+            kenmerken = list(dict.fromkeys(woord_nr(a) for a in (p.get("accords") or [])))
+            noten = [woord_nr(n) for n in (p.get("noten_top") or []) + (p.get("noten_hart") or []) + (p.get("noten_basis") or [])]
+            noten = [n for n in dict.fromkeys(noten) if n not in kenmerken]
+            if kenmerken or noten:
+                rij.append([len(kenmerken)] + kenmerken + noten)
+        rijen.append(rij)
     # de winkel zet elke foto onder hetzelfde adres: dat stuk zetten we één keer vooraan
     voorvoegsel = os.path.commonprefix(fotos)
     voorvoegsel = voorvoegsel[:voorvoegsel.rfind("/") + 1] if "/" in voorvoegsel else ""
@@ -611,7 +672,7 @@ def write_zoek_json():
     # adressen zonder beginstreep: zoekveld.js zet de weg naar de root ervoor
     gidsen = [[a["title"], f'{GIDS_PAD.lstrip("/")}{a["slug"]}/', "g"] for a in artikelen.ARTIKELEN]
     gidsen += [[l["title"], f'{LIJSTJE_PAD.lstrip("/")}{l["slug"]}/', "l"] for l in lijstjes.LIJSTJES]
-    data = {"v": 1, "f": voorvoegsel, "p": rijen, "g": gidsen}
+    data = {"v": 1, "f": voorvoegsel, "p": rijen, "g": gidsen, "w": ZOEKWOORDEN, "n": list(vocabulaire)}
     tekst = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     map_ = os.path.join(DIST, "assets", "data")
     os.makedirs(map_, exist_ok=True)
@@ -2457,7 +2518,12 @@ def build_faq():
         rijen = []
         for q, a in items:
             nr += 1
-            rijen.append(f'  <details class="faq-item" data-faq="{nr}"><summary>{esc(q)}</summary><div class="faq-antwoord">{a}</div></details>')
+            # Een vraag met "{#naam}" aan het eind krijgt dat als id, zodat een link (het zoeken, een gids) er direct naartoe kan: /faq/#naam
+            m = re.search(r"\s*\{#([a-z0-9-]+)\}\s*$", q)
+            if m:
+                q = q[:m.start()]
+            id_attr = f' id="{m.group(1)}"' if m else ""
+            rijen.append(f'  <details class="faq-item"{id_attr} data-faq="{nr}"><summary>{esc(q)}</summary><div class="faq-antwoord">{a}</div></details>')
         kop = f'<h2 class="faq-groep-kop" id="groep-{i}">{esc(groep)}</h2>' if groep else ""
         blokken.append(f'<section class="faq-groep"{f" aria-labelledby={chr(34)}groep-{i}{chr(34)}" if groep else ""}>{kop}\n' + "\n".join(rijen) + "\n</section>")
         if groep:
@@ -2995,6 +3061,45 @@ def build_doorverwijzingen():
         write_page(oud, doorverwijs_html(oud, nieuw))
     print(f"{len(DOORVERWIJZINGEN)} doorverwijzing(en) geschreven")
 
+def controleer_zoekwoorden():
+    """Na het bouwen: wijst elke regel in data/zoekwoorden.json naar iets wat er echt is? Een situatie, filter of vraag die niet bestaat laat de bouw
+    stoppen. Een filter zonder geuren (door de feed van vandaag) krijgt een waarschuwing: de pagina toont dan 'geen geuren', er breekt niets."""
+    def pagina(pad):
+        with open(os.path.join(DIST, pad.strip("/"), "index.html"), encoding="utf-8") as f:
+            return f.read()
+    html_van = {"voor-haar": pagina("voor-haar"), "voor-hem": pagina("voor-hem"), "faq": pagina("faq")}
+    sleutels = {"richting": set(RICHTING_LABEL), "seizoen": {k for k, _ in SEIZOENEN}, "moment": {k for k, _ in MOMENTEN},
+                "sterkte": {k for k, _ in STERKTES}, "budget": {str(b) for b in budgetstappen()}}
+    def past(p, wie, sleutel, waarde):
+        if sleutel == "richting": return RICHTING_VAN.get(p["familie_hoofd"]) == waarde
+        if sleutel == "seizoen": return waarde in {SEIZOEN_GROEP.get(x) for x in p.get("seizoen", [])}
+        if sleutel == "moment": return waarde in p.get("moment", [])
+        if sleutel == "sterkte": return STERKTE_VAN.get(p.get("sillage")) == waarde
+        return koop_info(p["id"])["maat"]["prijs"] <= float(waarde)
+    for _woorden, regels, _v in ZOEKWOORDEN:
+        for titel, _sub, pad in regels:
+            m = re.fullmatch(r"(voor-(haar|hem))/(?:\?([a-z_]+)=([a-z0-9_,]+))?(?:#([a-z-]+))?", pad)
+            if not m:
+                if pad.startswith("faq/#") and f'id="{pad[5:]}"' not in html_van["faq"]:
+                    raise SystemExit(f"data/zoekwoorden.json: {pad} ('{titel}'): zo'n vraag staat niet in inhoud/faq.md (zet {{#{pad[5:]}}} achter de vraag)")
+                continue
+            kant, wie, sleutel, waarden, frag = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+            if frag and frag != "alle" and f'id="{frag}"' not in html_van[kant]:
+                raise SystemExit(f"data/zoekwoorden.json: {pad} ('{titel}'): op /{kant}/ staat geen blok met id {frag}")
+            if frag == "alle" and 'id="alle"' not in html_van[kant]:
+                raise SystemExit(f"data/zoekwoorden.json: {pad}: op /{kant}/ staat geen Alle geuren")
+            if sleutel:
+                if sleutel not in sleutels:
+                    raise SystemExit(f"data/zoekwoorden.json: {pad}: het filter '{sleutel}' bestaat niet")
+                for w in waarden.split(","):
+                    if w not in sleutels[sleutel]:
+                        raise SystemExit(f"data/zoekwoorden.json: {pad}: '{w}' is geen keuze van het filter '{sleutel}'")
+                n = sum(1 for p in voor_lijst(wie) if any(past(p, wie, sleutel, w) for w in waarden.split(",")))
+                if n == 0:
+                    print(f"waarschuwing: zoekwoorden: {pad} ('{titel}') heeft nu geen geuren te koop")
+    print(f"zoekwoorden gecontroleerd: {sum(len(g[1]) for g in ZOEKWOORDEN)} regels bij {sum(len(g[0]) for g in ZOEKWOORDEN)} woorden")
+
+controleer_zoekwoorden()
 build_doorverwijzingen()
 build_sitemap()
 build_robots()

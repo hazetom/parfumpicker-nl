@@ -1,8 +1,9 @@
 /* Het zoekveld op de hele site: de bediening. De logica staat in zoek.js (PPZoek), de gegevens in assets/data/zoek.json.
    Elk veld (kop, menuscherm, 404) is een [data-zoek]-blok uit build.py (zoek_html) en werkt als ARIA-combobox:
    pijltjes, Enter, Esc, muis en aanraking; de gekozen regel staat in aria-activedescendant en een live gebied meldt het aantal.
-   Het bestand met alle parfums laadt pas als iemand het veld aanraakt of er focus in zet. Meten: alleen soort (parfum, merk, gids, lijstje),
-   nooit wat iemand typte (zie docs/metingen.md, zoek-gekozen). Zonder JavaScript zijn de velden verborgen (CSS). */
+   Het bestand met alle parfums laadt pas als iemand het veld aanraakt of er focus in zet. Meten (docs/metingen.md): bij een gekozen regel alleen
+   de soort (parfum, merk, gids, lijstje, tip), nooit wat iemand typte (zoek-gekozen). Bij een zoekwoord waar niets bij past telt zoek-geen-resultaat
+   alleen dat woord, ingekort tot 40 tekens, en alleen als iemand het zelf typte. Zonder JavaScript zijn de velden verborgen (CSS). */
 (function () {
   'use strict';
   var Z = window.PPZoek;
@@ -37,6 +38,26 @@
   function kort(t, n) { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + '\u2026' : t; }
   function meet(soort) { try { if (window.PPMeet) window.PPMeet.event('zoek-gekozen', { soort: soort }); } catch (e) { /* meten mag nooit iets stukmaken */ } }
 
+  /* Zoeken zonder resultaat tellen, om te zien waar bezoekers naar zoeken en wat we missen. Alleen het zoekwoord (kleine letters, 40 tekens),
+     pas als het een moment stil is (niet bij elke letter), hooguit één keer per woord per pagina, en niets wat op een mailadres of nummer lijkt. */
+  var geenGemeld = {}, geenWoord = '', geenTimer = 0;
+  function geenSturen() {
+    clearTimeout(geenTimer);
+    var w = geenWoord; geenWoord = '';
+    if (!w || geenGemeld[w]) return;
+    geenGemeld[w] = 1;
+    try { if (window.PPMeet) window.PPMeet.event('zoek-geen-resultaat', { zoekwoord: w }); } catch (e) { /* meten mag nooit iets stukmaken */ }
+  }
+  function geenResultaat(term) {
+    var w = String(term).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!w || /@|\d{6,}/.test(w)) return;
+    geenWoord = w;
+    clearTimeout(geenTimer);
+    geenTimer = setTimeout(geenSturen, 1500);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') geenSturen(); });
+  window.addEventListener('pagehide', geenSturen);
+
   function maak(doos) {
     var soort = doos.getAttribute('data-zoek');                 // kop, menu of groot
     var bron = doos.getAttribute('data-bron');
@@ -46,7 +67,7 @@
     var paneel = doos.querySelector('.zoek-paneel'), lijst = doos.querySelector('.zoek-lijst');
     var leeg = doos.querySelector('.zoek-leeg'), status = doos.querySelector('.zoek-status');
     var voor = invoer.id.replace(/-veld$/, '');
-    var items = [], actief = -1, open = false, uitgeklapt = null, statusTimer = 0, binnenKlik = false, zacht = false;
+    var items = [], actief = -1, open = false, uitgeklapt = null, statusTimer = 0, binnenKlik = false, zacht = false, getypt = false;
 
     /* ---------- tonen en verbergen ---------- */
     function zetOpen(aan) {
@@ -129,6 +150,21 @@
       a.classList.add('zoek-optie--gids');
       return a;
     }
+    // Een woord als "vanille", "moeder" of "valentijn" wijst naar een richting, lijstje, gids of situatie: een duidelijke regel met een pijl.
+    function tipRegel(r) {
+      var a = optie(wortel + r.pad);
+      a.setAttribute('data-soort', 'tip');
+      var t = el('span', 'zoek-tekst');
+      t.appendChild(el('span', 'zoek-naam', r.titel));
+      if (r.sub) t.appendChild(el('span', 'zoek-sub', r.sub));
+      a.appendChild(t);
+      var pijl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      pijl.setAttribute('class', 'zoek-pijl'); pijl.setAttribute('aria-hidden', 'true'); pijl.setAttribute('focusable', 'false');
+      var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#pijl'); pijl.appendChild(u);
+      a.appendChild(pijl);
+      a.classList.add('zoek-optie--tip');
+      return a;
+    }
     function groep(titel, regels) {
       if (!regels.length) return;
       var g = el('div', 'zoek-groep'), k = el('div', 'zoek-groepkop', titel);
@@ -162,10 +198,13 @@
         leeg.hidden = false; lijst.hidden = true;
         zetOpen(true); invoer.setAttribute('aria-expanded', 'false');
         meld('Geen parfum gevonden met \u2018' + kort(term, 28) + '\u2019.' + (res.bedoelJe ? ' Bedoel je ' + res.bedoelJe + '?' : ''));
+        if (getypt) geenResultaat(term);
         return;
       }
       leeg.hidden = true; lijst.hidden = false;
+      groep('Snel naar', (res.tips || []).map(tipRegel));
       groep(res.uitgeklapt ? 'Alle geuren van ' + res.uitgeklapt + ' (' + res.totaal + ')' : 'Parfums', res.parfums.map(parfumRegel));
+      groep('Geuren met \u2018' + kort(term, 24) + '\u2019', (res.noten || []).map(parfumRegel));
       groep('Merk', res.merken.map(merkRegel));
       groep('Gidsen en lijstjes', res.gidsen.map(gidsRegel));
       zetOpen(true);
@@ -176,6 +215,7 @@
     /* ---------- zoeken ---------- */
     function werk() {
       var term = invoer.value;
+      geenWoord = ''; clearTimeout(geenTimer);
       wis.hidden = !term;
       if (uitgeklapt) uitgeklapt = null;
       if (term.replace(/\s+/g, '').length < 2) { lijst.textContent = ''; items = []; leeg.hidden = true; sluit(); meld(''); return; }
@@ -211,7 +251,7 @@
     invoer.addEventListener('focus', klaarMaken);
     invoer.addEventListener('pointerdown', klaarMaken);
     invoer.addEventListener('touchstart', klaarMaken, { passive: true });
-    invoer.addEventListener('input', function () { zacht = false; werk(); });
+    invoer.addEventListener('input', function () { zacht = false; getypt = true; werk(); });
     invoer.addEventListener('focus', function () { if (items.length && invoer.value && !open) { zetOpen(true); } });
     invoer.addEventListener('keydown', function (e) {
       var n = items.length;
@@ -257,6 +297,7 @@
     doos.addEventListener('focusout', function () {
       setTimeout(function () {
         if (binnenKlik || doos.contains(document.activeElement)) return;
+        geenSturen();
         if (soort === 'groot' && doos.getAttribute('data-vul-klaar')) return;   // de 404 laat de lijst staan
         sluit();
       }, 120);
@@ -264,7 +305,7 @@
     document.addEventListener('pointerdown', function (e) { if (open && !doos.contains(e.target)) sluit(); });
     window.addEventListener('pageshow', function (e) { if (e.persisted) sluit(); });
 
-    doos.PPzet = function (waarde, zachtZoeken) { invoer.value = waarde; zacht = !!zachtZoeken; wis.hidden = !waarde; laad(bron).then(function () { werk(); }).catch(fout); };
+    doos.PPzet = function (waarde, zachtZoeken) { invoer.value = waarde; zacht = !!zachtZoeken; getypt = false; wis.hidden = !waarde; laad(bron).then(function () { werk(); }).catch(fout); };
     doos.PPinvoer = invoer;
     return { doos: doos, soort: soort, invoer: invoer, sluit: sluit };
   }

@@ -2,6 +2,11 @@
    Gegevens: assets/data/zoek.json, gemaakt door build.py (zie schrijf_zoek_json). Korte sleutels:
      { v: 1, f: "https://winkel/medias/", p: [[id, naam, merk, voor, prijsInCenten, foto], ...], g: [[titel, pad, soort], ...] }
    Later kan er een "m": { "Dior": "voor-haar/?merk=dior" } bij, een adres per merk; zoekveld.js linkt er dan naar in plaats van de geuren zelf uit te klappen.
+   Woorden en noten (data/zoekwoorden.json, build.py schrijft ze mee):
+     "w": [[["zoet", "vanille", ...], [[titel, sub, pad], ...], voorrang], ...]  een woord dat naar een richting, lijstje, gids of situatie wijst
+     "n": ["vanille", "cederhout", ...]  de woorden van noten en geurkenmerken; een parfum dat te koop is heeft er een lijst van als zevende waarde:
+     [nAccoorden, i, j, k, ...]  de eerste nAccoorden zijn kenmerken (zoet, houtig), de rest noten; i, j, k wijzen in "n".
+   Een woord uit "w" geeft bovenaan de resultaten een regel met een link (res.tips). Een noot geeft parfums die te koop zijn (res.noten), na de parfums op naam.
    voor = "d" (dames, dus haar), "h" (heren, dus hem) of "u" (unisex). Prijs is 0 als het parfum nu niet te koop is. foto is leeg of
    het stuk van het adres na f. soort is "g" (gids) of "l" (lijstje). Paden staan zonder beginstreep ("parfums/dior-sauvage-edt/").
    Regels (docs/plan-indeling.md, Zoeken op de hele site): hoofdletters, accenten, apostrofs en koppeltekens tellen niet mee;
@@ -71,11 +76,13 @@
   /* Het JSON-bestand omzetten naar de lijst waarmee gezocht wordt, één keer per pagina. */
   function bouwIndex(data) {
     var voorvoeg = data.f || '';
+    var noten = (data.n || []).map(function (n) { var a = normaliseer(n); return { a: a, w: woorden(a) }; });
     var parfums = (data.p || []).map(function (r, i) {
       var naam = r[1], merk = r[2];
       var volA = normaliseer(merk + ' ' + naam), volB = kaal(merk + ' ' + naam);
       return {
         i: i, id: r[0], naam: naam, merk: merk, voor: r[3], prijs: r[4] || 0, teKoop: (r[4] || 0) > 0,
+        nt: r[6] && r[6].length > 1 ? r[6] : null,
         foto: r[5] ? voorvoeg + r[5] : '', pad: 'parfums/' + r[0] + '/',
         naamA: normaliseer(naam), naamB: kaal(naam), merkA: normaliseer(merk), merkB: kaal(merk), volA: volA, volB: volB,
         w: uniek(woorden(volA).concat(woorden(volB))),
@@ -95,7 +102,69 @@
       var a = normaliseer(r[0]), b = kaal(r[0]);
       return { titel: r[0], pad: r[1], soort: r[2] === 'l' ? 'lijstje' : 'gids', w: uniek(woorden(a).concat(woorden(b))) };
     });
-    return { parfums: parfums, merken: merken, gidsen: gidsen };
+    var sleutels = Object.create(null), groepen = (data.w || []).map(function (g, nr) {
+      (g[0] || []).forEach(function (k) { var n = normaliseer(String(k).replace(/\u20ac/g, ' ')); if (n && !(n in sleutels)) sleutels[n] = nr; });
+      return { regels: (g[1] || []).map(function (r) { return { titel: r[0], sub: r[1] || '', pad: r[2] }; }), voorrang: g[2] || 3 };
+    });
+    return { parfums: parfums, merken: merken, gidsen: gidsen, noten: noten, sleutels: sleutels, woordgroepen: groepen };
+  }
+
+  /* ---------- woorden: "zoet", "moeder", "valentijn", "belgie", "tot 50" ---------- */
+  // Woordjes die een zoekterm niet anders maken: "cadeau voor mijn moeder" zoekt op "cadeau moeder".
+  var STOP = Object.create(null);
+  'de het een voor mijn jouw je jij van euro eur m n s naar bij met'.split(' ').forEach(function (w) { STOP[w] = 1; });
+
+  /* Welke regels met een link bovenaan komen bij deze term. Eerst de hele term ("vanille", "tot 50", "op kantoor"); alleen als
+     er geen parfum op naam past (losseWoorden) ook elk woord los, zodat "cadeau voor mijn moeder" werkt maar "Club de Nuit Intense Man"
+     niet naar "een parfum voor je vriend" wijst. Hoogstens vier regels: alle regels van de beste groep en de eerste van de volgende. */
+  function zoekTips(index, term, losseWoorden) {
+    if (!index.woordgroepen || !index.woordgroepen.length) return [];
+    var vol = normaliseer(String(term == null ? '' : term).replace(/\u20ac/g, ' '));
+    if (!vol) return [];
+    var kern = woorden(vol).filter(function (w) { return !STOP[w]; }).join(' ');
+    var gevonden = [];
+    if (vol in index.sleutels) gevonden.push(index.sleutels[vol]);
+    else if (kern in index.sleutels) gevonden.push(index.sleutels[kern]);
+    else if (losseWoorden) {
+      woorden(kern).forEach(function (w) { if (w in index.sleutels && gevonden.indexOf(index.sleutels[w]) < 0) gevonden.push(index.sleutels[w]); });
+    }
+    if (!gevonden.length) return [];
+    var g = gevonden.map(function (nr, i) { return { nr: nr, i: i, v: index.woordgroepen[nr].voorrang }; })
+      .sort(function (a, b) { return a.v - b.v || a.i - b.i; });
+    var uit = index.woordgroepen[g[0].nr].regels.slice(0, 3);
+    if (g[1]) uit = uit.concat(index.woordgroepen[g[1].nr].regels.slice(0, 1));
+    return uit;
+  }
+
+  /* ---------- noten en kenmerken van parfums die te koop zijn ---------- */
+  function notenPast(n, t) {
+    if (!t.a) return false;
+    if (t.lengte >= 4) {
+      if (n.a.lastIndexOf(t.a, 0) === 0) return true;
+      for (var i = 0; i < n.w.length; i++) if (n.w[i].lastIndexOf(t.a, 0) === 0) return true;
+      return false;
+    }
+    // drie tekens (oud): alleen een heel woord, anders vindt "ros" alles
+    return t.lengte === 3 && n.w.indexOf(t.a) > -1;
+  }
+
+  function zoekNoten(index, t, uitsluit, max) {
+    if (t.lengte < 3 || !index.noten.length) return { lijst: [], totaal: 0 };
+    var past = index.noten.map(function (n) { return notenPast(n, t); });
+    if (past.indexOf(true) < 0) return { lijst: [], totaal: 0 };
+    var treffers = [];
+    index.parfums.forEach(function (p) {
+      if (!p.nt || uitsluit[p.id]) return;
+      var nAcc = p.nt[0], beste = -1;
+      for (var k = 1; k < p.nt.length; k++) {
+        if (past[p.nt[k]]) { beste = k - 1 < nAcc ? k - 1 : 10 + k - 1 - nAcc; break; }   // een kenmerk (zoet, houtig) gaat voor een noot
+      }
+      if (beste > -1) treffers.push([beste, p]);
+    });
+    treffers.sort(function (x, y) {
+      return x[0] - y[0] || (x[1].naamA.length - y[1].naamA.length) || (x[1].sleutel < y[1].sleutel ? -1 : x[1].sleutel > y[1].sleutel ? 1 : x[1].i - y[1].i);
+    });
+    return { lijst: treffers.slice(0, max).map(function (x) { return x[1]; }), totaal: treffers.length };
   }
 
   function termVan(term) {
@@ -155,14 +224,20 @@
     var o = opties || {};
     var maxP = o.maxParfums || 6, maxG = o.maxGidsen || 3, maxM = o.maxMerken || 1;
     var t = termVan(term);
-    var leeg = { parfums: [], totaal: 0, merken: [], gidsen: [], leeg: true, bedoelJe: null, term: String(term == null ? '' : term).trim() };
+    var leeg = { parfums: [], totaal: 0, merken: [], gidsen: [], tips: [], noten: [], notenTotaal: 0, leeg: true, bedoelJe: null, term: String(term == null ? '' : term).trim() };
     if (t.lengte < 2 && t.b.length < 2) return leeg;
     var alle = zoekParfums(index, t);
     var parfums = alle.slice(0, maxP);
     var merken = zoekMerken(index, t, maxM).filter(function (m) { return m.aantal > parfums.length; });
     var gidsen = zoekGidsen(index, t, maxG);
-    var res = { parfums: parfums, totaal: alle.length, merken: merken, gidsen: gidsen, term: leeg.term };
-    res.leeg = !parfums.length && !merken.length && !gidsen.length;
+    var tips = zoekTips(index, term, !alle.length);
+    // een lijstje of gids dat al als regel bovenaan staat, hoeft niet nog eens in "Gidsen en lijstjes"
+    gidsen = gidsen.filter(function (g) { return !tips.some(function (t) { return t.pad === g.pad; }); });
+    var gezien = {};
+    alle.forEach(function (p) { gezien[p.id] = 1; });
+    var nt = zoekNoten(index, t, gezien, o.maxNoten || (alle.length >= maxP ? 3 : 5));
+    var res = { parfums: parfums, totaal: alle.length, merken: merken, gidsen: gidsen, tips: tips, noten: nt.lijst, notenTotaal: nt.totaal, term: leeg.term };
+    res.leeg = !parfums.length && !merken.length && !gidsen.length && !tips.length && !nt.lijst.length;
     res.bedoelJe = res.leeg ? bedoelJe(index, term) : null;
     return res;
   }
@@ -184,10 +259,27 @@
     kandidaten.forEach(function (p) { rang[p.id] = groepVan(p, t); });
     sorteer(kandidaten, function (p) { return rang[p.id]; });
     var parfums = kandidaten.slice(0, maxP);
-    return { parfums: parfums, totaal: kandidaten.length, merken: [], gidsen: [], leeg: !parfums.length, bedoelJe: null, term: strikt.term, zacht: true };
+    return { parfums: parfums, totaal: kandidaten.length, merken: [], gidsen: [], tips: [], noten: [], notenTotaal: 0, leeg: !parfums.length, bedoelJe: null, term: strikt.term, zacht: true };
   }
 
-  /* "Bedoel je Chanel?": de term lijkt op een merk, hooguit twee letters verschil (Levenshtein). Termen korter dan vier letters raden we niet. */
+  /* Afstand met omwisselen van twee naburige letters als één fout ("chanle" is Chanel min één). */
+  function afstand(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        var kost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + kost);
+        if (i > 1 && j > 1 && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  /* "Bedoel je Chanel?": de term lijkt echt op een merk. Een fout (een letter erbij, weg, anders of twee omgewisseld), bij termen van
+     acht letters of meer twee. Dezelfde eerste letter, en minstens vijf letters; alleen "diro" voor Dior mag met vier, omdat het dezelfde
+     letters zijn. Anders wijst een gewoon woord ("moeder", "baas", "zoete") naar een merk waar het niets mee te maken heeft. */
   function bedoelJe(index, term) {
     var t = termVan(term);
     var kandidaten = [t.a.replace(/ /g, '')].concat(t.wa.filter(function (w) { return w.length >= 4; }));
@@ -196,9 +288,11 @@
       var namen = [m.a.replace(/ /g, '')].concat(m.w.filter(function (w) { return w.length >= 4; }));
       kandidaten.forEach(function (k) {
         if (k.length < 4) return;
-        var max = 2;
+        var max = k.length >= 8 ? 2 : 1;
         namen.forEach(function (n) {
-          var d = levenshtein(k, n);
+          if (n.charAt(0) !== k.charAt(0) || Math.abs(n.length - k.length) > max) return;
+          if (k.length === 4 && k.split('').sort().join('') !== n.split('').sort().join('')) return;
+          var d = afstand(k, n);
           if (d > 0 && d <= max && d < besteAfstand) { besteAfstand = d; beste = m; }
         });
       });
@@ -215,6 +309,6 @@
 
   return {
     normaliseer: normaliseer, kaal: kaal, levenshtein: levenshtein, bouwIndex: bouwIndex,
-    zoek: zoek, zoekZacht: zoekZacht, bedoelJe: bedoelJe, parfumsVanMerk: parfumsVanMerk
+    zoek: zoek, zoekZacht: zoekZacht, zoekTips: zoekTips, bedoelJe: bedoelJe, parfumsVanMerk: parfumsVanMerk
   };
 });

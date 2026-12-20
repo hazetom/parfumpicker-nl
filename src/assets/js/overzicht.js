@@ -538,6 +538,17 @@
   });
   breed.addEventListener ? breed.addEventListener('change', zetSituaties) : breed.addListener(zetSituaties);
   zetSituaties();
+  // Een link als /voor-haar/#sit-moeder (bijvoorbeeld uit het zoeken) kiest die situatie en brengt hem in beeld, ook als het een tab is.
+  function situatieUitAdres() {
+    const m = /^#sit-([a-z0-9-]+)$/.exec(location.hash);
+    if (!m || !sitKnoppen.some(k => k.dataset.sitKnop === m[1])) return;
+    sitGekozen = m[1]; zetSituaties();
+    const kop = document.getElementById('sit-' + m[1]);
+    const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (kop) requestAnimationFrame(() => kop.scrollIntoView({ block: 'start', behavior: stil ? 'auto' : 'smooth' }));
+  }
+  situatieUitAdres();
+  addEventListener('hashchange', situatieUitAdres);
 
   /* ---------- vragen ---------- */
   document.querySelectorAll('.ov-faq details[data-faq]').forEach(d => d.addEventListener('toggle', () => {
