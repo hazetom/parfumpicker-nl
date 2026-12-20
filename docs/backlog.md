@@ -32,8 +32,19 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 - "Voor mezelf" vraagt niet naar geslacht. Proef ronde 1.
 - Gidsen: de geuren staan nu bovenaan ("In deze gids") en onderaan ("Genoemd in deze gids"). Onderzoek of één van de twee weg kan zonder kliks te verliezen.
 - Op de telefoon (360 tot 479 px) valt het woordmerk ParfumPicker in de kop weg naast de knop Keuzehulp. Kijk in Umami of de knop gebruikt wordt; anders het woordmerk terug.
+- Zoeken met twee woorden ("frisse geur voor man", "valentijn vriend") kiest voor de tweede groep altijd de regel voor haar. Kies de regel die bij de persoon past. Review zoeken.
+- Zoeken op een onbekende flanker ("sauvage intense", "boss bottled intense") geeft alleen een losse-woordtip. Val dan terug op de naam. Review zoeken.
+- "50 ml" in het zoekveld wijst naar het lijstje tot € 50. Woorden die nog ontbreken: herenparfum, damesparfum, ysl, tikfouten als vanile en moder. Review zoeken.
+- Direct openen van /voor-hem/#sit-collega en /faq/#belgie op de telefoon verspringt eerst (de pagina springt naar het blok). Review zoeken.
+- `faq-open` telt mee als /faq/#belgie vanzelf opengaat. Niet tellen of in metingen.md zetten. Review zoeken.
+- A/B: bezoekers bij wie de browser niets kan bewaren zitten altijd in a en tellen mee. Voor hen geen ab-weergave sturen. Review zoeken.
+- Geurverhalen: 94 van de 230 openen met "… in de topnoten" en 112 gebruiken "als basisnoot". Varieer. Sommige zeggen dat je een middennoot meteen ruikt, terwijl de uitlegregel "na een tijdje" zegt (gucci-bloom, kenzo-homme, vr-bonbon, mugler-alien). Kromme zinnen bij giorgio-armani-acqua-di-gioia, elie-saab-girl-of-now-forever, versace-eros-edt. Review noten.
+- "cardamom" op de uitslag wordt niet vertaald (NOOT_WOORD). Review noten.
+- Kop op 320 px is 6 px te breed; op Home vanaf 1000 px staat het menu dichter op het logo dan elders. Review paden.
+- Acqua di Giò EDP: na de volgende feedrun nakijken of de goede foto er staat (nieuwe listing BP_1340905). armani-adg-profondo staat in de data als EDT, maar Profondo is een EDP. Bouwer 3.
 
 ## Eerst naar Tom
 
 - **Over ons zonder gezicht.** Eén zin over wie ParfumPicker maakt. Audit 3.13. Tom beslist wat er over hem op de site komt.
+- **Zoekwoord meetellen.** Als zoeken niets oplevert, tellen we nu alleen dat het niets opleverde. Het woord zelf meesturen (ingekort, zonder mailadressen en nummers) laat zien wat bezoekers missen, maar raakt de privacy van bezoekers en vraagt een zin op de privacypagina. Klaar om aan te zetten: `ZOEKWOORD_METEN` in zoekveld.js.
 - **België.** Bezorgt ICI Paris XL Nederland naar België? Tom of Iris via AWIN nagaan; daarna de FAQ-regel aanscherpen. Audit 2.8.
