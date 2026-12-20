@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Gidsen: het overzicht /gidsen/ en elke gids (docs/plan-indeling.md).
+   Komt bij de bouw achter style.css en vóór overzicht.css en parfum.css (op naam). Die hebben ook regels voor
+   het parfumkaartje (.pk); daarom staat hier steeds .gids-genoemd of .gids-kaart ervoor.
+   ========================================================================== */
+
+/* ---------- Overzicht ---------- */
+.go-kop { font: 400 30px/1.08 var(--display); letter-spacing: -.012em; margin-top: 56px; }
+.go-kop + .go-raster { margin-top: 24px; }
+.go-groep { margin-top: 56px; }
+.go-groep .go-raster { margin-top: 20px; }
+@media (min-width: 900px) {
+  .go-kop { font-size: 40px; margin-top: 80px; }
+  .go-kop + .go-raster { margin-top: 32px; }
+  .go-groep { margin-top: 80px; }
+}
+
+/* ---------- Een gids ---------- */
+.gids-boven .leestijd { font-variant-numeric: tabular-nums; }
+.gids-lijf { padding-bottom: 8px; }
+
+/* In het kort: drie punten boven de tekst */
+.gids-kort {
+  max-width: 40rem; margin-bottom: 36px; padding: 20px 22px 22px;
+  background: var(--sand); border-radius: var(--r-rij); border-left: 3px solid var(--gold);
+}
+.gids-kort h2 { font: 800 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
+.gids-kort ul { display: grid; gap: 10px; padding-left: 1.2em; list-style: disc; }
+.gids-kort li { font-size: 16.5px; line-height: 1.5; }
+.gids-kort li::marker { color: var(--gold); }
+
+/* Het vlak naar de keuzehulp, midden in de tekst */
+.leestekst .gids-vlak {
+  margin-block: 2.2em; padding: 24px 22px 26px; background: var(--ink); color: var(--cream); border-radius: var(--r-kaart);
+}
+.leestekst .gids-vlak h2 { font: 400 28px/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 10px; color: var(--cream); }
+.leestekst .gids-vlak p { font-size: 16.5px; line-height: 1.55; color: rgba(252, 250, 246, .82); margin: 0 0 18px; }
+.leestekst .gids-vlak .knop { background: var(--cream); color: var(--ink); text-decoration: none; font-weight: 700; }
+.leestekst .gids-vlak .knop:hover { background: var(--white); }
+@media (min-width: 900px) {
+  .leestekst .gids-vlak { padding: 32px 36px 34px; }
+  .leestekst .gids-vlak h2 { font-size: 34px; }
+}
+
+/* [[parfum:id]]: een liggend kaartje in de tekst */
+.leestekst .gids-kaart { list-style: none; padding: 0; margin-block: 1.6em; }
+.leestekst .gids-kaart .pk {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "foto tekst" "knop knop"; gap: 0 18px;
+  padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-rij);
+}
+.leestekst .gids-kaart .pk-foto { grid-area: foto; margin: 0; }
+.leestekst .gids-kaart .pack { margin: 0; }
+.leestekst .gids-kaart .pk-tekst { grid-area: tekst; align-self: center; }
+.leestekst .gids-kaart .pk-tekst p { margin: 0; }
+.leestekst .gids-kaart .pk-naam { font-size: 18px; margin: 2px 0 4px; }
+.leestekst .gids-kaart .pk-naam a { text-decoration: none; }
+.leestekst .gids-kaart .pk-kort { font-size: 15px; line-height: 1.45; }
+.leestekst .gids-kaart .pk-knop { grid-area: knop; margin-top: 14px; color: var(--white); text-decoration: none; }
+.leestekst .gids-kaart .pk-label { top: 6px; left: 6px; font-size: 10.5px; padding: 4px 7px; }
+@media (min-width: 560px) {
+  .leestekst .gids-kaart .pk { grid-template-columns: 120px minmax(0, 1fr) auto; grid-template-areas: "foto tekst knop"; align-items: center; }
+  .leestekst .gids-kaart .pk-knop { margin-top: 0; }
+}
+
+/* Genoemd in deze gids: de kaartjes met knop, op zand */
+.gids-vergoeding { margin: -10px 0 22px; }
+.gids-genoemd { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; padding-bottom: 6px; }
+.gids-genoemd::-webkit-scrollbar { display: none; }
+.gids-genoemd > li { scroll-snap-align: start; min-width: 0; }
+.gids-genoemd .pk .pack { background: var(--cream); }
+.gids-genoemd .pk .pk-naam { overflow-wrap: anywhere; }
+.gids-prijsdatum { margin-top: 18px; font-size: 14px; color: var(--ink-muted); }
+@media (min-width: 600px) { .gids-genoemd { grid-auto-columns: 40%; } }
+@media (min-width: 900px) {
+  .gids-genoemd { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; overflow: visible; }
+}
+@media (min-width: 1200px) {
+  .gids-genoemd:has(> li:nth-child(4)):not(:has(> li:nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -5,6 +5,9 @@ minuten: 5
 uitgelicht: nee
 foto: hand-flesje
 datum: 2026-12-19
+soort: uitleg
+voor: iedereen
+samenvatting: In een eau de parfum zit meer geurolie dan in een eau de toilette. Je ruikt het meestal langer. | Soms ruikt de eau de parfum echt anders, niet alleen sterker. | Voor overdag en op kantoor is een eau de toilette makkelijk, voor de hele dag of de avond een eau de parfum.
 ---
 
 Je staat in de parfumerie, je weet welke geur je wilt, en dan blijken er drie flessen van te zijn. Eau de toilette, eau de parfum en soms ook nog parfum of elixir. Ze lijken op elkaar, maar ze ruiken niet altijd hetzelfde en ze kosten ook niet hetzelfde.

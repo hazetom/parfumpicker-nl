@@ -25,7 +25,7 @@ const klein = Z.bouwIndex({
     ['jpg-lm', 'Le Mâle', 'Jean-Paul Gaultier', 'h', 6000, ''],
     ['armaf-cdn', 'Club de Nuit Intense Man', 'Armaf', 'h', 2500, '']
   ],
-  g: [['Wat is het verschil tussen EDT en EDP?', 'cadeau-inspiratie/edt-edp/', 'g'], ['Warme geuren voor de winter', 'lijstjes/warm/', 'l'], ['Parfum tot 50 euro', 'lijstjes/50/', 'l']]
+  g: [['Wat is het verschil tussen EDT en EDP?', 'gidsen/edt-edp/', 'g'], ['Warme geuren voor de winter', 'lijstjes/warm/', 'l'], ['Parfum tot 50 euro', 'lijstjes/50/', 'l']]
 });
 const ids = r => r.parfums.map(p => p.id);
 

@@ -18,7 +18,7 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `tip-boven-budget` | geen | klik op de tip iets boven het budget | `uitslag.js`, `tip()` |
 | `vergelijkbaar` | geen | klik op een vergelijkbare geur op een parfumpagina | `fles_kaart_html(event=...)` in build.py |
 | `kaart-lijstje` | geen | klik op foto of naam van een parfumkaartje in een lijstje, ook bij Onze keuze uit dit lijstje | `parfum_kaart_html(event="kaart-lijstje")` en `build_lijstjes()` in build.py |
-| `kaart-gids` | geen | klik op een parfumkaartje onder "Genoemd in dit artikel" in een gids | `fles_kaart_html(event=...)` in build.py |
+| `kaart-gids` | geen | klik op foto of naam van een parfumkaartje in een gids: onder Genoemd in deze gids of als kaartje in de tekst (`[[parfum:id]]`) | `parfum_kaart_html(event="kaart-gids")` in `build_gidsen()` |
 | `video-afgespeeld` | `start` (`vanzelf` als de video begon doordat hij in beeld kwam, `zelf` als de bezoeker op afspelen drukte) | de uitlegvideo op Home speelt, hooguit één keer per paginabezoek | `uitleg.js` |
 | `link-gekopieerd` | geen | op Link kopiëren in de uitslag gedrukt | `uitslag.js`, `kopieer()` |
 | `zoek-gekozen` | `soort` (`parfum`, `merk`, `gids`, `lijstje`) | klik, tik of Enter op een regel in de lijst van het zoekveld (kop, menuscherm op de telefoon, 404). `merk` is de regel "Alle geuren van Dior". Nooit de zoekterm zelf, en niet als er niets gevonden is | `zoekveld.js`, `meet()` |
@@ -69,6 +69,7 @@ Let op: AWIN beschrijft `clickref` nergens apart voor `pclick.php`-links (de pro
 | `voor-haar`, `voor-hem` | de knop op elk parfumkaartje op Voor haar en Voor hem (bekende namen en alle geuren) |
 | `lijstje` | de knop op elk parfumkaartje in een lijstje (`/lijstjes/{slug}/`) |
 | `lijstje-keuze` | de knop bij Onze keuze uit dit lijstje (alleen als het lijstje `eerste_keuze` heeft) |
+| `gids` | de knop op een parfumkaartje in een gids (`/gidsen/{slug}/`), onder Genoemd in deze gids of in de tekst |
 
 De knoppen boven, in het koopblok en in de koopbalk volgen allemaal de gekozen maat, elk met hun eigen plek (`maat.js` zet de clickref opnieuw met `PPMeet.winkelLink`). Komt er een winkellink bij, geef hem dan een eigen plek (bijvoorbeeld `lijstje`) via `winkel_link(url, plek)` in build.py of `PPMeet.winkelLink(url, plek)` in JavaScript.
 

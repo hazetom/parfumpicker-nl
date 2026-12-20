@@ -5,6 +5,9 @@ minuten: 4
 uitgelicht: nee
 foto: cadeau-openen
 datum: 2026-12-19
+soort: na-het-kopen
+voor: iedereen
+samenvatting: Draag de geur eerst een middag: na een uur ruikt het vaak anders. | Wil je ruilen, laat de doos dan dicht en zoek de bon. | Weggeven, verkopen of op een sjaal spuiten kan ook.
 ---
 
 De feestdagen zijn voorbij en in je badkamer staat een fles parfum die je cadeau kreeg. Een mooie fles, met zorg uitgezocht. Maar elke keer dat je eraan ruikt, weet je: deze ga ik niet dragen.

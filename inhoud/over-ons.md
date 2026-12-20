@@ -12,7 +12,7 @@ Vul je in wat iemand nu draagt, dan zoeken we geuren die daar dichtbij liggen. W
 
 ## Geur blijft persoonlijk
 
-Een garantie geven we niet. Geur blijft persoonlijk, en wat de een heerlijk vindt, vindt de ander te zoet. Maar je kiest niet meer blind. Je weet waarom een parfum past, hoe het ruikt en wat je kunt verwachten. De kans dat het goed valt, is daardoor een stuk groter. En zit je er toch naast, dan lees je in onze gids [wat je doet met een parfum dat niet bevalt](/cadeau-inspiratie/parfum-gekregen-niet-lekker/).
+Een garantie geven we niet. Geur blijft persoonlijk, en wat de een heerlijk vindt, vindt de ander te zoet. Maar je kiest niet meer blind. Je weet waarom een parfum past, hoe het ruikt en wat je kunt verwachten. De kans dat het goed valt, is daardoor een stuk groter. En zit je er toch naast, dan lees je in onze gids [wat je doet met een parfum dat niet bevalt](/gidsen/parfum-gekregen-niet-lekker/).
 
 Naast de keuzehulp vind je op de site gidsen en lijstjes: hoe je een cadeau kiest, wat de woorden op het etiket betekenen en welke geuren bij een winterdag of een werkdag passen.
 

@@ -5,6 +5,9 @@ minuten: 5
 uitgelicht: ja
 foto: cadeau-pakjes
 datum: 2026-12-19
+soort: cadeau
+voor: iedereen
+samenvatting: Kies iets fris of zacht, niet te zoet en niet te zwaar. | Neem een kleine fles en zorg dat ruilen kan. | Weet je iets over de persoon, gebruik dat dan: fris, houtig of een zachte bloemengeur.
 ---
 
 Een kerstcadeau voor de collega met wie je weleens koffie drinkt. Iets voor de nieuwe vriendin van je broer. Een bedankje voor de buurvrouw die een week op je kat paste. Parfum voelt persoonlijker dan een cadeaubon en is feestelijker dan een fles wijn. Alleen weet je eigenlijk niet wat ze lekker vinden.

@@ -4,7 +4,7 @@ Een gids schrijven is een tekstbestand toevoegen. Je hoeft geen Python te kennen
 
 ## Een gids
 
-1. Maak een bestand in `inhoud/artikelen/`. De bestandsnaam is het webadres: `parfum-voor-moederdag.md` wordt `/cadeau-inspiratie/parfum-voor-moederdag/`. Gebruik kleine letters en streepjes.
+1. Maak een bestand in `inhoud/artikelen/`. De bestandsnaam is het webadres: `parfum-voor-moederdag.md` wordt `/gidsen/parfum-voor-moederdag/`. Gebruik kleine letters en streepjes.
 2. Zet bovenaan een kop tussen twee `---`-regels:
 
 ```
@@ -20,6 +20,20 @@ datum: 2026-12-18
 
 3. Schrijf daaronder de tekst. Alle velden zijn verplicht, behalve `foto`. `uitgelicht: ja` zet de gids bovenaan; doe dat maar bij een.
 
+Drie velden mogen erbij, ze zijn niet verplicht:
+
+```
+soort: cadeau
+voor: iedereen
+samenvatting: Eerste punt. | Tweede punt. | Derde punt.
+```
+
+- `soort` is `cadeau`, `uitleg` of `na-het-kopen`. Op `/gidsen/` komen de gidsen in groepen zodra elke soort er minstens twee heeft. Tot die tijd staan ze in één rij, de nieuwste eerst. Onder een gids staan bij Lees ook eerst gidsen van dezelfde soort.
+- `voor` is `haar`, `hem` of `iedereen` (leeg is iedereen). Bij haar of hem staat dat bij de knop naar de keuzehulp al ingevuld.
+- `samenvatting` wordt het blok In het kort boven de tekst: hooguit drie punten, gescheiden door `|`. Zonder samenvatting is er geen blok.
+
+De oude adressen `/cadeau-inspiratie/...` sturen door naar `/gidsen/...` (zie `data/doorverwijzingen.json`). Een nieuwe gids hoeft daar niet bij.
+
 ## Opmaak
 
 - Een lege regel tussen alinea's.
@@ -29,6 +43,9 @@ datum: 2026-12-18
 - Link naar een parfum: `[Acqua di Giò](parfum:armani-acqua-di-gio)`. Het id staat in `data/parfums.jsonl`. Een onbekend id geeft bij het bouwen een foutmelding met je bestandsnaam.
 - Link naar de keuzehulp: `[keuzehulp](home)`.
 - Link naar een andere pagina: `[tekst](https://...)`.
+- Een parfum als kaartje in de tekst, met foto, prijs en knop: zet `[[parfum:armani-acqua-di-gio]]` op een eigen regel. Is hij nu niet te koop, dan staat er "Nu niet te koop" en geen knop.
+- Het vlak "Laat de keuzehulp meedenken" met de knop: zet `[[keuzehulp]]` op een eigen regel, één keer per gids. Laat je het weg, dan zet de site het vlak voor de derde tussenkop (of aan het eind als er minder koppen zijn).
+- Parfums die je noemt en die te koop zijn, staan onder de gids nog eens bij Genoemd in deze gids (hooguit zes).
 
 ## Een lijstje
 

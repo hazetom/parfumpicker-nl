@@ -5,6 +5,9 @@ minuten: 4
 uitgelicht: nee
 foto: fris-citrus
 datum: 2026-12-19
+soort: uitleg
+voor: iedereen
+samenvatting: Wij delen geuren in vier families in: bloemig, amber, fris en houtig. | Amber is warm, met vanille en kruiden. Fris is licht, houtig droog en rustig. | De meeste geuren zitten ertussenin. Wij kiezen de familie die je het meest ruikt.
 ---
 
 In de parfumerie vraagt een medewerker wat voor geur je zoekt, en je weet het niet goed te zeggen. Je herkent het als je het ruikt, maar je hebt er geen woorden voor. Dat heeft bijna iedereen.

@@ -5,6 +5,9 @@ minuten: 5
 uitgelicht: nee
 foto: avond-bureaulamp
 datum: 2026-12-19
+soort: uitleg
+voor: iedereen
+samenvatting: Een frisse geur ben je sneller kwijt dan een geur met hout, hars of vanille. | Spuit op een ingesmeerde, warme huid en wrijf niet. | Je neus went aan je eigen parfum. Anderen ruiken het vaak nog.
 ---
 
 Je spuit 's ochtends twee keer, en een uur later ruik je er zelf niets meer van. Bij je collega ruik je haar parfum de hele dag. Ligt het aan het parfum, aan jou of aan hoe je het opspuit?

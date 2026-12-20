@@ -82,7 +82,7 @@ let server;
     const { c, p } = await nieuw(b, 1280);
     await p.goto(U + '/');
     await p.route('**/parfums/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
-    await p.route('**/cadeau-inspiratie/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
+    await p.route('**/gidsen/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
     await p.route('**/lijstjes/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
     const veld = p.locator('.zoek-kop .zoek-invoer');
     await veld.click(); await p.keyboard.type('sauvage'); await p.waitForTimeout(500);

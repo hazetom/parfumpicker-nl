@@ -103,6 +103,22 @@ def markdown_naar_html(tekst, bestand="?"):
             continue
         if s.startswith("<!--") and s.endswith("-->"):
             continue
+        # Een regel met alleen [[parfum:id]] wordt een klein kaartje in de tekst, [[keuzehulp]] het vlak met de knop naar de keuzehulp.
+        # build.py vult ze in ({{KAART:id}} en {{KEUZEHULP}}).
+        blok = re.fullmatch(r"\[\[\s*(parfum\s*:\s*([^\]\s]+)|keuzehulp)\s*\]\]", s)
+        if blok:
+            sluit_alinea()
+            sluit_lijst()
+            if blok.group(2):
+                pid = blok.group(2)
+                if pid not in _parfum_ids():
+                    fout(bestand, f"onbekend parfum-id '{pid}' in [[parfum:{pid}]]")
+                uit.append("{{KAART:%s}}" % pid)
+            else:
+                uit.append("{{KEUZEHULP}}")
+            continue
+        if s.startswith("[[") and s.endswith("]]"):
+            fout(bestand, f"onbekende regel '{s}': gebruik [[parfum:id]] of [[keuzehulp]]")
         k = re.match(r"(#{1,6})\s+(.*)$", s)
         if k:
             sluit_alinea()
@@ -134,6 +150,7 @@ def markdown_naar_html(tekst, bestand="?"):
 
 
 _VERPLICHT = ("titel", "kort", "minuten", "uitgelicht", "datum")
+SOORTEN = ("cadeau", "uitleg", "na-het-kopen")   # de groepen op /gidsen/
 
 
 def _laad_artikel(pad):
@@ -153,6 +170,17 @@ def _laad_artikel(pad):
         fout(bestand, f"'datum' moet er zo uitzien: 2026-12-18, hier staat '{kop['datum']}'")
     if not tekst:
         fout(bestand, "onder de kop staat geen tekst")
+    soort = kop.get("soort", "").strip().lower()
+    if soort and soort not in SOORTEN:
+        fout(bestand, f"'soort' is {', '.join(SOORTEN)} of leeg, hier staat '{kop['soort']}'")
+    voor = kop.get("voor", "").strip().lower() or "iedereen"
+    if voor not in ("haar", "hem", "iedereen"):
+        fout(bestand, f"'voor' is haar, hem of iedereen, hier staat '{kop['voor']}'")
+    samenvatting = [x.strip() for x in kop.get("samenvatting", "").split("|") if x.strip()]
+    if len(samenvatting) > 3:
+        fout(bestand, "'samenvatting' heeft hooguit drie punten, gescheiden door |")
+    if tekst.count("[[keuzehulp]]") > 1:
+        fout(bestand, "[[keuzehulp]] mag maar één keer in een gids staan")
     return {
         "slug": slug,
         "title": kop["titel"],
@@ -161,6 +189,8 @@ def _laad_artikel(pad):
         "uitgelicht": uitgelicht == "ja",
         "foto": kop.get("foto", ""),
         "datum": kop["datum"],
+        # nieuw sinds 20 december 2026, alle drie optioneel (zie inhoud/LEESMIJ.md)
+        "soort": soort, "voor": voor, "samenvatting": [_inline(x, bestand) for x in samenvatting],
         "body": "\n" + markdown_naar_html(tekst, bestand) + "\n",
     }
 

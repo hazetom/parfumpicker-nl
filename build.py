@@ -13,7 +13,7 @@ AANBOD_FILE = os.path.join(ROOT, "data", "aanbod.json")
 SITE_URL = "https://parfumpicker.nl"
 DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
-GIDS_PAD = "/cadeau-inspiratie/"
+GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
 ASSET_VERSION = "2026-12-20-nacht-e3b-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
@@ -1977,7 +1977,7 @@ def staat_ook_in_html(p, base):
         if any(x["id"] == p["id"] for x, _m in l["parfums"]):
             rij.append(("Lijstje", l["title"], rel(f'/lijstjes/{l["slug"]}/', base), "naar-lijstje"))
     for a in artikelen.ARTIKELEN:
-        if "{{PARFUM:" + p["id"] + "}}" in a["body"]:
+        if "{{PARFUM:" + p["id"] + "}}" in a["body"] or "{{KAART:" + p["id"] + "}}" in a["body"]:
             rij.append(("Gids", a["title"], rel(f'{GIDS_PAD}{a["slug"]}/', base), "naar-gids"))
     if not rij:
         return ""
@@ -2667,66 +2667,145 @@ def build_lijstjes():
         write_page(path, base_page(f'{l["title"]} | ParfumPicker.nl', f'{l["kort"]} {n} geuren met foto en prijs.', content, path, active_nav="lijstjes",
                                    scripts=("meet.js", "lijst.js"), ld=[breadcrumb_ld(("Lijstjes", "/lijstjes/"), (l["title"], path)), lijst_ld]))
 
-# ---------- artikelen ----------
-def build_cadeau_inspiratie():
+# ---------- gidsen (/gidsen/, tot 20 december 2026 /cadeau-inspiratie/) ----------
+GIDS_SOORTEN = [("cadeau", "Een parfum als cadeau"), ("uitleg", "Parfum begrijpen"), ("na-het-kopen", "Als het cadeau er is")]
+
+def _anker(tekst):
+    t = sorteersleutel(re.sub(r"<[^>]+>", "", tekst))
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60] or "deel"
+
+def gids_kaart_in_tekst(pid, base):
+    """[[parfum:id]] in een gids: een liggend parfumkaartje in de tekst. Niet te koop: zonder knop, met 'Nu niet te koop'."""
+    pid = ID_ALIAS.get(pid, pid)
+    if pid not in BY_ID:
+        raise SystemExit(f"gids: onbekend parfum {pid} in [[parfum:{pid}]]")
+    return (f'<ul class="gids-kaart" role="list">'
+            f'{parfum_kaart_html(BY_ID[pid], base, "gids", blok=None, event="kaart-gids", kop="p", klasse_extra="pk--liggend")}</ul>')
+
+def keuzehulp_vlak(a, base):
+    """[[keuzehulp]] in een gids: vlak met kop, zin en knop. Heeft de gids voor: haar of hem, dan staat dat al ingevuld."""
+    wie = a.get("voor") if a.get("voor") in ("haar", "hem") else ""
+    href = keuzehulp_href(base, wie, "gids") if wie else rel("/", base) + "?van=gids#vak"
+    return (f'<aside class="gids-vlak" aria-labelledby="gids-vlak-kop"><h2 id="gids-vlak-kop">Laat de keuzehulp meedenken</h2>'
+            f'<p>Vertel wat je weet over de persoon voor wie je zoekt. Daarna zie je welke geur we zouden nemen, en waarom.</p>'
+            f'<a class="knop" href="{href}">Start de keuzehulp {icon("arrow")}</a></aside>')
+
+def gids_tekst(a, base):
+    """De tekst van een gids: links ingevuld, kaartjes in de tekst, het keuzehulpvlak (vlak voor de derde tussenkop als de
+    schrijver het niet zelf neerzette, anders aan het eind) en een id op elke tussenkop. Geeft (html, [(id, kop)])."""
+    t = artikel_body(a, base)
+    t = re.sub(r"(?:<p>)?\{\{KAART:([^}]+)\}\}(?:</p>)?", lambda m: gids_kaart_in_tekst(m.group(1), base), t)
+    if "{{KEUZEHULP}}" not in t:
+        koppen = [m.start() for m in re.finditer(r"<h2>", t)]
+        if len(koppen) >= 3:
+            t = t[:koppen[2]] + "{{KEUZEHULP}}\n" + t[koppen[2]:]
+        else:
+            t += "\n{{KEUZEHULP}}"
+    t = re.sub(r"(?:<p>)?\{\{KEUZEHULP\}\}(?:</p>)?", lambda m: keuzehulp_vlak(a, base), t, count=1)
+    inhoud, gebruikt = [], set()
+    def kop(m):
+        anker = _anker(m.group(1))
+        while anker in gebruikt:
+            anker += "-2"
+        gebruikt.add(anker)
+        inhoud.append((anker, m.group(1)))
+        return f'<h2 id="{anker}">{m.group(1)}</h2>'
+    t = re.sub(r"<h2>(.*?)</h2>", kop, t)
+    return t, inhoud
+
+def gids_parfums(a):
+    """De parfums die een gids noemt (in een link of als kaartje), in volgorde, zonder dubbele."""
+    ids = []
+    for pid in re.findall(r"\{\{(?:PARFUM|KAART):([^}]+)\}\}", a["body"]):
+        pid = ID_ALIAS.get(pid, pid)
+        if pid in BY_ID and pid not in ids:
+            ids.append(pid)
+    return ids
+
+def lees_ook_gidsen(a, n=2):
+    """Eerst gidsen met dezelfde soort en een voor die past (iedereen past bij alles), daarna de nieuwste."""
+    def past(x):
+        if not (a.get("soort") and x.get("soort") == a.get("soort")):
+            return False
+        return "iedereen" in (x.get("voor", "iedereen"), a.get("voor", "iedereen")) or x.get("voor") == a.get("voor")
+    andere = sorted((x for x in ARTICLES if x is not a), key=lambda x: x["datum"], reverse=True)
+    return sorted(andere, key=lambda x: not past(x))[:n]
+
+def build_gidsen():
     path = GIDS_PAD
     base = depth_base(path)
-    eerste = next((a for a in ARTICLES if a.get("uitgelicht")), ARTICLES[0])
-    rest = [a for a in ARTICLES if a is not eerste]
-    def kaart(a, kbase, groot=False):
-        foto = foto_html(a["foto"], "(min-width: 900px) 60vw, 100vw" if groot else "(min-width: 900px) 30vw, 100vw", kbase) if a.get("foto") else ""
-        return f'''<a class="art-kaart{" art-kaart--groot" if groot else ""}" href="{rel(GIDS_PAD + a["slug"] + "/", kbase)}">
-  <span class="art-kaart-foto">{foto}</span>
-  <span class="art-kaart-tekst">{'<span class="rubriek">Uitgelicht</span>' if groot else ""}<span class="art-kaart-titel">{esc(a["title"])}</span><span class="art-kaart-kort">{esc(a["excerpt"])}</span><span class="leestijd">{a["minuten"]} minuten lezen</span></span>
-</a>'''
-    kaarten = "\n".join(kaart(a, base) for a in rest)
+    if ARTICLES:
+        eerste = next((a for a in ARTICLES if a.get("uitgelicht")), ARTICLES[0])
+        rest = sorted((a for a in ARTICLES if a is not eerste), key=lambda a: a["datum"], reverse=True)
+        # Groepen op soort zodra elke groep er minstens twee heeft. Tot die tijd één raster, nieuwste eerst.
+        groepen = [(naam, [a for a in rest if a.get("soort") == s]) for s, naam in GIDS_SOORTEN]
+        gevuld = [(naam, g) for naam, g in groepen if g]
+        los = [a for a in rest if a.get("soort") not in dict(GIDS_SOORTEN)]
+        if not los and len(gevuld) > 1 and all(len(g) >= 2 for _, g in gevuld):
+            lijst_html = "\n".join(
+                f'<section class="go-groep" aria-labelledby="go-{i}"><h2 id="go-{i}" class="lo-groep-kop">{naam}</h2>'
+                f'<ul class="art-grid go-raster" role="list">{"".join(gids_kaart_html(x, base, tag="li") for x in g)}</ul></section>'
+                for i, (naam, g) in enumerate(gevuld, 1))
+        elif rest:
+            lijst_html = (f'<h2 class="go-kop">Meer gidsen</h2>'
+                          f'<ul class="art-grid go-raster" role="list">{"".join(gids_kaart_html(x, base, tag="li") for x in rest)}</ul>')
+        else:
+            lijst_html = ""
+        overzicht = f'''<section class="breed artikelen-over" aria-label="Alle gidsen">
+  {gids_kaart_html(eerste, base, groot=True)}
+  {lijst_html}
+</section>'''
+    else:
+        overzicht = f'<section class="breed artikelen-over"><p class="lede">Er staan nog geen gidsen klaar. Kijk zolang bij <a href="{rel(LIJSTJE_PAD, base)}">de lijstjes</a>.</p></section>'
     content = f'''
-{pagina_kop("Gidsen over parfum kiezen en geven", "Korte stukken voor als je een parfum zoekt, geeft of hebt gekregen. Elk te lezen in een paar minuten.", foto=foto_html("winter-bevroren-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True))}
-<section class="breed artikelen-over" aria-label="Alle gidsen">
-  {kaart(eerste, base, True)}
-  <div class="art-grid">
-{kaarten}
-  </div>
-</section>
-{slot_link_html(base, "Lijstjes met parfums om uit te kiezen", "Daar zie je meteen wat er te koop is, met foto en prijs.", "/lijstjes/", "Naar de lijstjes")}
+{pagina_kop("Gidsen over parfum kiezen en <em>geven</em>", "Korte stukken voor als je een parfum zoekt, geeft of hebt gekregen. Elk te lezen in een paar minuten.", foto=foto_html("winter-bevroren-raam", "(min-width: 900px) 40vw, 100vw", base, eager=True, alt=""))}
+{overzicht}
+{slot_link_html(base, "Lijstjes met parfums om uit te <em>kiezen</em>", "Daar zie je meteen wat er te koop is, met foto en prijs.", LIJSTJE_PAD, "Naar de lijstjes")}
 '''
     write_page(path, base_page("Gidsen over parfum kiezen en geven | ParfumPicker.nl", "Korte gidsen over parfum kiezen, geven en dragen: wat EDT en EDP betekenen, hoe lang een geur blijft hangen en wat je doet met een cadeau dat je niet lekker vindt.", content, path, active_nav="artikelen", ld=[breadcrumb_ld(("Gidsen", path))]))
 
-    for i, a in enumerate(ARTICLES):
+    _n, winkel, datum = te_koop_aantal()
+    for a in ARTICLES:
         apath = f'{GIDS_PAD}{a["slug"]}/'
         abase = depth_base(apath)
-        foto = foto_html(a["foto"], "(min-width: 900px) 40vw, 100vw", abase, eager=True) if a.get("foto") else ""
-        boven = f'<p class="kop-boven"><a class="terug-link" href="{rel(GIDS_PAD, abase)}">&larr; Alle gidsen</a><span class="leestijd">{a["minuten"]} minuten lezen</span></p>'
-        # Parfums die in de tekst voorkomen en te koop zijn, nog eens als kleine kaartjes
-        ids = []
-        for pid in re.findall(r"\{\{PARFUM:([^}]+)\}\}", a["body"]):
-            if pid in BY_ID and pid not in ids and koop_info(pid):
-                ids.append(pid)
+        foto = foto_html(a["foto"], "(min-width: 900px) 40vw, 100vw", abase, eager=True, alt="") if a.get("foto") else ""
+        boven = (f'<p class="kop-boven gids-boven"><a class="terug-link" href="{rel(GIDS_PAD, abase)}">&larr; Alle gidsen</a>'
+                 f'<span class="leestijd">{a["minuten"]} minuten lezen · bijgewerkt op <time datetime="{a["datum"]}">{datum_nl(a["datum"])}</time></span></p>')
+        tekst, koppen = gids_tekst(a, abase)
+        kort = ""
+        if a.get("samenvatting"):
+            kort = ('<aside class="gids-kort" aria-labelledby="gids-kort-kop"><h2 id="gids-kort-kop">In het kort</h2><ul>'
+                    + "".join(f"<li>{_relatief(x, abase)}</li>" for x in a["samenvatting"]) + "</ul></aside>")
+        # Genoemd in deze gids: de parfums die nu te koop zijn, hooguit zes, met knop
+        ids = [pid for pid in gids_parfums(a) if koop_info(pid)][:6]
         genoemd = ""
         if ids:
-            kaartjes = "\n".join(fles_kaart_html(BY_ID[pid], abase, event="kaart-gids") for pid in ids[:6])
+            kaartjes = "\n".join(parfum_kaart_html(BY_ID[pid], abase, "gids", blok=None, event="kaart-gids") for pid in ids)
             genoemd = f'''<section class="genoemd" aria-labelledby="genoemd-kop">
   <div class="breed">
     <h2 id="genoemd-kop" class="genoemd-kop">Genoemd in deze gids</h2>
-    <ul class="flessen flessen--klein" role="list">
+    <p class="ov-vergoeding gids-vergoeding">{VERGOEDING}</p>
+    <ul class="gids-genoemd" role="list">
 {kaartjes}
     </ul>
+    <p class="gids-prijsdatum">Prijzen van {esc(winkel)} van {datum_nl(datum)}.</p>
   </div>
 </section>'''
-        ander = [ARTICLES[(i + 1) % len(ARTICLES)], ARTICLES[(i + 2) % len(ARTICLES)]]
-        ander = [x for j, x in enumerate(ander) if x is not a and x not in ander[:j]]
-        lees_ook = f'''<section class="breed lees-ook" aria-labelledby="lees-ook-kop">
-  <h2 id="lees-ook-kop" class="genoemd-kop">Lees ook</h2>
-  <div class="lees-ook-raster">
-{chr(10).join(kaart(x, abase) for x in ander)}
-  </div>
-</section>''' if ander else ""
+        wie = a.get("voor") if a.get("voor") in ("haar", "hem") else ""
+        lijstjes_hier = sorted(nieuwste_lijstjes(), key=lambda l: not (wie and lijstje_voor(l) == wie))[:1]
+        lees = lees_ook_html("Lees ook", [gids_kaart_html(x, abase) for x in lees_ook_gidsen(a)],
+                             [lijstje_kaart_html(l, abase, tag="") for l in lijstjes_hier])
+        slot = slot_html(abase, "Probeer de <em>keuzehulp</em>", "Zes korte vragen, daarna weet je welke geur past.", van="gids",
+                         query=f"voor={wie}&stap=2" if wie else "")
         acontent = f'''
 {pagina_kop(esc(a["title"]), esc(a["excerpt"]), boven, foto)}
-<div class="breed"><article class="leestekst">{artikel_body(a, abase)}</article></div>
+<div class="breed gids-lijf">
+  {kort}
+  <article class="leestekst gids-tekst">{tekst}</article>
+</div>
 {genoemd}
-{lees_ook}
-{slot_html(abase, "Probeer de keuzehulp", "Zes korte vragen, daarna weet je welke geur past.")}
+{lees}
+{slot}
 '''
         artikel_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["excerpt"],
                       "datePublished": a["datum"], "dateModified": a["datum"], "inLanguage": "nl-NL",
@@ -2742,7 +2821,7 @@ build_hoe_het_werkt()
 build_over_ons()
 build_faq()
 build_lijstjes()
-build_cadeau_inspiratie()
+build_gidsen()
 print("subpaginas geschreven")
 
 # ---------- sitemap & robots (blijven absolute site-URLs, dit is voor Google, niet voor lokaal bekijken) ----------

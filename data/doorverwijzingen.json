@@ -1,6 +1,12 @@
 {
- "_uitleg": "Oud adres naar nieuw adres, allebei als pad op de site (met een / aan het eind voor een map, of met een bestandsnaam). build.py maakt op het oude adres een kleine pagina die doorstuurt (meta refresh, canonical naar het nieuwe adres, noindex). De oude pagina staat niet in de sitemap. Staat het oude adres ook als echte pagina in de site, of bestaat het nieuwe adres niet, dan stopt de bouw met een foutmelding. Een parfum dat naar een ander parfum gaat (/parfums/oud/ naar /parfums/nieuw/) werkt ook in oude gedeelde links van de keuzehulp (?geur=oud).",
+ "_uitleg": "Oud adres naar nieuw adres, allebei als pad op de site (met een / aan het eind voor een map, of met een bestandsnaam). build.py maakt op het oude adres een kleine pagina die doorstuurt (meta refresh, canonical naar het nieuwe adres, noindex). De oude pagina staat niet in de sitemap. Staat het oude adres ook als echte pagina in de site, of bestaat het nieuwe adres niet, dan stopt de bouw met een foutmelding. Een parfum dat naar een ander parfum gaat (/parfums/oud/ naar /parfums/nieuw/) werkt ook in oude gedeelde links van de keuzehulp (?geur=oud). Sinds 20 december 2026 staan de gidsen onder /gidsen/; het oude overzicht /cadeau-inspiratie/ en elke gids die daar stond, verwijzen door. Een nieuwe gids hoeft hier niet bij. Haal je een oude gids weg, haal dan ook zijn regel hier weg (anders stopt de bouw, omdat het nieuwe adres niet meer bestaat).",
  "doorverwijzingen": {
-  "/parfums/ck-one/": "/parfums/calvin-klein-ck-one/"
+  "/parfums/ck-one/": "/parfums/calvin-klein-ck-one/",
+  "/cadeau-inspiratie/": "/gidsen/",
+  "/cadeau-inspiratie/geurfamilies-uitgelegd/": "/gidsen/geurfamilies-uitgelegd/",
+  "/cadeau-inspiratie/hoe-lang-blijft-parfum-ruiken/": "/gidsen/hoe-lang-blijft-parfum-ruiken/",
+  "/cadeau-inspiratie/parfum-cadeau-kiezen-zonder-kennis/": "/gidsen/parfum-cadeau-kiezen-zonder-kennis/",
+  "/cadeau-inspiratie/parfum-gekregen-niet-lekker/": "/gidsen/parfum-gekregen-niet-lekker/",
+  "/cadeau-inspiratie/wat-betekent-edt-edp-parfum/": "/gidsen/wat-betekent-edt-edp-parfum/"
  }
 }
