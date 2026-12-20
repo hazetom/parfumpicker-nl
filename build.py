@@ -229,11 +229,13 @@ def meet_attr(event):
     return f' data-umami-event="{event}"' if event else ""
 
 def fles_kaart_html(p, base, tag="li", event=None):
-    """Een kaartje met productfoto, merk, naam en prijs vanaf (Home, Voor haar, Voor hem, vergelijkbare geuren, gidsen)."""
+    """Een kaartje met productfoto, merk, naam en prijs vanaf (Home, Voor haar, Voor hem, vergelijkbare geuren, gidsen).
+    Een unisexgeur krijgt het label "Voor haar en hem": hij staat zowel bij Voor haar als bij Voor hem."""
     k = koop_info(p["id"])
     prijs = f'<span class="fles-prijs">{"vanaf " if k["aantal"] > 1 else ""}{euro(k["maat"]["prijs"])} <span class="fles-ml">voor {fmt_ml(k["maat"]["ml"])} ml</span></span>' if k else '<span class="fles-prijs fles-prijs--geen">Nu niet te koop</span>'
+    voor = '<span class="fles-voor">Voor haar en hem</span>' if p.get("geslacht") == "unisex" else ""
     kaart = (f'<a class="fles" href="{rel("/parfums/" + p["id"] + "/", base)}"{meet_attr(event)}>{pack_html(p)}'
-             f'<span class="fles-merk">{esc(p["merk"])}</span><span class="fles-naam">{esc(p["naam"])}</span>{prijs}</a>')
+             f'<span class="fles-merk">{esc(p["merk"])}</span><span class="fles-naam">{esc(p["naam"])}</span>{voor}{prijs}</a>')
     return f"<li>{kaart}</li>" if tag == "li" else kaart
 
 # ---------- kop, menu en voet ----------

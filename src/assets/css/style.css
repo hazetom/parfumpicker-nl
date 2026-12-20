@@ -642,6 +642,7 @@ button { font: inherit; color: inherit; }
 .fles:hover .pack { background: var(--line); }
 .fles-merk { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-muted); }
 .fles-naam { font: 700 17px/1.25 var(--sans); letter-spacing: -.01em; margin: 4px 0 6px; }
+.fles-voor { align-self: flex-start; font-size: 12.5px; line-height: 1.3; color: var(--ink-muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin: 0 0 8px; }
 .fles-prijs { font-size: 15px; color: var(--ink); margin-top: auto; }
 .fles-prijs--geen { color: var(--ink-muted); font-size: 13.5px; }
 .fles-meer { align-items: center; justify-content: center; gap: 12px; aspect-ratio: 954 / 1192; height: auto; border: 1px solid var(--line); border-radius: var(--r-rij); background: var(--white); color: var(--ink); transition: border-color var(--snel) ease; }
