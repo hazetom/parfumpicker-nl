@@ -58,6 +58,12 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 - Op tien parfumpagina's linkt dezelfde geur twee keer (cadeau en Handig om te weten). Bij Chance, Allure en Miss Dior linkt alleen het eerste woord. Review 20-12.
 - Voor haar/hem: bij zoeken zonder resultaat blijft "Alle 110 geuren" staan; het filterknopje heet "Warm" terwijl de rij "Zoet en warm" zegt; de richtingknoppen tonen niet welke aan staat. Review 20-12.
 - Uitslag: "Prijs van 9 december" terwijl de feed nieuwer zou moeten zijn. Nakijken of de prijsdatum uit de feed goed meekomt. Review 20-12.
+- **Belangrijkst na proef 3:** de uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien. Test met A/B (docs/tests.md) een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Op 1280 staat hij bij vraag 2 onder de vouw. Proef ronde 3.
+- Keuzehulp vraag 2: de richtingen (Fris, Bloemig, Warm, Houtig) verschijnen pas na "Weet ik niet". Wie geen geur kent, kost dat een tik. Proef ronde 3.
+- Seizoen weegt te weinig: op 20 december zomerredenen ("op hete zomerdagen") en Anaïs Anaïs als kerstcadeau. Proef ronde 3.
+- Versieblok: bij Sauvage hebben Elixir en Parfum dezelfde regel en EDP alleen "Eau de parfum". Een zin per versie uit de gids EDT/EDP. Proef ronde 3.
+- Op een uitslag voor jezelf staan soms nog "ze" en "je draagt"; van een parfumpagina is er geen weg terug naar de uitslag. Proef ronde 3.
+- Valentijn: geef een uiterste besteldag (14 februari 2027 is een zondag). Proef ronde 3.
 
 ## Eerst naar Tom
 
