@@ -837,6 +837,9 @@ button { font: inherit; color: inherit; }
 .uk .redenen li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 
 /* maten, prijs en knop */
+/* De uitslag vult minstens het scherm: zo staat de footer niet even in beeld voordat de uitslag getekend is (review 20-12). */
+.uk[data-uitslag] { min-height: calc(100vh - var(--kop-h, 60px)); }
+
 .uk .koop { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
 .uk .maten legend { padding: 0; font-size: 14px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px; }
 .uk .maten-rij { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
@@ -934,7 +937,7 @@ button { font: inherit; color: inherit; }
   .vak-uitslag .vak-foto img { object-position: 50% 62%; }
   .vak-uitslag .vak-in { margin-top: -170px; padding: 0 var(--rand) 72px; max-width: var(--breed); margin-inline: auto; }
   .vak-uitslag::after { content: ""; position: absolute; left: 0; right: 0; top: 330px; bottom: 0; background: var(--sand); z-index: -1; }
-  .vak-uitslag .blad { padding: 34px 48px 44px; min-height: 480px; box-shadow: var(--sch-kaart); }
+  .vak-uitslag .blad { padding: 34px 48px 44px; min-height: max(480px, calc(100vh - var(--kop-h, 60px) - 120px)); box-shadow: var(--sch-kaart); }
   .uk .samenvatting { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 18px; padding: 12px 20px; }
   .uk .samenvatting-fles { grid-row: auto; }
   .uk .samenvatting p { font-size: 16px; max-width: 52em; }
