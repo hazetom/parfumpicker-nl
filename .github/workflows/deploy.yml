@@ -66,6 +66,7 @@ jobs:
           python scripts/check_links.py
           python scripts/check_verhalen.py
           python scripts/check_stem.py
+          python scripts/check_paden.py
 
       - name: Node instellen
         uses: actions/setup-node@v4
