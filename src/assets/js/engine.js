@@ -379,7 +379,7 @@
     klassiek: "klassieke", modern: "moderne", elegant: "elegante", verfijnd: "verfijnde",
     mysterieus: "mysterieuze", sportief: "sportieve", speels: "speelse"
   };
-  var RICHTING_TEKST = {fris: {p: "fris", a: "frisse"}, bloemig: {p: "bloemig", a: "bloemige"}, warm: {p: "warm", a: "warme"}, houtig: {p: "houtig", a: "houtige"}};
+  var RICHTING_TEKST = {fris: {p: "fris", a: "frisse", i: "fris"}, bloemig: {p: "bloemig", a: "bloemige", i: "bloemigs"}, warm: {p: "warm", a: "warme", i: "warms"}, houtig: {p: "houtig", a: "houtige", i: "houtigs"}};
   var MOMENT_ZIN = {dagelijks: "een gewone dag", kantoor: "een werkdag", avond: "een avond", uitgaan: "een avond uit"};
   var SEIZOEN_ZIN = {lente_zomer: "als het buiten warm is", herfst_winter: "als het buiten koud is"};
   var STERKTE_NAAM = ["subtiel", "gemiddeld", "opvallend"];
@@ -411,13 +411,16 @@
   // Deterministische keuze: zelfde parfum en criterium geven altijd dezelfde zin.
   function kies(vormen, id, sleutel){ return vormen[hash(id + "|" + sleutel) % vormen.length]; }
 
-  // Voornaamwoorden. s = onderwerp, z = bezittelijk.
+  // Voornaamwoorden. s = onderwerp, z = bezittelijk, o = na een voorzetsel ("naast hem"), w = wie je omschreef ("je omschreef jezelf").
+  // De geur zelf is altijd "het" of "deze", nooit "hij" (docs/stem.md).
   function voornaamwoorden(a){
-    if (a.cadeau === false) return {s: "je", z: "je"};
-    if (a.voorWie === "heren") return {s: "hij", z: "zijn"};
-    if (a.voorWie === "dames") return {s: "zij", z: "haar"};
-    return {s: "diegene", z: "diens"};
+    if (a.cadeau === false) return {s: "je", z: "je", o: "je", w: "jezelf"};
+    if (a.voorWie === "heren") return {s: "hij", z: "zijn", o: "hem", w: "hem"};
+    if (a.voorWie === "dames") return {s: "ze", z: "haar", o: "haar", w: "haar"};
+    return {s: "diegene", z: "diens", o: "diegene", w: "diegene"};
   }
+  // "Houdt hij van", maar "Houd je van".
+  function houdtVan(v){ return v.s === "je" ? "Houd je van" : "Houdt " + v.s + " van"; }
 
   // Wat ze delen, in de volgorde van de bekende geur: wat die het meest typeert, eerst.
   // Bij een losse verwantschap noemen we er maar één, zodat we niets beloven wat er niet is.
@@ -439,40 +442,41 @@
   }
   function eigenschappenAttr(lijst){ return opsomming(lijst.map(function(k){ return KARAKTER_A[k] || k + "e"; })); }
 
+  // De zinnen klinken als een vriend die zegt welke hij zou nemen, en waarom (docs/stem.md).
   function zinGelijkenis(c, ctx){
-    var ref = ctx.perId[c.met], N = sprekNaam(ref.naam), S = ctx.v.s;
+    var ref = ctx.perId[c.met], N = sprekNaam(ref.naam), v = ctx.v, S = v.s;
     var bij = geurBijvoeglijk(ctx.idx, ctx.p, c.met, c.niveau === "sterk" ? 2 : 1);
     var heeft = bij.length > 0, A = heeft ? metEn(bij, "a") : "", Ap = heeft ? metEn(bij, "p") : "";
     var vormen;
     if (c.niveau === "sterk") {
       vormen = heeft ? [
         hoofdletter(S) + " draagt " + N + ", en deze heeft datzelfde " + A + ".",
-        "Dit komt dicht bij " + N + ", met datzelfde " + A + ".",
-        "Wie " + N + " kent, ruikt hier het " + A + " terug.",
-        "Houdt " + S + " van " + N + ", dan herken je hier meteen het " + A + ".",
-        "Bijna dezelfde kant op als " + N + ": " + Ap + ", en dat voel je direct.",
-        "Staat " + N + " al in de kast, dan klopt dit: ook " + Ap + "."
+        "Deze komt dicht bij " + N + ", met datzelfde " + A + ".",
+        "Wie " + N + " kent, herkent hier meteen het " + A + ".",
+        houdtVan(v) + " " + N + ", dan zit je hier goed: het is net zo " + Ap + ".",
+        "Dit gaat bijna dezelfde kant op als " + N + ": net zo " + Ap + ".",
+        "Staat " + N + " al in de kast, dan ruik je hier veel van terug: ook " + Ap + "."
       ] : [
         hoofdletter(S) + " draagt " + N + ", en deze zit er heel dicht bij.",
-        "Dit komt dicht bij " + N + ".",
+        "Deze komt heel dicht bij " + N + ".",
         "Wie " + N + " kent, herkent hier veel in.",
-        "Dit ligt dicht tegen " + N + " aan.",
-        "Houd je van " + N + ", dan voelt dit meteen vertrouwd.",
-        "Een geur in de lijn van " + N + ", maar dan een andere."
+        "Deze ligt dicht tegen " + N + " aan.",
+        houdtVan(v) + " " + N + ", dan voelt deze meteen vertrouwd.",
+        "Dicht bij " + N + ", maar wel een eigen geur."
       ];
     } else {
       vormen = heeft ? [
-        "Net als " + N + " heeft deze een " + A + " kant, maar hij slaat zijn eigen weg in.",
-        "Er zit iets van " + N + " in: " + Ap + ", in een eigen jasje.",
-        "Deze heeft iets van " + N + ", ook " + Ap + ", maar niet hetzelfde.",
-        "Familie van " + N + ": ook " + Ap + ", maar met een eigen karakter.",
+        "Net als " + N + " heeft deze een " + A + " kant, maar verder is het een eigen geur.",
+        "Er zit iets van " + N + " in: ook " + Ap + ", maar niet hetzelfde.",
+        "Ken je " + N + ", dan herken je hier het " + A + ". De rest is anders.",
+        "Een beetje familie van " + N + ": ook " + Ap + ", maar net anders.",
         "Je herkent " + N + " in het " + A + ", al gaat deze net een andere kant op.",
-        "Dat " + Ap + " ken je van " + N + ". Deze doet er iets eigens mee."
+        "Het " + A + " van " + N + " zit er ook in, maar deze doet er iets eigens mee."
       ] : [
-        "Deze heeft iets van " + N + ", maar slaat zijn eigen weg in.",
-        "Er zit iets van " + N + " in, in een eigen jasje.",
+        "Deze heeft iets van " + N + ", maar gaat een eigen kant op.",
+        "Er zit iets van " + N + " in, al is het geen kopie.",
         "Deze zit in de buurt van " + N + ", maar is niet hetzelfde.",
-        "Verwant aan " + N + ", maar met een eigen karakter.",
+        "Een beetje familie van " + N + ", maar net anders.",
         "Je kunt " + N + " er een beetje in terugvinden, maar het blijft een andere geur."
       ];
     }
@@ -485,51 +489,51 @@
       var X = eigenschappen(c.raak), Xp = opsomming(c.raak);
       vormen = [
         "Je zocht iets " + X + ". Dat is deze.",
-        hoofdletter(Xp) + ": dat zocht je, en dat krijg je hier.",
-        "Je vroeg om iets " + X + ", en dat is precies wat deze doet.",
-        "Dit is wat je beschreef: " + Xp + ".",
-        "Iets " + X + ", zei je. Dat is deze geur ten voeten uit.",
-        "Als je " + Xp + " in een flesje vraagt, kom je hier uit."
+        "Je omschreef " + ctx.v.w + " als " + Xp + ", en zo is deze geur ook.",
+        hoofdletter(Xp) + ", zei je. Dat past precies bij deze geur.",
+        "Je wilde iets " + X + ", en daar zit je met deze goed.",
+        "Vraag je om iets " + X + " in een flesje, dan kom je hier uit.",
+        "Precies wat je beschreef: " + Xp + "."
       ];
     } else {
       var Aa = eigenschappenAttr(c.raak);
       vormen = [
         "Deze heeft het " + Aa + " dat je zocht.",
-        "Het " + Aa + " dat je zocht zit er in.",
-        "Het " + Aa + " dat je noemde, zit hier mooi in.",
+        "Het " + Aa + " dat je noemde, zit er duidelijk in.",
         "Je noemde iets " + eigenschappen(c.raak) + ". Dat ruik je hier terug.",
-        "Je ruikt er het " + Aa + " in, precies waar je om vroeg.",
-        "Vooral het " + Aa + " dat je zocht, komt hier goed uit."
+        "Je ruikt er het " + Aa + " in, waar je om vroeg.",
+        "Vooral het " + Aa + " dat je noemde, past bij deze geur.",
+        "Van wat je noemde, zit vooral het " + Aa + " erin."
       ];
     }
     return kies(vormen, ctx.p.id, "karakter");
   }
 
   function zinSterkte(c, ctx){
+    var S = ctx.v.s, O = ctx.v.o;
     var vormen = {
       opvallend: [
-        hoofdletter(ctx.v.s) + " mag gezien worden, en deze valt op.",
-        "Deze valt op, en dat zocht je.",
-        "Als " + ctx.v.s + " binnenkomt, ruiken ze het.",
-        "Dit is een geur waar mensen naar omkijken.",
-        "Een geur die gemerkt wordt, zoals je wilde.",
-        "Hij laat zich ruiken, ook op een paar stappen afstand."
+        "Je wilde dat het opvalt, en dat doet deze: je ruikt het als " + S + " binnenkomt.",
+        "Mensen ruiken het nog even als " + S + " voorbijloopt.",
+        "Opvallend mocht, en dat is deze ook.",
+        "Je ruikt het op een paar stappen afstand, zoals je wilde.",
+        "Deze blijft even hangen in de kamer, zoals je vroeg."
       ],
       gemiddeld: [
-        "Niet te veel en niet te weinig, zoals je zocht.",
-        "Je ruikt hem goed, maar hij neemt de ruimte niet over.",
-        "Dichtbij ruik je hem goed, verderop wordt het stiller.",
-        "Je merkt hem, zonder dat hij zich opdringt.",
-        "Aanwezig, maar nooit te veel.",
+        "Niet te veel en niet te weinig, precies wat je vroeg.",
+        "Je ruikt het goed, maar het vult niet de hele kamer.",
+        "Van dichtbij ruik je het goed, verderop wat minder.",
+        "Je merkt het, zonder dat het opdringerig wordt.",
+        "Je ruikt het wel, maar het is nooit te veel.",
         "Sterk genoeg om op te vallen, zacht genoeg om elke dag te dragen."
       ],
       subtiel: [
-        "Deze blijft dicht bij de huid, zoals je wilde.",
-        "Heel rustig: alleen wie dichtbij staat ruikt hem.",
-        "Rustig en dichtbij, precies wat je zocht.",
-        "Alleen wie vlakbij komt, ruikt hem.",
-        "Hij blijft op de achtergrond, zoals je vroeg.",
-        "Zacht, en fijn van dichtbij."
+        "Je ruikt het alleen van dichtbij, zoals je wilde.",
+        "Heel rustig: alleen wie naast " + O + " staat, ruikt het.",
+        "Rustig, en alleen van dichtbij te ruiken. Dat zocht je.",
+        "Alleen wie vlakbij komt, ruikt het.",
+        "Het blijft op de achtergrond, zoals je vroeg.",
+        "Zacht, en vooral fijn van dichtbij."
       ]
     }[c.sterkte];
     return kies(vormen, ctx.p.id, "sterkte");
@@ -540,19 +544,19 @@
     if (c.score >= 1) {
       vormen = [
         "Een echte " + r.a + " geur, zoals je vroeg.",
-        "Je vroeg om iets " + r.p + ", en dit is " + r.p + " van begin tot eind.",
-        "Deze is door en door " + r.p + ", precies de richting die je koos.",
-        "Dit is " + r.p + " zoals je het bedoelde.",
-        "Je wilde iets " + r.p + ". Dit is het.",
+        "Je vroeg om iets " + r.i + ", en deze is " + r.p + " van begin tot eind.",
+        "Deze is door en door " + r.p + ", precies de kant die je koos.",
+        "Helemaal " + r.p + ", zoals je het bedoelde.",
+        "Je wilde iets " + r.i + ". Dit is het.",
         "Van het begin tot het eind een " + r.a + " geur."
       ];
     } else {
       vormen = [
-        "Heeft ook een " + r.a + " kant, zoals je vroeg.",
-        "Een deel van de geur is " + r.p + ", in de richting die je koos.",
-        "Er zit een " + r.a + " kant in, passend bij wat je vroeg.",
-        "De " + r.a + " kant zit er ook in, naast iets anders.",
-        "Ook " + r.p + ", met nog iets anders erbij."
+        "Deze heeft ook een " + r.a + " kant, zoals je vroeg.",
+        "Een deel van de geur is " + r.p + ", de kant die je koos.",
+        "Er zit een " + r.a + " kant in, en daar vroeg je om.",
+        "Het " + r.a + " dat je zocht, zit erin, met nog wat anders erbij.",
+        "Ook " + r.p + ", maar niet alleen dat."
       ];
     }
     return kies(vormen, ctx.p.id, "richting");
@@ -569,7 +573,7 @@
       "Doet het goed op " + M + " " + Sx + ".",
       "Een geur voor " + M + " " + Sx + ".",
       "Mooi voor " + M + " " + Sx + ".",
-      "Past bij " + M + ", zeker " + Sx + "."
+      "Draag het op " + M + ", " + Sx + "."
     ];
     else if (m) vormen = [
       "Op zijn best op " + M + ".",
@@ -577,6 +581,10 @@
       "Een geur voor " + M + ".",
       "Mooi voor " + M + ".",
       "Past goed bij " + M + "."
+    ];
+    else if (s.raak.length > 1) vormen = [
+      "Je kunt het in elk seizoen dragen.",
+      "Mooi in elk seizoen."
     ];
     else vormen = [
       "Doet het goed " + Sx + ".",
@@ -622,8 +630,8 @@
       if (c.sleutel === "seizoen" && c.score === 0 && (ctx.p.seizoen || []).length) {
         var koud = ctx.p.seizoen.some(function(n){ return n === "herfst" || n === "winter"; });
         var warm = ctx.p.seizoen.some(function(n){ return n === "lente" || n === "zomer"; });
-        if (koud && !warm) return "Deze is op zijn best in de kou, op een warme zomerdag is hij wat zwaar.";
-        if (warm && !koud) return "Deze is op zijn best als het warm is, in de kou is hij wat licht.";
+        if (koud && !warm) return "Deze is op zijn best in de kou. Op een warme zomerdag is het wat zwaar.";
+        if (warm && !koud) return "Deze is op zijn best als het warm is. In de kou is het wat licht.";
       }
     }
     var eigenBasis = ctx.p.merk + "|" + basisNaam(ctx.p.naam);
@@ -632,7 +640,7 @@
       if (r.merk !== ctx.p.merk) continue;
       var pb = basisNaam(ctx.p.naam), rb = basisNaam(r.naam);
       if (eigenBasis !== r.merk + "|" + rb && (pb.indexOf(rb + " ") === 0 || rb.indexOf(pb + " ") === 0)) {
-        return "Niet te verwarren met " + sprekNaam(r.naam) + ": dit is een andere geur, ook al lijkt de naam erop.";
+        return "Niet te verwarren met " + sprekNaam(r.naam) + ": de naam lijkt erop, maar het is een andere geur.";
       }
     }
     return null;
@@ -744,7 +752,7 @@
       gebruikt[l] = true; gebruikteBasis[b] = true;
       anderen.push({id: it.id, label: l});
     });
-    var aanvul = ["Ook mooi", "Ook een goede optie"], vulling = 0;
+    var aanvul = ["Past ook goed", "Ook het bekijken waard"], vulling = 0;
     kandidaten.forEach(function(it){
       if (anderen.length >= 2) return;
       var p = ctx.perId[it.id], b = p.merk + "|" + basisNaam(p.naam);
@@ -941,15 +949,16 @@
       if (uit.keuzes.anderen.length < 2) uit.keuzes = maakKeuzes(topItems, keuzeCtx);
     } else uit.keuzes = maakKeuzes(topItems, keuzeCtx);
     // Lijkt een andere keuze of de tip meer op de bekende geur, zeg dan eerlijk waarom deze toch eerst staat.
+    // Die zin komt als laatste: eerst wat er goed is aan deze geur, dan pas de verwijzing naar de rest.
     if (refs.length && top.length && uit.keuzes.eerste) {
       var e = top[0].item, eg = e.criteria[0];
       var dichter = !!tipBovenBudget || uit.keuzes.anderen.some(function(k){ return /^Lijkt meer op /.test(k.label); });
       if (dichter && eg && eg.sleutel === "gelijkenis" && eg.niveau !== "sterk" && idx.perId[eg.met]) {
         var naamRef = sprekNaam(idx.perId[eg.met].naam);
-        e.redenen = [kies([
-          "Er zijn geuren die meer op " + naamRef + " lijken, maar deze past het best bij al je andere antwoorden.",
-          "Wil je zo dicht mogelijk bij " + naamRef + " blijven, kijk dan bij de andere keuzes. Deze past het best bij de rest van je antwoorden."
-        ], e.id, "waaromeerste")].concat(e.redenen.filter(function(r){ return r.indexOf(naamRef) < 0; })).slice(0, 3);
+        e.redenen = e.redenen.filter(function(r){ return r.indexOf(naamRef) < 0; }).slice(0, 2).concat([kies([
+          "Er zijn geuren die nog meer op " + naamRef + " lijken, maar deze past het best bij al je andere antwoorden.",
+          "Wil je zo dicht mogelijk bij " + naamRef + " blijven, kijk dan hieronder. Deze past het best bij de rest van wat je vertelde."
+        ], e.id, "waaromeerste")]);
       }
     }
     if (opties && opties.leden) {

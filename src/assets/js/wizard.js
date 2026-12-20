@@ -28,20 +28,20 @@
   const VOOR = {
     haar: {
       wie: 'dames', zin: 'Voor haar', bij: 'bij haar',
-      v2: 'Draagt zij een parfum dat je <em>kent?</em>', v3: 'Hoe zou je haar <em>omschrijven?</em>', v5: 'Wanneer draagt zij het <em>vooral?</em>',
-      richting: 'Welke kant gaat haar smaak op?', subtiel: 'Dichtbij, alleen wie naast haar staat ruikt het', opvallend: 'Blijft even hangen als zij voorbijloopt',
-      geur: n => `zij draagt ${n}`, weet: 'wat zij draagt, weet je niet', houdt: w => `zij houdt van iets ${w}`
+      v2: 'Draagt ze nu een parfum dat je <em>kent?</em>', v3: 'Hoe zou je haar <em>omschrijven?</em>', v5: 'Wanneer draagt ze het <em>vooral?</em>',
+      richting: 'Welke kant gaat haar smaak op?', subtiel: 'Dichtbij, alleen wie naast haar staat ruikt het', opvallend: 'Je ruikt het nog even als ze voorbijloopt',
+      geur: n => `ze draagt ${n}`, weet: 'je weet niet wat ze draagt', houdt: w => `ze houdt van iets ${w}`
     },
     hem: {
       wie: 'heren', zin: 'Voor hem', bij: 'bij hem',
-      v2: 'Draagt hij een parfum dat je <em>kent?</em>', v3: 'Hoe zou je hem <em>omschrijven?</em>', v5: 'Wanneer draagt hij het <em>vooral?</em>',
-      richting: 'Welke kant gaat zijn smaak op?', subtiel: 'Dichtbij, alleen wie naast hem staat ruikt het', opvallend: 'Blijft even hangen als hij voorbijloopt',
-      geur: n => `hij draagt ${n}`, weet: 'wat hij draagt, weet je niet', houdt: w => `hij houdt van iets ${w}`
+      v2: 'Draagt hij nu een parfum dat je <em>kent?</em>', v3: 'Hoe zou je hem <em>omschrijven?</em>', v5: 'Wanneer draagt hij het <em>vooral?</em>',
+      richting: 'Welke kant gaat zijn smaak op?', subtiel: 'Dichtbij, alleen wie naast hem staat ruikt het', opvallend: 'Je ruikt het nog even als hij voorbijloopt',
+      geur: n => `hij draagt ${n}`, weet: 'je weet niet wat hij draagt', houdt: w => `hij houdt van iets ${w}`
     },
     zelf: {
       wie: 'alle', zin: 'Voor jezelf', bij: 'bij je',
       v2: 'Draag je nu een parfum dat je <em>mooi vindt?</em>', v3: 'Hoe zou je jezelf <em>omschrijven?</em>', v5: 'Wanneer draag je het <em>vooral?</em>',
-      richting: 'Welke kant wil je op?', subtiel: 'Dichtbij, alleen wie naast je staat ruikt het', opvallend: 'Blijft even hangen als je voorbijloopt',
+      richting: 'Welke kant wil je op?', subtiel: 'Dichtbij, alleen wie naast je staat ruikt het', opvallend: 'Je ruikt het nog even als je voorbijloopt',
       geur: n => `je draagt nu ${n}`, weet: 'je begint zonder voorbeeld', houdt: w => `je zoekt iets ${w}`
     }
   };
@@ -83,7 +83,7 @@
       } catch (e) { /* de getallen uit de HTML blijven staan */ }
       zoekVeld.disabled = false; zoekVeld.placeholder = placeholder();
       return bronnen;
-    }).catch(e => { laden = null; zoekStatus.textContent = 'De lijst met parfums kon niet laden. Probeer de pagina te verversen.'; throw e; }));
+    }).catch(e => { laden = null; zoekStatus.textContent = 'De lijst met parfums kon niet laden. Ververs de pagina en probeer het opnieuw.'; throw e; }));
   const laadRustig = () => {
     if (navigator.connection && navigator.connection.saveData) return;
     (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => laadRekenaar().catch(() => {}));
@@ -109,7 +109,7 @@
     if (!tot) return '';
     const r = Object.entries(fam).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
     const deel = i => r[i] ? r[i][1] / tot : 0, w = i => WOORD[r[i][0]];
-    if (deel(0) >= .6) return 'Vooral ' + w(0) + (deel(1) >= .1 ? ', met wat ' + w(1) : '');
+    if (deel(0) >= .6) return 'Vooral ' + w(0) + (deel(1) >= .1 ? ', met iets ' + IETS[w(1)] : '');
     if (deel(0) + deel(1) >= .8) return groot(w(0)) + ' en ' + w(1);
     if (r.length === 4 && deel(3) >= .12) return 'Nog alle kanten op';
     return groot(w(0)) + ', ' + w(1) + ' en ' + w(2);
@@ -242,7 +242,7 @@
     balkDelen.forEach((d, i) => d.classList.toggle('aan', i < Math.min(n, 6)));
     verderTekst.textContent = n === 6 ? 'Zoek het parfum' : 'Volgende';
     zetVerder(); toonLive();
-    document.title = n === 1 ? titel0 : n === 7 ? 'We zoeken je parfum | ParfumPicker.nl' : `Vraag ${n} van 6 | ParfumPicker.nl`;
+    document.title = n === 1 ? titel0 : n === 7 ? 'We zoeken je parfum | ParfumPicker.nl' : `Vraag ${n} van 6 van de keuzehulp | ParfumPicker.nl`;
   }
   function zetVerder() {
     verder.setAttribute('aria-disabled', String(huidig > 6 || !A.beantwoord[huidig](S)));
@@ -325,7 +325,7 @@
   const zoekBlok = $('.wz-zoek-blok'), gekozenLijst = $('[data-wz-gekozen]'), weetGeur = $('[data-wz-weet="geur"]'), richtingen = $('.wz-richtingen');
   let treffers = [], actief = -1, zoekIndex = null;
   const placeholder = () => S.geuren.length ? 'Nog een geur erbij? Hoeft niet.' : 'Bijvoorbeeld Dior Homme Intense';
-  if (!window.ParfumEngine) { zoekVeld.disabled = true; zoekVeld.placeholder = 'Even laden'; }
+  if (!window.ParfumEngine) { zoekVeld.disabled = true; zoekVeld.placeholder = 'Even laden…'; }
 
   function zoekParfums(q, max) {
     const N = window.ParfumEngine.normalize, n = N(q);
@@ -372,7 +372,7 @@
     lijst.hidden = !treffers.length;
     zoekVeld.setAttribute('aria-expanded', String(treffers.length > 0));
     actief = -1;
-    zoekStatus.textContent = treffers.length ? '' : 'Niets gevonden. Probeer alleen de naam, of kies Weet ik niet.';
+    zoekStatus.textContent = treffers.length ? '' : `Niets gevonden met ‘${q.trim()}’. Probeer alleen de naam of alleen het merk, of kies ‘Weet ik niet’.`;
   }
   zoekVeld.addEventListener('input', zoek);
   zoekVeld.addEventListener('keydown', e => {
@@ -421,7 +421,7 @@
     zoekVeld.placeholder = placeholder();
     richtingen.hidden = !S.geurWeetNiet;
     weetGeur.setAttribute('aria-pressed', String(S.geurWeetNiet));
-    hint2.textContent = S.geurWeetNiet ? 'Geen probleem. Dan kijken we naar de rest van je antwoorden.' : 'Zoek op naam of merk. Dan zoeken we geuren die erop lijken. Hooguit twee.';
+    hint2.textContent = S.geurWeetNiet ? 'Geen probleem. Kies een richting als je die weet, anders kijken we naar de rest van je antwoorden.' : 'Zoek op naam of merk, dan zoeken we geuren die erop lijken. Je mag er twee kiezen.';
     $$('.wz-richting').forEach(b => b.setAttribute('aria-pressed', String(S.geurWeetNiet && b.dataset.richting === S.richting)));
     tekenBekend();
   }
@@ -448,12 +448,12 @@
     });
     const weetAan = !!S.karakter && !S.karakter.length;
     weetKar.setAttribute('aria-pressed', String(weetAan && !S.anders));
-    teller.textContent = l.length ? `${l.length} van 3 gekozen` : weetAan ? 'Wij kiezen voor je' : 'Nog niets gekozen';
+    teller.textContent = l.length ? `${l.length} van 3 gekozen` : weetAan ? (S.anders ? 'Eigen woorden' : 'Overgeslagen') : 'Nog niets gekozen';
     if (document.activeElement !== andersVeld) andersVeld.value = S.anders || '';
   }
   karakters.forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.karakter, l = S.karakter || [];
-    if (!l.includes(k) && l.length >= 3) { noot.textContent = 'Je kunt er drie kiezen. Haal er eerst een weg.'; return; }
+    if (!l.includes(k) && l.length >= 3) { noot.textContent = 'Je kunt er hooguit drie kiezen. Haal er eerst een weg.'; return; }
     noot.textContent = '';
     const nieuw = l.includes(k) ? l.filter(x => x !== k) : [...l, k];
     S.karakter = nieuw.length ? nieuw : (S.anders ? [] : undefined); andersLeeg = !nieuw.length && !!S.anders; laatst = 'karakter';
@@ -553,8 +553,8 @@
     const namen = geurNamen();
     const zinnen = [
       namen.length ? `We zoeken geuren die op ${opsomming(namen)} lijken.` : S.geurWeetNiet && S.richting ? `We zoeken geuren die ${RICHTING_ZIN[S.richting]} zijn.` : `We zoeken geuren die ${v.bij} passen.`,
-      (budgetMax() ? `We kijken wat er binnen ${euro(budgetMax())} te koop is.` : 'We kijken wat er nu te koop is.') + (u.teKoop ? ` Dat zijn er ${u.teKoop}.` : ''),
-      u.teKoop ? 'Gevonden. Dit zouden wij nemen.' : 'Daar is nu niets voor te koop. We laten je zien wat het dichtst in de buurt komt.'
+      (budgetMax() ? `We kijken wat er tot ${euro(budgetMax())} te koop is.` : 'We kijken wat er nu te koop is.') + (u.teKoop ? ` Dat zijn er ${u.teKoop}.` : ''),
+      u.teKoop ? 'Gevonden. Dit zouden wij nemen.' : 'Daar is nu niets voor te koop. Op de volgende pagina zie je wat je kunt aanpassen.'
     ];
     let herhaald = false;
     try { herhaald = sessionStorage.getItem('pp-gerekend') === '1'; } catch (e) { /* stil */ }
