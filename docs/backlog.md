@@ -47,6 +47,13 @@ Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`.
 - Laptop: "Laat nu al de uitslag zien" staat bij vraag 2 onder de vouw op 1280 x 800. Review uitslag.
 - Uitslag op de laptop: het koopblok staat alleen met CSS boven; voor schermlezers en Tab staat het nog onder Zo ruikt het. Review uitslag.
 - Taal: "hebben we er nu 1" en "er nu 6 voor haar" lezen beter als "nog maar één geur" en "zes geuren voor haar". Review uitslag.
+- Uitslag: de andere keuzes passen soms niet bij de antwoorden (Flowerbomb "waar het mag opvallen" na gemiddeld en elke dag; CK One 200 ml voor een klassieke schoonmoeder; Obsession als eerste keuze bij alleen "warm"). Weging in de engine. Proef ronde 2.
+- Uitslag: "Passen ook, maar zijn nu niet te koop" staat op alfabet. Wat lijkt eerst, of weglaten. Proef ronde 2.
+- Uitslag bij "lijkt op Sauvage, maar net anders": één zin wat er anders is (frisser, zoeter, voordeliger). Proef ronde 2.
+- Levertijd: zeg een datum ("Bestel je vandaag, dan is het er meestal dinsdag 22 december") in plaats van 1 tot 2 werkdagen, en zet de levertijd ook op lijstjes. Proef ronde 2.
+- Delen ook op parfumpagina's en lijstjes. Proef ronde 2.
+- Kleine tegenspraak in de data: For Her "Duidelijk aanwezig" en de tekst "zacht"; Sauvage "Het hele jaar" tegen "van de lente tot in de herfst"; bij "lijkt op" heeft alleen één kaartje een label (Iets houtiger). Proef ronde 2.
+- De keuzehulp heeft twee adressen (`/?voor=…` en `index.html?voor=…`). Eén vorm is netter voor delen en tellen. Proef ronde 2.
 
 ## Eerst naar Tom
 
