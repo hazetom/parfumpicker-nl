@@ -8,7 +8,7 @@ Nee. Je begint gewoon, zonder account en zonder e-mailadres.
 
 ## Hoe weten jullie welk parfum past?
 
-Jij vertelt ons wat je weet over de persoon voor wie je zoekt. Wij kijken dan naar geuren die daarbij passen: hoe ze ruiken, voor welk moment ze zijn en hoe sterk ze zijn. Bij elke keuze lees je in gewone woorden waarom hij erbij past.
+Jij vertelt ons wat je weet over de persoon voor wie je zoekt. Wij kijken dan naar geuren die daarbij passen: hoe ze ruiken, voor welk moment ze zijn en hoe sterk ze zijn. Bij elke keuze lees je in gewone woorden waarom het erbij past.
 
 ## Kan ik de keuzehulp gebruiken als ik bijna niets weet?
 
@@ -16,7 +16,7 @@ Ja. Bij de meeste vragen kun je ‘Weet ik niet’ kiezen, en bij het budget ‘
 
 ## Waarom zie ik soms een parfum dat ik niet ken?
 
-Omdat de beste keuze niet altijd de bekendste is. Een minder bekende geur kan precies zijn wat je zoekt. Je leest er altijd bij waarom hij past.
+We kijken naar wat past bij je antwoorden, niet naar wat bekend is of veel verkocht wordt. Daardoor staat er soms een minder bekende geur bovenaan. Bij elke keuze lees je waarom het past.
 
 # Over kopen en prijzen
 

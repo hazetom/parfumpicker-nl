@@ -42,19 +42,22 @@
       wie: 'dames', zin: 'Voor haar', bij: 'bij haar',
       v2: 'Draagt ze nu een parfum dat je <em>kent?</em>', v3: 'Hoe zou je haar <em>omschrijven?</em>', v5: 'Wanneer draagt ze het <em>vooral?</em>',
       richting: 'Welke kant gaat haar smaak op?', subtiel: 'Dichtbij, alleen wie naast haar staat ruikt het', opvallend: 'Je ruikt het nog even als ze voorbijloopt',
-      geur: n => `ze draagt ${n}`, weet: 'je weet niet wat ze draagt', houdt: w => `ze houdt van iets ${w}`
+      geur: n => `ze draagt ${n}`, weet: 'je weet niet wat ze draagt', houdt: w => `ze houdt van iets ${w}`,
+      voorbeeld: 'Bijvoorbeeld Daisy'
     },
     hem: {
       wie: 'heren', zin: 'Voor hem', bij: 'bij hem',
       v2: 'Draagt hij nu een parfum dat je <em>kent?</em>', v3: 'Hoe zou je hem <em>omschrijven?</em>', v5: 'Wanneer draagt hij het <em>vooral?</em>',
       richting: 'Welke kant gaat zijn smaak op?', subtiel: 'Dichtbij, alleen wie naast hem staat ruikt het', opvallend: 'Je ruikt het nog even als hij voorbijloopt',
-      geur: n => `hij draagt ${n}`, weet: 'je weet niet wat hij draagt', houdt: w => `hij houdt van iets ${w}`
+      geur: n => `hij draagt ${n}`, weet: 'je weet niet wat hij draagt', houdt: w => `hij houdt van iets ${w}`,
+      voorbeeld: 'Bijvoorbeeld Legend'
     },
     zelf: {
       wie: 'alle', zin: 'Voor jezelf', bij: 'bij je',
       v2: 'Draag je nu een parfum dat je <em>mooi vindt?</em>', v3: 'Hoe zou je jezelf <em>omschrijven?</em>', v5: 'Wanneer draag je het <em>vooral?</em>',
       richting: 'Welke kant wil je op?', subtiel: 'Dichtbij, alleen wie naast je staat ruikt het', opvallend: 'Je ruikt het nog even als je voorbijloopt',
-      geur: n => `je draagt nu ${n}`, weet: 'je begint zonder voorbeeld', houdt: w => `je zoekt iets ${w}`
+      geur: n => `je draagt nu ${n}`, weet: 'je begint zonder voorbeeld', houdt: w => `je zoekt iets ${w}`,
+      voorbeeld: 'Bijvoorbeeld CK One'
     }
   };
   const WOORD = { Fris: 'fris', Bloemig: 'bloemig', Amber: 'warm', Houtachtig: 'houtig' };
@@ -306,6 +309,7 @@
   function vulVraagTeksten() {
     const v = VOOR[S.voor] || VOOR.hem;
     $$('[data-wz-tekst]').forEach(el => { const t = v[el.dataset.wzTekst]; if (t) el.innerHTML = t; });
+    if (!zoekVeld.disabled) zoekVeld.placeholder = placeholder();
     tekenBekend();
   }
   function tekenBekend() {
@@ -334,9 +338,11 @@
 
   /* ---------- vraag 2: zoeken in de echte lijst, of een bekende kiezen ---------- */
   const zoekVeld = $('#wz-zoekveld'), lijst = $('#wz-lijst'), zoekStatus = $('.wz-zoek-status'), hint2 = $('#wz-hint2');
+  const bekendBlok = $('[data-wz-bekend-blok]');
   const zoekBlok = $('.wz-zoek-blok'), gekozenLijst = $('[data-wz-gekozen]'), weetGeur = $('[data-wz-weet="geur"]'), richtingen = $('.wz-richtingen');
   let treffers = [], actief = -1, zoekIndex = null;
-  const placeholder = () => S.geuren.length ? 'Nog een geur erbij? Hoeft niet.' : 'Bijvoorbeeld Dior Homme Intense';
+  // Het voorbeeld past bij voor wie je zoekt (een damesgeur bij haar, een herengeur bij hem) en past op een telefoon.
+  const placeholder = () => S.geuren.length ? 'Nog een geur erbij? Hoeft niet.' : (VOOR[S.voor] || VOOR.zelf).voorbeeld;
   if (!window.ParfumEngine) { zoekVeld.disabled = true; zoekVeld.placeholder = 'Even laden…'; }
 
   function zoekParfums(q, max) {
@@ -429,7 +435,7 @@
       gekozenLijst.append(li);
     });
     gekozenLijst.hidden = !S.geuren.length;
-    zoekBlok.hidden = S.geurWeetNiet || S.geuren.length >= 2;
+    zoekBlok.hidden = bekendBlok.hidden = S.geurWeetNiet || S.geuren.length >= 2;
     zoekVeld.placeholder = placeholder();
     richtingen.hidden = !S.geurWeetNiet;
     weetGeur.setAttribute('aria-pressed', String(S.geurWeetNiet));

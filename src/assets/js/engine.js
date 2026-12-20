@@ -699,8 +699,8 @@
         "Eén keer spuiten is genoeg: deze heeft niet veel nodig.",
         "Begin met één keer spuiten. Meer heeft deze niet nodig."
       ] : [
-        "Een keer extra spuiten mag gerust, dan ruik je hem beter.",
-        "Spuit gerust wat royaler, dan komt hij beter uit."
+        "Een keer extra spuiten mag gerust, dan ruik je het beter.",
+        "Spuit gerust wat royaler, dan komt het beter uit."
       ], id, "sterktetip");
     }
     return null;

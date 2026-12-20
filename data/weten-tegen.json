@@ -207,7 +207,7 @@
   },
   "emporio-armani-stronger-with-you-parfum": {
    "tegen": ["sterkte:subtiel"],
-   "tekst": "Het is erg sterk, en de gewone Stronger With You is een stuk lichter."
+   "tekst": "Wil je iets lichters dan deze sterke versie, kijk dan naar de gewone Stronger With You."
   },
   "giorgio-armani-code-eau-de-parfum": {
    "tegen": [],
@@ -215,7 +215,7 @@
   },
   "giorgio-armani-si-passione-intense": {
    "tegen": ["sterkte:subtiel", "seizoen:lente_zomer"],
-   "tekst": "Het is sterk en zwaar: op een zomerdag kun je beter iets lichters kiezen."
+   "tekst": "Voor de zomer is het te sterk en te zwaar."
   },
   "givenchy-gentleman-boisee": {
    "tegen": ["sterkte:subtiel"],
@@ -395,7 +395,7 @@
   },
   "vr-flowerbomb": {
    "tegen": ["sterkte:subtiel"],
-   "tekst": "Spuit liever te weinig dan te veel."
+   "tekst": "Eén keer spuiten is genoeg, anders ruikt de hele kamer mee."
   },
   "vr-flowerbomb-extreme": {
    "tegen": ["sterkte:subtiel"],

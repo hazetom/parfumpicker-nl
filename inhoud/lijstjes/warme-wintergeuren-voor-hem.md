@@ -10,4 +10,4 @@ sillage:
 max_prijs:
 ---
 
-In de winter mag een geur wat voller zijn, zoeter en kruidiger. Deze herengeuren zijn mooi op koude dagen en lange avonden. Ze zijn vaak sterk: begin met één of twee keer spuiten.
+In de winter mag een geur wat voller zijn. In deze herengeuren ruik je vaak vanille en kruiden zoals kaneel, fijn op koude dagen en lange avonden. Begin met één of twee keer spuiten, want ze zijn vaak sterk.

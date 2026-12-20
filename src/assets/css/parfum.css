@@ -10,7 +10,7 @@
 .pf-terug-twee { color: var(--ink); }
 .pf-kop {
   display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: 16px; align-items: start;
-  grid-template-areas: "titel titel" "foto kort" "knop knop" "kenm kenm" "koop koop";
+  grid-template-areas: "titel titel" "foto kort" "knop knop" "koop koop" "kenm kenm";
 }
 .pf-kop--geen { grid-template-areas: "titel titel" "foto kort" "koop koop" "kenm kenm"; }
 .pf-titel { grid-area: titel; margin-bottom: 16px; }
@@ -32,18 +32,17 @@
 .pf-snel-knop { grid-area: knop; margin-top: 18px; }
 .pf-snel-knop .knop { width: 100%; }
 
-/* kenmerken: rustige labels, op de telefoon één rij die je opzij kunt vegen */
-.pf-kenmerken {
-  grid-area: kenm; display: flex; gap: 8px; margin: 22px calc(-1 * var(--rand)) 0; padding: 2px var(--rand) 4px;
-  overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--rand);
-}
-.pf-kenmerken::-webkit-scrollbar { display: none; }
+/* kenmerken: rustige labels die afbreken naar een volgende regel (een rij om opzij te vegen liep rechts het scherm uit) */
+.pf-kenmerken { grid-area: kenm; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
 .pf-kenmerken li { position: relative; flex: none; padding: 8px 14px; background: var(--sand); border-radius: var(--r-pil); font: 600 14px/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
 .pf-koop { grid-area: koop; min-width: 0; }
-.pf .koop { margin-top: 26px; }
-/* één maat: op de telefoon staan prijs en knop al bovenaan, dan hier alleen levering en de kleine regels */
-.pf .koop--een .koop-rij { display: none; }
-.pf .koop--een .koop-lever { margin-top: 0; }
+.pf .koop { margin-top: 22px; }
+/* Op de telefoon staan prijs en knop één keer: bovenaan, en ze volgen de maat die je hier kiest (maat.js).
+   Het koopblok toont dan de maten, levering en de kleine regels. Geldt ook voor de uitslag. */
+@media (max-width: 767px) {
+  .uk .keus-koop .koop-rij { display: none; }
+  .uk .keus-koop.koop--een .koop-lever { margin-top: 0; }
+}
 
 /* niet te koop: de hoofdklik is een geur die erop lijkt */
 .pf-geen { margin-top: 20px; padding: 20px; background: var(--sand); border-radius: var(--r-rij); display: grid; gap: 14px; justify-items: start; }
@@ -84,11 +83,6 @@
 .pk-prijs--geen { font-size: 13.5px; }
 .pk-ml { white-space: nowrap; }
 .pk-knop { margin-top: 12px; width: 100%; min-height: 44px; padding: 10px 14px; font-size: 14.5px; }
-.pk-knop-kort { display: none; }
-@container (max-width: 179px) {
-  .pk-knop-lang { display: none; }
-  .pk-knop-kort { display: inline; }
-}
 
 /* zoek verder vanaf deze geur: een inktblauwe band */
 .pf-verder { background: var(--ink); color: var(--cream); padding: 64px 0 72px; text-align: center; }
@@ -120,6 +114,8 @@
     grid-template-areas: "foto titel" "foto kort" "foto kenm" "foto koop"; grid-template-rows: auto auto auto 1fr;
   }
   .pf-foto .pack { max-height: none; padding: 4%; }
+  /* zonder productfoto (niet te koop): een kleiner vak met het flesje, geen groot leeg vlak naast weinig tekst */
+  .pf-kop--geen .pf-foto { max-width: 260px; }
   .pf-foto .pack-fles { max-width: 96px; }
   .pf-foto .pack-naam { font-size: 18px; }
   .pf-titel { margin-bottom: 0; }
@@ -130,10 +126,8 @@
   .pf-kort-blok { align-self: start; margin-top: 18px; }
   .pf-kort { font-size: 20px; line-height: 1.5; font-weight: 400; }
   .pf-snel, .pf-snel-knop { display: none; }
-  .pf-kenmerken { flex-wrap: wrap; overflow: visible; margin: 20px 0 0; padding: 0; }
+  .pf-kenmerken { margin: 20px 0 0; }
   .pf .koop { margin-top: 26px; }
-  .pf .koop--een .koop-rij { display: flex; }
-  .pf .koop--een .koop-lever { margin-top: 16px; }
   .pf-geen { margin-top: 26px; padding: 24px 28px; }
   .pf-geen .knop { width: auto; }
   .pf-meer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: 56px; align-items: start; }

@@ -19,7 +19,7 @@ Een seizoen zonder bestaand lijstje telt niet mee. Maak dus eerst het lijstje, d
 
 ## Feestdagen
 
-kop: Cadeau-ideeën voor de feestdagen
+kop: Cadeautips voor de feestdagen
 zin: Lijstjes met wat er nu te koop is, voor onder de boom.
 lijstjes: warme-wintergeuren-voor-haar, warme-wintergeuren-voor-hem, parfum-tot-50-euro
 foto: avond-kaarsen

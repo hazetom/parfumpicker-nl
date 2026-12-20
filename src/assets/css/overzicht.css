@@ -29,11 +29,8 @@ html.ov-paneel-open { overflow: hidden; }
 .pk-prijs--geen { color: var(--ink-muted); font-weight: 400; font-size: 14px; }
 .pk-knop { margin-top: 12px; width: 100%; min-height: 46px; padding: 10px 14px; font-size: 14.5px; box-shadow: none; text-align: center; line-height: 1.2; }
 .pk-knop:hover { box-shadow: var(--sch-knop); }
-.pk-knop-kort { display: none; }
-/* smaller dan 180 px: de korte tekst op de knop */
+/* smaller dan 180 px: iets kleinere tekst */
 @container (max-width: 179px) {
-  .pk-knop-lang { display: none; }
-  .pk-knop-kort { display: inline; }
   .pk-naam { font-size: 16px; }
   .pk-kort { font-size: 14px; }
 }
@@ -92,7 +89,7 @@ html.ov-paneel-open { overflow: hidden; }
 /* ---------- 2. drie ideeën per situatie ---------- */
 .ov-situaties { background: var(--sand); padding-block: 56px 64px; }
 .ov-sit-knoppen {
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--rand) * -1) 24px; padding: 2px var(--rand) 6px;
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 2px 0 6px;   /* breekt af: anders viel Tot € 50 rechts buiten beeld */
 }
 .ov-sit-knoppen::-webkit-scrollbar { display: none; }
 .ov-sit-knop {

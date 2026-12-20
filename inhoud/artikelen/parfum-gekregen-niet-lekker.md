@@ -10,17 +10,17 @@ voor: iedereen
 samenvatting: Draag de geur eerst een middag: na een uur ruikt het vaak anders. | Wil je ruilen, laat de doos dan dicht en zoek de bon. | Weggeven, verkopen of op een sjaal spuiten kan ook.
 ---
 
-De feestdagen zijn voorbij en in je badkamer staat een fles parfum die je cadeau kreeg. Een mooie fles, met zorg uitgezocht. Maar elke keer dat je eraan ruikt, weet je: deze ga ik niet dragen.
+Na de feestdagen of je verjaardag staat er in je badkamer een fles parfum die je cadeau kreeg. Een mooie fles, met zorg uitgezocht. Maar elke keer dat je eraan ruikt, weet je: deze ga ik niet dragen.
 
 Dat gebeurt vaker dan je denkt. Geur is persoonlijk, en wat de gever prachtig vond, hoeft jij niet mooi te vinden. Gelukkig kun je meer doen dan de fles achter in de kast zetten.
 
-## Geef hem eerst een eerlijke kans
+## Geef de geur eerst een eerlijke kans
 
 Ruik je alleen aan de fles of de dop, dan ruik je alleen het begin. Dat begin is vaak het scherpst, met veel citrus, kruiden of alcohol. Na een half uur tot een uur verandert een parfum op je huid, en dan komen de bloemen, het hout of de vanille naar voren.
 
-Wil je hem misschien ruilen, maak de doos dan nog niet open. Test met een monstertje als je dat hebt, of vraag in de winkel of je de geur op je huid mag proberen.
+Wil je de fles misschien ruilen, maak de doos dan nog niet open. Test met een monstertje als je dat hebt, of vraag in de winkel of je de geur op je huid mag proberen.
 
-Wil je hem niet ruilen, spuit hem dan eens op je pols en draag hem een middag. Ruik af en toe. Misschien vind je hem na een paar uur heel anders. En vind je hem dan nog steeds niets, dan weet je het tenminste zeker.
+Wil je niet ruilen, spuit het dan eens op je pols en draag het een middag. Ruik af en toe. Misschien vind je het na een paar uur heel anders. En vind je het dan nog steeds niets, dan weet je het tenminste zeker.
 
 ## Ruilen in de winkel
 
@@ -32,11 +32,11 @@ Weet je niet waar het cadeau gekocht is, dan zul je het aan de gever moeten vrag
 
 ## Eerlijk zijn tegen de gever
 
-Dat voelt misschien ongemakkelijk, maar het valt mee. Je kunt zeggen: wat lief dat je aan me dacht, alleen is deze geur niet helemaal mijn smaak, vind je het goed als ik hem ruil? De meeste mensen die parfum geven, weten dat het een gok is. Ze horen liever dat je iets anders hebt uitgezocht dan dat hun cadeau ongebruikt in de kast staat.
+Dat voelt misschien ongemakkelijk, maar het valt mee. Je kunt zeggen: wat lief dat je aan me dacht, alleen is deze geur niet helemaal mijn smaak, vind je het goed als ik de fles ruil? De meeste mensen die parfum geven, weten dat het een gok is. Ze horen liever dat je iets anders hebt uitgezocht dan dat hun cadeau ongebruikt in de kast staat.
 
 Wil je het echt niet zeggen, bijvoorbeeld omdat het van een oudere tante komt die er veel moeite voor deed? Ook prima. Er zijn genoeg andere mogelijkheden.
 
-## Weggeven aan iemand die hem wel mooi vindt
+## Weggeven aan iemand die het wel mooi vindt
 
 Misschien heb je een vriendin, zus of collega die van zulke geuren houdt. Laat haar eens ruiken. Wat jij te zoet vindt, kan voor een ander precies goed zijn. Zeg eerlijk waar de fles vandaan komt en of je hem al hebt gebruikt, dan voelt niemand zich er raar over.
 
@@ -46,11 +46,11 @@ Op Marktplaats worden veel parfums verkocht, ook flessen die al open zijn. Verko
 
 ## Er iets anders mee doen
 
-Een geur die je op je huid te veel vindt, kan op stof heel anders ruiken. Spuit een keer op een kussen, in je kledingkast of op een sjaal, en je ruikt hem zacht als je langsloopt. Pas op met lichte stoffen, want sommige parfums geven vlekken. Probeer het eerst op een stukje stof dat niemand ziet.
+Een geur die je op je huid te veel vindt, kan op stof heel anders ruiken. Spuit een keer op een kussen, in je kledingkast of op een sjaal, en je ruikt het zacht als je langsloopt. Pas op met lichte stoffen, want sommige parfums geven vlekken. Probeer het eerst op een stukje stof dat niemand ziet.
 
 ## Wat het je vertelt over je smaak
 
-Van een geur die je niet lekker vindt, kun je best veel leren. Wat stoort je eraan? Te zoet, te zwaar, te scherp, of ruik je hem gewoon te veel?
+Van een geur die je niet lekker vindt, kun je best veel leren. Wat stoort je eraan? Te zoet, te zwaar, te scherp, of ruik je het gewoon te veel?
 
 - Kreeg je [La Vie Est Belle](parfum:lancome-la-vie-est-belle) en vind je die met zijn praline en vanille te zoet, kijk dan eens naar een zachte bloemengeur als [Miss Dior Blooming Bouquet](parfum:dior-miss-dior-blooming-bouquet), met pioenroos en roos.
 - Vind je [Sauvage](parfum:dior-sauvage-edt) te sterk en te peperig, probeer dan [Eau Sauvage](parfum:dior-eau-sauvage) van Dior. Die is veel rustiger, met citroen en basilicum.

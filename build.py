@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-nacht-e3b-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-nacht-lezer-1"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -809,12 +809,15 @@ def wizard_venster(totaal, koop):
               <ul class="wz-lijst" id="wz-lijst" role="listbox" aria-label="Gevonden parfums" hidden></ul>
             </div>
             <p class="wz-zoek-status" aria-live="polite"></p>
+          </div>
+          <!-- Weet ik niet staat boven de bekende namen: op een telefoon zie je hem zo zonder te scrollen -->
+          <div class="wz-weet-rij wz-weet-rij--2">{weet("geur")}</div>
+          <div class="wz-bekend-blok" data-wz-bekend-blok>
             <p class="wz-label" id="wz-bekend-label">Of kies een bekende naam</p>
             <ul class="wz-chips" role="list" aria-labelledby="wz-bekend-label" data-wz-bekend="haar" hidden>{wz_chips(BEKEND_HAAR)}</ul>
             <ul class="wz-chips" role="list" aria-labelledby="wz-bekend-label" data-wz-bekend="hem" hidden>{wz_chips(BEKEND_HEM)}</ul>
             <ul class="wz-chips" role="list" aria-labelledby="wz-bekend-label" data-wz-bekend="zelf" hidden>{wz_chips(BEKEND_HEM[:5] + BEKEND_HAAR[:5])}</ul>
           </div>
-          <div class="wz-weet-rij">{weet("geur")}</div>
           <div class="wz-richtingen" role="group" aria-labelledby="wz-richting-label" hidden>
             <p class="wz-label" id="wz-richting-label" data-wz-tekst="richting">Welke kant gaat zijn smaak op?</p>
             <div class="wz-keuzes wz-keuzes-4">
@@ -1074,7 +1077,7 @@ def uitleg_html(base):
     <div class="sectie-kop uitleg-kop">
       <div>
         <h2 id="uitleg-kop">Zo werkt de <em>keuzehulp</em></h2>
-        <p class="lede">Twintig seconden: zes korte vragen, en je ziet welke geur we zouden nemen.</p>
+        <p class="lede">Zes korte vragen, en je ziet welke geur we zouden nemen. De video duurt twintig seconden.</p>
       </div>
       <a class="lees-link" href="{rel("/hoe-het-werkt/", base)}">Meer over hoe we kiezen {icon("arrow")}</a>
     </div>
@@ -1243,7 +1246,7 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
     - Niet te koop: geen knop, grijs 'Nu niet te koop'. Geen foto: het flesje met de naam dat main.js tekent.
     - Een geur met geslacht unisex krijgt een klein label 'Voor haar en hem'.
     - zin: een extra zin onder de geurregel (in een lijstje: waarom hij erin staat, past_bij). blok=None: geen eigenschap blok bij de meting.
-    Is het kaartje smaller dan 180 px, dan wordt de knop 'Naar de winkel' (container query in overzicht.css)."""
+    De knop heet op elk kaartje 'Naar de winkel'; 'Bekijk bij {winkel}' is de grote knop bij één parfum (parfumpagina, uitslag, Onze keuze)."""
     k = koop_info(p["id"])
     href = rel("/parfums/" + p["id"] + "/", base)
     naam = kaart_naam(p)
@@ -1262,8 +1265,7 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
         winkel = esc(k["winkel"] or "de winkel")
         knop = (f'<a class="knop pk-knop" href="{esc(winkel_link(k["maat"]["url"], plek))}" target="_blank" rel="sponsored nofollow noopener" '
                 f'data-umami-event="koopknop" data-umami-event-plek="{plek}">'
-                f'<span class="pk-knop-lang">Bekijk bij {winkel}</span><span class="pk-knop-kort">Naar de winkel</span>'
-                f'<span class="vh">: {esc(naam)} van {esc(p["merk"])}</span></a>')
+                f'Naar de winkel<span class="vh">: {esc(naam)} van {esc(p["merk"])} bij {winkel}</span></a>')
     klasse = ("pk pk--klein" if klein else "pk") + (" " + klasse_extra if klasse_extra else "")
     return (f'<li class="pk-li"{attrs}><article class="{klasse}">'
             f'<a class="pk-foto" href="{href}" tabindex="-1" aria-hidden="true"{meet}>{pack_html(p, lui)}</a>{label}'
@@ -1305,7 +1307,7 @@ def zoek_woorden(*teksten):
 OVERZICHT = {
     "haar": {
         "ander": "hem", "zij": "ze", "haar_zijn": "haar", "foto": "cadeau-zonlicht",
-        "zoek_voorbeeld": "Bijvoorbeeld Libre of Lancôme",
+        "zoek_voorbeeld": "Bijvoorbeeld Libre",
         "situaties": [
             ("moeder", "Je moeder", "Voor je moeder",
              "Kies iets wat ze elke dag kan dragen: zacht en niet te zoet. Draagt ze al jaren hetzelfde parfum? Dan is iets in die richting een goed begin.",
@@ -1326,10 +1328,10 @@ OVERZICHT = {
     },
     "hem": {
         "ander": "haar", "zij": "hij", "haar_zijn": "zijn", "foto": "cadeau-openen",
-        "zoek_voorbeeld": "Bijvoorbeeld Sauvage of Hugo Boss",
+        "zoek_voorbeeld": "Bijvoorbeeld Sauvage",
         "situaties": [
             ("vader", "Je vader", "Voor je vader",
-             "Draagt hij al jaren hetzelfde? Zoek dan iets wat daarop lijkt, maar net anders. Weet je het niet, begin dan bij iets fris of houtig voor elke dag.",
+             "Draagt hij al jaren hetzelfde? Zoek dan iets wat daarop lijkt, maar net anders. Weet je het niet, begin dan bij een frisse of houtige geur voor elke dag.",
              [("Bekijk geuren voor elke dag", "moment=dagelijks")], ""),
             ("partner", "Je partner", "Voor je partner",
              "Weet je wat hij nu draagt, begin dan daar. Zo niet: iets warms voor de avond, met vanille of kruiden, mag wat meer opvallen.",
@@ -1397,23 +1399,25 @@ SITUATIES_VAST = _lees_situaties()
 
 def kies_voorbeelden(kandidaten, wie, al_getoond=(), vast=(), aantal=3):
     """Drie voorbeelden volgens het plan: eerst wat in inhoud/bekende-namen.md staat (in die volgorde), dan de goedkoopste.
-    Hooguit één per merk, liever een andere familie_sub. Wat al in een eerder blok op de pagina staat, komt alleen als er niets anders is.
+    Hooguit één per merk, liever een andere familie_sub. Wat al elders op de pagina staat (een eerder blok of de rij Bekende namen,
+    zie al_getoond), komt alleen als er niets anders is: eerst laten we de familie_sub los, dan het merk, en pas als laatste de herhaling.
     Vaste ids (inhoud/situaties.md) gaan voor, als ze te koop zijn en bij de pagina horen."""
     bekend = {pid: i for i, pid in enumerate(BEKENDE_NAMEN[wie])}
     ids_lijst = {p["id"] for p in voor_lijst(wie)}
     gekozen = [BY_ID[i] for i in vast if i in ids_lijst][:aantal]
     volgorde = sorted(kandidaten, key=lambda p: (bekend.get(p["id"], 10_000), koop_info(p["id"])["maat"]["prijs"], p["id"]))
-    for strengheid in (3, 2, 1, 0):
+    # (niet herhalen, ander merk, andere familie_sub), van streng naar los
+    for herhaal_niet, ander_merk, andere_sub in ((True, True, True), (True, True, False), (True, False, False), (False, False, False)):
         for p in volgorde:
             if len(gekozen) >= aantal:
                 break
             if p in gekozen:
                 continue
-            if strengheid >= 1 and any(q["merk"] == p["merk"] for q in gekozen):
+            if ander_merk and any(q["merk"] == p["merk"] for q in gekozen):
                 continue
-            if strengheid >= 2 and any(q.get("familie_sub") == p.get("familie_sub") for q in gekozen):
+            if andere_sub and any(q.get("familie_sub") == p.get("familie_sub") for q in gekozen):
                 continue
-            if strengheid >= 3 and p["id"] in al_getoond:
+            if herhaal_niet and p["id"] in al_getoond:
                 continue
             gekozen.append(p)
     return gekozen
@@ -1437,7 +1441,10 @@ def build_voor(wie):
     prijs = {p["id"]: koop_info(p["id"])["maat"]["prijs"] for p in lijst}
     bekend_rang = {pid: i for i, pid in enumerate(BEKENDE_NAMEN[wie])}
     met_verhaal = [p for p in lijst if p["id"] in VERHALEN]
-    getoond = set()
+    # De rij Bekende namen staat lager op de pagina, maar telt al mee: situaties en richtingen tonen bij voorkeur andere geuren.
+    bekend_p = [BY_ID[i] for i in BEKENDE_NAMEN[wie] if i in {p["id"] for p in lijst}][:10]
+    toon_bekend = len(bekend_p) >= 4
+    getoond = {p["id"] for p in bekend_p} if toon_bekend else set()
 
     # 1. Kop met de belofte
     kop = f'''<section class="ov-kop" aria-labelledby="ov-titel">
@@ -1540,8 +1547,7 @@ def build_voor(wie):
   </div>
 </section>''' if tegels else ""
 
-    # 4. Bekende namen
-    bekend_p = [BY_ID[i] for i in BEKENDE_NAMEN[wie] if i in {p["id"] for p in lijst}][:10]
+    # 4. Bekende namen (bekend_p staat bovenaan build_voor). De regel over de vergoeding staat één keer, bij Alle geuren.
     bekend_html = f'''<section class="ov-bekend" aria-labelledby="ov-bekend-kop">
   <div class="breed">
     <div class="ov-sectie-kop ov-sectie-kop--rij">
@@ -1552,9 +1558,8 @@ def build_voor(wie):
       <a class="lees-link" href="{_filter_href(base, path, "sort=bekend")}" data-ov-filter>Alle geuren, bekende namen eerst {icon("arrow")}</a>
     </div>
     <ul class="ov-bekend-rij" role="list">{"".join(parfum_kaart_html(p, base, plek, blok="bekend") for p in bekend_p)}</ul>
-    <p class="ov-vergoeding">Koop je via een knop naar de winkel, dan krijgen wij een klein bedrag. Jij betaalt hetzelfde, en de volgorde verandert er niet door.</p>
   </div>
-</section>''' if len(bekend_p) >= 4 else ""
+</section>''' if toon_bekend else ""
 
     # 5. Lijstjes en gidsen erbij
     soort = "dames" if wie == "haar" else "heren"
@@ -1585,8 +1590,9 @@ def build_voor(wie):
   </div>
 </section>''' if lees else ""
 
-    # 6. Alle geuren: kaartjes met data-velden voor overzicht.js. Zonder JavaScript: alles zichtbaar, bekende namen eerst.
-    volgorde = sorted(lijst, key=lambda p: (bekend_rang.get(p["id"], 10_000), sorteersleutel(kaart_naam(p)), p["id"]))
+    # 6. Alle geuren: kaartjes met data-velden voor overzicht.js. Standaard op naam, van A tot Z: de bekende namen staan al in de rij
+    # erboven, dus zo begint de lijst niet met dezelfde tien. "Bekende namen eerst" blijft een keuze bij Volgorde.
+    volgorde = sorted(lijst, key=lambda p: (sorteersleutel(kaart_naam(p)), p["id"]))
     kaarten = []
     for i, p in enumerate(volgorde):
         seizoenen = sorted({SEIZOEN_GROEP[s] for s in p.get("seizoen", []) if s in SEIZOEN_GROEP})
@@ -1616,7 +1622,7 @@ def build_voor(wie):
           <button type="button" class="ov-groep-knop" aria-expanded="false" aria-controls="ov-groep-{g}"><span data-groep-tekst>{titel}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <fieldset class="ov-groep-inhoud" id="ov-groep-{g}"><legend>{titel}</legend><ul role="list">{lis}</ul></fieldset>
         </div>''')
-    volgordes = [("bekend", "Bekende namen eerst"), ("prijs", "Prijs, laag naar hoog"), ("prijs-af", "Prijs, hoog naar laag"), ("naam", "Naam, A tot Z")]
+    volgordes = [("naam", "Naam, A tot Z"), ("bekend", "Bekende namen eerst"), ("prijs", "Prijs, laag naar hoog"), ("prijs-af", "Prijs, hoog naar laag")]
     alle_html = f'''<section class="ov-alle" id="alle" aria-labelledby="ov-alle-kop" data-overzicht="{wie}">
   <div class="breed">
     <div class="ov-sectie-kop">
@@ -1687,7 +1693,7 @@ def build_voor(wie):
         ("Waarom staan hier niet alle parfums?",
          f"Hier staan alleen geuren die je nu kunt bestellen. We kennen er meer, {len(PERFUMES)} in totaal. Zoek je bij alle geuren een naam die nu niet te koop is, dan zeggen we dat erbij, met een link naar geuren die erop lijken."),
         ("Hoe bepalen jullie de volgorde?",
-         "Bovenaan staan bekende namen: geuren die je in bijna elke parfumerie ziet. Dat lijstje houden we zelf bij, het zijn geen verkoopcijfers. Je kunt ook op prijs sorteren. Wat wij aan een parfum verdienen, telt nergens mee."),
+         "Alle geuren staan op naam, van A tot Z. Kies je bij Volgorde voor bekende namen, dan staan bovenaan geuren die je in bijna elke parfumerie ziet. Dat lijstje houden we zelf bij, het zijn geen verkoopcijfers. Je kunt ook op prijs sorteren. Wat wij aan een parfum verdienen, telt nergens mee."),
     ]
     if wie == "hem":   # de tweede hem-vraag (sterke geur) staat achteraan
         vragen.append(vragen.pop(1))
@@ -1859,7 +1865,7 @@ def prijs_regel_html(keuze):
     g, s, n = keuze["gekozen"], keuze["goedkoopste"], len(keuze["maten"])
     vanaf = "Vanaf " if n > 1 and g["ml"] == s["ml"] else ""
     ook = f'De {fmt_ml(s["ml"])} ml kost {euro(s["prijs"])}.' if g["ml"] != s["ml"] else ""
-    return (f'<p class="pf-snel-prijs" data-volg-prijs="regel">{vanaf}<b>{euro(g["prijs"])}</b> voor {fmt_ml(g["ml"])} ml</p>'
+    return (f'<p class="pf-snel-prijs" data-volg-prijs="regel" aria-live="polite">{vanaf}<b>{euro(g["prijs"])}</b> voor {fmt_ml(g["ml"])} ml</p>'
             f'<p class="pf-snel-ook" data-volg-ook{"" if ook else " hidden"}>{ook}</p>')
 
 def koopblok_html(p, base, keuze=None, plek="parfum"):
@@ -1897,14 +1903,17 @@ def kort_regel(p):
         return f"{woord}, met {_opsomming(hart)}"
     return woord or ""
 
-STERKTE_WOORD = {"licht": "Subtiel", "intiem": "Subtiel", "gemiddeld": "Gemiddeld", "sterk": "Opvallend", "zeer sterk": "Opvallend"}   # klassen van de engine
+# Labels die zonder kop te begrijpen zijn ("Opvallend" of "Gemiddeld" los zei een bezoeker niets).
+STERKTE_WOORD = {"licht": "Ruik je van dichtbij", "intiem": "Ruik je van dichtbij", "gemiddeld": "Duidelijk aanwezig", "sterk": "Valt op", "zeer sterk": "Valt op"}   # klassen van de engine
 SEIZOEN_VOLGORDE = ("lente", "zomer", "herfst", "winter")
-MOMENT_LABEL = (("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Uitgaan"), ("sport", "Na het sporten"))
+MOMENT_LABEL = (("dagelijks", "Elke dag"), ("kantoor", "Op kantoor"), ("avond", "'s Avonds"), ("uitgaan", "Om uit te gaan"), ("sport", "Na het sporten"))
 
 def kenmerken(p):
-    """(soort, woord) voor de rustige labels: geurrichting, sterkte, seizoen en moment."""
+    """(soort, woord) voor de rustige labels: geurrichting, sterkte, seizoen en moment.
+    De geurrichting valt weg als de korte geurregel er al mee begint ("Warm, met honing"), anders staat hij er twee keer."""
     uit = []
-    if RICHTING_WOORD.get(p.get("familie_hoofd")):
+    richting = RICHTING_WOORD.get(p.get("familie_hoofd"))
+    if richting and not re.search(r"\b" + re.escape(richting.lower()) + r"\b", kort_regel(p).lower()):
         uit.append(("Geurrichting", RICHTING_WOORD[p["familie_hoofd"]]))
     if STERKTE_WOORD.get(p.get("sillage")):
         uit.append(("Sterkte", STERKTE_WOORD[p["sillage"]]))
@@ -1938,7 +1947,7 @@ def vergelijk_label(p, q):
 
 def vergelijk_kaart_html(q, base, plek, event=None, label=None):
     """Het kaartje bij vergelijkbare geuren (parfumpagina): productfoto, merk, naam, één regel hoe het ruikt, prijs vanaf en een knop naar de winkel.
-    Foto en naam gaan naar de parfumpagina; de knop via AWIN naar de winkel, met de plek als clickref. Smal kaartje: 'Naar de winkel'."""
+    Foto en naam gaan naar de parfumpagina; de knop via AWIN naar de winkel, met de plek als clickref. Zoals elk kaartje: 'Naar de winkel'."""
     k = koop_info(q["id"])
     href = rel("/parfums/" + q["id"] + "/", base)
     kort = kort_regel(q)
@@ -1947,7 +1956,7 @@ def vergelijk_kaart_html(q, base, plek, event=None, label=None):
         prijs = f'<span class="pk-prijs">{"Vanaf " if k["aantal"] > 1 else ""}<b>{euro(k["maat"]["prijs"])}</b> <span class="pk-ml">· {fmt_ml(k["maat"]["ml"])} ml</span></span>'
         knop = (f'<a class="knop pk-knop" href="{esc(winkel_link(k["maat"]["url"], plek))}" target="_blank" rel="sponsored nofollow noopener" '
                 f'data-umami-event="koopknop" data-umami-event-plek="{plek}">'
-                f'<span class="pk-knop-lang">Bekijk bij {esc(k["winkel"])}</span><span class="pk-knop-kort">Naar de winkel</span><span class="vh"> ({esc(naam_kort(q))})</span></a>')
+                f'Naar de winkel<span class="vh"> ({esc(naam_kort(q))} bij {esc(k["winkel"])})</span></a>')
     else:
         prijs, knop = '<span class="pk-prijs pk-prijs--geen">Nu niet te koop</span>', ""
     return (f'<li class="pk"><a class="pk-link" href="{href}"{meet_attr(event)}>{label_html}{pack_html(q)}'
@@ -2059,7 +2068,9 @@ def build_perfume_page(p):
             zinnen.append("Je kunt het in elk seizoen dragen.")
         elif seizoenen:
             zinnen.append(f'Op zijn best in de {esc(_opsomming(seizoenen))}.')
-        geur = f'<section class="keus-deel keus-geur keus-geur--stil" aria-labelledby="geur-kop"><h2 id="geur-kop">De geur in het kort</h2><p>{" ".join(zinnen)}</p></section>' if zinnen else ""
+        # Alleen als er geen korte geurregel bovenaan staat: anders zegt dit blok hetzelfde als die regel en de labels.
+        geur = (f'<section class="keus-deel keus-geur keus-geur--stil" aria-labelledby="geur-kop"><h2 id="geur-kop">De geur in het kort</h2><p>{" ".join(zinnen)}</p></section>'
+                if zinnen and not kort_regel(p) else "")
         past = weten = ""
     als_cadeau = CADEAU.get(p["id"], {}).get("als_cadeau")
     cadeau = (f'<section class="keus-deel pf-cadeau" aria-labelledby="cadeau-kop"><h2 id="cadeau-kop"><svg aria-hidden="true"><use href="#cadeau"/></svg>Deze geur als cadeau</h2>'
@@ -2089,11 +2100,11 @@ def build_perfume_page(p):
         # Niet te koop: de hoofdklik is een geur die erop lijkt.
         snel = snel_knop = ""
         if ids:
-            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waar wij mee werken. Hieronder staan geuren die erop lijken en die je wel kunt bestellen.</p>'
+            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waarmee wij werken. Hieronder staan geuren die erop lijken en die je wel kunt bestellen.</p>'
                     f'<a class="knop knop-groot pf-geen-knop" href="#lijkt-op">Bekijk geuren die erop lijken {icon("arrow")}</a>'
-                    f'<a class="lees-link" href="{esc(verder_href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
+                    f'<a class="lees-link" href="{esc(verder_href)}">Of laat de keuzehulp verder zoeken vanaf {esc(naam)} {icon("arrow")}</a></div>')
         else:
-            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waar wij mee werken. De keuzehulp zoekt geuren die erop lijken.</p>'
+            koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waarmee wij werken. De keuzehulp zoekt geuren die erop lijken.</p>'
                     f'<a class="knop knop-groot" href="{esc(verder_href)}">Start de keuzehulp met {esc(naam)} {icon("arrow")}</a></div>')
 
     boven = f"""<section class="breed pf" aria-labelledby="pf-naam">
@@ -2181,13 +2192,13 @@ def zo_werkt_blokken_html(base):
   </div>
   <div class="zw-blok">
     <h2 id="woorden-in-je-uitslag">Wat de woorden in je uitslag betekenen</h2>
-    <p>Naast de geur die we zelf zouden nemen, staan een paar andere. Boven elke andere keuze staat een kort woord dat zegt waarin hij verschilt:</p>
+    <p>Naast de geur die we zelf zouden nemen, staan een paar andere. Boven elke andere keuze staat een kort woord dat zegt waarin die verschilt:</p>
     <dl class="zw-woorden">
-      <div><dt>Lijkt meer op …</dt><dd>Hij ligt dichter bij de geur die de ander al draagt dan de eerste keuze.</dd></div>
+      <div><dt>Lijkt meer op …</dt><dd>Deze geur ligt dichter bij wat de ander al draagt dan de eerste keuze.</dd></div>
       <div><dt>Iets frisser, warmer, houtiger of bloemiger</dt><dd>Deze keuze zit in een andere geurrichting dan de eerste.</dd></div>
-      <div><dt>Iets zachter of steviger</dt><dd>Je ruikt hem minder, of juist meer, om je heen.</dd></div>
-      <div><dt>Voordeliger</dt><dd>Hij kost duidelijk minder dan de eerste keuze.</dd></div>
-      <div><dt>Past ook goed, Ook het bekijken waard</dt><dd>Hij past bij je antwoorden, zonder een duidelijk verschil met de eerste.</dd></div>
+      <div><dt>Iets zachter of steviger</dt><dd>Je ruikt het minder, of juist meer, om je heen.</dd></div>
+      <div><dt>Voordeliger</dt><dd>Deze geur kost duidelijk minder dan de eerste keuze.</dd></div>
+      <div><dt>Past ook goed</dt><dt>Ook het bekijken waard</dt><dd>Ook deze geur past bij je antwoorden, zonder een duidelijk verschil met de eerste.</dd></div>
       <div><dt>Mag het iets meer zijn?</dt><dd>Een geur net boven je budget die duidelijk dichter bij de bekende geur ligt. Die tonen we hooguit één keer.</dd></div>
     </dl>
   </div>
@@ -2252,7 +2263,7 @@ def build_privacy():
     base = depth_base(path)
     if TELLER_AAN:
         teller_blok = """  <h2>Geen cookies, wel een teller</h2>
-  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam.</p>
+  <p>ParfumPicker plaatst geen cookies en je hebt geen account nodig. Wel tellen we anoniem wat er op de site gebeurt, met Umami. Dat werkt zonder cookies en zonder dat je herkend wordt: we weten niet wie je bent en ook niet of je eerder langskwam. Het telscript komt van de server van Umami (cloud.umami.is), dus Umami ziet daarbij je IP-adres, zoals elke site die je bezoekt.</p>
   <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Dit is wat we tellen:</p>
   <ul class="tel-groepen">
     <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan, of er een uitslag komt, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren of delen. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet.</li>
@@ -2273,9 +2284,9 @@ def build_privacy():
   <h2>Je antwoorden</h2>
   <p>De keuzehulp rekent in je eigen browser. {antw_zin} Ze staan wel in het adres van de pagina, zodat de terugknop werkt en je de uitslag kunt bewaren. Deel je die link, dan ziet de ander ook wat je hebt ingevuld.</p>
   <h2>Lettertypes en foto's</h2>
-  <p>De lettertypes en alle foto's op de site staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
+  <p>De lettertypes, de uitlegvideo en onze eigen foto's (zoals die bij de gidsen en lijstjes) staan op onze eigen site. Daarvoor wordt niets bij een andere partij opgehaald.</p>
   <h2>Foto's van de parfumflessen</h2>
-  <p>Alleen de productfoto's komen rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
+  <p>De foto's van de parfumflessen komen wel van buiten: rechtstreeks van ICI Paris XL (iciparisxl.nl). Haalt je browser zo'n foto op, dan ziet de winkel je IP-adres, net als bij elk ander bezoek aan hun site. We geven niet door op welke pagina je was en ook niet wat je hebt ingevuld.</p>
   <h2>Klik je op een koopknop?</h2>
   <p>Dan ga je via AWIN naar ICI Paris XL. AWIN houdt bij dat je via ons kwam, zodat wij onze vergoeding krijgen. AWIN en ICI Paris XL zetten daarbij hun eigen cookies. Vanaf dat moment gelden hun privacyregels, niet de onze.</p>
   <p>In die link zit één ding van ons: op welke plek van onze site je klikte, bijvoorbeeld op je uitslag of op een parfumpagina. Zo zien wij welke plek werkt. Er staat niets over jou in.</p>
@@ -2299,7 +2310,7 @@ def build_404():
     <div class="fout-tekst" data-niet-gevonden>
       <p class="rubriek">Pagina niet gevonden</p>
       <h1>Deze pagina bestaat niet</h1>
-      <p class="lede">Misschien is hij verhuisd, of zat er een foutje in de link. Zoek hieronder verder, of begin bij de keuzehulp.</p>
+      <p class="lede">Misschien is de pagina verhuisd, of zat er een foutje in de link. Zoek hieronder verder, of begin bij de keuzehulp.</p>
       {zoek_html("z4", "groot", base, label_zichtbaar=True, extra=' data-vul="adres"')}
       <p class="fout-knoppen"><a class="knop knop-groot" href="{rel("/", base)}?van=404#vak">Start de keuzehulp {icon("arrow")}</a><a class="knop knop-rand" href="{rel("/voor-haar/", base)}">Parfum voor haar</a><a class="knop knop-rand" href="{rel("/voor-hem/", base)}">Parfum voor hem</a></p>
       <p class="fout-verder"><a class="lees-link" href="{rel(LIJSTJE_PAD, base)}">Kijk bij de lijstjes {icon("arrow")}</a></p>
@@ -2492,12 +2503,14 @@ def lijstje_voor(l):
     return {"dames": "haar", "heren": "hem"}.get(l.get("geslacht", ""), "")
 
 def zo_kozen_we(l):
-    """Eén regel uit de kop van het lijstje: wat erin staat en hoe het op volgorde staat."""
+    """Eén regel uit de kop van het lijstje: wat erin staat en hoe het op volgorde staat, in gewone woorden
+    ("Hier staan warme damesgeuren voor de winter, die je nu kunt bestellen."), niet als formulier ("uit de familie warm")."""
     wie = lijstje_voor(l)
     onderwerp = {"haar": "damesgeuren", "hem": "herengeuren"}.get(wie, "geuren")
-    extra = []
     if l.get("familie"):
-        extra.append("uit de familie " + FAMILIE_WOORD.get(l["familie"].lower(), l["familie"].lower()))
+        woord = FAMILIE_WOORD.get(l["familie"].lower(), l["familie"].lower())
+        onderwerp = {"warm": "warme", "houtig": "houtige", "fris": "frisse", "bloemig": "bloemige"}.get(woord, woord) + " " + onderwerp
+    extra = []
     if l.get("seizoen"):
         extra.append("voor " + _of_lijst(SEIZOEN_WOORD.get(x, x) for x in l["seizoen"]))
     if l.get("moment"):
@@ -2515,8 +2528,8 @@ def zo_kozen_we(l):
     elif sterktes:
         zinnen.append("die niet te sterk zijn")
     zinnen.append("die je nu kunt bestellen")
-    tekst = onderwerp + (" " + ", ".join(extra) if extra else "") + ", " + " en ".join(zinnen)
-    return f"In dit lijstje: {tekst}. De goedkoopste staat bovenaan."
+    tekst = onderwerp + (" " + ", ".join(extra) + "," if extra else "") + " " + " en ".join(zinnen)
+    return f"Hier staan {tekst}. De goedkoopste staat bovenaan."
 
 def lijstje_filter_query(l):
     """Dezelfde regel als filters op Voor haar of Voor hem (overzicht.js), voor de link onder een kort lijstje."""

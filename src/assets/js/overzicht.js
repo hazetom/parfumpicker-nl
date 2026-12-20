@@ -1,6 +1,7 @@
 /* Voor haar en Voor hem: zoeken, filteren en sorteren in "Alle geuren", zonder herladen, en de situaties als tabs op de telefoon.
    Alle kaartjes staan al in de HTML (build.py, build_voor), met data-velden voor richting, prijs, seizoen, moment, sterkte, merk,
-   bekend, naam en zoekwoorden. Zonder JavaScript zie je alles, bekende namen eerst.
+   bekend, naam en zoekwoorden. Zonder JavaScript zie je alles, op naam (A tot Z).
+   - Standaard staat de lijst op naam: de bekende namen staan al in de rij erboven. "Bekende namen eerst" is een keuze (sort=bekend).
    - De keuzes staan in het adres (replaceState): ?richting=fris,warm&budget=60&seizoen=..&moment=..&sterkte=..&merk=dior&sort=prijs&zoek=..
      Zo werken delen, de terugknop en de links vanuit de situaties en richtingen. Onbekende waarden negeren we.
    - Per keuze staat tussen haakjes hoeveel geuren die keuze heeft bij de andere filters. Een keuze die niets oplevert, valt weg.
@@ -61,7 +62,7 @@
   /* ---------- toestand ---------- */
   const MULTI = ['richting', 'seizoen', 'moment', 'sterkte'];
   const SORTS = ['bekend', 'prijs', 'prijs-af', 'naam'];
-  const leeg = () => ({ richting: [], seizoen: [], moment: [], sterkte: [], budget: null, merk: null, zoek: '', sort: 'bekend' });
+  const leeg = () => ({ richting: [], seizoen: [], moment: [], sterkte: [], budget: null, merk: null, zoek: '', sort: 'naam' });
   let S = leeg();
   let zichtbaar = CFG.zichtbaar || 24;
 
@@ -87,7 +88,7 @@
     if (s.budget) q.set('budget', String(s.budget));
     if (s.merk) q.set('merk', s.merk);
     if (s.zoek.trim()) q.set('zoek', s.zoek.trim());
-    if (s.sort !== 'bekend') q.set('sort', s.sort);
+    if (s.sort !== 'naam') q.set('sort', s.sort);
     return q.toString().replace(/%2C/g, ',');
   }
   function zetAdres() {
@@ -218,9 +219,12 @@
     const volg = lijst.concat(kaarten.filter(k => !aan.has(k)));
     const nu = Array.from(raster.children);
     if (volg.some((k, i) => nu[i] !== k.el)) volg.forEach(k => raster.appendChild(k.el));
-    lijst.forEach((k, i) => { k.el.hidden = i >= zichtbaar; });
+    // Altijd hele rijen: 24 kaartjes op vijf kolommen gaf een rij met een gat. Rond af naar boven op het aantal kolommen.
+    const kolommen = Math.max(1, getComputedStyle(raster).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const tonen = zichtbaar === Infinity ? Infinity : Math.ceil(zichtbaar / kolommen) * kolommen;
+    lijst.forEach((k, i) => { k.el.hidden = i >= tonen; });
     kaarten.forEach(k => { if (!aan.has(k)) k.el.hidden = true; });
-    const rest = lijst.length - Math.min(zichtbaar, lijst.length);
+    const rest = lijst.length - Math.min(tonen, lijst.length);
     meer.hidden = rest <= 0;
     if (rest > 0) meer.textContent = `Toon er nog ${rest}`;
     toon.textContent = lijst.length ? `Toon ${geuren(lijst.length)}` : 'Geen geuren, haal een filter weg';
@@ -402,7 +406,7 @@
   zoekWis.addEventListener('click', () => { zoekVeld.value = ''; S.zoek = ''; veranderd({ meldMeteen: true }); zoekVeld.focus(); });
 
   volgorde.addEventListener('change', () => {
-    S.sort = SORTS.includes(volgorde.value) ? volgorde.value : 'bekend';
+    S.sort = SORTS.includes(volgorde.value) ? volgorde.value : 'naam';
     M.event('sorteren', { op: S.sort });
     veranderd({ meldMeteen: true });
   });

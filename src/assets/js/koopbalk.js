@@ -13,7 +13,10 @@
     if (!balk || !blok || balk.dataset.gestart) return;
     balk.dataset.gestart = '1';
     var html = document.documentElement;
-    var zones = [blok].concat(Array.prototype.slice.call(document.querySelectorAll('[data-koop-zone]')));
+    // De prijs met knop in het koopblok telt als zone, niet het hele blok: op de telefoon staat die rij verborgen (de knop bovenaan
+    // is dan de enige), en wie verderop een maat kiest, ziet zo de balk met prijs en knop.
+    var rij = blok.querySelector('.koop-rij');
+    var zones = [rij || blok].concat(Array.prototype.slice.call(document.querySelectorAll('[data-koop-zone]')));
     var inBeeld = new Map();
     var aan = false;
     var mq = window.matchMedia(TELEFOON);

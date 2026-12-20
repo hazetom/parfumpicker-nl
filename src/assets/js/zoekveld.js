@@ -6,7 +6,8 @@
 (function () {
   'use strict';
   var Z = window.PPZoek;
-  var doosjes = Array.prototype.slice.call(document.querySelectorAll('[data-zoek]'));
+  // Alleen de zoekvakken (.zoek): de kaartjes bij Alle geuren hebben ook data-zoek, met hun zoekwoorden.
+  var doosjes = Array.prototype.slice.call(document.querySelectorAll('.zoek[data-zoek]'));
   if (!Z || !doosjes.length) return;
 
   var index = null, belofte = null;

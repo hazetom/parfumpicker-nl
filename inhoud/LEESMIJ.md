@@ -78,7 +78,7 @@ datum: 2026-12-20
 - `eerste_keuze` en `eerste_reden` maken bovenaan het blok "Onze keuze uit dit lijstje", met foto, de reden, prijs en knop. Staat dat parfum nu niet in het lijstje of is het niet te koop, dan valt het blok weg en meldt de bouw het.
 - `datum` is de dag dat je het lijstje maakte. De site gebruikt hem om "de nieuwste lijstjes" te kiezen (bijvoorbeeld als het seizoen voorbij is). Zonder datum telt een lijstje als ouder.
 
-De regel "In dit lijstje: ..." onder de kop maakt de site zelf uit de velden. Daar hoef je niets voor te doen.
+De regel "Hier staan ..." onder de kop maakt de site zelf uit de velden. Daar hoef je niets voor te doen.
 
 ## Het seizoen
 
