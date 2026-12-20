@@ -80,6 +80,44 @@ TELLER_AAN = bool((TELLER.get("website_id") or "").strip())
 TELLER_TAG = (f'<script defer src="{html.escape(TELLER["script"], quote=True)}" data-website-id="{html.escape(TELLER["website_id"].strip(), quote=True)}" '
               f'data-domains="parfumpicker.nl"></script>') if TELLER_AAN else ""
 
+# ---------- A/B-tests (data/tests.json, uitleg in docs/tests.md): alles uit = niets op de pagina's ----------
+def _lees_tests():
+    tests = _lees_json("tests.json").get("tests", [])
+    namen = set()
+    for t in tests:
+        naam = t.get("naam", "")
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,29}", naam):
+            raise SystemExit(f"data/tests.json: de naam '{naam}' mag alleen kleine letters, cijfers en streepjes hebben, en hooguit 30 tekens")
+        if naam in namen:
+            raise SystemExit(f"data/tests.json: de test '{naam}' staat twee keer in het bestand")
+        namen.add(naam)
+        v = t.get("varianten")
+        if not (isinstance(v, list) and 2 <= len(v) <= 5 and all(isinstance(x, str) and re.fullmatch(r"[a-z0-9]{1,12}", x) for x in v) and len(set(v)) == len(v)):
+            raise SystemExit(f"data/tests.json: test '{naam}': varianten moeten 2 tot 5 verschillende woorden zijn (kleine letters en cijfers), de eerste is de huidige situatie")
+        g = t.get("gewichten")
+        if g is not None and not (isinstance(g, list) and len(g) == len(v) and all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in g)):
+            raise SystemExit(f"data/tests.json: test '{naam}': gewichten moeten hele getallen boven nul zijn, even veel als varianten")
+        if not isinstance(t.get("aan"), bool):
+            raise SystemExit(f"data/tests.json: test '{naam}': 'aan' moet true of false zijn")
+        if not (t.get("omschrijving") or "").strip():
+            raise SystemExit(f"data/tests.json: test '{naam}': schrijf bij 'omschrijving' wat we willen weten")
+    return tests
+
+AB_TESTS_AAN = [t for t in _lees_tests() if t["aan"]]
+
+def ab_kop_html():
+    """Het scriptje in <head> dat per bezoeker een variant kiest. Leeg als geen enkele test aan staat: dan komt er niets in de pagina."""
+    if not AB_TESTS_AAN:
+        return ""
+    with open(os.path.join(ROOT, "src", "ab", "kop.js"), encoding="utf-8") as f:
+        bron = f.read()
+    # de uitleg bovenaan hoeft niet mee naar elke pagina
+    bron = re.sub(r"^/\*.*?\*/\s*", "", bron, count=1, flags=re.S)
+    data = json.dumps([[t["naam"], t["varianten"], t.get("gewichten")] for t in AB_TESTS_AAN], separators=(",", ":"))
+    return "<script>" + bron.replace("__AB_TESTS__", data).strip() + "</script>\n"
+
+AB_KOP = ab_kop_html()
+
 # ---------- relatieve links ----------
 def depth_base(path):
     segs = [s for s in path.split("/") if s]
@@ -416,7 +454,7 @@ def base_page(title, description, content, path="/", noindex=False, active_nav="
 <link rel="icon" href="{rel("/assets/img/logo/favicon.svg", base)}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{rel("/assets/img/logo/apple-touch-icon.png", base)}">
 <link rel="manifest" href="{rel("/assets/img/logo/site.webmanifest", base)}">
-{fonts}<link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={v}">
+{AB_KOP}{fonts}<link rel="stylesheet" href="{rel("/assets/css/style.css", base)}?v={v}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -2339,11 +2377,14 @@ def build_privacy():
   <p>We tellen hoeveel mensen een pagina bekijken en waar ze op klikken. Dit is wat we tellen:</p>
   <ul class="tel-groepen">
     <li><b>De keuzehulp</b>Hoeveel mensen beginnen en vanaf welke pagina, bij welke vraag ze doorgaan, of er een uitslag komt, of ze de uitlegvideo starten en of ze de link van hun uitslag kopiëren of delen. Van je antwoorden tellen we alleen voor wie je zoekt en welk budget je koos, de rest niet.</li>
-    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), of zoeken niets opleverde, welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we nooit op.</li>
+    <li><b>Zoeken en rondkijken</b>Of je een zoekresultaat kiest en wat voor soort dat is (een parfum, een merk of een gids), welk filter of welke volgorde je kiest en welke vraag je openklapt. Wat je in het zoekveld tikt, slaan we niet op, op één ding na: levert een zoekwoord niets op, dan tellen we dat ene woord, zodat we zien wat we missen. Het wordt ingekort tot veertig tekens en er hoort niets over jou bij. Tik daarom geen naam, adres of nummer in het zoekveld.</li>
     <li><b>Kaartjes en knoppen</b>Op welk kaartje, lijstje of welke gids je klikt, welke ingang je neemt op Home of bij Voor haar en Voor hem, welke flesmaat je kiest, of de balk met de koopknop op je telefoon in beeld komt en of je op een koopknop klikt.</li>
     <li><b>Een kapotte link</b>Welk adres niet bestond, zonder wat er na het vraagteken staat.</li>
   </ul>
   <p>Het blijft bij tellen: er hoort geen naam, geen e-mailadres en geen profiel van jou bij. IP-adressen bewaren we niet. De cijfers delen we met niemand.</p>"""
+        if AB_TESTS_AAN:
+            teller_blok += """
+  <p>Soms proberen we twee versies van een pagina uit om te zien welke beter helpt. Welke versie je ziet, onthoudt je browser zelf, in de opslag van je browser en niet in een cookie. Wij herkennen je daar niet aan; in de telling zien we alleen welke versie het was.</p>"""
         antw_zin = "Op voor wie je zoekt en je budget na (zie hierboven) ontvangen we je antwoorden niet en slaan we ze niet op."
     else:
         antw_zin = "We ontvangen je antwoorden niet en slaan ze niet op."

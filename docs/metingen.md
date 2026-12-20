@@ -4,7 +4,7 @@ Wat we meten, waar het afgaat en hoe de winkellinks de plek meekrijgen. Anoniem:
 
 De teller is Umami (`data/teller.json`). Staat `website_id` daar leeg, dan staat er niets op de pagina's en doet elke meting niets. Een event telt alleen als `window.umami` bestaat; een fout in de teller breekt nooit iets.
 
-Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getallen, nooit vrije tekst.
+Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getallen, nooit vrije tekst. Eén uitzondering, met opzet: `zoekwoord` bij `zoek-geen-resultaat` (zie daar, en de privacypagina). Staat er een A/B-test aan (`data/tests.json`, zie `docs/tests.md`), dan krijgt elk event ook `ab-<testnaam>` met de variant.
 
 ## Events
 
@@ -35,6 +35,7 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `sorteren` | `op` (`bekend`, `prijs`, `prijs-af`, `naam`) | andere volgorde gekozen in Alle geuren op Voor haar of Voor hem, of in een lijstje (daar alleen `prijs` en `bekend`) | `overzicht.js`, `lijst.js` |
 | `zoeken` | `plek` (`overzicht`), `soort` (`parfum` of `niets`) | in Alle geuren: een klik op een kaartje terwijl er een zoekterm staat (één keer per bezoek), of een zoekterm zonder uitkomst. Nooit de zoekterm zelf | `overzicht.js` |
 | `faq-open` | `nr` (op Voor haar en Voor hem 1 tot 7; op `/faq/` 1 tot 11, doorgeteld over de groepen in `inhoud/faq.md`; sinds 20 december 2026 is nr 8 de vraag over België, wat daarna kwam schoof op: oude nr 8 tot 10 zijn nu 9 tot 11) | een vraag gaat open, onderaan Voor haar of Voor hem of op `/faq/`. Umami ziet op welke pagina | `overzicht.js`, `main.js` |
+| `ab-weergave` | `test`, `variant` | alleen als er een A/B-test aan staat: één keer per test per paginabezoek. Samen met de `ab-<test>`-eigenschap op de andere events geeft dit per variant het aantal bezoeken en het aantal klikken. Uitleg in `docs/tests.md` | `src/ab/kop.js`, `meet.js`, `start()` |
 | `pagina-niet-gevonden` | `pad` (het adres zonder alles na `?` of `#`, hooguit 200 tekens) | de 404 is getoond | `main.js` |
 | `kaart-home` | geen | klik op een bekende naam op Home | `fles_kaart_html(event="kaart-home")` in `build_homepage()` |
 
