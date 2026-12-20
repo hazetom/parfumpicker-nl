@@ -69,6 +69,23 @@
 .pf-cadeau h2 svg { flex: none; width: 22px; height: 22px; color: var(--gold); }
 .pf-cadeau p { font-size: 17px; line-height: 1.6; }
 
+/* andere versies van deze geur: een rustige lijst, de hele rij is aan te tikken (de link in de naam strekt zich uit over de rij) */
+.pv-lijst { display: grid; border-top: 1px solid var(--line-strong); }
+.pv-rij { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pv-naam { font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.pv-naam::after { content: ""; position: absolute; inset: 0; }
+.pv-naam:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.pv-naam:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.pv-regel { font-size: 15px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.pv-regel b { font-weight: 700; }
+.pv-prijs { font: 600 14.5px/1.4 var(--sans); color: var(--gold-dark); }
+.pv-prijs--geen { font-weight: 500; color: var(--ink-muted); }
+@media (min-width: 768px) {
+  .pv-rij { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: baseline; }
+  .pv-naam, .pv-regel { grid-column: 1; }
+  .pv-prijs { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; }
+}
+
 /* geuren die erop lijken: het parfumkaartje */
 .pf-lijkt .sectie-kop h2 { font-size: 34px; }
 .pf-lijkt-zin { margin-top: 10px; font-size: 16.5px; color: var(--ink); }

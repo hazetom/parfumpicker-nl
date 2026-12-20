@@ -24,13 +24,13 @@ test('even duur: "even veel", en de grotere staat klaar', () => {
 test('hooguit 10 procent duurder: alleen de zin, geen voorkeur', () => {
   const m = maten([[30, 53.07], [50, 74.04], [100, 98.4], [200, 99.99]]);
   assert.strictEqual(M.voorkeur(m, 30, null), 30);
-  assert.strictEqual(M.tip(m, 30), 'De 200 ml kost nu bijna hetzelfde als de 100 ml.');
-  assert.strictEqual(M.tip(m, 100), 'De 200 ml kost nu bijna hetzelfde als de 100 ml.');
+  assert.strictEqual(M.tip(m, 30), 'Voor €\u00a01,59 meer krijg je de dubbele hoeveelheid: 200 ml in plaats van 100 ml.');
+  assert.strictEqual(M.tip(m, 100), 'Voor €\u00a01,59 meer krijg je de dubbele hoeveelheid: 200 ml in plaats van 100 ml.');
 });
 
 test('de tip gaat eerst over de gekozen maat', () => {
   const m = maten([[30, 56], [50, 72.8], [100, 58.99], [200, 130.4]]);
-  assert.strictEqual(M.tip(m, 30), 'De 100 ml kost nu bijna hetzelfde als de 30 ml.');
+  assert.strictEqual(M.tip(m, 30), 'Voor €\u00a02,99 meer krijg je 100 ml in plaats van 30 ml.');
   assert.strictEqual(M.tip(m, 50), 'De 100 ml is nu goedkoper dan de 50 ml.');
 });
 
@@ -51,4 +51,14 @@ test('gewone prijzen of één maat: geen tip', () => {
 
 test('halve milliliters met een komma', () => {
   assert.strictEqual(M.tip(maten([[7.5, 30], [15, 30]]), 7.5), 'De 15 ml kost nu even veel als de 7,5 ml.');
+});
+
+test('een klein verschil: hoeveel meer, en wat je ervoor krijgt', () => {
+  // La Vie Est Belle: 150 ml € 149,99 tegen 75 ml € 136,80
+  const m = maten([[30, 99], [50, 115], [75, 136.8], [150, 149.99]]);
+  assert.strictEqual(M.tip(m, 75), 'Voor €\u00a013,19 meer krijg je de dubbele hoeveelheid: 150 ml in plaats van 75 ml.');
+  // geen dubbele hoeveelheid: alleen de maten
+  assert.strictEqual(M.tip(maten([[50, 80], [75, 86]]), 50), 'Voor €\u00a06,00 meer krijg je 75 ml in plaats van 50 ml.');
+  // minder dan een euro, en een halve milliliter
+  assert.strictEqual(M.tip(maten([[7.5, 30], [15, 30.5]]), 7.5), 'Voor €\u00a00,50 meer krijg je de dubbele hoeveelheid: 15 ml in plaats van 7,5 ml.');
 });
