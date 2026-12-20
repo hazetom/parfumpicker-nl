@@ -11,8 +11,8 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | Event | Eigenschappen | Gaat af wanneer | Waar in de code |
 | --- | --- | --- | --- |
 | `uitslag` | `voor` (haar, hem, zelf), `budget` (getal of `geen`) | de uitslag is getoond | `uitslag.js`, `tel()` |
-| `koopknop` | `plek` (`uitslag-1` of `parfum`) | klik op de koopknop naar de winkel | `data-umami-event` in `uitslag.js` en `koopblok_html()` |
-| `wizard-gestart` | geen | het eerste antwoord in de keuzehulp, hooguit één keer per paginabezoek. Een gedeelde link met antwoorden telt niet als start | `wizard.js` |
+| `koopknop` | `plek` (zie de tabel met plekken hieronder) | klik op een knop naar de winkel | `data-umami-event` in `uitslag.js`, `koopblok_html()`, `parfum_kaart_html()` en `koopbalk_html()` |
+| `wizard-gestart` | `van` (`home` als er niets staat, `parfum` vanaf een parfumpagina) | het eerste antwoord in de keuzehulp, hooguit één keer per paginabezoek. Een gedeelde link met antwoorden telt niet als start, een adres met `&van=` wel (meteen bij het laden). wizard.js haalt `van` daarna uit het adres | `wizard.js`, `gestart()` |
 | `wizard-verder` | `vraag` (1 tot 6: de vraag die net beantwoord is) | de bezoeker gaat zelf door: Volgende, of de automatische stap na vraag 1 en vraag 4. Niet bij Terug | `wizard.js`, `meetVerder()` |
 | `uitslag-andere-keuze` | geen | klik op een van de andere keuzes op de uitslag (foto, naam of Bekijk) | `uitslag.js`, `anderen()` |
 | `tip-boven-budget` | geen | klik op de tip iets boven het budget | `uitslag.js`, `tip()` |
@@ -21,6 +21,11 @@ Namen: kleine letters met streepjes. Eigenschappen zijn korte woorden of getalle
 | `kaart-gids` | geen | klik op een parfumkaartje onder "Genoemd in dit artikel" in een gids | `fles_kaart_html(event=...)` in build.py |
 | `video-afgespeeld` | `start` (`vanzelf` als de video begon doordat hij in beeld kwam, `zelf` als de bezoeker op afspelen drukte) | de uitlegvideo op Home speelt, hooguit één keer per paginabezoek | `uitleg.js` |
 | `link-gekopieerd` | geen | op Link kopiëren in de uitslag gedrukt | `uitslag.js`, `kopieer()` |
+| `link-gedeeld` | `via` (`deelmenu`, `whatsapp`, `mail`) | de uitslag doorgestuurd: het deelmenu van de telefoon is afgerond (weggeklikt telt niet), of op Via WhatsApp of Per mail gedrukt. Het plan noemde dit `gedeeld` | `uitslag.js`, `deelKnoppen()` |
+| `maat-gekozen` | `ml` (getal) | de bezoeker kiest zelf een andere maat in een koopblok (parfumpagina of uitslag). De maat die vooraf klaarstaat telt niet | `maat.js` |
+| `koopbalk-getoond` | geen | de koopbalk onderin op de telefoon kwam in beeld, hooguit één keer per paginabezoek. Samen met `koopknop` plek `koopbalk-*` zie je hoe vaak hij gebruikt wordt | `koopbalk.js` |
+| `naar-lijstje` | geen | klik op een lijstje onder Staat ook in (parfumpagina) of Meer ideeën in deze richting (uitslag) | `staat_ook_in_html()` en `idee_html()` in build.py |
+| `naar-gids` | geen | klik op een gids onder Staat ook in, Meer ideeën in deze richting, of de regel "Wat je doet als het parfum toch niet bevalt" in de uitslag | build.py en `uitslag.js` |
 
 Welke pagina het was, ziet Umami zelf in het adres (de gids of het lijstje, de parfumpagina). Daarom hebben de kaart-events geen eigenschap met de naam.
 
@@ -44,10 +49,16 @@ Let op: AWIN beschrijft `clickref` nergens apart voor `pclick.php`-links (de pro
 
 | Plek | Waar |
 | --- | --- |
-| `uitslag-1` | de koopknop bij de eerste keuze op `/uitslag/` (ook na een andere maat kiezen) |
-| `parfum` | de koopknop op een parfumpagina (ook na een andere maat kiezen) |
+| `uitslag-1` | de koopknop in het koopblok bij de eerste keuze op `/uitslag/` (ook na een andere maat kiezen) |
+| `uitslag-1-boven` | de knop direct onder naam en merk van de eerste keuze, alleen op de telefoon |
+| `koopbalk-uitslag` | de knop in de koopbalk onderin op de uitslag (telefoon) |
+| `uitslag-alt` | de knop Naar de winkel bij een van de andere keuzes op de uitslag |
+| `parfum` | de koopknop in het koopblok op een parfumpagina (ook na een andere maat kiezen) |
+| `parfum-boven` | de knop in het eerste scherm van een parfumpagina, alleen op de telefoon |
+| `koopbalk-parfum` | de knop in de koopbalk onderin op een parfumpagina (telefoon) |
+| `vergelijkbaar` | de knop op een kaartje bij Geuren die op ... lijken (parfumpagina) |
 
-Dit zijn alle winkellinks die er zijn. De andere plekken waar je aan kunt denken (de andere keuzes, de tip, een lijstje, een gids, vergelijkbare geuren) wijzen naar een parfumpagina op onze eigen site, niet naar de winkel; die klikken tellen we als event hierboven. Komt er een winkellink bij, geef hem dan een eigen plek (bijvoorbeeld `uitslag-alt` of `lijstje`) via `winkel_link(url, plek)` in build.py of `PPMeet.winkelLink(url, plek)` in JavaScript.
+De knoppen boven, in het koopblok en in de koopbalk volgen allemaal de gekozen maat, elk met hun eigen plek (`maat.js` zet de clickref opnieuw met `PPMeet.winkelLink`). Komt er een winkellink bij, geef hem dan een eigen plek (bijvoorbeeld `lijstje`) via `winkel_link(url, plek)` in build.py of `PPMeet.winkelLink(url, plek)` in JavaScript.
 
 Hoe het werkt:
 
