@@ -7,7 +7,8 @@
 html.ov-paneel-open { overflow: hidden; }
 
 /* =====================================================================
-   Het parfumkaartje
+   Het parfumkaartje: overal dezelfde opbouw (Home, Voor haar en hem, lijstjes, gidsen, geuren die erop lijken):
+   foto, merk, naam, één zin, prijs en de knop Naar de winkel. Alleen de schikking verschilt per plek (rij, raster, liggend).
    ===================================================================== */
 .pk-li { min-width: 0; }
 .pk { position: relative; display: flex; flex-direction: column; height: 100%; container-type: inline-size; color: var(--ink); }
@@ -16,18 +17,18 @@ html.ov-paneel-open { overflow: hidden; }
 .pk-foto:hover .pack, .pk:has(.pk-naam a:hover) .pack { background: var(--line); }
 .pk-label {
   position: absolute; top: 10px; left: 10px; z-index: 1; pointer-events: none;
-  background: var(--white); color: var(--ink); border-radius: var(--r-pil); box-shadow: var(--sch-pil);
-  font: 700 12px/1 var(--sans); letter-spacing: .01em; padding: 6px 10px;
+  background: var(--white); color: var(--gold-dark); border-radius: var(--r-pil); box-shadow: var(--sch-pil);
+  font: 700 12.5px/1.1 var(--sans); letter-spacing: .01em; padding: 6px 10px;
 }
 .pk-tekst { display: flex; flex-direction: column; flex: 1; }
 .pk-merk { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-muted); }
 .pk-naam { font: 700 17px/1.25 var(--sans); letter-spacing: -.01em; margin: 4px 0 6px; text-wrap: balance; }
 .pk-naam a { text-decoration: none; color: inherit; }
 .pk-naam a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.pk-kort { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); margin-bottom: 12px; }
+.pk-kort { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); margin-bottom: 10px; }
 .pk-prijs { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .pk-prijs--geen { color: var(--ink-muted); font-weight: 400; font-size: 14px; }
-.pk-knop { margin-top: 12px; width: 100%; min-height: 46px; padding: 10px 14px; font-size: 14.5px; box-shadow: none; text-align: center; line-height: 1.2; }
+.pk-knop { margin-top: 12px; width: 100%; min-height: 44px; padding: 10px 14px; font-size: 14.5px; box-shadow: none; text-align: center; line-height: 1.2; }
 .pk-knop:hover { box-shadow: var(--sch-knop); }
 /* smaller dan 180 px: iets kleinere tekst */
 @container (max-width: 179px) {
@@ -361,3 +362,7 @@ html.ov-paneel-open { overflow: hidden; }
   .ov-vragen-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; align-items: start; }
   .ov-vragen h2 { font-size: 48px; position: sticky; top: calc(var(--kop-h) + 32px); }
 }
+
+/* Een link in de zin op een kaartje (een ander parfum dat erin genoemd wordt, zin_met_links in build.py) */
+.pk-kort a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pk-kort a:hover { text-decoration-thickness: 2px; }

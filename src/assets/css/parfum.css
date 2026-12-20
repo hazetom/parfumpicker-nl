@@ -70,19 +70,11 @@
 .pf-lijkt .sectie-kop h2 { font-size: 34px; }
 .pf-lijkt-zin { margin-top: 10px; font-size: 16.5px; color: var(--ink); }
 .pf-vergoeding { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); max-width: 44em; }
-.pk { position: relative; container-type: inline-size; display: flex; flex-direction: column; }
-.pk-link { position: relative; display: flex; flex-direction: column; flex: 1; text-decoration: none; color: var(--ink); }
-.pk .pack { margin-bottom: 14px; transition: background-color var(--snel) ease; }
-.pk-link:hover .pack { background: var(--white); }
-.pk-link:hover .pk-naam { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.pk-label { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 6px 10px; background: var(--white); border-radius: var(--r-pil); box-shadow: var(--sch-pil); font: 700 12.5px/1.1 var(--sans); color: var(--gold-dark); }
-.pk-naam { font: 700 17px/1.25 var(--sans); letter-spacing: -.01em; margin: 4px 0 4px; }
-.pk-kort { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); margin-bottom: 10px; }
-.pk-prijs { margin-top: auto; font-size: 14.5px; color: var(--ink-muted); }
-.pk-prijs b { font: 800 16px/1.2 var(--sans); color: var(--ink); }
-.pk-prijs--geen { font-size: 13.5px; }
-.pk-ml { white-space: nowrap; }
-.pk-knop { margin-top: 12px; width: 100%; min-height: 44px; padding: 10px 14px; font-size: 14.5px; }
+/* Het kaartje zelf is het gewone parfumkaartje (parfum_kaart_html, stijl in overzicht.css). */
+
+/* De feiten (merk, jaar, concentratie) staan klein onder de noten; de pagina eindigt met een volgende stap. */
+.pf-noten .pf-feiten { padding: 28px 0 0; }
+.pf-noten .pf-feiten dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
 
 /* zoek verder vanaf deze geur: een inktblauwe band */
 .pf-verder { background: var(--ink); color: var(--cream); padding: 64px 0 72px; text-align: center; }

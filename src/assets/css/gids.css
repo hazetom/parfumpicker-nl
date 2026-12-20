@@ -19,6 +19,28 @@
 .gids-boven .leestijd { font-variant-numeric: tabular-nums; }
 .gids-lijf { padding-bottom: 8px; }
 
+/* In deze gids: direct onder de kop de genoemde geuren als kleine kaartjes en de knop naar de keuzehulp (eerste scherm).
+   Telefoon: een rij die opzij schuift; laptop: alles naast elkaar. */
+.gids-hier { padding-block: 0 40px; }
+.gids-hier-kop { font: 800 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); }
+.gids-hier-rij {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 28%; gap: 12px; margin-top: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--rand); padding-bottom: 4px;
+}
+.gids-hier-rij::-webkit-scrollbar { display: none; }
+.gids-hier-rij > li { scroll-snap-align: start; min-width: 0; }
+.gids-hier-rij .pk .pk-naam { overflow-wrap: anywhere; }
+.gids-hier .kop-actie { margin-top: 16px; }
+@media (min-width: 600px) { .gids-hier-rij { grid-auto-columns: 22%; } }
+@media (min-width: 900px) {
+  .gids-hier { padding-block: 0 56px; }
+  .gids-hier-rij { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 150px)); gap: 20px; overflow: visible; }
+}
+
+/* De foto van de gids: klein, onder In het kort */
+.gids-foto { max-width: 40rem; margin: 0 0 36px; }
+.gids-foto img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--r-rij); }
+
 /* In het kort: drie punten boven de tekst */
 .gids-kort {
   max-width: 40rem; margin-bottom: 36px; padding: 20px 22px 22px;
