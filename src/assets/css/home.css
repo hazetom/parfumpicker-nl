@@ -78,12 +78,18 @@
 /* ---------- keuzehulp: de uitweg "Laat nu al de uitslag zien" (vraag 2 tot 5) ----------
    Een rustige tekstknop als laatste regel in de band onderin, dus op de telefoon altijd in beeld naast Volgende, zonder ermee te
    concurreren. Bij vraag 6 doet "Zoek het parfum" hetzelfde: dan blijft de regel staan maar onzichtbaar, zodat er niets verspringt. */
-.wz-nu { margin: 2px 0 -6px; }
+.wz-nu { display: flex; margin: 2px 0 0; }
+/* De knop zelf is maar één regel hoog; padding met een even grote negatieve marge maakt het tikvlak 32 px zonder ruimte te kosten. */
 .wz-nu-knop {
-  min-height: 32px; padding: 4px 0; border: 0; background: none; cursor: pointer; text-align: left;
-  font: 600 14px/1.3 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold);
+  display: inline-block; padding: 6px 0; margin: -6px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: 600 14px/1.4 var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold);
   text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
 .wz-nu-knop:hover { text-decoration-color: var(--ink); }
 .wz-app[data-stap="1"] .wz-nu, .wz-app[data-stap="7"] .wz-nu { display: none; }
 .wz-app[data-stap="6"] .wz-nu { visibility: hidden; }
+/* Op de telefoon staat de band vast onderin. De regel erbij mag hem niet hoger maken, anders schuift de onderste rij antwoorden
+   (Sportief en Stoer bij vraag 3) achter de band: daarom is de band zelf iets krapper zolang de regel er staat (vraag 2 tot 6). */
+@media (max-width: 639px) {
+  .wz-app:not([data-stap="1"]):not([data-stap="7"]) .wz-live { margin-top: 2px; padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
