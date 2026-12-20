@@ -1,0 +1,228 @@
+/* Parfumpagina en uitslag (nacht E3 en E6): het eerste scherm met prijs en knop, kenmerken, koopblok met levertijd en maattip,
+   Deze geur als cadeau, het parfumkaartje bij vergelijkbare geuren, Zoek verder, Staat ook in, de koopbalk op de telefoon
+   en de nieuwe stukken van de uitslag (korte prijsregel, andere keuzes met winkelknop, delen, meer ideeën).
+   build.py plakt dit bestand achter style.css. Kleuren en vormen alleen uit de tokens in :root. Mobiel eerst. */
+
+/* ---------- parfumpagina: het eerste scherm ---------- */
+.pf { padding-top: 14px; padding-bottom: 8px; }
+.pf-terug { margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.pf-terug .terug-link { margin-bottom: 0; padding: 6px 0; }
+.pf-terug-twee { color: var(--ink); }
+.pf-kop {
+  display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: 16px; align-items: start;
+  grid-template-areas: "titel titel" "foto kort" "knop knop" "kenm kenm" "koop koop";
+}
+.pf-kop--geen { grid-template-areas: "titel titel" "foto kort" "koop koop" "kenm kenm"; }
+.pf-titel { grid-area: titel; margin-bottom: 16px; }
+.pf-naam { font: 400 46px/.98 var(--display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.pf-naam--midden { font-size: 38px; }
+.pf-naam--lang { font-size: 32px; }
+.pf-merk { margin-top: 8px; font-size: 16px; color: var(--ink-muted); }
+.pf-foto { grid-area: foto; }
+.pf-foto .pack { max-height: 220px; }
+.pf-foto .pack-fles { max-width: 56px; }
+.pf-foto .pack-naam { font-size: 13px; }
+.pf-kort-blok { grid-area: kort; align-self: center; display: flex; flex-direction: column; min-width: 0; }
+.pf-kort { font: 500 16.5px/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.pf-snel { margin-top: 12px; }
+.pf-snel-prijs { font-size: 15px; line-height: 1.35; color: var(--ink-muted); }
+.pf-snel-prijs b { font: 800 22px/1.1 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+.pf-snel-ook { margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--ink-muted); }
+.pf-snel-ook[hidden] { display: none; }
+.pf-snel-knop { grid-area: knop; margin-top: 18px; }
+.pf-snel-knop .knop { width: 100%; }
+
+/* kenmerken: rustige labels, op de telefoon één rij die je opzij kunt vegen */
+.pf-kenmerken {
+  grid-area: kenm; display: flex; gap: 8px; margin: 22px calc(-1 * var(--rand)) 0; padding: 2px var(--rand) 4px;
+  overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--rand);
+}
+.pf-kenmerken::-webkit-scrollbar { display: none; }
+.pf-kenmerken li { position: relative; flex: none; padding: 8px 14px; background: var(--sand); border-radius: var(--r-pil); font: 600 14px/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
+.pf-koop { grid-area: koop; min-width: 0; }
+.pf .koop { margin-top: 26px; }
+/* één maat: op de telefoon staan prijs en knop al bovenaan, dan hier alleen levering en de kleine regels */
+.pf .koop--een .koop-rij { display: none; }
+.pf .koop--een .koop-lever { margin-top: 0; }
+
+/* niet te koop: de hoofdklik is een geur die erop lijkt */
+.pf-geen { margin-top: 20px; padding: 20px; background: var(--sand); border-radius: var(--r-rij); display: grid; gap: 14px; justify-items: start; }
+.pf-geen p { font-size: 16px; line-height: 1.55; color: var(--ink); }
+.pf-geen .knop { width: 100%; padding-inline: 20px; font-size: 16px; line-height: 1.25; text-align: center; }
+.pf-geen-knop svg { transform: rotate(90deg); }
+.pf-geen .lees-link { font-size: 15.5px; }
+
+/* koopblok: maattip en levering */
+.uk .maat-tip { margin-top: 12px; font: 600 15px/1.45 var(--sans); color: var(--gold-dark); }
+.uk .maat-tip:empty { display: none; }
+.uk .koop-lever { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.uk .koop-lever svg { flex: none; width: 22px; height: 22px; color: var(--gold); margin-top: -1px; }
+.uk .koop-lever + .koop-klein { margin-top: 8px; }
+
+/* ---------- parfumpagina: het verhaal ---------- */
+.pf-meer { padding-bottom: 8px; }
+.pf-meer .keus-deel { margin-top: 32px; }
+.pf-cadeau { padding: 18px 20px 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-rij); box-shadow: var(--sch-rij); }
+.uk .pf-cadeau h2 { display: flex; align-items: center; gap: 10px; }
+.pf-cadeau h2 svg { flex: none; width: 22px; height: 22px; color: var(--gold); }
+.pf-cadeau p { font-size: 17px; line-height: 1.6; }
+
+/* geuren die erop lijken: het parfumkaartje */
+.pf-lijkt .sectie-kop h2 { font-size: 34px; }
+.pf-lijkt-zin { margin-top: 10px; font-size: 16.5px; color: var(--ink); }
+.pf-vergoeding { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); max-width: 44em; }
+.pk { position: relative; container-type: inline-size; display: flex; flex-direction: column; }
+.pk-link { position: relative; display: flex; flex-direction: column; flex: 1; text-decoration: none; color: var(--ink); }
+.pk .pack { margin-bottom: 14px; transition: background-color var(--snel) ease; }
+.pk-link:hover .pack { background: var(--white); }
+.pk-link:hover .pk-naam { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pk-label { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 6px 10px; background: var(--white); border-radius: var(--r-pil); box-shadow: var(--sch-pil); font: 700 12.5px/1.1 var(--sans); color: var(--gold-dark); }
+.pk-naam { font: 700 17px/1.25 var(--sans); letter-spacing: -.01em; margin: 4px 0 4px; }
+.pk-kort { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); margin-bottom: 10px; }
+.pk-prijs { margin-top: auto; font-size: 14.5px; color: var(--ink-muted); }
+.pk-prijs b { font: 800 16px/1.2 var(--sans); color: var(--ink); }
+.pk-prijs--geen { font-size: 13.5px; }
+.pk-ml { white-space: nowrap; }
+.pk-knop { margin-top: 12px; width: 100%; min-height: 44px; padding: 10px 14px; font-size: 14.5px; }
+.pk-knop-kort { display: none; }
+@container (max-width: 179px) {
+  .pk-knop-lang { display: none; }
+  .pk-knop-kort { display: inline; }
+}
+
+/* zoek verder vanaf deze geur: een inktblauwe band */
+.pf-verder { background: var(--ink); color: var(--cream); padding: 64px 0 72px; text-align: center; }
+.pf-verder-in { display: grid; justify-items: center; gap: 14px; }
+.pf-verder h2 { font: 400 36px/1.06 var(--display); letter-spacing: -.012em; color: var(--hero-ink); text-wrap: balance; }
+.pf-verder h2 em { font-style: italic; color: var(--gold-light); }
+.pf-verder p { max-width: 32em; font-size: 17px; line-height: 1.55; color: var(--cream); opacity: .86; margin-bottom: 8px; }
+.pf-verder :focus-visible { outline-color: var(--gold-light); }
+.knop-licht { background: var(--cream); color: var(--ink); }
+.pf-verder .knop { max-width: 100%; padding-inline: 24px; line-height: 1.25; text-align: center; }
+.knop-licht svg { color: var(--gold); }
+
+/* staat ook in */
+.pf-ook { padding-top: 48px; }
+.pf-ook h2 { font: 800 18px/1.3 var(--sans); letter-spacing: -.02em; margin-bottom: 10px; }
+.pf-ook ul { display: grid; border-top: 1px solid var(--line-strong); }
+.pf-ook a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.pf-ook-soort { grid-column: 1; font: 700 12.5px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-dark); }
+.pf-ook-titel { grid-column: 1; font: 700 17px/1.35 var(--sans); }
+.pf-ook a svg { grid-column: 2; grid-row: 1 / span 2; width: 20px; height: 20px; color: var(--gold); transition: transform var(--snel) ease; }
+.pf-ook a:hover .pf-ook-titel { text-decoration: underline; text-underline-offset: 4px; }
+.pf-ook a:hover svg { transform: translateX(3px); }
+
+@media (min-width: 768px) {
+  .pf { padding-top: 32px; }
+  .pf-terug { margin-bottom: 18px; }
+  .pf-kop, .pf-kop--geen {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: 56px;
+    grid-template-areas: "foto titel" "foto kort" "foto kenm" "foto koop"; grid-template-rows: auto auto auto 1fr;
+  }
+  .pf-foto .pack { max-height: none; padding: 4%; }
+  .pf-foto .pack-fles { max-width: 96px; }
+  .pf-foto .pack-naam { font-size: 18px; }
+  .pf-titel { margin-bottom: 0; }
+  .pf-naam { font-size: 72px; }
+  .pf-naam--midden { font-size: 60px; }
+  .pf-naam--lang { font-size: 46px; }
+  .pf-merk { font-size: 17px; margin-top: 12px; }
+  .pf-kort-blok { align-self: start; margin-top: 18px; }
+  .pf-kort { font-size: 20px; line-height: 1.5; font-weight: 400; }
+  .pf-snel, .pf-snel-knop { display: none; }
+  .pf-kenmerken { flex-wrap: wrap; overflow: visible; margin: 20px 0 0; padding: 0; }
+  .pf .koop { margin-top: 26px; }
+  .pf .koop--een .koop-rij { display: flex; }
+  .pf .koop--een .koop-lever { margin-top: 16px; }
+  .pf-geen { margin-top: 26px; padding: 24px 28px; }
+  .pf-geen .knop { width: auto; }
+  .pf-meer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: 56px; align-items: start; }
+  .pf-noten { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--kop-h) + 24px); }
+  .pf-tekst { grid-column: 2; }
+  .pf-meer .keus-deel { margin-top: 40px; }
+  .pf-cadeau { padding: 22px 26px 24px; }
+  .pf-lijkt .sectie-kop h2 { font-size: 44px; }
+  .pf-verder { padding: 96px 0 104px; }
+  .pf-verder h2 { font-size: 52px; }
+  .pf-verder p { font-size: 18px; }
+  .pf-ook { padding-top: 64px; }
+  .pf-ook ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}
+@media (min-width: 1100px) {
+  .pf-naam { font-size: 80px; }
+  .pf-naam--midden { font-size: 64px; }
+  .pf-naam--lang { font-size: 50px; }
+  .pf-ook ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- de koopbalk onderin op de telefoon ---------- */
+.koopbalk {
+  position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
+  background: var(--cream); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px var(--track);
+  padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(110%); visibility: hidden;
+  transition: transform 260ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 260ms;
+}
+.koopbalk--aan { transform: none; visibility: visible; transition: transform 260ms cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+.koopbalk-in { display: flex; align-items: center; gap: 12px; max-width: var(--breed); margin: 0 auto; }
+.koopbalk-tekst { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.koopbalk-naam { font: 700 15px/1.25 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.koopbalk-prijs { font-size: 13.5px; line-height: 1.3; color: var(--ink-muted); white-space: nowrap; }
+.koopbalk-prijs b { font: 800 16px/1.2 var(--sans); color: var(--ink); margin-right: 4px; }
+.koopbalk-knop { flex: none; min-height: 48px; padding: 12px 18px; font-size: 15px; }
+.heeft-koopbalk .voet { padding-bottom: 104px; }
+@media (min-width: 768px) {
+  .koopbalk { display: none; }
+  .heeft-koopbalk .voet { padding-bottom: 32px; }
+}
+@media (max-width: 359px) { .koopbalk-knop { padding: 12px 14px; font-size: 14px; } }
+
+/* ---------- uitslag ---------- */
+/* prijs en knop in het eerste scherm op de telefoon, direct onder naam en merk; de foto hooguit 38 procent van de schermhoogte */
+.uk .uk-snel { order: 3; margin-top: 16px; display: grid; gap: 4px; }
+.uk-snel-prijs { font-size: 15px; line-height: 1.35; color: var(--ink-muted); }
+.uk-snel-prijs b { font: 800 22px/1.1 var(--sans); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+.uk .uk-snel .knop { margin-top: 12px; width: 100%; }
+.uk .keus-foto .pack { aspect-ratio: auto; height: min(38vh, calc(100vw - 60px)); }
+.uk .uk-cadeau { order: 6; }
+.uk .koop-tegenvalt { margin-top: 14px; }
+.uk .koop-tegenvalt a { display: inline; padding: 0; font-size: 15px; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.uk .koop-tegenvalt a svg { display: inline; vertical-align: -3px; margin-left: 4px; }
+
+/* andere keuzes: een winkelknop naast de link naar de parfumpagina */
+.uk .anders-vergoeding { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); max-width: 44em; }
+.uk .ander-prijs { font-size: 15px; color: var(--ink-muted); }
+.uk .ander-prijs b { font-weight: 800; color: var(--ink); }
+.uk .ander-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; width: 100%; }
+.uk .ander-winkel { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+.uk .ander-meer { font-size: 15px; }
+
+/* meer ideeën in deze richting */
+.uk .ideeen { margin-top: 44px; }
+.uk .ideeen > h2 { font: 400 30px/1.08 var(--display); letter-spacing: -.01em; }
+.uk .ideeen-rij { display: grid; margin-top: 14px; border-top: 1px solid var(--line); }
+.idee { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.idee-foto { display: block; overflow: hidden; border-radius: var(--r-tegel); background: var(--sand); aspect-ratio: 1 / 1; }
+.idee-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.idee-tekst { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.idee-soort { font: 700 12.5px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-dark); }
+.idee-titel { font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.idee-kort { font-size: 14.5px; line-height: 1.45; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.idee:hover .idee-titel { text-decoration: underline; text-underline-offset: 4px; }
+.idee:hover .idee-foto img { transform: scale(1.04); }
+
+/* doorsturen */
+.uk .delen { display: contents; }
+.uk .acties svg { width: 18px; height: 18px; margin-right: 8px; color: var(--gold); flex: none; }
+
+@media (min-width: 768px) {
+  .uk .uk-snel { display: none; }
+  .uk .keus-foto .pack { aspect-ratio: 954 / 1192; height: auto; }
+  /* op een groot scherm staat het koopblok vóór Deze geur als cadeau, zodat de koopknop hoog blijft */
+  .uk .uk-cadeau { order: 8; }
+  .uk .ander-knoppen { margin-top: 2px; }
+  .uk .ideeen { margin-top: 64px; }
+  .uk .ideeen > h2 { font-size: 40px; }
+  .uk .ideeen-rij { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 0; margin-top: 24px; }
+  .idee { grid-template-columns: 96px minmax(0, 1fr); border: 0; padding: 0; align-items: start; }
+}
