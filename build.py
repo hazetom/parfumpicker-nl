@@ -1962,6 +1962,18 @@ def vergelijk_kaart_html(q, base, plek, event=None, label=None):
             + (f'<span class="pk-kort">{esc(kort)}</span>' if kort else "") + f'{prijs}</a>{knop}</li>')
 
 TELWOORD = {2: "Allebei", 3: "Alle drie", 4: "Alle vier", 5: "Alle vijf", 6: "Alle zes"}
+TELWOORD_N = {1: "Eén", 2: "Twee", 3: "Drie", 4: "Vier", 5: "Vijf", 6: "Zes"}
+
+def te_bestellen_zin(ids):
+    """De zin boven de geuren die erop lijken, naar wat er nu echt te koop is (vergelijkbaar.json is van de laatste keer dat de lijst is gemaakt,
+    de prijzen zijn van de feed van deze bouw). Alles te koop: "Alle vier nu te bestellen."; een deel: "Drie van de vier nu te bestellen."; niets: geen zin."""
+    totaal = len(ids)
+    koop = sum(1 for i in ids if koop_info(i))
+    if not koop or totaal not in TELWOORD_N:
+        return ""
+    if koop == totaal:
+        return f"{TELWOORD[totaal]} nu te bestellen." if totaal in TELWOORD else "Nu te bestellen."
+    return f"{TELWOORD_N[koop]} van de {TELWOORD_N[totaal].lower()} nu te bestellen."
 
 def zoek_verder_html(p, naam, base):
     """Blok 9: zoek verder vanaf deze geur, met de keuzehulp waarin de geur al is ingevuld (van=parfum voor de teller)."""
@@ -2097,7 +2109,7 @@ def build_perfume_page(p):
     else:
         # Niet te koop: de hoofdklik is een geur die erop lijkt.
         snel = snel_knop = ""
-        if ids:
+        if any(koop_info(i) for i in ids):
             koop = (f'<div class="pf-koop pf-geen"><p>Nu niet te koop bij {winkel}, de winkel waarmee wij werken. Hieronder staan geuren die erop lijken en die je wel kunt bestellen.</p>'
                     f'<a class="knop knop-groot pf-geen-knop" href="#lijkt-op">Bekijk geuren die erop lijken {icon("arrow")}</a>'
                     f'<a class="lees-link" href="{esc(verder_href)}">Of laat de keuzehulp verder zoeken vanaf {esc(naam)} {icon("arrow")}</a></div>')
@@ -2125,10 +2137,10 @@ def build_perfume_page(p):
     kaarten = "".join(vergelijk_kaart_html(BY_ID[i], base, "vergelijkbaar", event="vergelijkbaar", label=vergelijk_label(p, BY_ID[i])) for i in ids)
     vergelijkbaar = ""
     if kaarten:
-        telzin = f'{TELWOORD[len(ids)]} nu te bestellen.' if len(ids) in TELWOORD else "Nu te bestellen."
+        telzin = te_bestellen_zin(ids)
         vergelijkbaar = (f'<section class="rij-sectie rij-sectie--linnen pf-lijkt" id="lijkt-op" aria-labelledby="vergelijk-kop"><div class="breed">'
                          f'<div class="sectie-kop"><h2 id="vergelijk-kop">Geuren die op {esc(naam)} lijken</h2>'
-                         f'<p class="pf-lijkt-zin">{telzin}</p></div>'
+                         f'{f"<p class={chr(34)}pf-lijkt-zin{chr(34)}>{telzin}</p>" if telzin else ""}</div>'
                          f'<ul class="flessen pk-rij" role="list">{kaarten}</ul></div></section>')
 
     # De feitentabel is klein en staat onderaan.
