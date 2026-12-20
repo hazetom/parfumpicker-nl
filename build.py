@@ -15,7 +15,7 @@ DEEL_BEELD = SITE_URL + "/assets/img/deel.jpg"
 # Waar de gidsen en lijstjes staan. Overal deze twee constanten (en gids_href); oude adressen staan in data/doorverwijzingen.json.
 GIDS_PAD = "/gidsen/"
 LIJSTJE_PAD = "/lijstjes/"
-ASSET_VERSION = "2026-12-20-proef2-2"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
+ASSET_VERSION = "2026-12-20-proef2-3"  # ophogen bij elke CSS/JS-wijziging om browsercaches te forceren te verversen
 
 # Bronbestanden (JS, CSS, fonts, afbeeldingen) staan in src/assets en worden naar dist/assets gekopieerd.
 # Eerst opruimen, zodat bestanden die uit src zijn verdwenen ook uit dist verdwijnen.
@@ -1466,6 +1466,14 @@ def parfum_kaart_html(p, base, plek, blok="lijst", event="kaart-overzicht", klei
 # src/assets/js/overzicht.js) en de vragen. Zonder JavaScript staan alle kaartjes er, bekende namen eerst.
 RICHTING_VAN = {"Fris": "fris", "Bloemig": "bloemig", "Amber": "warm", "Houtachtig": "houtig"}
 RICHTING_LABEL = {"fris": "Fris", "bloemig": "Bloemig", "warm": "Warm", "houtig": "Houtig"}
+ZOET_ACCORDS = {"zoet", "praline", "karamel"}
+
+def richting_kaart(p):
+    """De richting(en) van een kaartje op Voor haar en Voor hem. Een zoete geur uit een andere familie (La Vie Est Belle,
+    Flowerbomb) telt ook mee bij Zoet en warm: wie "zoet parfum" zoekt, verwacht die erbij. Proef ronde 2."""
+    r = RICHTING_VAN.get(p["familie_hoofd"], "")
+    zoet = any(a.lower() in ZOET_ACCORDS for a in p.get("accords", [])) or "gourmand" in (p.get("familie_sub") or "").lower()
+    return f"{r} warm" if r and r != "warm" and zoet else r
 RICHTING_BIJV = {"fris": "frisse", "bloemig": "bloemige", "warm": "warme", "houtig": "houtige"}
 STERKTE_VAN = {"intiem": "subtiel", "licht": "subtiel", "gemiddeld": "gemiddeld", "sterk": "opvallend", "zeer sterk": "opvallend"}
 STERKTES = [("subtiel", "Subtiel"), ("gemiddeld", "Gemiddeld"), ("opvallend", "Opvallend")]
@@ -1638,10 +1646,10 @@ def build_voor(wie):
     # scrollen) en de keuzehulp. De knoppen zijn gewone links naar de filters; overzicht.js filtert er de lijst mee zonder herladen.
     snel = []
     for sleutel, label, query, aantal in (
-        ("warm", "Zoet en warm", "richting=warm", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "warm")),
-        ("fris", "Fris", "richting=fris", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "fris")),
-        ("bloemig", "Bloemig", "richting=bloemig", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "bloemig")),
-        ("houtig", "Houtig", "richting=houtig", sum(1 for p in lijst if RICHTING_VAN.get(p["familie_hoofd"]) == "houtig")),
+        ("warm", "Zoet en warm", "richting=warm", sum(1 for p in lijst if "warm" in richting_kaart(p).split())),
+        ("fris", "Fris", "richting=fris", sum(1 for p in lijst if "fris" in richting_kaart(p).split())),
+        ("bloemig", "Bloemig", "richting=bloemig", sum(1 for p in lijst if "bloemig" in richting_kaart(p).split())),
+        ("houtig", "Houtig", "richting=houtig", sum(1 for p in lijst if "houtig" in richting_kaart(p).split())),
         ("zacht", "Zacht", "sterkte=subtiel", sum(1 for p in lijst if STERKTE_VAN.get(p.get("sillage")) == "subtiel")),
     ):
         if aantal >= 3:
@@ -1800,7 +1808,7 @@ def build_voor(wie):
     kaarten = []
     for i, p in enumerate(volgorde):
         seizoenen = sorted({SEIZOEN_GROEP[s] for s in p.get("seizoen", []) if s in SEIZOEN_GROEP})
-        attrs = (f' data-richting="{RICHTING_VAN.get(p["familie_hoofd"], "")}" data-prijs="{prijs[p["id"]]:.2f}"'
+        attrs = (f' data-richting="{richting_kaart(p)}" data-prijs="{prijs[p["id"]]:.2f}"'
                  f' data-seizoen="{" ".join(seizoenen)}" data-moment="{" ".join(m for m in p.get("moment", []) if m in dict(MOMENTEN))}"'
                  f' data-sterkte="{STERKTE_VAN.get(p.get("sillage"), "")}" data-merk="{merk_sleutel(p["merk"])}" data-merknaam="{esc(p["merk"])}"'
                  f' data-bekend="{bekend_rang[p["id"]] if p["id"] in bekend_rang else ""}" data-naam="{esc(sorteersleutel(kaart_naam(p)))}"'
@@ -1813,7 +1821,7 @@ def build_voor(wie):
         return (f'<li class="ov-optie"><label><input type="{soort_input}" name="{groep}" value="{waarde}"{" checked" if checked else ""}>'
                 f'<span class="ov-optie-label">{label}</span> <span class="ov-n">({aantal})</span></label></li>')
     groepen = [
-        ("richting", "Geurrichting", "checkbox", [(r, RICHTING_LABEL[r], telling(lambda p, r=r: RICHTING_VAN.get(p["familie_hoofd"]) == r)) for r in ("fris", "bloemig", "warm", "houtig")]),
+        ("richting", "Geurrichting", "checkbox", [(r, RICHTING_LABEL[r], telling(lambda p, r=r: r in richting_kaart(p).split())) for r in ("fris", "bloemig", "warm", "houtig")]),
         ("budget", "Budget", "radio", [(str(b), f"Tot € {b}", telling(lambda p, b=b: prijs[p["id"]] <= b)) for b in budgetstappen()] + [("", "Alles", n)]),
         ("seizoen", "Seizoen", "checkbox", [(s, l, telling(lambda p, s=s: s in {SEIZOEN_GROEP.get(x) for x in p.get("seizoen", [])})) for s, l in SEIZOENEN]),
         ("moment", "Wanneer", "checkbox", [(m, l, telling(lambda p, m=m: m in p.get("moment", []))) for m, l in MOMENTEN]),
@@ -3364,7 +3372,7 @@ def controleer_zoekwoorden():
     sleutels = {"richting": set(RICHTING_LABEL), "seizoen": {k for k, _ in SEIZOENEN}, "moment": {k for k, _ in MOMENTEN},
                 "sterkte": {k for k, _ in STERKTES}, "budget": {str(b) for b in budgetstappen()}}
     def past(p, wie, sleutel, waarde):
-        if sleutel == "richting": return RICHTING_VAN.get(p["familie_hoofd"]) == waarde
+        if sleutel == "richting": return waarde in richting_kaart(p).split()
         if sleutel == "seizoen": return waarde in {SEIZOEN_GROEP.get(x) for x in p.get("seizoen", [])}
         if sleutel == "moment": return waarde in p.get("moment", [])
         if sleutel == "sterkte": return STERKTE_VAN.get(p.get("sillage")) == waarde

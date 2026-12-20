@@ -104,7 +104,7 @@
 
   /* ---------- filteren ---------- */
   const PAST = {
-    richting: (k, v) => v.includes(k.richting),
+    richting: (k, v) => (k.richting || '').split(' ').some(r => v.includes(r)),   // een zoete bloemengeur is 'bloemig warm'
     seizoen: (k, v) => v.some(x => k.seizoen.includes(x)),
     moment: (k, v) => v.some(x => k.moment.includes(x)),
     sterkte: (k, v) => v.includes(k.sterkte),
