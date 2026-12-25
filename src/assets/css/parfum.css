@@ -17,6 +17,8 @@
 .pf-naam { font: 400 46px/.98 var(--display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .pf-naam--midden { font-size: 38px; }
 .pf-naam--lang { font-size: 32px; }
+.pf-naam-merk { display: block; margin-bottom: 8px; font: 700 14px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark); }
+.pf-open { margin-bottom: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 .pf-merk { margin-top: 8px; font-size: 16px; color: var(--ink-muted); }
 .pf-foto { grid-area: foto; }
 .pf-foto .pack { max-height: 220px; }
@@ -135,6 +137,8 @@
   .pf-naam--midden { font-size: 60px; }
   .pf-naam--lang { font-size: 46px; }
   .pf-merk { font-size: 17px; margin-top: 12px; }
+  .pf-naam-merk { font-size: 16px; margin-bottom: 12px; }
+  .pf-open { font-size: 18px; margin-bottom: 10px; }
   .pf-kort-blok { align-self: start; margin-top: 18px; }
   .pf-kort { font-size: 20px; line-height: 1.5; font-weight: 400; }
   .pf-snel, .pf-snel-knop, .pf-kop .pf-snel-lever { display: none; }

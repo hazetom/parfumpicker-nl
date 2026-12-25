@@ -17,13 +17,13 @@ Is de datum voorbij en staat er geen volgend seizoen klaar, dan toont de site "L
 Zo staat er nooit "feestdagen" in februari. Dat gebeurt ook tussen twee bouwen in: de pagina kijkt zelf naar de datum.
 Een seizoen zonder bestaand lijstje telt niet mee. Maak dus eerst het lijstje, dan pas het seizoen. -->
 
-## Feestdagen
+## Na de feestdagen
 
-kop: Cadeautips voor de feestdagen
-zin: Lijstjes met wat er nu te koop is, voor onder de boom.
+kop: Warme geuren voor de rest van de winter
+zin: Voor jezelf, of voor wie je nog iets wilt geven.
 lijstjes: warme-wintergeuren-voor-haar, warme-wintergeuren-voor-hem, parfum-tot-50-euro
-foto: avond-kaarsen
-tot: 2026-12-31
+foto: winter-koffie-trui
+tot: 2027-01-03
 
 ## Valentijnsdag
 

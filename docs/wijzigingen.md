@@ -2,6 +2,12 @@
 
 Wat er live ging, nieuwste bovenaan. Eén regel per wijziging: datum, wat, waarom, commit. Iris schrijft hier na elke portie die live gaat. Het werkplek-tabblad Wijzigingen leest dit bestand.
 
+## 25 december 2026
+
+- Parfumpagina's beter vindbaar op merk plus naam (iris-seo, Search Console 18 t/m 24 december: 322 vertoningen, 0 kliks, Sauvage EDP op positie 5,5): de h1 heeft nu het merk ervoor, er staat een openingszin met de volle naam en concentratie, en de meta-omschrijving is korter en vast van vorm (naam, geurregel, prijs bij ICI Paris XL, hooguit 155 tekens). De title bleef gelijk. Stronger With You (EDT) staat nu onder Emporio Armani, net als de andere versies. Waarom: wie "dior sauvage eau de parfum" zoekt, moet in Google zien dat dit precies die fles is, met de prijs.
+- Nieuwe gids "Parfum voor Moederdag" en het lijstje "Parfum voor Moederdag" (zes geuren in de gids, eerste keuze J'adore). Geschreven door de Schrijver, gekeurd door de Redacteur. Waarom: Moederdag is 9 mei 2027 en Google heeft weken nodig; de zoekvraag "moederdag parfum" had nog geen pagina.
+- Seizoensblok na Kerst: "Cadeautips voor de feestdagen" eruit, vanaf nu tot en met 3 januari "Warme geuren voor de rest van de winter" (zelfde drie lijstjes), daarna Valentijn. Het blok wordt bij de bouw gekozen; tot 3 januari zodat er geen gat valt tot de bouw van maandag 4 januari. Backlog geordend met scores voor impact, zekerheid en moeite. Waarom: een cadeautekst voor onder de boom klopt na Kerst niet meer.
+
 ## 20 december 2026
 
 - Meten (besluit Tom: zoveel mogelijk): het getypte zoekwoord met het aantal resultaten (beide zoekvelden), alle antwoorden en de eerste keuze bij de uitslag, hoe ver je leest, kliks in menu en footer, links naar andere sites, fouten in de site. Privacypagina zegt het eerlijk. De budgetrij staat niet meer midden in de uitslag, alleen bovenaan na "Laat nu al de uitslag zien" (Tom: zat in de weg).

@@ -228,10 +228,10 @@ def koop_info(pid):
 def naam_kort(p):
     return re.sub(r" Eau de (Parfum|Toilette)$", "", p["naam"])
 
-def parfum_volnaam(p):
-    """Merk, naam en concentratie, kort: 'Dior Sauvage EDT'. Het merk staat niet dubbel (Dior Homme van Dior) en de concentratie ook niet
+def parfum_volnaam(p, voluit=False):
+    """Merk, naam en concentratie, kort: 'Dior Sauvage EDT' (voluit=True: 'Dior Sauvage Eau de Toilette'). Het merk staat niet dubbel (Dior Homme van Dior) en de concentratie ook niet
     (Dior Homme Parfum, Y Eau de Parfum Intense). Eau de Parfum en Eau de Toilette worden EDP en EDT."""
-    naam = re.sub(r"(?<![A-Za-z'])Eau de (Parfum|Toilette)\b", lambda m: "EDP" if m.group(1) == "Parfum" else "EDT", p["naam"]).strip()
+    naam = p["naam"].strip() if voluit else re.sub(r"(?<![A-Za-z'])Eau de (Parfum|Toilette)\b", lambda m: "EDP" if m.group(1) == "Parfum" else "EDT", p["naam"]).strip()
     laag = naam.lower()
     conc = p["concentratie"]
     if conc in ("EDP", "EDT"):
@@ -244,6 +244,8 @@ def parfum_volnaam(p):
         extra = "" if "extrait" in laag or "parfum" in laag else "Extrait"
     else:
         extra = conc
+    if voluit and extra in ("EDP", "EDT"):
+        extra = "Eau de Parfum" if extra == "EDP" else "Eau de Toilette"
     merk = "" if laag.startswith(p["merk"].lower()) else p["merk"]
     return " ".join(x for x in (merk, naam, extra) if x)
 
@@ -2359,6 +2361,31 @@ def versies_html(p, base):
     return (f'<section class="keus-deel pf-versies" aria-labelledby="versies-kop"><h2 id="versies-kop">Andere versies van deze geur</h2>'
             f'<ul class="pv-lijst" role="list">{"".join(rijen)}</ul></section>')
 
+OMSCHRIJVING_MAX = 155
+
+def parfum_omschrijving(p, kort, keuze):
+    """De meta-omschrijving: volle naam, de korte geurregel van de pagina en de prijs uit hetzelfde koopblok. Hooguit 155 tekens;
+    is het te lang, dan wordt de geurregel ingekort op een woordgrens.
+    Met kooplink: 'Dior Sauvage EDT: fris, met peper. Vanaf € 61,00 bij ICI Paris XL, met noten en maten.'"""
+    vol = parfum_volnaam(p, voluit=True)
+    if keuze:
+        k = keuze["k"]
+        meer = k["aantal"] > 1
+        staart = f'. {"Vanaf" if meer else "Voor"} {euro(k["maat"]["prijs"])} bij {k["winkel"]}, met noten en {"maten" if meer else "maat"}.'
+    else:
+        staart = ". Noten en geuren die erop lijken."
+    kopje = vol + ": "
+    ruimte = OMSCHRIJVING_MAX - len(kopje) - len(staart)
+    kort = (kort or "").strip().rstrip(".")
+    if len(kort) > 1 and kort[0].isupper() and kort[1].islower():
+        kort = kort[0].lower() + kort[1:]   # na een dubbele punt een kleine letter
+    if kort and len(kort) > ruimte:
+        kort = re.sub(r"\s+\S*$", "", kort[:ruimte + 1]) if ruimte > 0 else ""
+        kort = re.sub(r"(\s+(en|of|met|van|voor|de|het|een|in|op|als|na|tot)|[,;:])+$", "", kort.rstrip())
+    if not kort:
+        return (vol + staart.replace(". ", ": ", 1)).strip()
+    return kopje + kort + staart
+
 ZONDER_VERHAAL_TE_KOOP = []   # te koop, maar nog zonder geurverhaal: build.py meldt ze (Iris schrijft ze)
 
 def build_perfume_page(p):
@@ -2411,6 +2438,20 @@ def build_perfume_page(p):
     lang = " pf-naam--lang" if len(naam) > 24 else " pf-naam--midden" if len(naam) > 14 else ""
     kort = kort_regel(p)
     kort_html = f'<p class="pf-kort">{esc(kort)}</p>' if kort else ""
+    # Het merk staat klein in de h1, vóór de naam. Begint de naam al met het merk (Dior Homme), dan niet dubbel.
+    h1_merk = "" if naam.lower().startswith(p["merk"].lower()) else f'<span class="pf-naam-merk">{esc(p["merk"])}</span> '
+    conc_kop = conc[:1].upper() + conc[1:]
+    # Eén openingszin met de volle naam, uit geslacht en geurrichting (data/parfums.jsonl).
+    bijv = FAMILIE_BIJV.get(p.get("familie_hoofd"))
+    voor = {"heren": "hem", "dames": "haar", "unisex": "hem en haar"}.get(p["geslacht"])
+    open_html = ""
+    if bijv and voor:
+        # Noemt de geurregel eronder dezelfde richting (Houtig, warme vanille), dan het bijvoeglijk naamwoord niet dubbel.
+        stam = bijv[:4].lower()
+        if stam in (kort or "").lower():
+            bijv = ""
+        volnaam = re.sub(r"\bEau de (Parfum|Toilette)\b", lambda m: "eau de " + m.group(1).lower(), parfum_volnaam(p, voluit=True))
+        open_html = f'<p class="pf-open">{esc(volnaam)} is een {bijv + " " if bijv else ""}geur voor {voor}.</p>'
 
     if keuze:
         snel = f'<div class="pf-snel" data-maat-volg>{prijs_regel_html(keuze)}</div>'
@@ -2442,9 +2483,9 @@ def build_perfume_page(p):
     boven = f"""<section class="breed pf" aria-labelledby="pf-naam">
   <nav class="pf-terug" aria-label="Terug naar het overzicht">{terug}</nav>
   <div class="pf-kop uk{"" if keuze else " pf-kop--geen"}">
-    <div class="pf-titel"><h1 id="pf-naam" class="pf-naam{lang}">{esc(naam)}</h1><p class="pf-merk">{esc(p["merk"])}, {conc}</p></div>
+    <div class="pf-titel"><h1 id="pf-naam" class="pf-naam{lang}">{h1_merk}{esc(naam)}</h1><p class="pf-merk">{conc_kop}</p></div>
     <figure class="pf-foto">{pack_html(p, lui=False)}</figure>
-    <div class="pf-kort-blok">{kort_html}{snel}</div>
+    <div class="pf-kort-blok">{open_html}{kort_html}{snel}</div>
     {snel_knop}
     {kenmerken_html(p)}
     {koop}
@@ -2472,12 +2513,8 @@ def build_perfume_page(p):
 {koopbalk_html(naam, keuze, "koopbalk-parfum") if keuze else ""}
 """
     title = parfum_titel(p, bool(k))
-    if v:
-        desc = f'{_eerste_zin(v["z"])} {naam} van {p["merk"]}, met noten, maten en prijs.'
-        extra = ""
-    else:
-        desc = f'{naam} van {p["merk"]}: noten, geurrichting en geuren die erop lijken.'
-        extra = '<meta name="robots" content="noindex">'
+    desc = parfum_omschrijving(p, kort, keuze)
+    extra = "" if v else '<meta name="robots" content="noindex">'
     ld = [x for x in (product_ld(p, naam, desc, path), parfum_kruimel(p, naam, path)) if x]
     write_page(path, base_page(title=title, description=desc, content=content, path=path, extra_head=extra,
                                scripts=("meet.js", "maat.js", "koopbalk.js") if keuze else (), ld=ld))

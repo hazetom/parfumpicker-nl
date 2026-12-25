@@ -2,71 +2,92 @@
 
 Iris houdt dit bij. Bovenaan wat het meest oplevert. Per punt: wat, waarom (welke klik gebeurt nu niet), bron, en of het binnen haar mandaat valt of eerst naar Tom moet (hoofdstuk 3 van haar werkwijze). Het werkplek-tabblad Backlog leest dit bestand.
 
-Startpunt: wat na 20 december 2026 nog openstond uit `docs/audit-2026-12-20.md`. Iris' eerste werk is deze lijst aanvullen en ordenen.
+Geordend op 25 december 2026, na de eerste week met cijfers (18 t/m 24 december: 17 bezoekers, 0 kliks uit Google, 322 vertoningen op gemiddeld positie 23,7, 2 winkelkliks in Umami, 14 kliks bij AWIN).
+
+**Scores.** I = impact (3: merkbaar meer bezoekers of winkelkliks), Z = zekerheid dat het helpt (3: zeker), M = moeite (1: een tekstje of een uur, 3: een hele run of meer). Volgorde op I + Z − M, met de seizoenskalender als harde grens. Bij 17 bezoekers per week is meer bezoekers uit Google het belangrijkste werk; conversie komt daarna.
+
+**Seizoenskalender** (werkwijze hoofdstuk 6): Valentijn staat live (gids en twee lijstjes, blok vanaf 1 januari). Moederdag (9 mei 2027) online uiterlijk 28 maart. Vaderdag (20 juni 2027) online uiterlijk 9 mei. Black Friday 15 oktober, Sinterklaas 24 oktober, kerst half november.
 
 ## Nu
 
-- **Elke parfumnaam in lopende tekst een link.** Uitslag (Hypnotic Poison, Eros Flame, 1 Million), Sauvage-pagina (de EDP en de Parfum, allebei te koop), Zo werkt het. Wie "de sterkere versie" wil, kan nu niet doorklikken. Audit 2.3. Mandaat.
-- **Tellen welke geur, welk lijstje en welke gids verkoopt.** Slug in de clickref, parfum in het event `koopknop`, en het gekozen antwoord bij `wizard-verder`. Audit 2.9. Mandaat (geen persoonsgegevens).
-- **"Meer ideeën" op de uitslag past bij de antwoorden.** Avond of winter: warme wintergeuren; kantoor: zachte geuren; laag budget: tot € 50; geen cadeaugids bij "voor mezelf". Audit 2.10. Mandaat.
-- **Zonder JavaScript werken de drie keuzes op Home niet.** Maak er gewone links naar Voor haar en Voor hem van. Audit 2.7. Mandaat.
-- **Feestdagenblok na 26 december.** Tot 31 december staat er "voor onder de boom". Een seizoen "Cadeau gekregen dat niet bevalt?" van 26 tot 31 december, met de gids parfum-gekregen-niet-lekker. Audit 3.12. Mandaat.
+1. **Seizoenen tussen twee bouwen.** Het seizoensblok wordt bij de bouw gekozen; de browser kan een verlopen blok alleen verbergen, niet het volgende tonen. Zet ook de komende seizoenen verborgen in de HTML (elk met begin en eind) en laat main.js het eerste geldige tonen. Laat de bouw met de datum van Amsterdam rekenen in plaats van UTC. Tot dan: het winterblok loopt tot 3 januari, Valentijn komt met de bouw van maandag 4 januari (reviewer, 25 december). I2 Z3 M2. Mandaat.
+2. **Seizoensblok Moederdag** vanaf half februari (lijstje en gids staan er sinds 25 december), en een tweede gids voor oma of schoonmoeder. I2 Z2 M2. Mandaat. Uiterlijk eind februari.
+3. **Valentijn: uiterste besteldag** in de gids en de twee lijstjes (14 februari 2027 is een zondag). Levertijd als datum zeggen in plaats van "1 tot 2 werkdagen". I2 Z3 M1. Mandaat. Voor 15 januari.
+4. **Zoekwoorden, vervolg (iris-seo, 25 december).** Op Home een kop of zin met de vraag "welke parfum past bij mij" (positie 83 tot 88, 14 vertoningen). Titeluitzondering "Armani Stronger With You Intensely EDP: noten en prijs" (nu "Emporio Armani …"). Over twee weken meten wat merk in de h1 en de nieuwe omschrijving deden. "Bracket" (meeste vertoningen, positie 50 tot 70): niet in de feed en onbekend; laten liggen. I2 Z2 M1. Mandaat.
+5. **Uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien** (bezoekers 1, 5 en 9 in proef 3; op 1280 bij vraag 2 onder de vouw). Een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Geen A/B-test: te weinig bezoekers (werkwijze hoofdstuk 5); voor en na meten. I3 Z2 M2. Mandaat.
+6. **"Meer ideeën" op de uitslag past bij de antwoorden.** Avond of winter: warme wintergeuren; kantoor: zachte geuren; laag budget: tot € 50; geen cadeaugids bij "voor mezelf". Audit 2.10. I2 Z2 M1. Mandaat.
+7. **Seizoen en moment wegen te weinig in de engine.** Zomerredenen ("op hete zomerdagen") in december, Good Girl bij kantoor, Chrome bij de avond, Obsession als eerste keuze bij alleen "warm". Wie een foute reden leest, gelooft de rest niet. Proef 2 en 3, review uitslag. I3 Z2 M3. Mandaat (gouden tests bewust bijwerken).
+8. **Elke parfumnaam in lopende tekst een link** op de uitslag (Hypnotic Poison, Eros Flame, 1 Million) en Zo werkt het. Op parfumpagina's is het al live. Audit 2.3. I2 Z2 M1. Mandaat.
+9. **Keuzehulp vraag 2: de richtingen** (Fris, Bloemig, Warm, Houtig) verschijnen pas na "Weet ik niet". Wie geen geur kent, kost dat een tik. Proef 3. I2 Z2 M1. Mandaat.
+10. **Tellen welk lijstje en welke gids verkoopt.** De plek zit al in de clickref en het event; de slug van het lijstje of de gids nog niet. Audit 2.9. I1 Z3 M1. Mandaat (geen persoonsgegevens).
 
 ## Daarna
 
-- Teller in de keuzehulp beweegt niet bij vraag 3 tot 5 (zin aanpassen of meetellen). Audit 2.11.
-- "Voordeliger" staat soms boven een goedkopere keuze. Audit 3.1.
-- Knopjes zonder merk bij vraag 2 ("Homme", "Y", "Si"). Audit 3.2.
-- Vraag 4: één, twee en drie kringen in plaats van drie keer hetzelfde icoon. Audit 3.3.
-- "Passen ook, maar nu niet te koop" op de uitslag alleen bij weinig alternatieven. Audit 3.4.
-- Flesfoto als `og:image` op parfumpagina's. Audit 3.6.
-- /cadeau-inspiratie/ naar /lijstjes/, interne links zonder index.html. Audit 3.7.
-- 404 op een dieper adres: vaste paden. Audit 3.8.
-- Titel van parfumpagina's met "| ParfumPicker.nl". Audit 3.9.
-- Een maat boven het budget krijgt "Boven je budget". Audit 3.11.
-- Escape sluit het mobiele menu. Audit 3.12.
-- "Onze eerste keuze voor diegene" op een kale uitslag. Audit 3.13.
-- Home eindigt met een knop naar de keuzehulp. Audit 3.14.
-- Keuzehulp: bij een gekozen geur zie je niet welke versie (EDT of EDP). Op 390 worden twee lange namen erg kort. Review keuzehulp.
-- Keuzehulp op 1366 x 650: Volgende staat bij vraag 2 en 4 net onder de rand. Review keuzehulp.
-- "Voor mezelf" vraagt niet naar geslacht. Proef ronde 1.
-- Gidsen: de geuren staan nu bovenaan ("In deze gids") en onderaan ("Genoemd in deze gids"). Onderzoek of één van de twee weg kan zonder kliks te verliezen.
-- Op de telefoon (360 tot 479 px) valt het woordmerk ParfumPicker in de kop weg naast de knop Keuzehulp. Kijk in Umami of de knop gebruikt wordt; anders het woordmerk terug.
-- Zoeken met twee woorden ("frisse geur voor man", "valentijn vriend") kiest voor de tweede groep altijd de regel voor haar. Kies de regel die bij de persoon past. Review zoeken.
-- Zoeken op een onbekende flanker ("sauvage intense", "boss bottled intense") geeft alleen een losse-woordtip. Val dan terug op de naam. Review zoeken.
-- "50 ml" in het zoekveld wijst naar het lijstje tot € 50. Woorden die nog ontbreken: herenparfum, damesparfum, ysl, tikfouten als vanile en moder. Review zoeken.
-- Direct openen van /voor-hem/#sit-collega en /faq/#belgie op de telefoon verspringt eerst (de pagina springt naar het blok). Review zoeken.
-- `faq-open` telt mee als /faq/#belgie vanzelf opengaat. Niet tellen of in metingen.md zetten. Review zoeken.
-- A/B: bezoekers bij wie de browser niets kan bewaren zitten altijd in a en tellen mee. Voor hen geen ab-weergave sturen. Review zoeken.
-- Geurverhalen: 94 van de 230 openen met "… in de topnoten" en 112 gebruiken "als basisnoot". Varieer. Sommige zeggen dat je een middennoot meteen ruikt, terwijl de uitlegregel "na een tijdje" zegt (gucci-bloom, kenzo-homme, vr-bonbon, mugler-alien). Kromme zinnen bij giorgio-armani-acqua-di-gioia, elie-saab-girl-of-now-forever, versace-eros-edt. Review noten.
-- "cardamom" op de uitslag wordt niet vertaald (NOOT_WOORD). Review noten.
-- Kop op 320 px is 6 px te breed; op Home vanaf 1000 px staat het menu dichter op het logo dan elders. Review paden.
-- Acqua di Giò EDP: na de volgende feedrun nakijken of de goede foto er staat (nieuwe listing BP_1340905). armani-adg-profondo staat in de data als EDT, maar Profondo is een EDP. Bouwer 3.
-- Engine: soms wordt een geur eerste keuze terwijl de uitslag zelf eerlijk zegt dat hij niet past (Good Girl bij kantoor, Chrome bij de avond). Laat moment en seizoen zwaarder wegen. Review uitslag.
-- tegenspraak.js vangt nog niet: "Voor winteravonden uit" (Crystal Noir bij elke dag), "vaak 's avonds de stad in" (The Most Wanted bij kantoor), "licht genoeg voor elke zomerdag" (Omnia Coral bij uitgaan), en de korte zinnen bij Andere keuzes. Dubbele zin bij Chloé Nomade onder Handig om te weten. Review uitslag.
-- Laptop: "Laat nu al de uitslag zien" staat bij vraag 2 onder de vouw op 1280 x 800. Review uitslag.
-- Uitslag op de laptop: het koopblok staat alleen met CSS boven; voor schermlezers en Tab staat het nog onder Zo ruikt het. Review uitslag.
-- Taal: "hebben we er nu 1" en "er nu 6 voor haar" lezen beter als "nog maar één geur" en "zes geuren voor haar". Review uitslag.
-- Uitslag: de andere keuzes passen soms niet bij de antwoorden (Flowerbomb "waar het mag opvallen" na gemiddeld en elke dag; CK One 200 ml voor een klassieke schoonmoeder; Obsession als eerste keuze bij alleen "warm"). Weging in de engine. Proef ronde 2.
-- Uitslag: "Passen ook, maar zijn nu niet te koop" staat op alfabet. Wat lijkt eerst, of weglaten. Proef ronde 2.
-- Uitslag bij "lijkt op Sauvage, maar net anders": één zin wat er anders is (frisser, zoeter, voordeliger). Proef ronde 2.
-- Levertijd: zeg een datum ("Bestel je vandaag, dan is het er meestal dinsdag 22 december") in plaats van 1 tot 2 werkdagen, en zet de levertijd ook op lijstjes. Proef ronde 2.
-- Delen ook op parfumpagina's en lijstjes. Proef ronde 2.
-- Kleine tegenspraak in de data: For Her "Duidelijk aanwezig" en de tekst "zacht"; Sauvage "Het hele jaar" tegen "van de lente tot in de herfst"; bij "lijkt op" heeft alleen één kaartje een label (Iets houtiger). Proef ronde 2.
-- De keuzehulp heeft twee adressen (`/?voor=…` en `index.html?voor=…`). Eén vorm is netter voor delen en tellen. Proef ronde 2.
-- Telzin op de uitslag telt één geur te weinig als de eigen geur onder het budget valt ("vijf", de lijst zegt zes). uitslag.js bij tekortZin. Review 20-12.
-- Op tien parfumpagina's linkt dezelfde geur twee keer (cadeau en Handig om te weten). Bij Chance, Allure en Miss Dior linkt alleen het eerste woord. Review 20-12.
-- Voor haar/hem: bij zoeken zonder resultaat blijft "Alle 110 geuren" staan; het filterknopje heet "Warm" terwijl de rij "Zoet en warm" zegt; de richtingknoppen tonen niet welke aan staat. Review 20-12.
-- Uitslag: "Prijs van 9 december" terwijl de feed nieuwer zou moeten zijn. Nakijken of de prijsdatum uit de feed goed meekomt. Review 20-12.
-- **Belangrijkst na proef 3:** de uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien. Test met A/B (docs/tests.md) een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Op 1280 staat hij bij vraag 2 onder de vouw. Proef ronde 3.
-- Keuzehulp vraag 2: de richtingen (Fris, Bloemig, Warm, Houtig) verschijnen pas na "Weet ik niet". Wie geen geur kent, kost dat een tik. Proef ronde 3.
-- Seizoen weegt te weinig: op 20 december zomerredenen ("op hete zomerdagen") en Anaïs Anaïs als kerstcadeau. Proef ronde 3.
-- Versieblok: bij Sauvage hebben Elixir en Parfum dezelfde regel en EDP alleen "Eau de parfum". Een zin per versie uit de gids EDT/EDP. Proef ronde 3.
-- Op een uitslag voor jezelf staan soms nog "ze" en "je draagt"; van een parfumpagina is er geen weg terug naar de uitslag. Proef ronde 3.
-- Valentijn: geef een uiterste besteldag (14 februari 2027 is een zondag). Proef ronde 3.
+Kort per punt: I, Z, M.
+
+- Openingszin op parfumpagina's: op ongeveer 590 van de 738 valt het bijvoeglijk naamwoord weg omdat de geurregel eronder dezelfde richting noemt ("… is een geur voor hem"). Klopt, maar zegt de bezoeker weinig. Een zin die iets anders toevoegt (moment of seizoen uit de data). Reviewer, 25 december. I1 Z2 M1.
+- Lijstje Moederdag sorteert standaard op goedkoopste eerst: Cool Water Woman (strand, sportschool) en Girl of Now (pistache, karamel) staan hoog, terwijl de gids zoete geuren afraadt. Standaard bekende namen eerst, of strengere filters. Reviewer, 25 december. I1 Z2 M1.
+
+- Gidsen uit het oude gidsenplan, op volgorde van seizoen: parfum voor een date (Valentijn, alleen als hij voor half januari af kan), tienermeisje, lentegeuren voor haar (half februari), vaderdag (uiterlijk 9 mei), man 50 plus, puberjongen, bruiloft als gast. Daarna zomergeuren en beste parfum onder € 50 voor hem en voor haar. I3 Z2 M3 per gids. Gids "parfum cadeau partner" niet (nee van Tom, 21 december).
+- Uitslag bij "lijkt op Sauvage, maar net anders": één zin wat er anders is. I2 Z2 M2.
+- Versieblok: bij Sauvage hebben Elixir en Parfum dezelfde regel. Een zin per versie uit de gids EDT/EDP. I2 Z2 M2.
+- Delen ook op parfumpagina's en lijstjes. I1 Z2 M1.
+- Telzin op de uitslag telt één geur te weinig als de eigen geur onder het budget valt (uitslag.js, tekortZin). I1 Z3 M1.
+- "Voordeliger" staat soms boven een goedkopere keuze. Audit 3.1. I1 Z3 M1.
+- Een maat boven het budget krijgt "Boven je budget". Audit 3.11. I1 Z3 M1.
+- "Onze eerste keuze voor diegene" op een kale uitslag. Audit 3.13. I1 Z3 M1.
+- Home eindigt met een knop naar de keuzehulp. Audit 3.14. I1 Z2 M1.
+- Knopjes zonder merk bij vraag 2 ("Homme", "Y", "Si"). Audit 3.2. I1 Z3 M1.
+- Op een uitslag voor jezelf staan soms nog "ze" en "je draagt"; van een parfumpagina is er geen weg terug naar de uitslag. Proef 3. I1 Z3 M2.
+- tegenspraak.js vangt nog niet: "Voor winteravonden uit" (Crystal Noir bij elke dag), "vaak 's avonds de stad in" (The Most Wanted bij kantoor), "licht genoeg voor elke zomerdag" (Omnia Coral bij uitgaan), en de korte zinnen bij Andere keuzes. Dubbele zin bij Chloé Nomade. I2 Z2 M2.
+- Uitslag: de andere keuzes passen soms niet bij de antwoorden (Flowerbomb "waar het mag opvallen" na gemiddeld en elke dag; CK One 200 ml voor een klassieke schoonmoeder). Hoort bij punt 7. I2 Z2 M3.
+- "Passen ook, maar nu niet te koop" op de uitslag alleen bij weinig alternatieven, en niet op alfabet. Audit 3.4, proef 2. I1 Z2 M1.
+- Teller in de keuzehulp beweegt niet bij vraag 3 tot 5. Audit 2.11. I1 Z2 M1.
+- Zoeken met twee woorden ("frisse geur voor man", "valentijn vriend") kiest voor de tweede groep altijd de regel voor haar. I1 Z3 M1.
+- Zoeken op een onbekende flanker ("sauvage intense") geeft alleen een losse-woordtip. Val terug op de naam. I1 Z2 M2.
+- "50 ml" in het zoekveld wijst naar het lijstje tot € 50. Woorden die ontbreken: herenparfum, damesparfum, ysl, vanile, moder. I1 Z3 M1.
+- Voor haar/hem: bij zoeken zonder resultaat blijft "Alle 110 geuren" staan; filterknop "Warm" tegen "Zoet en warm"; de richtingknoppen tonen niet welke aan staat. I1 Z3 M1.
+- Flesfoto als `og:image` op parfumpagina's. Audit 3.6. I1 Z2 M2.
+- /cadeau-inspiratie/ naar /lijstjes/ in plaats van /gidsen/index.html. Audit 3.7. I1 Z3 M1.
+- Interne links zonder `index.html` (bijvoorbeeld `/parfums/ysl-libre-intense/index.html`). Werkt wel, maar twee vormen van hetzelfde adres. I1 Z2 M2.
+- De keuzehulp heeft twee adressen (`/?voor=…` en `index.html?voor=…`). Eén vorm is netter voor delen en tellen. I1 Z2 M1.
+- Zonder JavaScript werken de drie keuzes op Home niet: gewone links naar Voor haar en Voor hem. Audit 2.7. I1 Z3 M1.
+- Vraag 4: één, twee en drie kringen in plaats van drie keer hetzelfde icoon. Audit 3.3. I1 Z2 M1.
+- Keuzehulp: bij een gekozen geur zie je niet welke versie (EDT of EDP); op 390 worden twee lange namen erg kort. I1 Z2 M2.
+- Keuzehulp op 1366 x 650: Volgende staat bij vraag 2 en 4 net onder de rand. I1 Z2 M2.
+- "Voor mezelf" vraagt niet naar geslacht (deels opgelost met de keuze op de uitslag). I1 Z2 M2.
+- Gidsen: de geuren staan bovenaan én onderaan. Onderzoek of één weg kan zonder kliks te verliezen. Pas met cijfers per plek. I1 Z1 M1.
+- Op de telefoon (360 tot 479 px) valt het woordmerk weg naast de knop Keuzehulp. Kijk in Umami of de knop gebruikt wordt. I1 Z1 M1.
+- Direct openen van /voor-hem/#sit-collega en /faq/#belgie op de telefoon verspringt eerst. I1 Z2 M2.
+- `faq-open` telt mee als /faq/#belgie vanzelf opengaat. I1 Z3 M1.
+- A/B: bezoekers bij wie de browser niets kan bewaren zitten altijd in a. Pas nodig als er een test loopt. I1 Z3 M1.
+- Uitslag op de laptop: het koopblok staat alleen met CSS boven; voor schermlezers en Tab nog onder Zo ruikt het. I1 Z3 M2.
+- Laptop: "Laat nu al de uitslag zien" bij vraag 2 onder de vouw op 1280 x 800. Hoort bij punt 5.
+- Taal: "hebben we er nu 1" en "er nu 6 voor haar" lezen beter als "nog maar één geur" en "zes geuren voor haar". I1 Z3 M1.
+- Geurverhalen: 94 van de 230 openen met "… in de topnoten", 112 gebruiken "als basisnoot". Varieer. Middennoot "meteen" tegen de uitlegregel (gucci-bloom, kenzo-homme, vr-bonbon, mugler-alien). Kromme zinnen bij acqua-di-gioia, girl-of-now-forever, versace-eros-edt. I1 Z2 M3.
+- "cardamom" op de uitslag wordt niet vertaald (NOOT_WOORD). I1 Z3 M1.
+- Kleine tegenspraak in de data: For Her "Duidelijk aanwezig" tegen "zacht"; Sauvage "Het hele jaar" tegen "van de lente tot in de herfst"; bij "lijkt op" heeft maar één kaartje een label. I1 Z3 M1.
+- armani-adg-profondo staat als EDT, Profondo is een EDP. Acqua di Giò EDP: na de feedrun nakijken of de goede foto er staat (BP_1340905). I1 Z3 M1.
+- Op tien parfumpagina's linkt dezelfde geur twee keer; bij Chance, Allure en Miss Dior linkt alleen het eerste woord. I1 Z3 M1.
+- Uitslag: "Prijs van 9 december" terwijl de feed nieuwer zou moeten zijn. Nakijken of de prijsdatum uit de feed goed meekomt. I1 Z2 M1.
+- Kop op 320 px is 6 px te breed; op Home vanaf 1000 px staat het menu dichter op het logo. I1 Z3 M1.
+- 404 op een dieper adres: vaste paden. Audit 3.8. I1 Z3 M1.
+- Escape sluit het mobiele menu. Audit 3.12. I1 Z3 M1.
+- Korte linkvorm in gidsen (`[tekst](gids:slug)`, `[tekst](pagina:over-ons)`) zodat een tikfout bij het bouwen opvalt. Uit site-wensen. I1 Z3 M2.
+
+## Vervallen of al gedaan
+
+- Seizoensblok na Kerst: live op 25 december, "Warme geuren voor de rest van de winter" tot en met 3 januari.
+- Zoekwoordenronde op de 322 vertoningen (iris-seo, 25 december): merk in de h1, openingszin met volle naam, vaste meta-omschrijving met prijs. Live op 25 december.
+- Gids en lijstje voor Moederdag: live op 25 december.
+
+- Titel van parfumpagina's met "| ParfumPicker.nl" (audit 3.9): vervalt. De titel is bewust zonder sitenaam (build.py, hooguit 59 tekens) zodat de parfumnaam heel blijft in Google.
+- Chanel vervangen in de gidsen: niet nodig. Geen gids of lijstje noemt Chanel (nagekeken 25 december).
+- Seizoensblok dat Iris in `inhoud/` kan wisselen: bestaat (`inhoud/seizoen.md`).
+- Kapotte link naar `/parfums/ysl-libre-intense/index.html` uit de dagcheck van 25 december: de pagina staat live, het was een misser van de dagcheck.
 
 ## Eerst naar Tom
 
 - **Over ons zonder gezicht.** Eén zin over wie ParfumPicker maakt. Audit 3.13. Tom beslist wat er over hem op de site komt.
-- **Koopknop na een budgettik (390x664).** Zonder budget in het adres zakt de koopknop na een tik op een budget naar 626–684 door de regel "De 30 ml kost ...". Bestond al; oplossen door die regel korter of naast de prijs te zetten. (review 7)
-- **Wie-vraag blijft staan na een keuze, en de kop "Fris, bloemig, zoet en warm of houtig" leest stroef.** (review 6)
+- **Koopknop na een budgettik (390x664).** Zonder budget in het adres zakt de koopknop na een tik op een budget naar 626–684 door de regel "De 30 ml kost ...". Oplossen door die regel korter of naast de prijs te zetten. Mag Iris zelf (geen hoofdstuk 3); staat hier nog van review 7. I2 Z3 M1, hoort eigenlijk bij Nu.
+- **Wie-vraag blijft staan na een keuze, en de kop "Fris, bloemig, zoet en warm of houtig" leest stroef.** (review 6). Mag Iris zelf. I1 Z2 M1.
