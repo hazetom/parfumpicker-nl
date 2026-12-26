@@ -562,7 +562,7 @@
   weetSterkte.addEventListener('click', () => kiesSterkte('weetniet'));
 
   /* ---------- vraag 5: moment en seizoen ---------- */
-  const momenten = $$('[data-moment]'), seizoenen = $$('[data-seizoen]'), weetMoment = $('[data-wz-weet="moment"]');
+  const momenten = $$('[data-moment]'), seizoenen = $$('button.wz-keuze[data-seizoen]'), weetMoment = $('[data-wz-weet="moment"]');
   function tekenMoment() {
     momenten.forEach(b => b.setAttribute('aria-pressed', String((S.moment || []).includes(b.dataset.moment))));
     seizoenen.forEach(b => b.setAttribute('aria-pressed', String(S.seizoen.includes(b.dataset.seizoen))));

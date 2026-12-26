@@ -7,6 +7,10 @@
 [data-tot][hidden], .seizoen-terug[hidden] { display: none !important; }
 
 /* ---------- 2. Zelf rondkijken, zonder vragen ---------- */
+.welk { padding-block: 48px 0; }
+.welk h2 { font: 400 34px/1.06 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.welk .lede { margin-top: 10px; font-size: 17px; max-width: 60ch; }
+.welk .lees-link { margin-top: 14px; }
 .rond { padding-block: 56px 8px; }
 .rond-kop h2 { font: 400 34px/1.06 var(--display); letter-spacing: -.012em; text-wrap: balance; }
 .rond-kop h2 em { font-style: italic; color: var(--gold); }

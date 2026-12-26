@@ -60,7 +60,9 @@
   var nu = new Date();
   var vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2);
   var plekken = {};
-  $$('[data-seizoen]').forEach(function (s) {
+  // Alleen de blokken met data-tot: de seizoenknoppen in de keuzehulp en de parfumkaartjes hebben ook een data-seizoen, maar dat is
+  // een waarde (lente_zomer), geen plek. Die laten we met rust.
+  $$('[data-seizoen][data-tot]').forEach(function (s) {
     var p = s.getAttribute('data-seizoen');
     (plekken[p] = plekken[p] || []).push(s);
   });

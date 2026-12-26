@@ -1073,6 +1073,15 @@ def build_homepage():
     vak = (wizard_venster(totaal, koop).replace("{BASE}", base)
            .replace("{WINKEL}", esc(winkel).replace(" ", "\u00a0")).replace("{LIJSTJES}", rel("/lijstjes/", base)))
 
+    # 1b. Welk parfum past bij mij? Een kort blok onder het keuzehulpvak: de vraag die mensen in Google typen, met een link naar het vak.
+    welk = f'''<section class="welk" aria-labelledby="welk-kop">
+  <div class="breed">
+    <h2 id="welk-kop">Welk parfum past bij mij?</h2>
+    <p class="lede">Je kiest wat je lekker vindt, hoeveel je wilt uitgeven en wanneer de geur gedragen wordt, voor jezelf of als cadeau. Daarna zie je welke geuren passen, met de prijs erbij.</p>
+    <a class="lees-link" href="{rel("/#vak", base)}" data-start data-umami-event="ingang" data-umami-event-soort="blok" data-umami-event-naam="welk-parfum">Start de keuzehulp {icon("arrow")}</a>
+  </div>
+</section>'''
+
     # 2. Zelf rondkijken: vier tegels naar de overzichten (meting ingang, soort tegel).
     n_haar, n_hem = len(voor_lijst("haar")), len(voor_lijst("hem"))
     lijstje50 = next((l for l in lijstjes.LIJSTJES if l["slug"] == "parfum-tot-50-euro"), None)
@@ -1189,7 +1198,7 @@ def build_homepage():
   <p class="breed bekend-datum">Prijzen van {esc(_winkel)} van {datum_nl(_datum)}.</p>
 </section>''' if panelen else ""
 
-    content = "\n\n".join(x for x in (vak, rond, uitleg_html(base), cadeaus, bekend, lezen) if x)
+    content = "\n\n".join(x for x in (vak, welk, rond, uitleg_html(base), cadeaus, bekend, lezen) if x)
 
     cfg = json.dumps({
         "home": rel("/", base),
