@@ -2,7 +2,7 @@
 
 Iris houdt dit bij. Bovenaan wat het meest oplevert. Per punt: wat, waarom (welke klik gebeurt nu niet), bron, en of het binnen haar mandaat valt of eerst naar Tom moet (hoofdstuk 3 van haar werkwijze). Het werkplek-tabblad Backlog leest dit bestand.
 
-Geordend op 25 december 2026, na de eerste week met cijfers (18 t/m 24 december: 17 bezoekers, 0 kliks uit Google, 322 vertoningen op gemiddeld positie 23,7, 2 winkelkliks in Umami, 14 kliks bij AWIN).
+Geordend op 25 december 2026, herordend op 26 december (Athena). Eerste week met cijfers (18 t/m 24 december: 17 bezoekers, 0 kliks uit Google, 322 vertoningen op gemiddeld positie 23,7, 2 winkelkliks in Umami, 14 kliks bij AWIN).
 
 **Scores.** I = impact (3: merkbaar meer bezoekers of winkelkliks), Z = zekerheid dat het helpt (3: zeker), M = moeite (1: een tekstje of een uur, 3: een hele run of meer). Volgorde op I + Z − M, met de seizoenskalender als harde grens. Bij 17 bezoekers per week is meer bezoekers uit Google het belangrijkste werk; conversie komt daarna.
 
@@ -10,24 +10,33 @@ Geordend op 25 december 2026, na de eerste week met cijfers (18 t/m 24 december:
 
 ## Nu
 
-2. **Seizoensblok Moederdag** vanaf half februari (lijstje en gids staan er sinds 25 december), en een tweede gids voor oma of schoonmoeder. Het seizoen moet vóór 14 februari in seizoen.md staan, anders valt de site op het reserveblok; lijstje moederdag-parfum heeft nog geen foto. I2 Z2 M2. Mandaat. Uiterlijk eind februari.
-4. **Zoekwoorden, vervolg (iris-seo, 25 december).** Op Home een kop of zin met de vraag "welke parfum past bij mij" (positie 83 tot 88, 14 vertoningen). Over twee weken meten wat merk in de h1 en de nieuwe omschrijving deden. "Bracket" (meeste vertoningen, positie 50 tot 70): niet in de feed en onbekend; laten liggen. I2 Z2 M1. Mandaat.
-5. **Uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien** (bezoekers 1, 5 en 9 in proef 3; op 1280 bij vraag 2 onder de vouw). Een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Geen A/B-test: te weinig bezoekers (werkwijze hoofdstuk 5); voor en na meten. I3 Z2 M2. Mandaat.
-6. **"Meer ideeën" op de uitslag past bij de antwoorden.** Avond of winter: warme wintergeuren; kantoor: zachte geuren; laag budget: tot € 50; geen cadeaugids bij "voor mezelf". Audit 2.10. I2 Z2 M1. Mandaat.
-7. **Seizoen en moment wegen te weinig in de engine.** *Poging van 25 december niet live:* moment 2 punten plus aftrek bij een botsing loste de vier gevallen op, maar de reviewer vond over 2430 combinaties 79 keer een eerste keuze buiten de gekozen richting (fris plus avond of uitgaan, laag budget: Crystal Noir, Amor Amor, Le Beau Le Parfum). Oorzaak: de nieuwe zware botsing op moment in `botsing()`; `zoekEerste` pakt dan een vervanger die de richting mist. Volgende stap: een vervanger als eerste keuze mag niet slechter scoren op richting of gelijkenis, met die drie gevallen als vaste tests, en op /hoe-het-werkt/ "past het best" in plaats van "de meeste punten". Patch in de datarepo: `teams/iris/bestanden/engine-seizoen-moment-2026-12-25.patch`. Zomerredenen ("op hete zomerdagen") in december, Good Girl bij kantoor, Chrome bij de avond, Obsession als eerste keuze bij alleen "warm". Wie een foute reden leest, gelooft de rest niet. Proef 2 en 3, review uitslag. I3 Z2 M3. Mandaat (gouden tests bewust bijwerken).
-8. **Elke parfumnaam in lopende tekst een link** op de uitslag (Hypnotic Poison, Eros Flame, 1 Million) en Zo werkt het. Op parfumpagina's is het al live. Audit 2.3. I2 Z2 M1. Mandaat.
-9. **Keuzehulp vraag 2: de richtingen** (Fris, Bloemig, Warm, Houtig) verschijnen pas na "Weet ik niet". Wie geen geur kent, kost dat een tik. Proef 3. I2 Z2 M1. Mandaat.
-10. **Tellen welk lijstje en welke gids verkoopt.** De plek zit al in de clickref en het event; de slug van het lijstje of de gids nog niet. Audit 2.9. I1 Z3 M1. Mandaat (geen persoonsgegevens).
+Herordend op 26 december 2026, op advies van Athena: het lek is dat er bijna niemand uit Google komt, dus pagina's op een vraag gaan voor de keuzehulp. Een gids krijgt moeite 3, maar weegt zwaarder omdat alleen gidsen nieuwe ingangen op een vraag maken. Keuzehulp en uitslag wachten tot er bezoekers zijn die ze gebruiken.
+
+1. **Gids "Parfum voor een date"** (iris-seo, 26 december): zoekwoord "parfum voor een date", "parfum eerste date". Dekt ook wie voor zichzelf kiest rond Valentijn. Moet uiterlijk half januari live, zodat Google hem rond Valentijn kent. Schrijver, Redacteur, bouwer. I3 Z2 M3. Mandaat. Eerst in de volgende run.
+2. **Seizoensblok Moederdag en twee gidsen erbij.** Het seizoen moet vóór 14 februari in seizoen.md, anders valt de site op het reserveblok. Foto voor lijstje moederdag-parfum: `bloemig-rozen` (iris-aanbod). Gids "Lentegeuren voor haar" (half februari, vult het gat na Valentijn) en gids "Parfum voor oma of schoonmoeder" (Moederdag; link naar de gids voor iemand die je niet goed kent). Vooraf: lijstje Moederdag standaard op bekende namen in plaats van goedkoopste eerst. I3 Z2 M3. Mandaat. Uiterlijk eind februari.
+3. **AWIN tegen Umami: 11 kliks tegen 2** (week 19 t/m 25 december). Het cijferscript haalt bij AWIN alleen weektotalen op. Nodig: AWIN-kliks per dag en per clickref, en de koopknop per dag en per plek uit Umami. Het script staat in de datarepo (`scripts/iris-cijfers.mjs`) en is van Tom: gevraagd op 26 december. Tot dan beide getallen naast elkaar. I2 Z3 M1. Tom.
+4. **Bestaande vraagpagina's die al vertoningen halen: titel op de vraag.** /cadeau-inspiratie/wat-betekent-edt-edp-parfum/ wordt "Eau de toilette of eau de parfum: wat is het verschil?"; ook parfum-cadeau-kiezen-zonder-kennis en warme-wintergeuren-voor-hem nalopen. Samen met de meting van merk in de h1 (rond 8 januari). I1 Z2 M1. Mandaat.
+5. **Gids "Parfum voor een tienermeisje".** Geen seizoensgrens; eerst nagaan welke tienergeuren echt in de feed staan. I2 Z1 M3. Mandaat.
+6. **Browsercontrole op zichtbaarheid.** De fout van 26 december (seizoenknoppen en parfumkaartjes verborgen door main.js) ving geen controle tot techniek wizard-check draaide. Een controle die nagaat dat de knoppen van vraag 5 en de kaartjes op Voor haar en Voor hem zichtbaar zijn, en een eigen attribuut voor de seizoensblokken in plaats van `data-seizoen` (build.py, main.js, seizoenblok-check). I2 Z3 M2. Mandaat.
+
+**Keuzehulp en uitslag, als er minstens 25 uitslagen per week zijn** (drempel gekozen op 26 december; nu 5):
+
+7. **Uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien** (proef 3; op 1280 bij vraag 2 onder de vouw). Een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Voor en na meten. I2 Z2 M2.
+8. **"Meer ideeën" op de uitslag past bij de antwoorden.** Avond of winter: warme wintergeuren; kantoor: zachte geuren; laag budget: tot € 50; geen cadeaugids bij "voor mezelf". Audit 2.10. I2 Z2 M1.
+9. **Seizoen en moment wegen te weinig in de engine.** *Poging van 25 december niet live:* de reviewer vond over 2430 combinaties 79 eerste keuzes buiten de gekozen richting (fris plus avond of uitgaan, laag budget). Oorzaak: de zware botsing op moment in `botsing()`; `zoekEerste` pakt dan een vervanger die de richting mist. Volgende stap: een vervanger als eerste keuze mag niet slechter scoren op richting of gelijkenis, met drie vaste tests (haar/fris/avond/tot 40; haar/fris/uitgaan/lente-zomer/tot 80; hem/fris/subtiel/avond/lente-zomer), en op /hoe-het-werkt/ "past het best" in plaats van "de meeste punten". Patch: `teams/iris/bestanden/engine-seizoen-moment-2026-12-25.patch` in de datarepo. Minstens een uur. I2 Z2 M3.
+10. **Elke parfumnaam in lopende tekst een link** op de uitslag en Zo werkt het. Audit 2.3. I2 Z2 M1.
+11. **Keuzehulp vraag 2: de richtingen** verschijnen pas na "Weet ik niet". Proef 3. I2 Z2 M1.
+12. **Tellen welk lijstje en welke gids verkoopt** (slug in clickref en event). Audit 2.9. I1 Z3 M1.
 
 ## Daarna
 
 Kort per punt: I, Z, M.
 
+- Grote fles goedkoper dan een kleine in de repo-feed van 9 december (iris-aanbod, 26 december): Cool Water 75 ml 53,60 tegen 125 ml 29,99; CK One 100 ml 51,20 tegen 200 ml 39,99; Boss Bottled 50 ml 72,80 tegen 100 ml 58,99, en vier kleinere. Nakijken op de live pagina's; klopt het, dan zegt de maattip dat al. I1 Z1 M1.
 - Na Valentijn: "2027" en "woensdag 10 februari" staan vast in de Valentijn-gids en de twee lijstjes; bijwerken voor 2028. I1 Z3 M1.
 - Openingszin op parfumpagina's: op ongeveer 590 van de 738 valt het bijvoeglijk naamwoord weg omdat de geurregel eronder dezelfde richting noemt ("… is een geur voor hem"). Klopt, maar zegt de bezoeker weinig. Een zin die iets anders toevoegt (moment of seizoen uit de data). Reviewer, 25 december. I1 Z2 M1.
-- Lijstje Moederdag sorteert standaard op goedkoopste eerst: Cool Water Woman (strand, sportschool) en Girl of Now (pistache, karamel) staan hoog, terwijl de gids zoete geuren afraadt. Standaard bekende namen eerst, of strengere filters. Reviewer, 25 december. I1 Z2 M1.
 
-- Gidsen uit het oude gidsenplan, op volgorde van seizoen: parfum voor een date (Valentijn, alleen als hij voor half januari af kan), tienermeisje, lentegeuren voor haar (half februari), vaderdag (uiterlijk 9 mei), man 50 plus, puberjongen, bruiloft als gast. Daarna zomergeuren en beste parfum onder € 50 voor hem en voor haar. I3 Z2 M3 per gids. Gids "parfum cadeau partner" niet (nee van Tom, 21 december).
+- Gidsen uit het oude gidsenplan, na punt 1, 2 en 5: vaderdag (uiterlijk 9 mei), man 50 plus, puberjongen, bruiloft als gast. Daarna zomergeuren en beste parfum onder € 50 voor hem en voor haar. I3 Z2 M3 per gids. Gids "parfum cadeau partner" niet (nee van Tom, 21 december).
 - Uitslag bij "lijkt op Sauvage, maar net anders": één zin wat er anders is. I2 Z2 M2.
 - Versieblok: bij Sauvage hebben Elixir en Parfum dezelfde regel. Een zin per versie uit de gids EDT/EDP. I2 Z2 M2.
 - Delen ook op parfumpagina's en lijstjes. I1 Z2 M1.
@@ -76,6 +85,9 @@ Kort per punt: I, Z, M.
 
 ## Vervallen of al gedaan
 
+- Home-blok "Welk parfum past bij mij?": live op 26 december (uit punt 4 van 25 december).
+- Fout seizoenknoppen en parfumkaartjes onzichtbaar (sinds 974224b): hersteld op 26 december, 848a71d.
+- Kapotte link /parfums/chanel-allure-edp/ uit de dagcheck van 25 december: de pagina bestaat live, loos alarm.
 - Seizoenen tussen twee bouwen: live op 26 december. De bouw zet alle komende seizoenen verborgen in de HTML, main.js toont het blok bij de datum van de bezoeker, de bouw rekent met Amsterdam.
 - Titeluitzondering "Armani Stronger With You Intensely EDP: noten en prijs": live op 26 december (uit punt 4).
 - Valentijn: laatste besteldag in de gids en de twee lijstjes (woensdag 10 februari): live op 26 december.
