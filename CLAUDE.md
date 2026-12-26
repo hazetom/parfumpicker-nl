@@ -75,7 +75,7 @@ Metingen (Umami-events en de AWIN-clickref per plek): zie `docs/metingen.md`.
 - Mobiel eerst, snel laden, toegankelijk, altijd een `prefers-reduced-motion`-variant.
 - Geen zwaar framework zonder overtuigende reden.
 - Teksten op de site: Nederlands, rustig en vriendelijk, niet zakelijk. Nooit em-dashes.
-- Live zetten: naar `main` (GitHub Pages deployt zelf) zodra alle controles groen zijn (validate, check_html, check_links, check_verhalen, check_stem, check_paden, npm test, en bij een wijziging aan de keuzehulp of uitslag ook wizard-check, zoek-check en rust-check) en een frisse reviewer die niet meebouwde heeft gekeken. Werk in kleine porties en doe na elke portie de livecheck. Een voorstelbranch alleen voor wat Tom eerst moet zien (hoofdstuk 3 van Iris' werkwijze). Elke wijziging krijgt een regel in `docs/wijzigingen.md`.
+- Live zetten: naar `main` (GitHub Pages deployt zelf) zodra alle controles groen zijn (validate, check_html, check_links, check_verhalen, check_stem, check_paden, npm test, en bij een wijziging aan de keuzehulp, de uitslag of een script dat op elke pagina draait (zoals main.js) ook wizard-check, zoek-check en rust-check) en een frisse reviewer die niet meebouwde heeft gekeken. Werk in kleine porties en doe na elke portie de livecheck. Een voorstelbranch alleen voor wat Tom eerst moet zien (hoofdstuk 3 van Iris' werkwijze). Elke wijziging krijgt een regel in `docs/wijzigingen.md`.
 - Zuinig met tokens: subagents krijgen een strakke opdracht en leveren een korte samenvatting. Documenten niet groter dan nodig.
 - Data: schema-geldig is niet hetzelfde als feitelijk juist. Nieuwe of gewijzigde parfumfeiten altijd tegen een bron controleren.
 - Agents pas vastleggen in `.claude/agents/` na akkoord van Tom.
