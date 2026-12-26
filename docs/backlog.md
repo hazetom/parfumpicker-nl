@@ -10,10 +10,8 @@ Geordend op 25 december 2026, na de eerste week met cijfers (18 t/m 24 december:
 
 ## Nu
 
-1. **Seizoenen tussen twee bouwen.** Het seizoensblok wordt bij de bouw gekozen; de browser kan een verlopen blok alleen verbergen, niet het volgende tonen. Zet ook de komende seizoenen verborgen in de HTML (elk met begin en eind) en laat main.js het eerste geldige tonen. Laat de bouw met de datum van Amsterdam rekenen in plaats van UTC. Tot dan: het winterblok loopt tot 3 januari, Valentijn komt met de bouw van maandag 4 januari (reviewer, 25 december). I2 Z3 M2. Mandaat.
-2. **Seizoensblok Moederdag** vanaf half februari (lijstje en gids staan er sinds 25 december), en een tweede gids voor oma of schoonmoeder. I2 Z2 M2. Mandaat. Uiterlijk eind februari.
-3. **Valentijn: uiterste besteldag** in de gids en de twee lijstjes (14 februari 2027 is een zondag). Levertijd als datum zeggen in plaats van "1 tot 2 werkdagen". I2 Z3 M1. Mandaat. Voor 15 januari.
-4. **Zoekwoorden, vervolg (iris-seo, 25 december).** Op Home een kop of zin met de vraag "welke parfum past bij mij" (positie 83 tot 88, 14 vertoningen). Titeluitzondering "Armani Stronger With You Intensely EDP: noten en prijs" (nu "Emporio Armani …"). Over twee weken meten wat merk in de h1 en de nieuwe omschrijving deden. "Bracket" (meeste vertoningen, positie 50 tot 70): niet in de feed en onbekend; laten liggen. I2 Z2 M1. Mandaat.
+2. **Seizoensblok Moederdag** vanaf half februari (lijstje en gids staan er sinds 25 december), en een tweede gids voor oma of schoonmoeder. Het seizoen moet vóór 14 februari in seizoen.md staan, anders valt de site op het reserveblok; lijstje moederdag-parfum heeft nog geen foto. I2 Z2 M2. Mandaat. Uiterlijk eind februari.
+4. **Zoekwoorden, vervolg (iris-seo, 25 december).** Op Home een kop of zin met de vraag "welke parfum past bij mij" (positie 83 tot 88, 14 vertoningen). Over twee weken meten wat merk in de h1 en de nieuwe omschrijving deden. "Bracket" (meeste vertoningen, positie 50 tot 70): niet in de feed en onbekend; laten liggen. I2 Z2 M1. Mandaat.
 5. **Uitweg "Laat nu al de uitslag zien" wordt over het hoofd gezien** (bezoekers 1, 5 en 9 in proef 3; op 1280 bij vraag 2 onder de vouw). Een echte tweede knop, of de budgetknoppen direct na "Weet ik niet". Geen A/B-test: te weinig bezoekers (werkwijze hoofdstuk 5); voor en na meten. I3 Z2 M2. Mandaat.
 6. **"Meer ideeën" op de uitslag past bij de antwoorden.** Avond of winter: warme wintergeuren; kantoor: zachte geuren; laag budget: tot € 50; geen cadeaugids bij "voor mezelf". Audit 2.10. I2 Z2 M1. Mandaat.
 7. **Seizoen en moment wegen te weinig in de engine.** *Poging van 25 december niet live:* moment 2 punten plus aftrek bij een botsing loste de vier gevallen op, maar de reviewer vond over 2430 combinaties 79 keer een eerste keuze buiten de gekozen richting (fris plus avond of uitgaan, laag budget: Crystal Noir, Amor Amor, Le Beau Le Parfum). Oorzaak: de nieuwe zware botsing op moment in `botsing()`; `zoekEerste` pakt dan een vervanger die de richting mist. Volgende stap: een vervanger als eerste keuze mag niet slechter scoren op richting of gelijkenis, met die drie gevallen als vaste tests, en op /hoe-het-werkt/ "past het best" in plaats van "de meeste punten". Patch in de datarepo: `teams/iris/bestanden/engine-seizoen-moment-2026-12-25.patch`. Zomerredenen ("op hete zomerdagen") in december, Good Girl bij kantoor, Chrome bij de avond, Obsession als eerste keuze bij alleen "warm". Wie een foute reden leest, gelooft de rest niet. Proef 2 en 3, review uitslag. I3 Z2 M3. Mandaat (gouden tests bewust bijwerken).
@@ -25,6 +23,7 @@ Geordend op 25 december 2026, na de eerste week met cijfers (18 t/m 24 december:
 
 Kort per punt: I, Z, M.
 
+- Na Valentijn: "2027" en "woensdag 10 februari" staan vast in de Valentijn-gids en de twee lijstjes; bijwerken voor 2028. I1 Z3 M1.
 - Openingszin op parfumpagina's: op ongeveer 590 van de 738 valt het bijvoeglijk naamwoord weg omdat de geurregel eronder dezelfde richting noemt ("… is een geur voor hem"). Klopt, maar zegt de bezoeker weinig. Een zin die iets anders toevoegt (moment of seizoen uit de data). Reviewer, 25 december. I1 Z2 M1.
 - Lijstje Moederdag sorteert standaard op goedkoopste eerst: Cool Water Woman (strand, sportschool) en Girl of Now (pistache, karamel) staan hoog, terwijl de gids zoete geuren afraadt. Standaard bekende namen eerst, of strengere filters. Reviewer, 25 december. I1 Z2 M1.
 
@@ -77,6 +76,9 @@ Kort per punt: I, Z, M.
 
 ## Vervallen of al gedaan
 
+- Seizoenen tussen twee bouwen: live op 26 december. De bouw zet alle komende seizoenen verborgen in de HTML, main.js toont het blok bij de datum van de bezoeker, de bouw rekent met Amsterdam.
+- Titeluitzondering "Armani Stronger With You Intensely EDP: noten en prijs": live op 26 december (uit punt 4).
+- Valentijn: laatste besteldag in de gids en de twee lijstjes (woensdag 10 februari): live op 26 december.
 - Seizoensblok na Kerst: live op 25 december, "Warme geuren voor de rest van de winter" tot en met 3 januari.
 - Zoekwoordenronde op de 322 vertoningen (iris-seo, 25 december): merk in de h1, openingszin met volle naam, vaste meta-omschrijving met prijs. Live op 25 december.
 - Gids en lijstje voor Moederdag: live op 25 december.

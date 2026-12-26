@@ -2,6 +2,12 @@
 
 Wat er live ging, nieuwste bovenaan. Eén regel per wijziging: datum, wat, waarom, commit. Iris schrijft hier na elke portie die live gaat. Het werkplek-tabblad Wijzigingen leest dit bestand.
 
+## 26 december 2026
+
+- **Seizoensblok wisselt ook tussen twee bouwen.** De bouw zet nu alle seizoenen die nog niet voorbij zijn in de HTML (Home, Lijstjes, menu op de telefoon): het eerste zichtbaar, de volgende `hidden` met `data-vanaf` en `data-tot`, het reserveblok "Lijstjes om uit te kiezen" als laatste. main.js toont het blok waarvan de datum van de bezoeker tussen begin en einde valt en verbergt op Lijstjes de kaartjes van het zichtbare blok in de groepen eronder (de groepen bevatten alle lijstjes, die van het blok van de bouwdag staan er `hidden` in) en verbergt een groep zonder zichtbaar kaartje. Valentijn heeft nu de foto bloemig-twee-rozen, omdat avond-tafel-twee al op het eerste kaartje eronder staat. De bouw rekent met de datum van Amsterdam (zoneinfo) in plaats van UTC; `PP_VANDAAG=2027-01-04 python3 build.py` bouwt een proefdag. Controle: `node tools/audit/seizoenblok-check.js` (Chrome, nagebootste datums van 1 december tot 15 februari; verborgen blokken laden hun foto niet). Waarom: zonder dit zag een bezoeker op 4 januari het reserveblok als de bouw te laat of in UTC nog op 3 januari draaide.
+- **Eén titel: Armani Stronger With You Intensely.** De title van die pagina is nu "Armani Stronger With You Intensely EDP: noten en prijs" (54 tekens), via `TITEL_UITZONDERING` in build.py. h1 en de rest bleven gelijk. Waarom: mensen zoeken op "stronger with you intensely ici paris" (positie 11) en de title begon met "Emporio Armani".
+- **Valentijn: laatste besteldag.** Gids en twee lijstjes zeggen dat Valentijn in 2027 op zondag valt en dat je uiterlijk woensdag 10 februari bestelt (levertijd 1 tot 2 werkdagen uit de feed, in het weekend meestal geen bezorging).
+
 ## 25 december 2026
 
 - Parfumpagina's beter vindbaar op merk plus naam (iris-seo, Search Console 18 t/m 24 december: 322 vertoningen, 0 kliks, Sauvage EDP op positie 5,5): de h1 heeft nu het merk ervoor, er staat een openingszin met de volle naam en concentratie, en de meta-omschrijving is korter en vast van vorm (naam, geurregel, prijs bij ICI Paris XL, hooguit 155 tekens). De title bleef gelijk. Stronger With You (EDT) staat nu onder Emporio Armani, net als de andere versies. Waarom: wie "dior sauvage eau de parfum" zoekt, moet in Google zien dat dit precies die fles is, met de prijs.

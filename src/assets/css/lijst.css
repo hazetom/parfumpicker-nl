@@ -115,6 +115,7 @@ html:not(.js) .lk-bediening { display: none; }
 .lijstje--groot .lijstje-titel { font: 400 30px/1.08 var(--display); letter-spacing: -.01em; }
 .lo-nu .lijstjes { margin-top: 0; }
 .lo-groep { padding-block: 0 56px; }
+.lo-groep[hidden], .lo-groep .lijstjes > li[hidden] { display: none; }
 .lo-groep-kop { font: 400 30px/1.08 var(--display); letter-spacing: -.012em; }
 .lo-groep .lijstjes { margin-top: 20px; }
 .lo-datum { font-size: 14px; color: var(--ink-muted); padding-bottom: 48px; }

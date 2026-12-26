@@ -53,16 +53,44 @@
     });
   });
 
-  // Het blok van het seizoen (inhoud/seizoen.md): is de dag "tot" voorbij sinds de laatste bouw, dan het vaste blok
-  // "Lijstjes om uit te kiezen" (data-terug wijst het aan). Zo staat er nooit "feestdagen" in januari.
+  // Het blok van het seizoen (inhoud/seizoen.md): de bouw zet alle seizoenen die nog niet voorbij zijn in de pagina (data-vanaf en
+  // data-tot, per plek: data-seizoen="home", "nu" of "menu"), het eerste zichtbaar. Hier tonen we het blok waarvan vandaag er tussen valt
+  // en verbergen we de rest. Valt vandaag voor het eerste blok, dan blijft het eerste staan. Is alles voorbij, dan het vaste blok
+  // (data-seizoen-terug). Zo staat er nooit "feestdagen" in januari, ook als er tussen twee bouwen niet gebouwd is.
   var nu = new Date();
   var vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2);
-  $$('[data-tot]').forEach(function (s) {
-    if (vandaag <= s.getAttribute('data-tot')) return;
-    s.hidden = true;
-    var t = document.getElementById(s.getAttribute('data-terug'));
-    if (t) t.hidden = false;
+  var plekken = {};
+  $$('[data-seizoen]').forEach(function (s) {
+    var p = s.getAttribute('data-seizoen');
+    (plekken[p] = plekken[p] || []).push(s);
   });
+  Object.keys(plekken).forEach(function (p) {
+    var blokken = plekken[p];
+    var kies = null;
+    blokken.forEach(function (s) {
+      if (!kies && vandaag >= s.getAttribute('data-vanaf') && vandaag <= s.getAttribute('data-tot')) kies = s;
+    });
+    if (!kies && vandaag < blokken[0].getAttribute('data-vanaf')) kies = blokken[0];
+    blokken.forEach(function (s) { s.hidden = s !== kies; });
+    $$('[data-seizoen-terug="' + p + '"]').forEach(function (t) { t.hidden = !!kies; });
+  });
+
+  // Op Lijstjes staat elk lijstje één keer: de groepen eronder hebben alle lijstjes, en verbergen die in het zichtbare blok
+  // bovenaan (ook het vaste blok). Een groep zonder zichtbaar kaartje verdwijnt met zijn kop.
+  var bovenaan = document.querySelector('.lo-nu:not([hidden])');
+  if (bovenaan) {
+    var zichtbaar = {};
+    $$('a[href]', bovenaan).forEach(function (a) { zichtbaar[a.getAttribute('href')] = true; });
+    $$('.lo-groep').forEach(function (g) {
+      var over = 0;
+      $$('.lijstjes > li', g).forEach(function (li) {
+        var a = li.querySelector('a[href]');
+        li.hidden = !!(a && zichtbaar[a.getAttribute('href')]);
+        if (!li.hidden) over++;
+      });
+      g.hidden = over === 0;
+    });
+  }
 
   // Veelgestelde vragen (/faq/): tel welke vraag opengaat, met het nummer (docs/metingen.md, faq-open).
   $$('.faq-item[data-faq]').forEach(function (d) {

@@ -251,9 +251,16 @@ def parfum_volnaam(p, voluit=False):
 
 TITEL_MAX = 59   # een titel van 60 tekens of meer wordt in Google afgekapt
 
+# Handmatige titels, op grond van wat mensen echt intypen (Search Console). Hooguit TITEL_MAX tekens; alleen voor een pagina met prijs.
+TITEL_UITZONDERING = {
+    "armani-emporio-swy-intensely": "Armani Stronger With You Intensely EDP: noten en prijs",  # "stronger with you intensely ici paris", positie 11
+}
+
 def parfum_titel(p, met_prijs):
     """De <title> van een parfumpagina: merk vooraan, hooguit 59 tekens, zonder naam van de site erachter.
     Te lang? Dan eerst de staart korter ('noten en prijs', 'prijs'), dan alleen merk, naam en concentratie, en als dat nog te lang is zonder concentratie."""
+    if met_prijs and p["id"] in TITEL_UITZONDERING:
+        return TITEL_UITZONDERING[p["id"]]
     vol = parfum_volnaam(p)
     staarten = ["geur, noten en prijs", "noten en prijs", "prijs"] if met_prijs else ["geur en noten", "geur"]
     for st in staarten:
@@ -346,14 +353,18 @@ def header_html(base, active="", thuis=False):
 </div>'''
 
 def menu_seizoen_html(base):
-    """Het blok van het seizoen onderaan het menuscherm (inhoud/seizoen.md), met het vaste blok als terugval (main.js kijkt naar de datum)."""
-    terug = (f'<a class="menu-uitgelicht seizoen-terug" id="menu-terug" href="{rel("/lijstjes/", base)}"{" hidden" if SEIZOEN else ""}>'
-             f'{foto_html(SEIZOEN_TERUG["foto"], "96px", base, "menu-foto", alt="")}<span>{SEIZOEN_TERUG["kop"]}<small>Met wat er nu te koop is</small></span></a>')
-    if not SEIZOEN:
-        return terug
-    foto = SEIZOEN.get("foto") or (SEIZOEN_LIJSTJES[0].get("foto") if SEIZOEN_LIJSTJES else "") or SEIZOEN_TERUG["foto"]
-    return (f'<a class="menu-uitgelicht" href="{rel("/lijstjes/", base)}" data-tot="{SEIZOEN["tot"]}" data-terug="menu-terug">'
-            f'{foto_html(foto, "96px", base, "menu-foto", alt="")}<span>{esc(SEIZOEN["kop"])}<small>{esc(SEIZOEN["zin"])}</small></span></a>{terug}')
+    """Het blok van het seizoen onderaan het menuscherm (inhoud/seizoen.md). Alle seizoenen die nog niet voorbij zijn staan erin
+    (het eerste zichtbaar, de rest hidden), als laatste het vaste blok. main.js kiest op de datum van de bezoeker."""
+    href = rel("/lijstjes/", base)
+    uit = []
+    for i, z in enumerate(SEIZOENEN_NU):
+        s = z["s"]
+        foto = s.get("foto") or (z["lijst"][0].get("foto") if z["lijst"] else "") or SEIZOEN_TERUG["foto"]
+        uit.append(f'<a class="menu-uitgelicht" href="{href}" data-seizoen="menu" data-vanaf="{z["vanaf"]}" data-tot="{z["tot"]}"{" hidden" if i else ""}>'
+                   f'{foto_html(foto, "96px", base, "menu-foto", alt="")}<span>{esc(s["kop"])}<small>{esc(s["zin"])}</small></span></a>')
+    uit.append(f'<a class="menu-uitgelicht seizoen-terug" data-seizoen-terug="menu" href="{href}"{" hidden" if SEIZOENEN_NU else ""}>'
+               f'{foto_html(SEIZOEN_TERUG["foto"], "96px", base, "menu-foto", alt="")}<span>{SEIZOEN_TERUG["kop"]}<small>Met wat er nu te koop is</small></span></a>')
+    return "".join(uit)
 
 def footer_html(base):
     logo = rel("/assets/img/logo/logo-icoon-donker.svg", base)
@@ -764,9 +775,10 @@ def lijstje_href(l, base):
     return rel(f'/lijstjes/{l["slug"]}/', base)
 
 # ---------- het seizoen (inhoud/seizoen.md, bijgehouden door Iris) ----------
-# Eén blok op Home, bovenaan bij Lijstjes en in het menu op de telefoon. Het eerste seizoen waarvan de datum "tot" nog niet voorbij is
-# en dat minstens één bestaand lijstje heeft. Anders "Lijstjes om uit te kiezen" met de nieuwste lijstjes. De pagina kijkt ook zelf
-# naar de datum (main.js, data-tot), zodat het blok ook tussen twee bouwen op tijd terugvalt.
+# Eén blok tegelijk op Home, bovenaan bij Lijstjes en in het menu op de telefoon. De bouw zet ALLE seizoenen die nog niet voorbij zijn
+# en een bestaand lijstje hebben in de HTML, in volgorde: het eerste zichtbaar, de rest hidden met data-vanaf en data-tot, en als laatste
+# het reserveblok "Lijstjes om uit te kiezen" (hidden). main.js toont in de browser het blok waarvan vandaag tussen vanaf en tot valt.
+# "Vandaag" is bij de bouw de datum van Amsterdam (zoneinfo); PP_VANDAAG=JJJJ-MM-DD in de omgeving stelt een andere dag in (proefbouw).
 import datetime
 SEIZOEN_TERUG = {"kop": "Lijstjes om uit te kiezen", "zin": "Rijtjes met wat er nu te koop is, met foto en prijs.", "foto": "cadeau-doos-touw"}
 
@@ -802,15 +814,41 @@ def lees_seizoenen():
         s["slugs"] = [x for x in slugs if x in bekend]
     return uit
 
-def seizoen_nu(vandaag=None):
-    """(seizoen of None, de lijstjes om te tonen). Minder dan drie lijstjes: aangevuld met de nieuwste."""
-    vandaag = vandaag or datetime.date.today().isoformat()
-    s = next((s for s in sorted(lees_seizoenen(), key=lambda s: s["tot"]) if s["tot"] >= vandaag and s["slugs"]), None)
-    per_slug = {l["slug"]: l for l in lijstjes.LIJSTJES}
-    lijst = [per_slug[x] for x in s["slugs"]] if s else []
-    lijst += nieuwste_lijstjes(max(0, 3 - len(lijst)), behalve={l["slug"] for l in lijst})
-    return s, lijst
+def vandaag_amsterdam():
+    """De datum van vandaag in Europe/Amsterdam, als tekst JJJJ-MM-DD. Voor een proefbouw: zet PP_VANDAAG=2027-01-04 in de omgeving."""
+    gezet = os.environ.get("PP_VANDAAG", "").strip()
+    if gezet:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", gezet):
+            raise SystemExit(f"PP_VANDAAG moet er zo uitzien: 2027-01-04, hier staat '{gezet}'")
+        return gezet
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo("Europe/Amsterdam")).date().isoformat()
 
+def seizoenen_nu(vandaag=None, seizoenen=None):
+    """Alle seizoenen die nog niet voorbij zijn en een bestaand lijstje hebben, in volgorde van 'tot'.
+    Elk als dict met het seizoen (s), de lijstjes om te tonen (lijst, minder dan drie: aangevuld met de nieuwste),
+    vanaf (het eerste: vandaag; de rest: de dag na het 'tot' van het vorige) en tot. Het eerste is het blok dat nu geldt."""
+    vandaag = vandaag or vandaag_amsterdam()
+    seizoenen = lees_seizoenen() if seizoenen is None else seizoenen
+    per_slug = {l["slug"]: l for l in lijstjes.LIJSTJES}
+    uit, vanaf = [], vandaag
+    for s in sorted(seizoenen, key=lambda s: s["tot"]):
+        if s["tot"] < vandaag or not s["slugs"]:
+            continue
+        lijst = [per_slug[x] for x in s["slugs"]]
+        lijst += nieuwste_lijstjes(max(0, 3 - len(lijst)), behalve={l["slug"] for l in lijst})
+        uit.append({"s": s, "lijst": lijst, "vanaf": vanaf, "tot": s["tot"]})
+        vanaf = (datetime.date.fromisoformat(s["tot"]) + datetime.timedelta(days=1)).isoformat()
+    return uit
+
+def seizoen_nu(vandaag=None):
+    """(seizoen of None, de lijstjes om te tonen) voor het blok dat nu geldt."""
+    alle = seizoenen_nu(vandaag)
+    if alle:
+        return alle[0]["s"], alle[0]["lijst"]
+    return None, nieuwste_lijstjes(3)
+
+SEIZOENEN_NU = seizoenen_nu()
 SEIZOEN, SEIZOEN_LIJSTJES = seizoen_nu()
 TERUG_LIJSTJES = nieuwste_lijstjes(3)
 
@@ -1061,10 +1099,10 @@ def build_homepage():
 </section>'''
 
     # 4. Het blok van het seizoen (inhoud/seizoen.md). Valt terug op "Lijstjes om uit te kiezen" als de datum voorbij is.
-    def seizoen_blok(s, lijst, sid, verborgen=False, tot=""):
+    def seizoen_blok(s, lijst, sid, verborgen=False, tot="", vanaf=""):
         foto = (s.get("foto") if s else "") or (lijst[0].get("foto") if lijst else "") or "avond-kaarsen"
         kaarten = "\n".join(lijstje_kaart_html(l, base) for l in lijst)
-        attr = (f' data-tot="{tot}" data-terug="seizoen-terug"' if tot else "") + (" hidden" if verborgen else "")
+        attr = (f' data-seizoen="home" data-vanaf="{vanaf}" data-tot="{tot}"' if tot else ' data-seizoen-terug="home"') + (" hidden" if verborgen else "")
         klasse = "" if tot else " seizoen-terug"
         kop = esc((s or SEIZOEN_TERUG)["kop"])
         return f'''<section class="cadeaus{klasse}" id="{sid}" aria-labelledby="{sid}-kop"{attr}>
@@ -1080,8 +1118,9 @@ def build_homepage():
 {kaarten}
   </ul>
 </section>'''
-    cadeaus = seizoen_blok(SEIZOEN, SEIZOEN_LIJSTJES, "lijstjes", tot=SEIZOEN["tot"]) if SEIZOEN else ""
-    cadeaus += ("\n" if cadeaus else "") + seizoen_blok(None, TERUG_LIJSTJES, "seizoen-terug", verborgen=bool(SEIZOEN))
+    cadeaus = "\n".join(seizoen_blok(z["s"], z["lijst"], "lijstjes" if i == 0 else f"lijstjes-{i + 1}", verborgen=bool(i), tot=z["tot"], vanaf=z["vanaf"])
+                        for i, z in enumerate(SEIZOENEN_NU))
+    cadeaus += ("\n" if cadeaus else "") + seizoen_blok(None, TERUG_LIJSTJES, "seizoen-terug", verborgen=bool(SEIZOENEN_NU))
 
     # 6. Gidsen: één uitgelichte gids groot, vier andere met foto.
     arts = list(artikelen.ARTIKELEN)
@@ -1212,7 +1251,7 @@ def uitleg_html(base):
   </div>
 </section>'''
 
-def lijstje_kaart_html(l, base, groot=False, tag="li"):
+def lijstje_kaart_html(l, base, groot=False, tag="li", verborgen=False):
     """Een lijstje als kaartje: foto, titel, kort en "9 geuren, vanaf € 29,95". Telt als naar-lijstje."""
     vanaf = min(m["prijs"] for _, m in l["parfums"]) if l["parfums"] else None
     n = len(l["parfums"])
@@ -1225,7 +1264,7 @@ def lijstje_kaart_html(l, base, groot=False, tag="li"):
       <span class="lijstje-kort">{esc(l["kort"])}</span>
       {prijs}</span>
     </a>'''
-    return f"    <li>{kaart}</li>" if tag == "li" else kaart
+    return f"    <li{' hidden' if verborgen else ''}>{kaart}</li>" if tag == "li" else kaart
 
 print("componenten geladen")
 
@@ -2999,25 +3038,32 @@ def build_lijstjes():
     # ---- Het overzicht ----
     path = "/lijstjes/"
     base = depth_base(path)
-    def raster(ls, klasse=""):
-        return f'<ul class="lijstjes lijstjes--licht{klasse}" role="list">\n' + "\n".join(lijstje_kaart_html(l, base) for l in ls) + "\n  </ul>"
+    al = set()   # de lijstjes in het blok bovenaan bij de bouw: in de groepen eronder staan ze ook, maar hidden (main.js wisselt ze op de datum)
+    def raster(ls, klasse="", groep=True):
+        return f'<ul class="lijstjes lijstjes--licht{klasse}" role="list">\n' + "\n".join(lijstje_kaart_html(l, base, verborgen=groep and l["slug"] in al) for l in ls) + "\n  </ul>"
+    def groep_sectie(sid, kop, ls):
+        leeg_nu = all(l["slug"] in al for l in ls)
+        return f'<section class="breed lo-groep" aria-labelledby="{sid}"{" hidden" if leeg_nu else ""}><h2 id="{sid}" class="lo-groep-kop">{kop}</h2>\n  {raster(ls)}\n</section>'
     nu_html = ""
-    al = set()
-    def nu_blok(s, ls, sid, verborgen=False, tot=""):
+    def nu_blok(s, ls, sid, verborgen=False, tot="", vanaf=""):
         groot, rest = ls[0], ls[1:]
-        attr = (f' data-tot="{tot}" data-terug="nu-terug"' if tot else "") + (" hidden" if verborgen else "")
+        attr = (f' data-seizoen="nu" data-vanaf="{vanaf}" data-tot="{tot}"' if tot else ' data-seizoen-terug="nu"') + (" hidden" if verborgen else "")
         return f'''<section class="breed lo-nu{"" if tot else " seizoen-terug"}" id="{sid}" aria-labelledby="{sid}-kop"{attr}>
   <div class="lo-kop"><p class="rubriek">Nu</p><h2 id="{sid}-kop">{esc(s["kop"])}</h2><p class="lede">{esc(s["zin"])}</p></div>
   <div class="lo-nu-rij">
     {lijstje_kaart_html(groot, base, groot=True, tag="")}
-    {raster(rest, " lo-nu-rest") if rest else ""}
+    {raster(rest, " lo-nu-rest", groep=False) if rest else ""}
   </div>
 </section>'''
-    if SEIZOEN and SEIZOEN_LIJSTJES:
-        nu_html = nu_blok(SEIZOEN, SEIZOEN_LIJSTJES, "nu", tot=SEIZOEN["tot"])
-        al = {l["slug"] for l in SEIZOEN_LIJSTJES}
+    if SEIZOENEN_NU:
+        nu_html = "\n".join(nu_blok(z["s"], z["lijst"], "nu" if i == 0 else f"nu-{i + 1}", verborgen=bool(i), tot=z["tot"], vanaf=z["vanaf"])
+                            for i, z in enumerate(SEIZOENEN_NU))
+        al.update(l["slug"] for l in SEIZOEN_LIJSTJES)
+    elif TERUG_LIJSTJES:
+        al.update(l["slug"] for l in TERUG_LIJSTJES)
     # Groepen: zodra een groep minstens twee lijstjes heeft. De rest (en alles als geen groep er twee heeft) staat in één raster.
-    overig = [l for l in nieuwste_lijstjes() if l["slug"] not in al]
+    # Alle lijstjes staan erin; die van het blok bovenaan zijn hidden, zodat elk lijstje één keer zichtbaar is (main.js wisselt ze op de datum).
+    overig = nieuwste_lijstjes()
     def groep_van(l):
         if l.get("geslacht") == "dames":
             return "haar"
@@ -3030,12 +3076,12 @@ def build_lijstjes():
     los = []
     for g, naam in groep_namen:
         if len(groepen[g]) >= 2:
-            blokken.append(f'<section class="breed lo-groep" aria-labelledby="lo-{g}"><h2 id="lo-{g}" class="lo-groep-kop">{naam}</h2>\n  {raster(groepen[g])}\n</section>')
+            blokken.append(groep_sectie(f"lo-{g}", naam, groepen[g]))
         else:
             los += groepen[g]
     if los:
         kop = "Meer lijstjes" if (blokken or nu_html) else "Alle lijstjes"
-        blokken.append(f'<section class="breed lo-groep" aria-labelledby="lo-meer"><h2 id="lo-meer" class="lo-groep-kop">{kop}</h2>\n  {raster(los)}\n</section>')
+        blokken.append(groep_sectie("lo-meer", kop, los))
     # Terugval als het seizoen voorbij is: dan staat bovenaan "Lijstjes om uit te kiezen" met de nieuwste drie (main.js).
     terug = nu_blok(SEIZOEN_TERUG, TERUG_LIJSTJES, "nu-terug", verborgen=bool(nu_html)) if TERUG_LIJSTJES else ""
     leeg = "" if lijstjes.LIJSTJES else '<section class="breed lo-groep"><p class="lede">Er staan nu geen lijstjes klaar. Kijk bij <a href="' + rel("/voor-haar/", base) + '">Voor haar</a> of <a href="' + rel("/voor-hem/", base) + '">Voor hem</a>.</p></section>'

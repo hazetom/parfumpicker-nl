@@ -3,7 +3,7 @@
    de uitlegvideo en de rijen op de telefoon. Komt bij de bouw achter style.css.
    ========================================================================== */
 
-/* Het blok van het seizoen en zijn terugval (main.js kijkt naar data-tot). Ook het menuscherm gebruikt dit. */
+/* Het blok van het seizoen en zijn terugval (main.js kijkt naar data-vanaf en data-tot). Ook het menuscherm gebruikt dit. */
 [data-tot][hidden], .seizoen-terug[hidden] { display: none !important; }
 
 /* ---------- 2. Zelf rondkijken, zonder vragen ---------- */

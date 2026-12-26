@@ -13,4 +13,4 @@ eerste_reden: Zacht en warm, met muskus en perzik, en je ruikt het vooral als je
 datum: 2026-12-20
 ---
 
-Voor Valentijn zoek je iets voor een avond samen: warm genoeg voor februari, maar niet zo sterk dat het de hele kamer vult. Deze damesgeuren passen bij een etentje of een avond uit in de winter, en je kunt ze nu bestellen.
+Voor Valentijn zoek je iets voor een avond samen: warm genoeg voor februari, maar niet zo sterk dat het de hele kamer vult. Deze damesgeuren passen bij een etentje of een avond uit in de winter, en je kunt ze nu bestellen. Valentijn valt in 2027 op zondag 14 februari: bestel uiterlijk woensdag 10 februari, dan is het pakje er meestal vrijdag.

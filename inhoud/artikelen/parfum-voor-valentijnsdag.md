@@ -8,7 +8,7 @@ foto: avond-tafel-twee
 datum: 2026-12-20
 soort: cadeau
 voor: iedereen
-samenvatting: Kies iets warms voor de avond, niet te sterk: je zit dicht bij elkaar. | Draagt je partner al een geur, zoek dan iets in dezelfde richting, of neem dezelfde fles opnieuw. | Weinig tijd? De winkel bezorgt in Nederland meestal in 1 tot 2 werkdagen. Bestel een paar dagen voor 14 februari.
+samenvatting: Kies iets warms voor de avond, niet te sterk: je zit dicht bij elkaar. | Draagt je partner al een geur, zoek dan iets in dezelfde richting, of neem dezelfde fles opnieuw. | Weinig tijd? Valentijn valt in 2027 op zondag. Bestel uiterlijk woensdag 10 februari, dan is het pakje er meestal vrijdag.
 ---
 
 Met Valentijn geef je iets aan iemand die je goed kent. Dat maakt parfum makkelijker dan bij een collega of een schoonmoeder: je weet hoe je partner ruikt, wat er in de badkamer staat en of ze van zoet of van fris houdt. Toch is het lastig kiezen tussen al die flessen. Hieronder lees je waar je op let.
@@ -39,7 +39,7 @@ Dan heb je een groot voordeel. Je kunt dezelfde fles opnieuw geven, als die bijn
 
 ## Weinig tijd
 
-Is het al bijna 14 februari, kijk dan bij de knop naar de winkel. Daar staat hoe snel het parfum bij je is. Bestel een paar dagen van tevoren, dan heb je ruimte als het pakje later komt. Lukt het niet meer op tijd, dan kun je ook een kaartje geven met de naam van de geur, en samen gaan ruiken.
+Valentijn valt in 2027 op zondag 14 februari, en in het weekend wordt meestal niet bezorgd. De winkel bezorgt meestal in 1 tot 2 werkdagen. Bestel dus uiterlijk woensdag 10 februari, dan heb je het pakje vrijdag 12 februari in huis. Bestel je eerder, dan heb je ruimte als het later komt. Bij de knop naar de winkel staat de levertijd van dat moment. Lukt het niet meer op tijd, dan kun je ook een kaartje geven met de naam van de geur, en samen gaan ruiken.
 
 ## Nog meer ideeën
 

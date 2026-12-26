@@ -24,6 +24,9 @@ Bouw eerst de site: `python build.py`.
   het gekozen seizoen valt, hoe vaak de eerste keuze een "Goed om te weten" heeft dat tegen een antwoord ingaat, de spreiding van
   de eerste keuzes, de gelijkenis met de bekende geur en hoe vaak een unisexgeur in de eerste drie staat. `--engine` voor een oude
   versie, `--bewaar` en `--vorige` voor een voor-en-na. Zie `docs/nacht/seizoen-meting.md`.
+- `seizoenblok-check.js`: opent de gebouwde site met nagebootste datums (1 december 2026 tot 15 februari 2027) en kijkt of op Home, bij
+  Lijstjes en in het menu het goede seizoensblok staat, of niets dubbel staat, of het blok zonder JavaScript klopt en of verborgen
+  blokken hun foto niet laden. Bouw eerst op een dag voor 4 januari (`python3 build.py`). `node tools/audit/seizoenblok-check.js [poort] [chrome]`.
 - `uitslagverdeling.js`, `ruw-verdeling.js`, `keuring.js`: losse metingen op de engine (hoe hoog uitslagen uitvallen en dergelijke).
 
 De cadeau-scenario's voor de engine staan in `tests/fixtures/` en worden gedeeld met de tests (`npm test`).
